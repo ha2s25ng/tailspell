@@ -1,7 +1,8 @@
 const NEMO_ARENA_ART=Object.freeze({
   "assetPaths": {
     "storybook-arena": "./assets/regions-v5150/arena-props.webp",
-    "arenaGround": "./assets/regions-v5150/arena-ground.webp"
+    "arenaGround": "./assets/regions-v5150/arena-ground.webp",
+    "arenaPaving": "./assets/regions-v5150/arena-paving.webp"
   },
   "frames": {
     "arena-wall": {

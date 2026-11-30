@@ -12,6 +12,7 @@ const NEMO_ARENA_WORLD=(()=>{
   astral:{name:'별무리 제단 폐허',ground:'#aaa3b7',earth:'#b8aeba',stone:'#c2bdce',water:'#969cbb',shift:7}
  };
  const specs={wall:{w:5.4,h:1.75,rx:2.55,ry:.52},pillar:{w:1.25,h:2.65,rx:.48,ry:.40},arch:{w:3.6,h:4.2,rx:1.4,ry:.70},slab:{w:2.8,h:1.8,rx:1.15,ry:.6},stump:{w:2.6,h:1.75,rx:.9,ry:.5},waymark:{w:1.25,h:1.8,rx:.45,ry:.37},logs:{w:3,h:1.45,rx:1.25,ry:.45},boulder:{w:2.4,h:2,rx:.88,ry:.65}};
+ const sites={garden:[[-29,-23],[30,-27],[-30,28]],twilight:[[-24,-31],[31,19],[-34,26]],crystal:[[-35,-14],[25,-34],[30,28]],frost:[[-24,-38],[36,-18],[-31,31]],ember:[[-35,-29],[31,-18],[-18,36]],tide:[[-31,-34],[37,24],[-26,36]],clock:[[-32,-18],[30,-32],[-33,32]],astral:[[-30,-30],[32,-28],[-27,34]],survival:[[-28,-24],[32,-27],[-30,29]]};
  const random=seed=>()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
  function build(region,survival=false){
   const p=profiles[region],rand=random(41709+p.shift*731+(survival?1567:0)),trees=[],details=[],areas=[],colliders=[],marks=[];
@@ -27,15 +28,12 @@ const NEMO_ARENA_WORLD=(()=>{
   }
   // A landmark is visible from spawn without occupying the starting combat ring.
   add('arch',10,6,1,true);add('wall',-11,-6);add('pillar',10,-6);add('slab',-12,7);
-  const turns=p.shift%2?-1:1;
-  const places=[{name:p.name,x:10,y:6},
-   {name:'무너진 성벽',x:-29,y:-23*turns},
-   {name:'기둥 회랑',x:30,y:-27*turns},
-   {name:'고목 공터',x:-30,y:28*turns}];
+  const labels=['무너진 성벽','기둥 회랑','고목 공터'];
+  const places=[{name:p.name,x:10,y:6},...sites[id].map(([x,y],i)=>({name:labels[i],x,y}))];
   if(survival)places.push({name:'무너진 제단',x:31,y:30});
   for(const [index,site] of places.entries()){
    areas.push({kind:'worn',x:site.x,y:site.y,rx:index?12:8,ry:index?8:5,color:p.earth});
-   areas.push({kind:'paving',x:site.x,y:site.y+1,rx:index?5.5:5,ry:index?3.8:3.2,color:p.stone});
+   if(index)areas.push({kind:'paving',x:site.x,y:site.y+1,rx:5.5,ry:3.8,color:p.stone});
    if(index===0)continue;
    const sx=site.x,sy=site.y;
    if(index===1){add('wall',sx-4,sy-4);add('wall',sx+5,sy+4);add('slab',sx+7,sy-5);add('waymark',sx-8,sy+4);}

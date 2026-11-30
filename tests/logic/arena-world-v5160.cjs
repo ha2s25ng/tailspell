@@ -10,15 +10,17 @@ module.exports=()=>{
   assert(manifest.files.reduce((n,f)=>n+f.bytes,0)<400000);
  });
  check('every mode uses combat geometry and removes flower-road compositions',()=>{
-  const {game,drawCalls}=createHarness(12,true);game.saved=game.normalizeSave({...game.saved,stagesCleared:30});
+  const {game,drawCalls}=createHarness(12,true),geometries=new Set();game.saved=game.normalizeSave({...game.saved,stagesCleared:30});
   for(const id of [0,...game.NEMO_STAGES.map(s=>s.id)]){
    game.begin(id);const m=game.g.map;assert.equal(m.arenaTerrain,true);assert.equal(m.primaryLandmarkKey,'arena-arch');
+   geometries.add(JSON.stringify(m.places.map(p=>[p.x,p.y])));
    assert(m.dressing.some(p=>p.key==='arena-wall'));assert(m.dressing.some(p=>p.key==='arena-pillar'));
    assert(!game.g.deco.dressing.some(p=>/flowers|mushrooms|lantern/.test(p.key)));
    assert(m.terrainAreas.some(p=>p.kind==='paving'));assert(m.terrainAreas.filter(p=>p.kind==='water').every(p=>Math.hypot(p.x,p.y)>70));
    drawCalls.length=0;game.drawBattle();assert(drawCalls.some(c=>c.src===game.ASSET_DATA.arenaGround));assert(drawCalls.some(c=>c.src===game.ASSET_DATA['storybook-arena']));
    assert(!drawCalls.some(c=>c.src===game.ASSET_DATA.storybookTrail),'no road texture painted over the arena');
   }
+  assert.equal(geometries.size,9,'regional layouts must differ in geography, not just ground color');
  });
  check('spawn connects to all four field edges and all landmark approaches',()=>{
   const {game}=createHarness();game.saved=game.normalizeSave({...game.saved,stagesCleared:30});
@@ -46,6 +48,6 @@ module.exports=()=>{
   for(let i=0;i<1800;i++){const x=e.x,y=e.y;g.worldClock=i/60;game.updateMonster(e,1/60);assert(Math.hypot(e.x-x,e.y-y)<.065,'enemy jumped near a wall');nearest=Math.min(nearest,Math.hypot(e.x-g.player.x,e.y-g.player.y));if(nearest<.8)break;}
   assert(nearest<.8,'enemy became permanently stuck on the new barrier');
  });
- const failures=results.filter(x=>x.error);return{passed:results.length-failures.length,total:results.length,failures,detail:'2 audited material/obstacle assets, 31 combat layouts, 9 field connectivity floods, actual wall detours and no roads'};
+ const failures=results.filter(x=>x.error);return{passed:results.length-failures.length,total:results.length,failures,detail:'3 audited material/obstacle assets, 31 combat layouts, 9 field connectivity floods, actual wall detours and no roads'};
 };
 if(require.main===module){const r=module.exports();console.log(r.passed+'/'+r.total);for(const f of r.failures)console.error(f.name+'\n'+f.error);process.exitCode=r.failures.length?1:0;}

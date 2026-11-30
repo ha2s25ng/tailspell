@@ -2,6 +2,19 @@
 const NEMO_REGION_ART=(()=>{
  const shadows=new Map();
  const trailSurfaces=new Map();
+ const stoneFloors=new Map();
+ function stoneFloor(ctx,p,x,y,img){
+  if(!img?.complete||!img.naturalWidth)return;
+  const key=p.color;let floor=stoneFloors.get(key);
+  if(!floor){
+   floor=document.createElement('canvas');floor.width=floor.height=512;const paint=floor.getContext('2d');if(!paint)return;
+   const feather=paint.createRadialGradient(256,256,90,256,256,252);feather.addColorStop(0,'#ffffff');feather.addColorStop(.55,'#ffffffcc');feather.addColorStop(1,'#ffffff00');
+   paint.fillStyle=feather;paint.fillRect(0,0,512,512);paint.globalCompositeOperation='source-in';paint.drawImage(img,0,0,512,512);
+   paint.globalCompositeOperation='source-atop';paint.globalAlpha=.25;paint.fillStyle=p.color;paint.fillRect(0,0,512,512);
+   if(stoneFloors.size>=8)stoneFloors.delete(stoneFloors.keys().next().value);stoneFloors.set(key,floor);
+  }
+  ctx.save();ctx.globalAlpha*=.65;ctx.drawImage(floor,x-p.rx,y-p.ry,p.rx*2,p.ry*2);ctx.restore();
+ }
  function trailTexture(ctx,map,img,routes,originX=0,originY=0){
   if(map.arenaTerrain)return;
   if(!img?.complete||!img.naturalWidth)return;
@@ -53,21 +66,14 @@ const NEMO_REGION_ART=(()=>{
   ctx.beginPath();ctx.moveTo((points[15][0]+points[0][0])/2,(points[15][1]+points[0][1])/2);
   for(let i=0;i<16;i++){const n=points[(i+1)%16];ctx.quadraticCurveTo(...points[i],(points[i][0]+n[0])/2,(points[i][1]+n[1])/2);}ctx.closePath();
  }
- function terrain(ctx,map,center,c,w,h){
+ function terrain(ctx,map,center,c,w,h,material=null){
   const colors=palettes[map.region]||palettes.garden;
   for(const [i,p] of map.terrainAreas.entries()){
    const x=center+p.x,y=center+p.y;
    if(Math.abs(x-c.x)>w/2+p.rx+2||Math.abs(y-c.y)>h/2+p.ry+2)continue;
    ctx.save();
    if(p.kind==='paving'){
-    // Interrupted stonework identifies an arena without drawing a road through it.
-    ctx.lineWidth=.035;ctx.globalAlpha=.34;ctx.strokeStyle='#64716088';ctx.fillStyle=p.color;
-    for(let row=-Math.ceil(p.ry);row<=Math.ceil(p.ry);row++)for(let col=-Math.ceil(p.rx/1.3);col<=Math.ceil(p.rx/1.3);col++){
-     const px=col*1.3+(row%2)*.6,py=row*.84,seed=Math.sin(col*17.3+row*9.1+i*2.7)*43758.5453,q=seed-Math.floor(seed);
-     if(q<.3||(px/p.rx)**2+(py/p.ry)**2>1)continue;
-     const xx=x+px,yy=y+py,s=.06+q*.09;
-     ctx.beginPath();ctx.moveTo(xx-.52+s,yy-.3);ctx.lineTo(xx+.52,yy-.3+s);ctx.lineTo(xx+.55-s,yy+.29);ctx.lineTo(xx-.53,yy+.3-s);ctx.closePath();ctx.fill();ctx.stroke();
-    }
+    stoneFloor(ctx,p,x,y,material);
     ctx.restore();continue;
    }
    if(p.kind==='water'){

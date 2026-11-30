@@ -120,6 +120,15 @@
         768
       ],
       "sha256": "22f4447bd0c3040f91310951e04ee7400ae4e7893d0f489e2aac62c90c09825c"
+    },
+    {
+      "file": "arena-paving.webp",
+      "bytes": 47992,
+      "dimensions": [
+        512,
+        512
+      ],
+      "sha256": "fc4daf12499a891cf7771a443a9004ae53f8875716e9b7db0c04e0df4d9631ea"
     }
   ]
 }
