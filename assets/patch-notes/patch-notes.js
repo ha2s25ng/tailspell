@@ -16,8 +16,9 @@
   document.head.append(style);
   const dialog = document.createElement('dialog');
   dialog.id = 'patch-notes-dialog';
+  dialog.dataset.ui = document.getElementById('app')?.dataset.ui || 'paper';
   dialog.setAttribute('aria-labelledby', 'patch-notes-title');
-  dialog.innerHTML = '<header><h2 id="patch-notes-title">패치노트</h2><button type="button" autofocus>닫기</button></header><div id="patch-notes-content" aria-live="polite"></div>';
+  dialog.innerHTML = '<header><div class="patch-notes-heading"><img src="./assets/glass-v5181/patch-notes.png" alt=""><h2 id="patch-notes-title">패치노트</h2></div><button type="button" autofocus>닫기</button></header><div id="patch-notes-content" aria-live="polite"></div>';
   document.body.append(dialog);
   const content = dialog.querySelector('#patch-notes-content');
   dialog.querySelector('button').onclick = () => dialog.close();
@@ -29,17 +30,26 @@
     if (loaded) return;
     content.textContent = '변경 내용을 불러오는 중이에요…';
     try {
-      const response = await fetch('./assets/patch-notes/history.json?v=5.18.1');
+      const response = await fetch('./assets/patch-notes/history.json?v=5.18.2');
       if (!response.ok) throw new Error('history');
       const history = await response.json();
       if (!Array.isArray(history) || !history.length) throw new Error('empty history');
       const articles = history.map((entry, index) => {
         const article = document.createElement('article');
         const title = document.createElement('h3');
-        title.textContent = `v${entry.version}${index === 0 ? ' · 최신 업데이트' : ''}`;
+        title.textContent = `v${entry.version}`;
         const text = document.createElement('p');
         text.textContent = entry.notes;
-        article.append(title, text);
+        const heading = document.createElement('div');
+        heading.className = 'patch-note-version';
+        heading.append(title);
+        if (index === 0) {
+          const badge = document.createElement('span');
+          badge.className = 'patch-note-latest';
+          badge.textContent = '최신 업데이트';
+          heading.append(badge);
+        }
+        article.append(heading, text);
         return article;
       });
       content.replaceChildren(...articles);
