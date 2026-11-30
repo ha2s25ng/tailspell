@@ -6,14 +6,14 @@ const NEMO_FOREST_SCENE=(()=>{
  const feet={
   wall:[[.10,.66,.11,.045],[.32,.73,.13,.045],[.54,.81,.13,.045],[.75,.88,.13,.045],[.86,.87,.07,.08]],
   trees:[[.20,.80,.18,.10],[.50,.84,.20,.11],[.80,.91,.18,.07]],
-  gate:[[.17,.82,.08,.06],[.67,.75,.09,.09],[.25,.89,.19,.07],[.81,.75,.12,.05],[.94,.70,.07,.06]],
+  gate:[[.12,.88,.09,.07],[.25,.94,.12,.055],[.38,.94,.07,.045],[.62,.83,.075,.065],[.77,.78,.10,.055],[.93,.75,.075,.05]],
   rampart:[[.12,.88,.11,.055],[.30,.77,.11,.055],[.48,.65,.11,.055],[.66,.55,.11,.055],[.84,.45,.11,.055],[.96,.42,.07,.06]]
  };
  function compose(base,survival=false){
   const dressing=[],colliders=[];
   function cluster(kind,x,y,w,flip=1,primary=false){
    const key='forest-'+kind,frame=NEMO_FOREST_SCENE_ART.frames[key],h=w/frame.aspect;
-   dressing.push({key,x,y,w,h,flip,solid:false,primary,cullRadius:Math.max(w/2,h)});
+   dressing.push({key,sceneKind:kind,x,y,w,h,flip,solid:false,primary,cullRadius:Math.max(w/2,h)});
    for(const [u,v,ru,rv] of feet[kind])colliders.push({x:x+(u-.5)*w*flip,y:y+(v-1)*h,rx:ru*w,ry:rv*h,sceneKind:kind});
   }
   // These four groups reproduce the approved camera composition around spawn.
@@ -47,5 +47,33 @@ const NEMO_FOREST_SCENE=(()=>{
    ctx.drawImage(img,0,0,img.naturalWidth,img.naturalHeight,0,0,tw+.006,th+.006);ctx.restore();
   }
  }
- return Object.freeze({compose,ground,kinds});
+ // Per-column ground contact lines: flat paving/shadows are drawn beneath all
+ // actors, while upright masonry is sorted by its own local foot position.
+ const profiles={
+  wall:[[0,.68],[.20,.77],[.45,.85],[.70,.94],[1,.94]],
+  trees:[[0,.83],[.25,.85],[.50,.91],[.75,.98],[1,.96]],
+  gate:[[0,.94],[.18,.99],[.40,.96],[.46,.88],[.55,.87],[.67,.86],[.80,.81],[1,.78]],
+  rampart:[[0,.94],[.20,.93],[.40,.78],[.60,.66],[.80,.55],[1,.48]]
+ };
+ const partitionCache=new WeakMap();
+ function partitions(prop){
+  if(!profiles[prop.sceneKind])return null;
+  if(partitionCache.has(prop))return partitionCache.get(prop);
+  const frame=NEMO_FOREST_SCENE_ART.frames['forest-'+prop.sceneKind],profile=profiles[prop.sceneKind],parts=[];
+  for(let i=0;i<16;i++){
+   const left=Math.round(i*frame.rect[2]/16),right=Math.round((i+1)*frame.rect[2]/16),u=(left+right)/2/frame.rect[2];
+   const j=profile.findIndex(point=>point[0]>=u),a=profile[Math.max(0,j-1)],b=profile[j];
+   const base=a[1]+(b[1]-a[1])*(u-a[0])/(b[0]-a[0]||1),cut=Math.round(base*frame.rect[3]);
+   parts.push({prop,frame,left,right,cut,y:prop.y-prop.h+prop.h*cut/frame.rect[3]});
+  }
+  partitionCache.set(prop,parts);return parts;
+ }
+ function drawPart(ctx,img,part,floor=false){
+  if(!img?.complete||!img.naturalWidth)return;
+  const {prop:p,frame:f,left,right,cut}=part,[sx,sy,sw,sh]=f.rect;
+  const top=floor?cut:0,height=floor?sh-cut:cut;if(height<=0)return;
+  ctx.save();ctx.translate(p.x,p.y-p.h);ctx.scale(p.flip||1,1);
+  ctx.drawImage(img,sx+left,sy+top,right-left,height,-p.w/2+left/sw*p.w,top/sh*p.h,(right-left)/sw*p.w,height/sh*p.h);ctx.restore();
+ }
+ return Object.freeze({compose,ground,kinds,partitions,drawPart});
 })();

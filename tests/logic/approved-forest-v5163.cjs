@@ -37,6 +37,29 @@ module.exports=()=>{
   for(let i=0;i<2400;i++){const x=e.x,py=e.y;g.worldClock=i/60;game.updateMonster(e,1/60);assert(Math.hypot(e.x-x,e.y-py)<.065);nearest=Math.min(nearest,Math.hypot(e.x-g.player.x,e.y-g.player.y));if(nearest<.8)break;}
   assert(nearest<.8,'enemy stuck between connected footprint sections');
  });
- const failures=results.filter(r=>r.error);return{passed:results.length-failures.length,total:results.length,failures,detail:'approved floor and four depth layers, 6 modes, source aspect, passable gate and joined-wall detours'};
+ check('ground paving stays below monsters and each barrel sorts by its local feet',()=>{
+  const {game,drawCalls}=createHarness(22,true);game.begin(1);const g=game.g,gate=g.deco.trees.find(p=>p.primary);
+  g.enemies=[];g.camera.x=gate.x;g.camera.y=gate.y-2;g.player.x=gate.x+20;g.player.y=gate.y+20;
+  const e=game.spawn('green',{x:gate.x-gate.w*.22,y:gate.y-gate.h*.32});
+  const atlas=game.ASSET_DATA['storybook-forest-scene'],frame=game.NEMO_FOREST_SCENE_ART.frames['forest-gate'];
+  const barrelX=frame.rect[0]+Math.round(4*frame.rect[2]/16);
+  function indices(){
+   const enemy=drawCalls.findIndex(c=>c.src===game.ASSET_DATA.renewalEnemy_green);
+   const top=drawCalls.findIndex(c=>c.src===atlas&&c.args[0]===barrelX&&c.args[1]===frame.rect[1]);
+   const floors=drawCalls.map((c,i)=>c.src===atlas&&c.args[1]>frame.rect[1]&&c.args[1]+c.args[3]===frame.rect[1]+frame.rect[3]?i:-1).filter(i=>i>=0);
+   assert(enemy>=0&&top>=0&&floors.length>0);assert(Math.max(...floors)<enemy,'paving must never cover monster feet');
+   return {enemy,top};
+  }
+  drawCalls.length=0;game.drawBattle();let order=indices();assert(order.enemy<order.top,'rear monster is hidden by the barrel');
+  e.y=gate.y+.35;drawCalls.length=0;game.drawBattle();order=indices();assert(order.enemy>order.top,'front monster stands in front of the barrel');
+ });
+ check('the corrected barrel and both arch columns are solid, doorway remains open',()=>{
+  const {game}=createHarness();game.begin(1);const g=game.g,p=g.player,gate=g.deco.trees.find(p=>p.primary);
+  for(const [u,v] of [[.12,.88],[.25,.94],[.38,.94],[.62,.83],[.77,.78]]){
+   assert(game.blockedByTree(gate.x+(u-.5)*gate.w,gate.y+(v-1)*gate.h,p.r),'visible upright base must be solid');
+  }
+  assert(!game.blockedByTree(gate.x,gate.y-gate.h*.13,p.r),'flagstone threshold remains walkable');
+ });
+ const failures=results.filter(r=>r.error);return{passed:results.length-failures.length,total:results.length,failures,detail:'approved floor and four depth layers, 6 modes, source aspect, passable gate, joined-wall detours and front/back monster occlusion'};
 };
 if(require.main===module){const r=module.exports();console.log(r.passed+'/'+r.total);for(const f of r.failures)console.error(f.name+'\n'+f.error);process.exitCode=r.failures.length?1:0;}
