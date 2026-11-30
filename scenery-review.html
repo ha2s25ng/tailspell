@@ -1,0 +1,50 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>산책길 풍경 · v5.15.6</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#efe9da;color:#354e41;font-family:system-ui}main{max-width:1250px;margin:auto;padding:24px}h1{margin:0 0 8px;font-size:28px}p{color:#71816b;line-height:1.6}nav{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}button,a{font:inherit;font-weight:700;color:inherit}button{border:1px solid #b7c2a5;border-radius:12px;background:#fffaf1;padding:9px 13px;cursor:pointer}button[aria-pressed=true]{background:#e3d8ed;border-color:#aa8bbb}canvas{display:block;width:100%;height:auto;border:1px solid #a9b89b;border-radius:22px;box-shadow:0 4px #b6bfa5;background:#dde5c6}#places button{font-size:13px}small{display:block;margin-top:12px;color:#74816d}</style>
+<main><h1>산책길 풍경</h1><p>실제 게임과 같은 지형 렌더러·장식 에셋을 사용한 풍경 검토 화면입니다. 지역과 장소를 골라 가까이 볼 수 있어요. <a href="./map-review.html">전체 지도</a> · <a href="./test.html">테스트 게임</a></p><nav id="regions"></nav><nav id="places"></nav><canvas width="1200" height="675" aria-label="지역 풍경"></canvas><small>전투와 HUD를 제외한 환경 미리보기입니다. 지형·길·나무 크기는 게임과 동일하며 적 배치 검증 화면은 아닙니다.</small></main>
+<script src="./assets/regions-v5150/layouts.js?v=5.15.6"></script><script src="./assets/regions-v5150/terrain.js?v=5.15.6"></script><script src="./assets/storybook-v5140/world.js?v=5.15.6"></script><script>
+function makeForestPath(width,points){
+ const outline=new Path2D(),segments=[];
+ const loop=points[0][0]===points.at(-1)[0]&&points[0][1]===points.at(-1)[1];
+ const at=i=>loop?points[(i+points.length-1)%(points.length-1)]:points[Math.max(0,Math.min(i,points.length-1))];
+ outline.moveTo(...points[0]);
+ let minX=points[0][0],maxX=minX,minY=points[0][1],maxY=minY;
+ for(let i=0;i<points.length-1;i++){
+  const [ax,ay]=at(i),[bx,by]=at(i+1),[px,py]=at(i-1),[nx,ny]=at(i+2);
+  const c1x=ax+(bx-px)*.15,c1y=ay+(by-py)*.15,c2x=bx-(nx-ax)*.15,c2y=by-(ny-ay)*.15;
+  outline.bezierCurveTo(c1x,c1y,c2x,c2y,bx,by);
+  const count=Math.ceil(Math.hypot(bx-ax,by-ay)/1.4);
+  let x=ax,y=ay;
+  for(let j=1;j<=count;j++){
+   const t=j/count,u=1-t;
+   const nextX=u**3*ax+3*u*u*t*c1x+3*u*t*t*c2x+t**3*bx;
+   const nextY=u**3*ay+3*u*u*t*c1y+3*u*t*t*c2y+t**3*by;
+   const dx=nextX-x,dy=nextY-y,length=Math.hypot(dx,dy);
+   segments.push({x,y,dx,dy,length,width});
+   minX=Math.min(minX,nextX);maxX=Math.max(maxX,nextX);
+   minY=Math.min(minY,nextY);maxY=Math.max(maxY,nextY);
+   x=nextX;y=nextY;
+  }
+ }
+ if(loop)outline.closePath();
+ return {width,outline,segments,minX,maxX,minY,maxY};
+}
+
+const names=['정원','밤숲','수정 골짜기','설원','잿불','해안','태엽 정원','별의 뜰','생존모드'];
+const ids=Object.keys(NEMO_REGION_LAYOUTS.definitions),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),images={};let current='garden',place=-1;
+for(const [key,src] of Object.entries(NEMO_STORYBOOK_WORLD.assetPaths)){const img=new Image();images[key]=img;img.onload=paint;img.src=src;}
+function sprite(p){const f=NEMO_STORYBOOK_WORLD.frames[p.key],img=f&&images[f.sheet];if(!img?.naturalWidth)return;const cw=img.naturalWidth/4,ch=img.naturalHeight/2,w=p.w||p.h;ctx.save();ctx.translate(p.x,p.y-p.h*.41);ctx.scale(p.flip||1,1);ctx.drawImage(img,f.frame%4*cw,Math.floor(f.frame/4)*ch,cw,ch,-w/2,-p.h/2,w,p.h);ctx.restore();}
+function paint(){
+ const region=current==='survival'?'garden':current,map={...NEMO_REGION_LAYOUTS.build(region,current==='survival'),region},focus=place<0?{x:0,y:0}:map.places[place],c={x:focus.x,y:focus.y},w=32,h=18;
+ ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=map.ground;ctx.fillRect(0,0,1200,675);ctx.setTransform(37.5,0,0,37.5,600-c.x*37.5,337.5-c.y*37.5);
+ NEMO_REGION_ART.terrain(ctx,map,0,c,w,h);
+ const paths=map.paths.map((p,i)=>makeForestPath(map.pathWidths[i],p));ctx.lineCap='round';ctx.lineJoin='round';
+ for(const [color,scale,margin] of [[map.fleck+'55',1,.38],[map.trail+'bd',1,.19],[map.trail,.89,0]]){ctx.strokeStyle=color;for(const p of paths){ctx.lineWidth=p.width*scale+margin;ctx.stroke(p.outline);}}
+ NEMO_REGION_ART.verges(ctx,map,0,c,w,h);
+ const props=[...map.authoredDetails,...map.dressing].sort((a,b)=>a.y-b.y);
+ for(const p of props)if(Math.abs(p.x-c.x)<w/2+5&&Math.abs(p.y-c.y)<h/2+5)sprite(p);
+ document.getElementById('regions').innerHTML=ids.map((id,i)=>'<button data-region="'+id+'" aria-pressed="'+(id===current)+'">'+names[i]+'</button>').join('');
+ document.getElementById('places').innerHTML=[{name:'시작 산책길'},...map.places].map((p,i)=>'<button data-place="'+(i-1)+'" aria-pressed="'+(i-1===place)+'">'+p.name+'</button>').join('');
+}
+document.getElementById('regions').onclick=e=>{const b=e.target.closest('[data-region]');if(b){current=b.dataset.region;place=-1;paint();}};
+document.getElementById('places').onclick=e=>{const b=e.target.closest('[data-place]');if(b){place=Number(b.dataset.place);paint();}};paint();
+</script></html>

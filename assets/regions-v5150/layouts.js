@@ -44,7 +44,7 @@ const NEMO_REGION_LAYOUTS=(()=>{
  function build(region,survival=false){
   const id=survival?'survival':region,d=definitions[id],order=Object.keys(definitions).indexOf(id),rand=random(7817+order*139),kit='storybook-'+region+'-';
   const widths=d.paths.map((_,i)=>i===0?3.5:2.8),safe=(x,y,r)=>Math.hypot(x,y)>7.2+r&&!nearRoute(x,y,r+1.2,d.paths,widths);
-  const trees=[],details=[],areas=[],colliders=[];
+  const trees=[],details=[],areas=[],colliders=[],groundMarks=[];
   const arrival={garden:{water:[-11,5.5,3.5,2.3],bed:[8,-5,4,2.8]},twilight:{water:[11,-5.5,3.7,2.5],bed:[-8,4,4,2.8]},crystal:{water:[-10,6.5,3.6,2.4],bed:[9,-5,4,2.6]},frost:{bed:[9,-5,5,3]},ember:{bed:[-9,4,5,3]},tide:{water:[11,5.5,3.5,2.3],bed:[-9,-4,4,3]},clock:{water:[-11,6,3.5,2.3],bed:[9,-5,4,3]},astral:{bed:[-9,4,5,3]},survival:{bed:[-9,5,4,3]}}[id];
   for(const [x,y,rx,ry] of [...(arrival.water?[arrival.water]:[]),...d.water]){
    // A broad shoreline must not sever a route. Move rejected lakes into the outer scenery.
@@ -54,13 +54,13 @@ const NEMO_REGION_LAYOUTS=(()=>{
   const waterBlocked=(x,y,r)=>colliders.some(p=>((x-p.x)/(p.rx+r+1))**2+((y-p.y)/(p.ry+r+1))**2<1);
   for(const [x,y,rx,ry] of d.groves){
    areas.push({kind:'grove',x,y,rx:rx+2,ry:ry+2,color:d.fleck});
-   for(let i=0;i<22;i++){const a=rand()*Math.PI*2,t=Math.sqrt(rand()),px=x+Math.cos(a)*rx*t,py=y+Math.sin(a)*ry*t;if(!safe(px,py,.65)||waterBlocked(px,py,.7)||trees.some(p=>Math.hypot(px-p.x,py-p.y)<2.3))continue;trees.push({key:kit+'tree',x:px,y:py,h:3.5+rand()*.7,rx:.40,ry:.27,flip:rand()<.5?-1:1});}
+   for(let i=0;i<16;i++){const a=rand()*Math.PI*2,t=Math.sqrt(rand()),px=x+Math.cos(a)*rx*t,py=y+Math.sin(a)*ry*t;if(!safe(px,py,.65)||waterBlocked(px,py,.7)||trees.some(p=>Math.hypot(px-p.x,py-p.y)<3.2))continue;trees.push({key:kit+'tree',x:px,y:py,h:2.8+rand()*.7,rx:.40,ry:.27,flip:rand()<.5?-1:1});}
   }
   // Each named place has one composition. Main regional monument appears once.
   const scenes=d.places.map(([name,x,y],i)=>({name,x,y,kind:i===0?'feature':'garden',h:i===0?4.8:3.5}));
   const main=scenes[0];
   for(const [x,y] of [[-12,-4.5],[-11,-6],[12,-5.5],[-10,7],[12,7]]){
-   if(safe(x,y,.55)&&!waterBlocked(x,y,.7)&&Math.hypot(x-main.x,y-main.y)>3.5&&!trees.some(p=>Math.hypot(x-p.x,y-p.y)<3))trees.push({key:kit+'tree',x,y,h:3.4,rx:.38,ry:.25});
+   if(safe(x,y,.55)&&!waterBlocked(x,y,.7)&&Math.hypot(x-main.x,y-main.y)>3.5&&!trees.some(p=>Math.hypot(x-p.x,y-p.y)<3))trees.push({key:kit+'tree',x,y,h:2.9,rx:.38,ry:.25});
   }
   if(survival&&safe(-20,-32,1.1)){
    for(let i=trees.length-1;i>=0;i--)if(Math.hypot(trees[i].x+20,trees[i].y+32)<3.5)trees.splice(i,1);
@@ -77,7 +77,13 @@ const NEMO_REGION_LAYOUTS=(()=>{
    const a=d.paths[j][k-1],b=d.paths[j][k],dx=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(dx,dy);
    for(let i=0;i<Math.floor(length/2.8);i++){const t=(i+.5)/Math.floor(length/2.8),side=i%2?1:-1,off=widths[j]/2+.7+rand(),x=a[0]+dx*t-dy/length*off*side,y=a[1]+dy*t+dx/length*off*side;if(Math.hypot(x,y)<6||waterBlocked(x,y,.4))continue;details.push({key:kit+(i%5===0?'bush':'flowers'),x,y,h:.45+rand()*.45});}
   }
-  return {name:d.name,ground:d.ground,trail:d.trail,water:d.waterColor,fleck:d.fleck,paths:d.paths,pathWidths:widths,terrainAreas:areas,terrainColliders:colliders,dressing:trees,authoredDetails:details,sceneAnchors:scenes,places:scenes,landmarks:[],pools:[],authoredTerrain:true,layoutId:id};
+  // Small verge strokes are ground paint, not obstacle sprites. Keep paths open.
+  for(let j=0;j<d.paths.length;j++)for(let k=1;k<d.paths[j].length;k++){
+   const a=d.paths[j][k-1],b=d.paths[j][k],dx=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(dx,dy);
+   for(let i=0;i<Math.floor(length*1.4);i++){const t=rand(),side=rand()<.5?-1:1,off=widths[j]/2+.35+rand()*.9,x=a[0]+dx*t-dy/length*off*side,y=a[1]+dy*t+dx/length*off*side;if(waterBlocked(x,y,.2))continue;groundMarks.push({x,y,s:.07+rand()*.07,a:rand()*2,stone:['crystal','frost','tide','clock'].includes(region)&&rand()<.6,edge:true});}
+  }
+  for(let i=0;i<520;i++){const x=(rand()-.5)*142,y=(rand()-.5)*142;if(nearRoute(x,y,.25,d.paths,widths)||waterBlocked(x,y,.3))continue;groundMarks.push({x,y,s:.06+rand()*.06,a:rand()*2,stone:['frost','tide'].includes(region)&&rand()<.7,edge:false});}
+  return {name:d.name,ground:d.ground,trail:d.trail,water:d.waterColor,fleck:d.fleck,paths:d.paths,pathWidths:widths,terrainAreas:areas,terrainColliders:colliders,dressing:trees,authoredDetails:details,groundMarks,sceneAnchors:scenes,places:scenes,landmarks:[],pools:[],authoredTerrain:true,layoutId:id};
  }
  return Object.freeze({build,definitions,nearRoute});
 })();

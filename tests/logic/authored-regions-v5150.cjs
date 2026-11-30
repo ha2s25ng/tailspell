@@ -35,6 +35,18 @@ module.exports=()=>{
    game.g.cards=[{type:'passive',id:recipe.passive,name:'패시브',ico:'',desc:''}];game.renderCards();assert(!element('card-options').innerHTML.includes('choice-known-recipe'));
   }
  });
+ check('region scenery keeps sparse small trees and finite ground marks in every mode',()=>{
+  const {game}=createHarness();game.saved=game.normalizeSave({...game.saved,stagesCleared:30});
+  for(const id of [0,1,6,11,14,17,20,23,26]){
+   game.begin(id);const map=game.g.map,trees=game.g.deco.trees.filter(p=>p.key.endsWith('-tree'));
+   assert(trees.length>15&&trees.length<90,'sparse bounded groves');
+   assert(trees.every(p=>p.h>=2.8&&p.h<=3.5),'tree sizes match the playable character scale');
+   assert(map.groundMarks.length>400&&map.groundMarks.length<3000,'bounded ground-paint budget');
+   assert(map.groundMarks.every(p=>[p.x,p.y,p.s,p.a].every(Number.isFinite)));
+   assert(map.groundMarks.every(p=>!map.terrainColliders.some(l=>((p.x-l.x)/(l.rx+1.2))**2+((p.y-l.y)/(l.ry+1.2))**2<1)),'grass and stepping stones remain outside water');
+   game.drawBattle();
+  }
+ });
  check('campaign rewards are bounded and tickets stay at chapter endpoints',()=>{
   const {game}=createHarness();const stages=game.NEMO_STAGES;
   assert.equal(stages.reduce((n,s)=>n+s.firstClearTickets,0),8);

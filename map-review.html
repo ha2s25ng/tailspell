@@ -1,7 +1,8 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>지역 지도 구성 · v5.15.0</title>
 <style>*{box-sizing:border-box}body{margin:0;background:#eee8d9;color:#344c40;font-family:system-ui,sans-serif}main{max-width:1200px;padding:24px;margin:auto}h1{margin:0 0 8px}p{line-height:1.6;color:#637262}nav{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}button{border:1px solid #a5b493;padding:10px 16px;background:#fffaf0;border-radius:12px;color:inherit;cursor:pointer;font-weight:700}button[aria-pressed=true]{background:#e6d8ed;border-color:#9874aa}figure{margin:0;background:#fffaf0;padding:14px;border-radius:22px;box-shadow:0 4px #bcc4ac}svg{display:block;width:100%;max-height:72vh;border-radius:14px}figcaption{padding:12px 8px 0;line-height:1.7}small{color:#71816c}</style>
 <main><h1>새 지역 지도 구성</h1><p>같은 지역의 스테이지는 지형을 공유합니다. 물가·숲·정원과 순환로의 배치를 보는 축소 구성도예요. 실제 게임에서는 캐릭터를 따라 확대된 화면이 이동합니다.</p><nav id="regions"></nav><figure><div id="map"></div><figcaption id="caption"></figcaption></figure></main>
-<script src="./assets/regions-v5150/layouts.js?v=5.15.0"></script><script>
+<p style="text-align:center"><a href="./scenery-review.html" style="color:#755287;font-weight:700">실제 크기의 지역 풍경 보기 →</a></p>
+<script src="./assets/regions-v5150/layouts.js?v=5.15.6"></script><script>
 const entries=[['garden','새벽 정원 · 1–5'],['twilight','황혼 성림 · 6–10'],['crystal','수정 협곡 · 11–13'],['frost','서리 고원 · 14–16'],['ember','잿불 화산 · 17–19'],['tide','만조 유적 · 20–22'],['clock','태엽 계곡 · 23–25'],['astral','별의 경계 · 26–30'],['survival','무한모드']];
 const xy=n=>n+80;
 function openMap(id){
