@@ -13,7 +13,7 @@
 #app #cards #card-options .choice-icon img{width:84%!important;height:84%!important;object-fit:contain;}
 #app #cards #card-options .choice-type{display:inline-block;margin-bottom:6px;padding:3px 8px;border:1px solid var(--edge);border-radius:20px;background:#fffaf0ab;font-size:10px;line-height:1.3;}
 #app #cards #card-options .choice-name{display:block;font-size:22px;line-height:1.25;letter-spacing:-.03em;}
-#app #cards #card-options .choice-effect{display:flex;flex-direction:column;justify-content:center;gap:5px;min-height:0!important;padding:6px 0 6px 12px!important;background:transparent!important;border:0!important;border-left:3px solid var(--edge)!important;border-radius:0!important;box-shadow:none!important;}
+#app #cards #card-options .choice-effect{display:flex;flex-direction:column;justify-content:center;gap:5px;min-height:0!important;padding:6px 0!important;background:transparent!important;border:0!important;border-left:0!important;border-radius:0!important;box-shadow:none!important;}
 #app #cards #card-options .choice-effect>small{font-size:11px;opacity:.76;}
 #app #cards #card-options .effect-lines{font-size:18px;line-height:1.45;word-break:keep-all;}
 #app #cards #card-options .choice-recipe-slot{order:2;display:flex;align-items:center;min-width:0;}
@@ -22,7 +22,7 @@
 #app #cards #card-options .choice-cta{order:4;height:44px!important;min-height:44px!important;border-radius:14px!important;background:linear-gradient(#fffaf099,var(--wash))!important;box-shadow:inset 0 1px #fff,0 2px 0 #8b987929!important;padding-inline:13px!important;font-size:14px;gap:7px;}
 #app #cards #card-options .choice-cta::after{content:'→';order:1;margin-left:auto;opacity:.65;font-size:18px;}
 #app #cards #card-options .choice-cta kbd{order:2;background:#fffaf0a6!important;font-size:12px;}
-#app #cards #card-options .choice-card[data-kind="awakening"] .choice-effect{background:transparent!important;border-left-color:#dfbf80!important;}
+#app #cards #card-options .choice-card[data-kind="awakening"] .choice-effect{background:transparent!important;border-left:0!important;}
 #app #cards #card-options .choice-card[data-kind="awakening"] .choice-meta{color:#e9d6f0;}
 #app #cards #card-options .choice-card[data-kind="awakening"] .choice-type{background:#674b65;color:#ffdf9a;border-color:#b99a64;}
 #app #cards #card-options .choice-card[data-kind="awakening"] .choice-cta{background:linear-gradient(#ffedbf,#e1bf7e)!important;color:#513e29!important;border-color:#d4b370!important;}

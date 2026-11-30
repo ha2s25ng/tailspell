@@ -1,5 +1,5 @@
 {
-  "notes": "무기 카드 디자인 개편, 원형 아이콘과 독립 조합 배지, 효과 영역 간결화",
-  "version": "5.15.3",
-  "mode": "endless_survival_and_campaign"
+  "version": "5.15.4",
+  "mode": "endless_survival_and_campaign",
+  "notes": "선택 카드 효과 설명의 불필요한 세로 구분선 제거"
 }
