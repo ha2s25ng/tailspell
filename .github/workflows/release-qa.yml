@@ -1,4 +1,4 @@
-name: Nemo Adventure - Release QA
+name: Tailspell - Release QA
 on:
   push:
     branches: [release/qa-v5.9.6]

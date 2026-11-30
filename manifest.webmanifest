@@ -1,15 +1,25 @@
 {
   "id": "./",
-  "name": "니모의 낯선 모험",
-  "short_name": "니모의 모험",
+  "name": "테일스펠 · Tailspell",
+  "short_name": "테일스펠",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#e5edcf",
-  "theme_color": "#e5edcf",
+  "background_color": "#344e43",
+  "theme_color": "#344e43",
   "icons": [
-    { "src": "./assets/mobile-v592/app-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "./assets/mobile-v592/app-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "./assets/tailspell-v5170/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/tailspell-v5170/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }

@@ -1,4 +1,4 @@
-name: Nemo Adventure - Publish
+name: Tailspell - Publish
 on:
   push:
     branches: [main]
