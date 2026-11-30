@@ -24,6 +24,9 @@
 #app #cards #card-options .choice-cta kbd{order:2;background:#fffaf0a6!important;font-size:12px;}
 #app #cards #card-options .choice-card[data-kind="awakening"] .choice-effect{background:transparent!important;border-left-color:#dfbf80!important;}
 #app #cards #card-options .choice-card[data-kind="awakening"] .choice-meta{color:#e9d6f0;}
+#app #cards #card-options .choice-card[data-kind="awakening"] .choice-type{background:#674b65;color:#ffdf9a;border-color:#b99a64;}
+#app #cards #card-options .choice-card[data-kind="awakening"] .choice-cta{background:linear-gradient(#ffedbf,#e1bf7e)!important;color:#513e29!important;border-color:#d4b370!important;}
+#app #cards #card-options .choice-meta .awakening-combination{flex-wrap:wrap;justify-content:flex-start;row-gap:4px;}
 @media(max-height:600px) and (orientation:landscape){
  #app #cards #card-options .choice-card{grid-template-rows:66px minmax(52px,1fr) 44px minmax(22px,auto) 36px!important;padding:12px 14px 16px!important;gap:6px!important;min-height:300px;}
  #app #cards #card-options .choice-identity{height:66px!important;grid-template-columns:56px minmax(0,1fr);gap:9px;}
