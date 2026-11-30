@@ -30,7 +30,8 @@ const suites = [
   ['Combat arenas and obstacle detours', './arena-world-v5160.cjs'],
   ['Approved layered forest', './approved-forest-v5163.cjs'],
   ['Obstacle-aware horde pursuit', './pursuit-v5165.cjs'],
-  ['Stage recipe milestone rewards', './stage-recipes-v5166.cjs']
+  ['Stage recipe milestone rewards', './stage-recipes-v5166.cjs'],
+  ['Nickname moderation and alias migration', './nickname-v5169.cjs']
 ];
 (async()=>{
 let failed = 0;

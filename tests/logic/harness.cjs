@@ -13,7 +13,7 @@ const ENGINE_MARKER = 'const $ = id => document.getElementById(id)';
 const STARTUP_MARKER = 'rankWire();renderMenu();syncFullscreen();setScreen';
 const TEST_EXPORTS = `
 globalThis.__logicGame = {
-  claimStageRecipeRewards, renderStageRecipeRewards, NEMO_PURSUIT, chase, blockedByTerrain, NEMO_FOREST_SCENE_ART, AWAKENING_RECIPES, DATA, W, ASSET_DATA, RARE_CARDS, NEMO_STAGES:STAGES, NEMO_DRAW, NEMO_CAMPAIGN_PROGRESS, CAMPAIGN_MAPS, SURVIVAL_MAP, stageReward, renderStageChapter, buyLuckyDraw, updateDrawWallet, stageOpen, weaponAvailableForCharacter, blockedByTree, updateMovement, keys,
+  rankMigrateLegacyNickname, rankNameBlocked, confirmNickname, rankPersist, rankUpload, nicknameConfirmed, get rankCfg(){return rankCfg;}, set rankCfg(value){rankCfg=value;}, claimStageRecipeRewards, renderStageRecipeRewards, NEMO_PURSUIT, chase, blockedByTerrain, NEMO_FOREST_SCENE_ART, AWAKENING_RECIPES, DATA, W, ASSET_DATA, RARE_CARDS, NEMO_STAGES:STAGES, NEMO_DRAW, NEMO_CAMPAIGN_PROGRESS, CAMPAIGN_MAPS, SURVIVAL_MAP, stageReward, renderStageChapter, buyLuckyDraw, updateDrawWallet, stageOpen, weaponAvailableForCharacter, blockedByTree, updateMovement, keys,
   begin, menu, pause, resume, setScreen, openCodex, closeCodex, update, finish,
   hasGrowth, makeGrowth, rollRareCard, rollCards, renderCards, selectCard, chooseEvo, weaponNumbers,
   parseImportedSave, normalizeSave, readSave, spawn,
