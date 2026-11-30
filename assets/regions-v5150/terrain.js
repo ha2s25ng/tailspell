@@ -1,5 +1,46 @@
 // Shared by the game and scenery review. World-space painting; no gameplay state.
 const NEMO_REGION_ART=(()=>{
+ const shadows=new Map();
+ const trailSurfaces=new Map();
+ function trailTexture(ctx,map,img,routes,originX=0,originY=0){
+  if(!img?.complete||!img.naturalWidth)return;
+  let surface=trailSurfaces.get(map);
+  if(!surface){
+   surface=document.createElement('canvas');surface.width=surface.height=2048;
+   const paint=surface.getContext('2d');if(!paint)return;
+   paint.setTransform(12.8,0,0,12.8,0,0);paint.lineCap=paint.lineJoin='round';paint.strokeStyle='#ffffff';
+   for(const route of routes){paint.lineWidth=route.width*.82*.89;paint.stroke(route.outline);}
+   paint.setTransform(1,0,0,1,0,0);paint.globalCompositeOperation='source-in';
+   const pattern=paint.createPattern(img,'repeat');if(!pattern)return;
+   paint.fillStyle=pattern;paint.fillRect(0,0,2048,2048);paint.globalCompositeOperation='source-over';
+   if(trailSurfaces.size>=2)trailSurfaces.delete(trailSurfaces.keys().next().value);
+   trailSurfaces.set(map,surface);
+  }
+  ctx.save();ctx.globalAlpha*=.55;ctx.drawImage(surface,originX,originY,160,160);ctx.restore();
+ }
+ function propShadow(ctx,key,img,frame,x,y,w,h,face=1){
+  if(!img?.complete||!img.naturalWidth)return;
+  ctx.save();
+  // Dense contact under the feet, then a translucent silhouette cast away from
+  // the upper-left light. Paint shadows, never blur or recolor the source art.
+  ctx.translate(x,y+h*.035);ctx.save();ctx.scale(w*.48,h*.115);
+  const contact=ctx.createRadialGradient(0,0,0,0,0,1);
+  contact.addColorStop(0,'#273c3680');contact.addColorStop(.5,'#34483b38');contact.addColorStop(1,'#34483b00');
+  ctx.fillStyle=contact;ctx.beginPath();ctx.arc(0,0,1,0,Math.PI*2);ctx.fill();ctx.restore();
+  if(h>=.85){
+   let mask=shadows.get(key);
+   if(!mask){
+    mask=document.createElement('canvas');mask.width=mask.height=192;
+    const paint=mask.getContext('2d');
+    if(!paint){ctx.restore();return;}
+    paint.drawImage(img,...frame,0,0,192,192);paint.globalCompositeOperation='source-in';paint.fillStyle='#354336';paint.fillRect(0,0,192,192);paint.globalCompositeOperation='source-over';shadows.set(key,mask);
+   }
+   ctx.globalAlpha*=key.includes('tree')?.19:.14;
+   ctx.filter='blur(1.2px)';
+   ctx.transform(1,.035,-.70,-.25,0,0);ctx.scale(face,1);ctx.drawImage(mask,-w*.5,-h*.92,w,h);
+  }
+  ctx.restore();
+ }
  const palettes={
   garden:['#b7ca91','#fbefcd','#86a279'],twilight:['#a6bbb1','#e9ded1','#728e94'],
   crystal:['#bccfc9','#fbf1dc','#8eaeb6'],frost:['#d0e0e3','#ffffff','#a1bccb'],
@@ -51,5 +92,5 @@ const NEMO_REGION_ART=(()=>{
   }
   ctx.restore();
  }
- return Object.freeze({terrain,verges});
+ return Object.freeze({terrain,verges,propShadow,trailTexture});
 })();

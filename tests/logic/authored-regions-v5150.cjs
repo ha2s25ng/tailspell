@@ -47,6 +47,22 @@ module.exports=()=>{
    game.drawBattle();
   }
  });
+ check('prop shadows reuse alpha masks and trail texture caches stay bounded',()=>{
+  const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+  let allocations=0;const calls=[];
+  const context=()=>new Proxy({globalAlpha:1,createRadialGradient:()=>({addColorStop(){}}),createPattern:()=>({}),drawImage:(...a)=>calls.push(a)},{get:(o,k)=>k in o?o[k]:()=>{}});
+  const sandbox={Map,Math,document:{createElement:()=>{allocations++;return{getContext:context};}}};
+  vm.createContext(sandbox);vm.runInContext(fs.readFileSync(path.join(__dirname,'../../assets/regions-v5150/terrain.js'),'utf8')+';this.art=NEMO_REGION_ART;',sandbox);
+  const ctx=context(),img={complete:true,naturalWidth:512,naturalHeight:512};
+  sandbox.art.propShadow(ctx,'tree',img,[0,0,256,256],80,80,3,3,1);
+  sandbox.art.propShadow(ctx,'tree',img,[0,0,256,256],90,80,3,3,-1);
+  assert.equal(allocations,1,'one reusable silhouette per asset');
+  assert.equal(calls.filter(a=>a[0]===img).length,1,'source alpha rasterized once');
+  const maps=[{},{},{}],routes=[{width:3,outline:{}}];
+  for(const map of maps)sandbox.art.trailTexture(ctx,map,img,routes);
+  const count=allocations;sandbox.art.trailTexture(ctx,maps[2],img,routes);assert.equal(allocations,count);
+  sandbox.art.trailTexture(ctx,maps[0],img,routes);assert.equal(allocations,count+1,'oldest of three trail surfaces was evicted');
+ });
  check('campaign rewards are bounded and tickets stay at chapter endpoints',()=>{
   const {game}=createHarness();const stages=game.NEMO_STAGES;
   assert.equal(stages.reduce((n,s)=>n+s.firstClearTickets,0),8);

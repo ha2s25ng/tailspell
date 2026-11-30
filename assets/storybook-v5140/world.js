@@ -9,6 +9,7 @@ const NEMO_STORYBOOK_WORLD = (() => {
  ])));
  const assetPaths=Object.fromEntries(regions.map(region=>['storybook-'+region,root+region+'.webp']));
  assetPaths.storybookGround=root+'ground.webp';
+ assetPaths.storybookTrail='./assets/regions-v5150/trail-soil.webp';
  assetPaths['storybook-features']=root+'features.webp';
  for(const [frame,region] of regions.entries())frames['storybook-feature-'+region]={sheet:'storybook-features',frame};
  function random(seed){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
@@ -21,9 +22,9 @@ const NEMO_STORYBOOK_WORLD = (() => {
  function makeDecor(map,world,center){
   const dressing=map.authoredDetails.map(p=>({...p,x:p.x+center,y:p.y+center})),trees=[...map.dressing],trailFlecks=[];
   const rand=random(map.decorSeed);
-  for(const {x,y,dx,dy,length,width} of map.sections)for(let i=0;i<Math.ceil(length*.35);i++){
+  for(const {x,y,dx,dy,length,width} of map.sections)for(let i=0;i<Math.ceil(length*2.2);i++){
    const t=rand(),off=(rand()-.5)*width*.7;
-   trailFlecks.push({x:x+t*dx-off*dy/length,y:y+t*dy+off*dx/length,s:.025+rand()*.025,stone:i%3===0});
+   trailFlecks.push({x:x+t*dx-off*dy/length,y:y+t*dy+off*dx/length,s:.02+rand()*.045,stone:i%3===0});
   }
   return {map,trees,dressing,trailFlecks,grain:[]};
  }
