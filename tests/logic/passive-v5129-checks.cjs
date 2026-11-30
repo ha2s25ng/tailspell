@@ -60,7 +60,7 @@ module.exports=function(){
  check('HUD and pause show five-rank labels for actual owned passives',()=>{
   const {game:other,element}=createHarness();other.begin();other.g.passives={magic:5,cloak:4,insight:3};other.updateHUD();other.pause();
   for(const id of ['passive-slots','pause-passives']){
-   const html=element(id).innerHTML;assert(html.includes('5/5'),id);assert(html.includes('4/5'),id);assert(html.includes('3/5'),id);assert(!html.includes('/3'),id);
+   const html=element(id).innerHTML;assert(html.includes('Lv.5'),id);assert(html.includes('Lv.4'),id);assert(html.includes('Lv.3'),id);assert(!html.includes('/5'),id);
   }
  });
  check('passive conditions and number transitions are separate; weapon growth-direction row is removed',()=>{
