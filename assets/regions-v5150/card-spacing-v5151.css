@@ -1,0 +1,36 @@
+/* Crop the painted frame out of the paper texture; CSS owns every corner. */
+#app #cards .choice-board{width:min(1120px,97%)!important;padding:24px!important;border-radius:26px!important;}
+#app #cards #card-options{gap:18px!important;}
+#app #cards #card-options .choice-card{
+ border:2px solid var(--edge)!important;border-image:none!important;border-radius:22px!important;
+ padding:16px 18px 20px!important;min-height:370px;grid-template-rows:84px minmax(130px,1fr) 28px 42px!important;
+ gap:10px!important;overflow:hidden;box-shadow:0 3px 0 var(--edge)!important;
+}
+#app #cards #card-options .choice-card:not([data-kind="awakening"]):not([data-kind="rare"]){
+ background-color:#fffaf0!important;background-image:linear-gradient(#fffaf099,#fffaf0bb),var(--choice-art)!important;
+ background-position:center!important;background-size:100% 100%,116% 116%!important;background-repeat:no-repeat!important;
+}
+#app #cards #card-options .choice-identity{height:84px!important;padding:0!important;margin:0!important;}
+#app #cards #card-options .choice-effect{padding:10px!important;border-radius:12px!important;min-height:130px;}
+#app #cards #card-options .choice-known-recipe{border-radius:12px!important;margin-top:9px;padding:8px!important;}
+#app #cards #card-options .choice-meta{padding:5px 0 0!important;min-height:28px!important;}
+#app #cards #card-options .choice-cta{
+ width:100%;height:42px!important;min-height:42px!important;padding:8px 11px!important;
+ border:1px solid var(--edge)!important;border-radius:12px!important;border-image:none!important;
+ background:var(--wash)!important;box-shadow:none!important;
+}
+#app #cards #card-options .choice-cta kbd{border-radius:6px!important;min-width:24px;text-align:center;}
+@media(max-height:600px) and (orientation:landscape){
+ #app #cards .choice-board{padding:15px 18px!important;}
+ #app #cards #card-options{gap:12px!important;}
+ #app #cards #card-options .choice-card{padding:12px 14px 16px!important;min-height:292px;grid-template-rows:62px minmax(110px,1fr) 24px 34px!important;gap:8px!important;}
+ #app #cards #card-options .choice-identity{height:62px!important;}
+ #app #cards #card-options .choice-effect{min-height:110px;padding:8px!important;}
+ #app #cards #card-options .choice-cta{height:34px!important;min-height:34px!important;padding:5px 9px!important;}
+}
+@media(max-width:620px) and (orientation:portrait){
+ #app:has(>#cards:not(.hidden)){width:100%!important;height:100dvh!important;aspect-ratio:auto!important;}
+ #app #cards .choice-board{padding:18px!important;max-height:96%!important;}
+ #app #cards #card-options{grid-template-columns:minmax(0,1fr)!important;gap:16px!important;}
+ #app #cards #card-options .choice-card{min-height:350px;}
+}

@@ -1,5 +1,5 @@
 {
-  "version": "5.15.0",
-  "mode": "endless_survival_and_campaign",
-  "notes": "8개 지역·생존맵 지형과 동선 재설계, 지역 완주 보상 조정, 발견한 조합 패시브 카드 표시"
+  "notes": "선택 카드 폭과 안쪽 여백 확대, 선택 버튼 간격과 모서리 곡률 통일",
+  "version": "5.15.1",
+  "mode": "endless_survival_and_campaign"
 }
