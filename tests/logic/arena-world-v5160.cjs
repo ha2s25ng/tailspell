@@ -12,12 +12,12 @@ module.exports=()=>{
  check('every mode uses combat geometry and removes flower-road compositions',()=>{
   const {game,drawCalls}=createHarness(12,true),geometries=new Set();game.saved=game.normalizeSave({...game.saved,stagesCleared:30});
   for(const id of [0,...game.NEMO_STAGES.map(s=>s.id)]){
-   game.begin(id);const m=game.g.map;assert.equal(m.arenaTerrain,true);assert.equal(m.primaryLandmarkKey,m.layeredWorld?'forest-gate':'arena-arch');
+   game.begin(id);const m=game.g.map;assert.equal(m.arenaTerrain,true);assert.equal(m.primaryLandmarkKey,m.region==='garden'?'forest-gate':'stage-'+m.region+'-gate');
    geometries.add(JSON.stringify(m.places.map(p=>[p.x,p.y])));
-   assert(m.dressing.some(p=>p.key===(m.layeredWorld?'forest-wall':'arena-wall')));assert(m.dressing.some(p=>p.key===(m.layeredWorld?'forest-trees':'arena-pillar')));
+   assert(m.dressing.some(p=>p.sceneKind==='wall'));assert(m.dressing.some(p=>p.sceneKind==='trees'));
    assert(!game.g.deco.dressing.some(p=>/flowers|mushrooms|lantern/.test(p.key)));
    assert(m.layeredWorld?m.terrainAreas.length===0:m.terrainAreas.some(p=>p.kind==='paving'));assert(m.terrainAreas.filter(p=>p.kind==='water').every(p=>Math.hypot(p.x,p.y)>70));
-   drawCalls.length=0;game.drawBattle();assert(drawCalls.some(c=>c.src===game.ASSET_DATA[m.layeredWorld?'forestSceneGround':'arenaGround']));assert(drawCalls.some(c=>c.src===game.ASSET_DATA[m.layeredWorld?'storybook-forest-scene':'storybook-arena']));
+   drawCalls.length=0;game.drawBattle();assert(drawCalls.some(c=>c.src===game.ASSET_DATA[m.sceneGroundKey]));assert(drawCalls.some(c=>c.src===game.ASSET_DATA[m.sceneSheetKey]));
    assert(!drawCalls.some(c=>c.src===game.ASSET_DATA.storybookTrail),'no road texture painted over the arena');
   }
   assert.equal(geometries.size,9,'regional layouts must differ in geography, not just ground color');
@@ -42,7 +42,7 @@ module.exports=()=>{
   }
  });
  check('ordinary enemies route around the low wall without teleporting',()=>{
-  const {game}=createHarness(37);game.saved=game.normalizeSave({...game.saved,stagesCleared:30});game.begin(6);const g=game.g,wall=g.deco.trees.find(p=>p.key==='arena-wall');
+  const {game}=createHarness(37);game.saved=game.normalizeSave({...game.saved,stagesCleared:30});game.begin(6);const g=game.g,wall=g.deco.trees.find(p=>p.sceneKind==='wall');
   g.player.x=wall.x-5;g.player.y=wall.y;g.enemies=[];const e=game.spawn('green',{x:wall.x+5,y:wall.y});e.speed=2.5;
   let nearest=10;
   for(let i=0;i<1800;i++){const x=e.x,y=e.y;g.worldClock=i/60;game.updateMonster(e,1/60);assert(Math.hypot(e.x-x,e.y-y)<.065,'enemy jumped near a wall');nearest=Math.min(nearest,Math.hypot(e.x-g.player.x,e.y-g.player.y));if(nearest<.8)break;}

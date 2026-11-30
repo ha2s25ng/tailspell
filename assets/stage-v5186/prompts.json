@@ -1,0 +1,69 @@
+{
+  "tool": "built-in image_gen",
+  "reference": "../forest-v5163/compositions.webp and ../forest-v5163/ground.webp",
+  "propPrompt": "Use case: stylized-concept. Production sprite atlas for overhead 2D storybook RPG, matching the supplied approved transparent forest atlas. Create a NEW regional variant, square high-resolution image, EXACTLY TWO COLUMNS BY TWO ROWS, each composition wholly inside its own equal square cell, matching the reference silhouettes, proportions and camera exactly. There is NO ground plate or background scene in this output. The background MUST be empty true alpha transparency, including gaps, the arch opening and all margins; not translucent haze, white, colored backdrop or checkerboard.\nTOP LEFT: connected low ruin wall from left up to a tall broken square end pillar at RIGHT, attached small roots and rubble only.\nTOP RIGHT: two complete full rooted broad-canopy trees on one shallow organic ledge with low front wall, both canopies and root tips fully contained.\nBOTTOM LEFT: WALK-THROUGH arch gateway with attached short side wall remnants, small cloth on bar, two small barrels and a crate at LEFT foot, sparse flat flagstone threshold, open transparent doorway between stone columns.\nBOTTOM RIGHT: diagonal low connected rampart ascending from LOWER LEFT to UPPER RIGHT, matching reference perspective and footprint.\nKeep all four same architecture geometry as reference, but change the regional material and foliage. Clearly readable warm fine contour lines, beautifully crafted painted-cel shading, upper-left illumination, grounded local small contact shadows down-right using translucent alpha. No broad opaque ground slab, no fog behind props, no texture in transparent areas, no extra floating ornament, no actors, no UI, no writing, no labels. Each group must be one cohesive physical location, matching the detail and polish of the reference.",
+  "propThemes": [
+    {
+      "region": "twilight",
+      "theme": "DUSK FOREST RUINS: rich indigo-violet leaves, teal moss, muted lavender-gray stone, small warm amber lanterns attached to the gate and rampart, plum cloth beneath arch. Distinct dusky blue-purple environment but legible and charming. Keep foliage saturated enough to contrast with blue-green moss ground."
+    },
+    {
+      "region": "crystal",
+      "theme": "CRYSTAL GROVE RUINS: pale jade limestone with small rose-quartz and icy-lilac crystals growing from cracks, silver teal leaves and pale mint moss, pale lilac arch cloth. Fine crystal edges locally, no huge neon gems. The gate keeps the exact open-doorway silhouette."
+    },
+    {
+      "region": "frost",
+      "theme": "SNOWBOUND OUTPOST: cream blue-gray stone with chunky soft fresh snow resting on upper stone surfaces and ledge, two round blue-green trees dusted with snow, amber lantern on gate, muted blue cloth, small snowdrifts local at foot. Charming chilly atmosphere, visible warm brown wood and detailed masonry, not completely whitewashed."
+    },
+    {
+      "region": "ember",
+      "theme": "EMBER RUINS, a cozy autumnal basalt stronghold: warm charcoal-brown weathered stone with small copper seams, rusty amber and red-orange leaves on BOTH large rooted trees, tawny dry plants, burnt orange cloth, small brass lanterns. Local amber light in cracks only, no lava rivers or glowing objects on the walkable ground. Warm handmade storybook detail."
+    },
+    {
+      "region": "tide",
+      "theme": "TIDAL COAST RUINS: pale sun-bleached sandy limestone, seafoam moss, two round coastal trees with turquoise-green leaves and exposed driftwood roots, tiny coral attached locally to base of masonry, rope detail, muted coral-pink arch cloth, weathered barrels. Restrained beach fantasy, no water or broad blue slab painted behind sprites."
+    },
+    {
+      "region": "clock",
+      "theme": "CLOCKWORK COURTYARD RUINS: old warm golden limestone with copper corner brackets and small embedded brass cog motifs, TWO rounded olive-green rooted trees, local ivy, muted ochre gate cloth, small circular clock detail atop arch keystone. Weathered charming machinery integrated into masonry, not scattered floating gears, no steampunk clutter."
+    },
+    {
+      "region": "astral",
+      "theme": "ASTRAL MOONLIT RUINS: indigo-gray old stone with subtle star carvings, silver-blue and muted periwinkle leaves on both rooted trees, dark teal ground plants at feet, midnight-blue cloth with a tiny golden star motif, fine gold upper edges, a small crescent keystone above gate. Beautiful restrained moonlit glow on stone, no fog, no neon or particle clouds, opaque physical materials."
+    }
+  ],
+  "floorPrompt": "Use case: stylized-concept. Asset type: one opaque LANDSCAPE ground texture plate for a 2D overhead storybook action RPG. Use the supplied approved forest floor as exact style, drawing scale, camera and layout reference. Change only the regional materials and season below. Preserve its elegant hand-painted cel-shaded fine small-scale details, quiet broad walkable spaces, soft irregular transitions and tiny flat paving stones. Entire image is flat WALKABLE FLOOR. No trees, standing structures, cliff faces, walls, roots, large rocks, horizon, water basins, actors, pickups, UI, lettering or shadows of unseen objects. No large emblem, no radial composition, no giant tiles, no colored overlay. Natural softly irregular texture, repeated-material edges, even illumination. Landscape 16:9. Rich detailed materials but restrained contrast so projectiles and characters remain readable.",
+  "floorThemes": [
+    {
+      "region": "frost",
+      "theme": "SNOWY OUTPOST GROUND: soft pale blue-white packed snow with small cool shadows, irregular quiet patches of icy gray-blue earth, a few small worn cream limestone flagstones peeking through snow, very sparse short blue-green winter grass. NO footprints or tracks, no ice holes, no large decorative crystals, no fog."
+    },
+    {
+      "region": "ember",
+      "theme": "AUTUMN EMBER GROUND: muted warm umber and desaturated terracotta soil, patches of short tawny olive-brown turf, a very few tiny fallen rust-orange leaves integrated in texture, small cool gray basalt paving fragments. Calm warm gray-brown overall, not bright orange, no lava, fire, glow or cracks that look damaging."
+    },
+    {
+      "region": "tide",
+      "theme": "COASTAL RUIN GROUND: pale warm sand with quiet patches of short seafoam sage coastal turf, tiny cream worn limestone paving, very sparse small flat pebbles and shell flecks. Dry walkable coastal clearing, no standing water, sea waves, wet glare, cliff, big rocks or seaweed objects. Subdued light beige and seafoam rather than saturated lime."
+    },
+    {
+      "region": "clock",
+      "theme": "OLD CLOCKWORK COURTYARD GROUND: gentle warm ochre earth and short muted olive-sage turf, small scattered worn sandstone paving fragments with occasional very subtle flat bronze stain. Lots of quiet combat space. No giant courtyard paving pattern, no painted gears, no moving mechanical object or copper machinery."
+    },
+    {
+      "region": "astral",
+      "theme": "MOONLIT RUIN GROUND: dusky muted blue-slate and periwinkle short moss, quiet patches of dark muted mauve-gray earth, tiny worn silver-gray flagstone fragments. Cool lunar lighting with readable fine textures. No stars or sparkles on ground, no space void, no nebula, no magic rings, no neon glow. Rich calm blue-gray overall."
+    }
+  ],
+  "earlyFloorAtlasPrompt": "Use case: stylized-concept. Asset type: production 2D overhead storybook RPG environment ATLAS, PORTRAIT 2:3 aspect ratio, high resolution. References: image 1 is the approved existing four-composition transparent atlas; image 2 is the approved walkable ground material. Match their detailed hand-painted cartoon rendering, tidy warm contour lines, upper-left lighting, grounded soft contact shadows, perspective and relative scale. Create a NEW regional kit, not a scene screenshot.\nLAYOUT IS CRITICAL: EXACTLY TWO COLUMNS AND THREE ROWS of equal square cells. TOP ROW spans BOTH columns and is ONE opaque continuously walkable terrain material rectangle, 2:1 aspect ratio. No tall objects, no cliff faces, no trees, no architecture, no actors there, only quiet short turf/earth/flat paving fragments, keep all details small and no dominant emblem, seamless-looking edges.\nThe FOUR remaining square cells are independent transparent composition sprites matching the shape and occupancy of the four reference compositions. Row 2 left: connected low wall left-to-right with tall broken end pillar on RIGHT. Row 2 right: TWO full rooted broad-canopy trees on one shallow ledge with low front wall. Row 3 left: WALK-THROUGH arched gate with short side walls, two small barrels and crate at LEFT foot, transparent doorway in center and small flat threshold stones. Row 3 right: low diagonal rampart from lower-left to upper-right. Preserve each reference silhouette and its perspective; reinterpret regional materials without changing the architecture footprint. Each sprite entirely contained in its own cell with transparent padding, not cut off. Their lower parts should end near the bottom of each cell; make no wide opaque ground slab.\nReal alpha transparency around all four lower sprites and inside arch, with small soft translucent shadows down-right. The top material rectangle must be opaque edge-to-edge. No borders, no labels, no grid lines, no text, no UI, no actors, no pickups, no weapons, no disconnected tiny icon props. Deep visual craft, coherent scenic clusters not stickers.",
+  "earlyFloorThemes": [
+    {
+      "region": "twilight",
+      "theme": "TWILIGHT WOODLAND RUINS. Elegant indigo and muted violet leaves, teal moss, lavender-gray carved limestone, honey amber lanterns fixed locally to stone, a dark plum cloth beneath the arch. Quiet dusky blue-green mossy ground with small lavender-gray worn paving and subdued earth patches. Magical dusk light but maintain readable material textures and strong separation between floor and structures. No bright sparkles scattered across the floor."
+    },
+    {
+      "region": "crystal",
+      "theme": "CRYSTAL GARDEN RUINS. Pale jade-gray stone, rose quartz and icy lilac crystal seams grown naturally out of masonry and roots, silvery teal foliage. Clear mint-slate ground with small weathered pale flagstones and tiny quiet mineral fragments; no large crystal columns on the floor material. Gate has a small quartz crest, pale lilac cloth, wooden supply crates. Refined gentle gemstone glints only on structures, not saturated neon or huge jewels."
+    }
+  ]
+}

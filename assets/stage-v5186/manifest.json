@@ -1,0 +1,525 @@
+{
+  "version": "5.18.6",
+  "files": [
+    {
+      "file": "twilight-scenery.webp",
+      "region": "twilight",
+      "bytes": 399220,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "630479a0b47fc25536d1426f6b8fa5fd8f39af52a13d470c6314d01276c36f35",
+      "transparent": true
+    },
+    {
+      "file": "twilight-ground.webp",
+      "region": "twilight",
+      "bytes": 167994,
+      "dimensions": [
+        1024,
+        560
+      ],
+      "sha256": "0581105b544b0ed954a2f7aa50395534d5e834505302fffd7cbf55c29185acf1",
+      "transparent": false
+    },
+    {
+      "file": "crystal-scenery.webp",
+      "region": "crystal",
+      "bytes": 450558,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "e5e96d45073cfa4ccbf8efee8caa3203a54f2e7e943d1e091a583826724e169e",
+      "transparent": true
+    },
+    {
+      "file": "crystal-ground.webp",
+      "region": "crystal",
+      "bytes": 190888,
+      "dimensions": [
+        994,
+        560
+      ],
+      "sha256": "9c7e435571d4ac6edae57d3f9a8650dfb05821d27c43f252909cb274815db243",
+      "transparent": false
+    },
+    {
+      "file": "frost-scenery.webp",
+      "region": "frost",
+      "bytes": 462518,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "ee80796b5d9f6a7c35c8d2e48dcfae00eb8b9d78f17bf6a3e423d3b5c2c45259",
+      "transparent": true
+    },
+    {
+      "file": "frost-ground.webp",
+      "region": "frost",
+      "bytes": 245282,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "63263746b2c1229903ac2d7a2fc151bccc6b1501dd9d8dd3f3db40e67970d30f",
+      "transparent": false
+    },
+    {
+      "file": "ember-scenery.webp",
+      "region": "ember",
+      "bytes": 514688,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "c8e56f49cff5e190a92124747618e492225190f2ee95ed4b64255bbc8a2c465a",
+      "transparent": true
+    },
+    {
+      "file": "ember-ground.webp",
+      "region": "ember",
+      "bytes": 401376,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "d6c18617f7988030fc499f17a3f1ff101c178f080cd1e656837b1f66a5112d2f",
+      "transparent": false
+    },
+    {
+      "file": "tide-scenery.webp",
+      "region": "tide",
+      "bytes": 535800,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "9cbedd4e5928e7a3f4f5c883d655e1a9286f4bff5745d8e950654de662ea4371",
+      "transparent": true
+    },
+    {
+      "file": "tide-ground.webp",
+      "region": "tide",
+      "bytes": 366994,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "6d1545c095c15b6406af3e012a85839fb5ffd69882b6ab422c4f9dca0a3560d1",
+      "transparent": false
+    },
+    {
+      "file": "clock-scenery.webp",
+      "region": "clock",
+      "bytes": 460832,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "3bf5037ca5090454380e6b2a722c50a903127bbc11986979efcb8c735c431e81",
+      "transparent": true
+    },
+    {
+      "file": "clock-ground.webp",
+      "region": "clock",
+      "bytes": 385226,
+      "dimensions": [
+        1671,
+        941
+      ],
+      "sha256": "0a464de0c063ebc5b8116e1c88667806e5288f48195172baf4d1c3647eec3955",
+      "transparent": false
+    },
+    {
+      "file": "astral-scenery.webp",
+      "region": "astral",
+      "bytes": 439152,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "e1fb4f3d4cce6e19bcf91468c555b5a2f8439942e75320c4d3150db3fba9da27",
+      "transparent": true
+    },
+    {
+      "file": "astral-ground.webp",
+      "region": "astral",
+      "bytes": 364696,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "a13e53e7e18bed09e74f3f9ea00d1417363ab2781b32e87570c747abc7078bc7",
+      "transparent": false
+    }
+  ],
+  "frames": {
+    "stage-twilight-wall": {
+      "sheet": "storybook-stage-twilight",
+      "frame": 0,
+      "rect": [
+        6,
+        190,
+        610,
+        304
+      ],
+      "aspect": 2.0065789473684212,
+      "anchor": 0.5,
+      "bakedShadow": true
+    },
+    "stage-twilight-trees": {
+      "sheet": "storybook-stage-twilight",
+      "frame": 1,
+      "rect": [
+        627,
+        46,
+        619,
+        517
+      ],
+      "aspect": 1.1972920696324951,
+      "anchor": 0.5,
+      "bakedShadow": true
+    },
+    "stage-twilight-gate": {
+      "sheet": "storybook-stage-twilight",
+      "frame": 2,
+      "rect": [
+        9,
+        672,
+        606,
+        507
+      ],
+      "aspect": 1.1952662721893492,
+      "anchor": 0.5,
+      "bakedShadow": true
+    },
+    "stage-twilight-rampart": {
+      "sheet": "storybook-stage-twilight",
+      "frame": 3,
+      "rect": [
+        636,
+        757,
+        609,
+        355
+      ],
+      "aspect": 1.7154929577464788,
+      "anchor": 0.5,
+      "bakedShadow": true
+    },
+    "stage-crystal-wall": {
+      "sheet": "storybook-stage-crystal",
+      "frame": 0,
+      "rect": [
+        7,
+        173,
+        620,
+        312
+      ],
+      "aspect": 1.9871794871794872,
+      "anchor": 0.5,
+      "bakedShadow": true
+    },
+    "stage-crystal-trees": {
+      "sheet": "storybook-stage-crystal",
+      "frame": 1,
+      "rect": [
+        627,
+        46,
+        609,
+        510
+      ],
+      "aspect": 1.1941176470588235,
+      "anchor": 0.5,
+      "bakedShadow": true
+    },
+    "stage-crystal-gate": {
+      "sheet": "storybook-stage-crystal",
+      "frame": 2,
+      "rect": [
+        10,
+        674,
+        589,
+        501
+      ],
+      "aspect": 1.1756487025948104,
+      "anchor": 0.5,
+      "bakedShadow": true
+    },
+    "stage-crystal-rampart": {
+      "sheet": "storybook-stage-crystal",
+      "frame": 3,
+      "rect": [
+        627,
+        739,
+        619,
+        375
+      ],
+      "aspect": 1.6506666666666667,
+      "anchor": 0.5,
+      "bakedShadow": true
+    },
+    "stage-frost-wall": {
+      "sheet": "storybook-stage-frost",
+      "frame": 0,
+      "rect": [
+        8,
+        182,
+        606,
+        310
+      ],
+      "aspect": 1.9548387096774194,
+      "anchor": 0.5,
+      "bakedShadow": true
+    },
+    "stage-frost-trees": {
+      "sheet": "storybook-stage-frost",
+      "frame": 1,
+      "rect": [
+        628,
+        45,
+        614,
+        516
+      ],
+      "aspect": 1.189922480620155,
+      "anchor": 0.5,
+      "bakedShadow": true
+    },
+    "stage-frost-gate": {
+      "sheet": "storybook-stage-frost",
+      "frame": 2,
+      "rect": [
+        12,
+        665,
+        592,
+        519
+      ],
+      "aspect": 1.140655105973025,
+      "anchor": 0.5,
+      "bakedShadow": true
+    },
+    "stage-frost-rampart": {
+      "sheet": "storybook-stage-frost",
+      "frame": 3,
+      "rect": [
+        634,
+        744,
+        611,
+        378
+      ],
+      "aspect": 1.6164021164021165,
+      "anchor": 0.5,
+      "bakedShadow": true
+    },
+    "stage-ember-wall": {
+      "sheet": "storybook-stage-ember",
+      "frame": 0,
+      "rect": [
+        7,
+        183,
+        606,
+        326
+      ],
+      "aspect": 1.8588957055214723,
+      "anchor": 0.5,
+      "bakedShadow": true
+    },
+    "stage-ember-trees": {
+      "sheet": "storybook-stage-ember",
+      "frame": 1,
+      "rect": [
+        627,
+        47,
+        619,
+        516
+      ],
+      "aspect": 1.199612403100775,
+      "anchor": 0.5,
+      "bakedShadow": true
+    },
+    "stage-ember-gate": {
+      "sheet": "storybook-stage-ember",
+      "frame": 2,
+      "rect": [
+        14,
+        665,
+        590,
+        525
+      ],
+      "aspect": 1.1238095238095238,
+      "anchor": 0.5,
+      "bakedShadow": true
+    },
+    "stage-ember-rampart": {
+      "sheet": "storybook-stage-ember",
+      "frame": 3,
+      "rect": [
+        632,
+        749,
+        616,
+        373
+      ],
+      "aspect": 1.6514745308310992,
+      "anchor": 0.5,
+      "bakedShadow": true
+    },
+    "stage-tide-wall": {
+      "sheet": "storybook-stage-tide",
+      "frame": 0,
+      "rect": [
+        14,
+        183,
+        613,
+        313
+      ],
+      "aspect": 1.9584664536741214,
+      "anchor": 0.5,
+      "bakedShadow": true
+    },
+    "stage-tide-trees": {
+      "sheet": "storybook-stage-tide",
+      "frame": 1,
+      "rect": [
+        627,
+        46,
+        616,
+        526
+      ],
+      "aspect": 1.1711026615969582,
+      "anchor": 0.5,
+      "bakedShadow": true
+    },
+    "stage-tide-gate": {
+      "sheet": "storybook-stage-tide",
+      "frame": 2,
+      "rect": [
+        5,
+        671,
+        613,
+        532
+      ],
+      "aspect": 1.1522556390977443,
+      "anchor": 0.5,
+      "bakedShadow": true
+    },
+    "stage-tide-rampart": {
+      "sheet": "storybook-stage-tide",
+      "frame": 3,
+      "rect": [
+        627,
+        747,
+        623,
+        380
+      ],
+      "aspect": 1.6394736842105264,
+      "anchor": 0.5,
+      "bakedShadow": true
+    },
+    "stage-clock-wall": {
+      "sheet": "storybook-stage-clock",
+      "frame": 0,
+      "rect": [
+        11,
+        182,
+        616,
+        319
+      ],
+      "aspect": 1.9310344827586208,
+      "anchor": 0.5,
+      "bakedShadow": true
+    },
+    "stage-clock-trees": {
+      "sheet": "storybook-stage-clock",
+      "frame": 1,
+      "rect": [
+        627,
+        39,
+        613,
+        538
+      ],
+      "aspect": 1.1394052044609666,
+      "anchor": 0.5,
+      "bakedShadow": true
+    },
+    "stage-clock-gate": {
+      "sheet": "storybook-stage-clock",
+      "frame": 2,
+      "rect": [
+        12,
+        657,
+        595,
+        529
+      ],
+      "aspect": 1.1247637051039698,
+      "anchor": 0.5,
+      "bakedShadow": true
+    },
+    "stage-clock-rampart": {
+      "sheet": "storybook-stage-clock",
+      "frame": 3,
+      "rect": [
+        636,
+        755,
+        607,
+        367
+      ],
+      "aspect": 1.6539509536784742,
+      "anchor": 0.5,
+      "bakedShadow": true
+    },
+    "stage-astral-wall": {
+      "sheet": "storybook-stage-astral",
+      "frame": 0,
+      "rect": [
+        8,
+        186,
+        601,
+        308
+      ],
+      "aspect": 1.9512987012987013,
+      "anchor": 0.5,
+      "bakedShadow": true
+    },
+    "stage-astral-trees": {
+      "sheet": "storybook-stage-astral",
+      "frame": 1,
+      "rect": [
+        627,
+        46,
+        611,
+        513
+      ],
+      "aspect": 1.1910331384015596,
+      "anchor": 0.5,
+      "bakedShadow": true
+    },
+    "stage-astral-gate": {
+      "sheet": "storybook-stage-astral",
+      "frame": 2,
+      "rect": [
+        20,
+        666,
+        584,
+        513
+      ],
+      "aspect": 1.138401559454191,
+      "anchor": 0.5,
+      "bakedShadow": true
+    },
+    "stage-astral-rampart": {
+      "sheet": "storybook-stage-astral",
+      "frame": 3,
+      "rect": [
+        637,
+        754,
+        608,
+        359
+      ],
+      "aspect": 1.6935933147632312,
+      "anchor": 0.5,
+      "bakedShadow": true
+    }
+  }
+}

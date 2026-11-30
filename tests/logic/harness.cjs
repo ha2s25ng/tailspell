@@ -90,7 +90,7 @@ function createHarness(seed = 0x4e454d4f, captureDraws = false, reduceMotion = f
     elements.set(id, node);
     return node;
   }
-  const drawCalls = [], vectorCalls = [];
+  const drawCalls = [], vectorCalls = [], imageLoads = [];
   const drawing = new Proxy({
     globalAlpha: 1,
     drawImage: (source, ...args) => { if (captureDraws) drawCalls.push({ src: source?.src, args }); },
@@ -130,8 +130,10 @@ function createHarness(seed = 0x4e454d4f, captureDraws = false, reduceMotion = f
       }
       set src(value) {
         this._src=value;
-        if(value.includes('/forest-v5163/')){
-          const manifest=JSON.parse(fs.readFileSync(path.join(ROOT,'assets/forest-v5163/manifest.json'),'utf8'));
+        imageLoads.push(value);
+        if(value.includes('/forest-v5163/')||value.includes('/stage-v5186/')){
+          const folder=value.includes('/stage-v5186/')?'stage-v5186':'forest-v5163';
+          const manifest=JSON.parse(fs.readFileSync(path.join(ROOT,'assets',folder,'manifest.json'),'utf8'));
           const asset=manifest.files.find(item=>value.endsWith('/'+item.file));
           if(asset){this.naturalWidth=this.width=asset.dimensions[0];this.naturalHeight=this.height=asset.dimensions[1];}
         }
@@ -173,7 +175,7 @@ function createHarness(seed = 0x4e454d4f, captureDraws = false, reduceMotion = f
     vm.runInContext(script.code, context, { filename: script.filename, timeout: 10000 });
   }
   if (!context.__logicGame) throw new Error('VM game hooks were not initialized.');
-  return { game: context.__logicGame, storage, drawCalls, vectorCalls, element };
+  return { game: context.__logicGame, storage, drawCalls, vectorCalls, imageLoads, element };
 }
 
 function runFrame(game) {

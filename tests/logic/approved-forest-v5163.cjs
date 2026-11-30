@@ -19,7 +19,7 @@ module.exports=()=>{
    assert(drawCalls.some(c=>c.src===game.ASSET_DATA['storybook-forest-scene']));
    assert(!drawCalls.some(c=>c.src===game.ASSET_DATA.arenaPaving||c.src===game.ASSET_DATA['storybook-arena']));
   }
-  game.begin(6);assert.equal(game.g.map.layeredWorld,undefined,'other biomes keep their distinct environment');
+  game.begin(6);assert.equal(game.g.map.layeredWorld,true);assert.equal(game.g.map.sceneSheetKey,'storybook-stage-twilight','other biomes use their own layered environment');
  });
  check('the player walks through the gate opening while physical columns remain solid',()=>{
   const {game}=createHarness();game.begin(1);const g=game.g,gate=g.deco.trees.find(p=>p.primary),p=g.player;

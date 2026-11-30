@@ -9,11 +9,25 @@ const NEMO_FOREST_SCENE=(()=>{
   gate:[[.12,.88,.09,.07],[.25,.94,.12,.055],[.38,.94,.07,.045],[.62,.83,.075,.065],[.77,.78,.10,.055],[.93,.75,.075,.05]],
   rampart:[[.12,.88,.11,.055],[.30,.77,.11,.055],[.48,.65,.11,.055],[.66,.55,.11,.055],[.84,.45,.11,.055],[.96,.42,.07,.06]]
  };
- function compose(base,survival=false){
+ const regions={
+  garden:{name:'오래된 숲의 관문',ground:'#adbd65',trail:'#c5b180',fleck:'#849a4e',mx:1,sx:1,sy:1},
+  twilight:{name:'황혼의 등불 성터',ground:'#486875',trail:'#8a788e',fleck:'#577c82',mx:-1,sx:1.04,sy:1.06},
+  crystal:{name:'수정이 자라는 관문',ground:'#9ab9a6',trail:'#b6c5ba',fleck:'#79a99c',mx:1,sx:1.10,sy:.98},
+  frost:{name:'눈에 잠긴 전초기지',ground:'#d3e1e5',trail:'#b4c6cf',fleck:'#a9c2cc',mx:-1,sx:1.08,sy:1.04},
+  ember:{name:'단풍 아래 잿불 요새',ground:'#a18a60',trail:'#b58d68',fleck:'#987b51',mx:1,sx:1.02,sy:1.12},
+  tide:{name:'바닷바람이 머무는 성벽',ground:'#d4caa3',trail:'#d7c7a6',fleck:'#a7b58c',mx:-1,sx:1.14,sy:.96},
+  clock:{name:'멈춘 시계의 공방 뜰',ground:'#aab084',trail:'#bfab7e',fleck:'#91996a',mx:1,sx:.98,sy:1.08},
+  astral:{name:'달빛을 품은 별의 유적',ground:'#617992',trail:'#8c88a4',fleck:'#738b9d',mx:-1,sx:1.06,sy:1.14}
+ };
+ function frameFor(prop){return NEMO_STAGE_SCENE_ART.frames[prop.artKey]??NEMO_FOREST_SCENE_ART.frames[prop.artKey??'forest-'+prop.sceneKind];}
+ function compose(base,survival=false,region='garden'){
+  const style=regions[region],kit=NEMO_STAGE_SCENE_ART.regions[region];
+  const keyFor=kind=>kit?'stage-'+region+'-'+kind:'forest-'+kind;
   const dressing=[],colliders=[];
   function cluster(kind,x,y,w,flip=1,primary=false){
-   const key='forest-'+kind,frame=NEMO_FOREST_SCENE_ART.frames[key],h=w/frame.aspect;
-   dressing.push({key,sceneKind:kind,x,y,w,h,flip,solid:false,primary,cullRadius:Math.max(w/2,h)});
+   x*=style.mx*style.sx;y*=style.sy;flip*=style.mx;
+   const key=keyFor(kind),frame=frameFor({artKey:key}),h=w/frame.aspect;
+   dressing.push({key,artKey:key,sceneKind:kind,x,y,w,h,flip,solid:false,primary,cullRadius:Math.max(w/2,h)});
    for(const [u,v,ru,rv] of feet[kind])colliders.push({x:x+(u-.5)*w*flip,y:y+(v-1)*h,rx:ru*w,ry:rv*h,sceneKind:kind});
   }
   // These four groups reproduce the approved camera composition around spawn.
@@ -33,8 +47,10 @@ const NEMO_FOREST_SCENE=(()=>{
   if(survival)cluster('wall',36,57,11.6,-1);
   const places=[{name:'옛 관문의 뜰',x:0,y:0},{name:'덩굴 성벽',x:-31,y:-21},{name:'돌문 쉼터',x:31,y:-22},{name:'고목 언덕',x:-31,y:32}];
   if(survival)places.push({name:'무너진 동쪽 성벽',x:32,y:34});
-  return {...base,name:survival?'초록 유적의 숲':'오래된 숲의 관문',ground:'#adbd65',trail:'#c5b180',fleck:'#849a4e',
-   layeredWorld:true,artDirection:'approved-v5162',primaryLandmarkKey:'forest-gate',groundMaterial:'forestSceneGround',
+  for(const place of places){place.x*=style.mx*style.sx;place.y*=style.sy;}
+  const sceneGroundKey=kit?.ground??'forestSceneGround',sceneSheetKey=kit?.sheet??'storybook-forest-scene';
+  return {...base,name:survival?'초록 유적의 숲':style.name,ground:style.ground,trail:style.trail,fleck:style.fleck,
+   layeredWorld:true,artDirection:kit?'storybook-regions-v5186':'approved-v5162',primaryLandmarkKey:keyFor('gate'),groundMaterial:sceneGroundKey,sceneGroundKey,sceneSheetKey,
    terrainAreas:[],terrainColliders:colliders,dressing,authoredDetails:[],groundMarks:[],places,sceneAnchors:places};
  }
  function ground(ctx,img,c,w,h,center=80){
@@ -59,7 +75,7 @@ const NEMO_FOREST_SCENE=(()=>{
  function partitions(prop){
   if(!profiles[prop.sceneKind])return null;
   if(partitionCache.has(prop))return partitionCache.get(prop);
-  const frame=NEMO_FOREST_SCENE_ART.frames['forest-'+prop.sceneKind],profile=profiles[prop.sceneKind],parts=[];
+  const frame=frameFor(prop),profile=profiles[prop.sceneKind],parts=[];
   for(let i=0;i<16;i++){
    const left=Math.round(i*frame.rect[2]/16),right=Math.round((i+1)*frame.rect[2]/16),u=(left+right)/2/frame.rect[2];
    const j=profile.findIndex(point=>point[0]>=u),a=profile[Math.max(0,j-1)],b=profile[j];
@@ -75,5 +91,5 @@ const NEMO_FOREST_SCENE=(()=>{
   ctx.save();ctx.translate(p.x,p.y-p.h);ctx.scale(p.flip||1,1);
   ctx.drawImage(img,sx+left,sy+top,right-left,height,-p.w/2+left/sw*p.w,top/sh*p.h,(right-left)/sw*p.w,height/sh*p.h);ctx.restore();
  }
- return Object.freeze({compose,ground,kinds,partitions,drawPart});
+ return Object.freeze({compose,ground,kinds,partitions,drawPart,regions});
 })();

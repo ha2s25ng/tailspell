@@ -55,9 +55,9 @@ module.exports=function storybookWorldChecks(){
    drawCalls.length=0;game.drawBattle();
    const calls=drawCalls.filter(c=>c.src?.includes('/storybook-v5140/'));
    const layered=game.g.map.layeredWorld;
-   assert.ok(drawCalls.some(c=>c.src===game.ASSET_DATA[layered?'forestSceneGround':'arenaGround']));
-   assert.ok(game.g.deco.trees.some(p=>layered?p.key==='forest-trees':p.key==='storybook-'+region+'-tree'));
-   assert.ok(drawCalls.some(c=>c.src===game.ASSET_DATA[layered?'storybook-forest-scene':'storybook-arena']),'combat ruins must actually draw');const featureCalls=[];
+   assert.ok(drawCalls.some(c=>c.src===game.ASSET_DATA[game.g.map.sceneGroundKey]));
+   assert.ok(game.g.deco.trees.some(p=>p.sceneKind==='trees'));
+   assert.ok(drawCalls.some(c=>c.src===game.ASSET_DATA[game.g.map.sceneSheetKey]),'combat ruins must actually draw');const featureCalls=[];
    const cell=regions.indexOf(region),audit=JSON.parse(fs.readFileSync(path.join(root,'assets/storybook-v5140/manifest.json'),'utf8')).assets.find(a=>a.file==='features.webp');
    for(const c of featureCalls)assert.deepEqual(c.args.slice(0,4),[(cell%4)*audit.width/4,Math.floor(cell/4)*audit.height/2,audit.width/4,audit.height/2],'region chooses the right landmark cell');
    assert.ok(calls.length<160,'view culling keeps atlas draw count bounded');

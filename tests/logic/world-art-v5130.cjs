@@ -142,8 +142,8 @@ module.exports=function worldArtChecks(){
    g.camera={x:landmark.x,y:landmark.y};g.player.x=landmark.x;g.player.y=landmark.y;
    drawCalls.length=0;game.drawBattle();
    const layered=g.map.layeredWorld;
-   assert.ok(drawCalls.some(call=>call.src===game.ASSET_DATA[layered?'storybook-forest-scene':'storybook-arena']),region+' ruin landmark missing');
-   assert.ok(drawCalls.some(call=>call.src===game.ASSET_DATA[layered?'forestSceneGround':'arenaGround']),region+' combat ground missing');
+   assert.ok(drawCalls.some(call=>call.src===game.ASSET_DATA[g.map.sceneSheetKey]),region+' ruin landmark missing');
+   assert.ok(drawCalls.some(call=>call.src===game.ASSET_DATA[g.map.sceneGroundKey]),region+' combat ground missing');
    if(layered)continue;
    const tree=g.deco.trees.find(p=>p.key==='storybook-'+region+'-tree');g.camera={x:tree.x,y:tree.y};drawCalls.length=0;game.drawBattle();
    assert.ok(drawCalls.some(call=>call.src===game.ASSET_DATA['storybook-'+region]),region+' tree kit missing in actual frame');
