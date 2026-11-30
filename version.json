@@ -1,5 +1,5 @@
 {
-  "version": "5.15.2",
-  "mode": "endless_survival_and_campaign",
-  "notes": "무기 카드 각성 조합을 아이콘·패시브 이름 한 줄로 확대 표시"
+  "notes": "무기 카드 디자인 개편, 원형 아이콘과 독립 조합 배지, 효과 영역 간결화",
+  "version": "5.15.3",
+  "mode": "endless_survival_and_campaign"
 }
