@@ -25,7 +25,8 @@ const suites = [
   ['Renewed world art and actual draws', './world-art-v5130.cjs'],
   ['Real capsule ticket purchases', './ticket-purchase-v5130.cjs'],
   ['Storybook environments', './storybook-world-v5140.cjs'],
-  ['Capsule awakening recipes', './recipe-draw-v5131.cjs']
+  ['Capsule awakening recipes', './recipe-draw-v5131.cjs'],
+  ['Authored regions and recipe guidance', './authored-regions-v5150.cjs']
 ];
 (async()=>{
 let failed = 0;

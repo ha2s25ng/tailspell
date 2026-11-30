@@ -138,17 +138,17 @@ module.exports=function worldArtChecks(){
   game.saved=game.normalizeSave({...game.saved,stagesCleared:30});
   for(const region of REGIONS){
    const map=game.CAMPAIGN_MAPS.find(map=>map.region===region);
-   game.menu();game.begin(map.id);const g=game.g,landmark=g.map.structures[0];
+   game.menu();game.begin(map.id);const g=game.g,landmark=g.map.dressing.find(p=>p.key===g.map.key);
    g.camera={x:landmark.x,y:landmark.y};g.player.x=landmark.x;g.player.y=landmark.y;
    drawCalls.length=0;game.drawBattle();
    const draws=drawCalls.filter(call=>call.src===game.ASSET_DATA['storybook-'+region]);
    assert.ok(draws.length>0,region+' storybook kit missing in actual frame');
-   assert.ok(draws.some(call=>call.args.length===8&&call.args[0]>0&&call.args[1]>0),region+' landmark cell missing');
+   assert.ok(drawCalls.some(call=>call.src===game.ASSET_DATA[g.map.key]),region+' unique monument missing');
    assert.ok(drawCalls.some(call=>call.src===game.ASSET_DATA.storybookGround),region+' ground missing');
   }
   game.menu();game.begin();const g=game.g;
   assert.equal(g.map.groundCell,8,'endless has a separate ground material');
-  for(const key of ['storybook-garden-tree','storybook-garden-pool','storybook-clock-landmark']){
+  for(const key of ['storybook-garden-tree','storybook-clock-landmark']){
    const prop=[...g.map.landmarks,...g.deco.trees].find(item=>item.key===key);
    assert.ok(prop,key+' authored in endless world');g.camera={x:prop.x,y:prop.y};
    drawCalls.length=0;game.drawBattle();

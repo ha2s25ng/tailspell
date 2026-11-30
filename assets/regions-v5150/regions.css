@@ -1,0 +1,6 @@
+#app #cards .choice-known-recipe{display:grid;gap:3px;margin-top:7px;padding:6px 8px;border:1px solid #c4afd1;border-radius:10px;background:#f0e7f4;color:#6c4d7c;font-size:11px;line-height:1.35;word-break:keep-all;}
+#app #cards .choice-known-recipe>span{display:flex;align-items:center;gap:6px;min-width:0;}
+#app #cards .choice-known-recipe .new-magic-icon{width:25px!important;height:25px!important;max-height:25px!important;filter:none!important;}
+#app #cards .choice-known-recipe b{font-size:12px;}
+#app #cards .choice-known-recipe small{font-size:10px;}
+#app #cards .choice-known-recipe+ .choice-meta{margin-top:4px;}

@@ -30,12 +30,12 @@ module.exports=function storybookWorldChecks(){
   for(const id of modes){
    game.menu();game.begin(id);const g=game.g,map=g.map;
    assert.equal(map.storybook,true);assert.equal(map.groundCell,id?['garden','twilight','crystal','frost','ember','tide','clock','astral'].indexOf(map.region):8);
-   assert.ok(g.deco.trees.length>70&&g.deco.trees.length<240,'bounded groves across scrolling world');
-   assert.ok(g.deco.dressing.length>400&&g.deco.dressing.length<2400,'bounded dense small props');
-   if(id){assert.equal(map.storybookFeatures,true);assert.ok(map.sceneAnchors.length>20,'exploration has composed points of interest');
-    const opening=map.sceneAnchors.find(p=>p.kind==='feature');assert.ok(Math.abs(opening.x)<10&&Math.abs(opening.y)<6.8,'landmark is visible at the start');
-    assert.ok(map.sceneAnchors.some(p=>p.kind==='pool'&&Math.abs(p.x)<12&&Math.abs(p.y)<7),'pond is visible at the start');
-   }else{assert.equal(map.storybookFeatures,false);assert.equal(map.sceneAnchors.length,0,'campaign enrichment leaves endless layout alone');}
+   assert.ok(g.deco.trees.length>20&&g.deco.trees.length<160,'bounded groves across scrolling world');
+   assert.ok(g.deco.dressing.length>100&&g.deco.dressing.length<700,'bounded dense small props');
+   assert.equal(map.authoredTerrain,true);
+   assert.equal(map.sceneAnchors.length,id?4:5,'named places, not a repeated points-of-interest grid');
+   assert.ok(map.terrainAreas.some(p=>p.kind==='water'));
+   assert.equal(g.deco.trees.filter(p=>p.key===map.key).length,1,'one recognizable regional monument');
    const obstacles=[...map.structures,...map.pools,...g.deco.trees];
    const blocked=(x,y)=>obstacles.some(p=>((x-p.x)/((p.rx??.4)+.3))**2+((y-p.y)/((p.ry??.25)+.3))**2<1);
    for(let x=76;x<=84;x+=1)for(let y=76;y<=84;y+=1)assert.equal(blocked(x,y),false,'safe starting clearing');
@@ -55,7 +55,7 @@ module.exports=function storybookWorldChecks(){
    const calls=drawCalls.filter(c=>c.src?.includes('/storybook-v5140/'));
    assert.ok(calls.some(c=>c.src.endsWith('/ground.webp')));
    assert.ok(calls.some(c=>c.src.endsWith('/'+region+'.webp')));
-   const featureCalls=calls.filter(c=>c.src.endsWith('/features.webp'));assert.ok(featureCalls.length>0,'opening landmark must actually draw');
+   assert.ok(drawCalls.some(c=>c.src===game.ASSET_DATA[map.key]),'one regional monument must actually draw');const featureCalls=[];
    const cell=regions.indexOf(region),audit=JSON.parse(fs.readFileSync(path.join(root,'assets/storybook-v5140/manifest.json'),'utf8')).assets.find(a=>a.file==='features.webp');
    for(const c of featureCalls)assert.deepEqual(c.args.slice(0,4),[(cell%4)*audit.width/4,Math.floor(cell/4)*audit.height/2,audit.width/4,audit.height/2],'region chooses the right landmark cell');
    assert.ok(calls.length<160,'view culling keeps atlas draw count bounded');

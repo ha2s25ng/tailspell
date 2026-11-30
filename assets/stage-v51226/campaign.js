@@ -88,7 +88,7 @@ const NEMO_CAMPAIGN_RENEWAL = (() => {
   theme:chapterThemes[index],crest:chapterCrests[index],objective:chapterGoals[index]
  }));
  const chapterRewards = chapters.map(chapter=>Object.freeze({
-  ...chapter,gold:200+chapter.id*100,tickets:2
+  ...chapter,gold:150+chapter.id*30,tickets:1
  }));
  const stages = NEMO_STAGES.map(original=>{
   const {id}=original;
@@ -99,11 +99,14 @@ const NEMO_CAMPAIGN_RENEWAL = (() => {
   const bossTimes=bossSchedule(id);
   const bossAt=bossTimes[2];
   const hpScale=id<=3?.85:id===4?.94:1;
+  const clearGold=Math.round((100+15*(id-1)+.25*(id-1)**2)/5)*5;
   return Object.freeze({
    ...original,
    name:identity?.[0]??original.name,
    title:identity?.[1]??original.title,
    hp:Math.round(original.hp*hpScale/50)*50,
+   reward:clearGold,
+   replayGold:Math.max(30,Math.round(clearGold*.32/5)*5),
    pressure:id<=4?[1,1.04,1.08,1.10][id-1]:original.pressure,
    chapter:chapter.name,chapterId:chapter.id,theme:chapter.theme,crest:chapter.crest,
    profile,profileName:profiles[profile].name,
@@ -114,15 +117,15 @@ const NEMO_CAMPAIGN_RENEWAL = (() => {
    enemies:themedWeights(roster?.[1]??original.enemies,profile),
    bossTimes,bossAt,bossEnrageSeconds:75,
    frenzyAt:bossAt-original.frenzyDuration-8,
-   firstClearTickets:1,
+   firstClearTickets:id===chapter.lastStage?1:0,
    scoutTitles:Object.freeze([`${chapter.name}의 길목지기`,`${chapter.name}의 수문장`])
   });
  });
 
  return Object.freeze({
-  version:'5.13.0',stages:Object.freeze(stages),chapters:Object.freeze(chapters),
+  version:'5.15.0',stages:Object.freeze(stages),chapters:Object.freeze(chapters),
   chapterRewards:Object.freeze(chapterRewards),profiles,
-  firstClearTickets:1,bossEnrageSeconds:75,
+  firstClearTickets:0,bossEnrageSeconds:75,
   // XP recovery requires an actual dropped-XP denominator; an empty run must
   // not satisfy the challenge by treating 0 / 0 as a complete collection.
   xpChallengeMinimumEarned:1

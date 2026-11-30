@@ -1,0 +1,45 @@
+'use strict';
+const assert=require('node:assert/strict'),{createHarness}=require('./harness.cjs');
+module.exports=()=>{
+ const results=[],check=(name,fn)=>{try{fn();results.push({name});}catch(error){results.push({name,error:error.stack});}};
+ check('eight chapters have stable shared geography and all nine layouts differ',()=>{
+  const {game}=createHarness(),layouts=new Map();
+  for(const map of [...game.CAMPAIGN_MAPS,game.SURVIVAL_MAP]){
+   const signature=JSON.stringify([map.rawPaths,map.terrainAreas,map.dressing.map(p=>({...p,key:p.key===map.key?'regional-monument':p.key}))]);
+   for(const p of map.terrainAreas)assert(/^#[0-9a-f]{6}$/i.test(p.color),'terrain color must be a real color');
+   if(layouts.has(map.layoutId))assert.equal(signature,layouts.get(map.layoutId),'same chapter must not shuffle its places');else layouts.set(map.layoutId,signature);
+   assert.equal(map.places.length,map.id?4:5);assert.equal(map.dressing.filter(p=>p.key===map.key).length,1);
+  }
+  assert.equal(layouts.size,9);assert.equal(new Set(layouts.values()).size,9);
+ });
+ check('actual curved route samples and spawn clearing avoid water and authored solid objects',()=>{
+  const {game}=createHarness();game.saved=game.normalizeSave({...game.saved,stagesCleared:30});
+  for(const id of [0,1,6,11,14,17,20,23,26]){
+   game.begin(id);const map=game.g.map;
+   const blocked=(x,y)=>map.landmarks.some(p=>((x-p.x)/(p.rx+.27))**2+((y-p.y)/(p.ry+.27))**2<1);
+   for(const s of map.sections)for(const t of [0,.5,1])assert.equal(blocked(s.x+s.dx*t,s.y+s.dy*t),false,map.layoutId+' curved trail blocked');
+   for(let x=76;x<=84;x++)for(let y=76;y<=84;y++)assert.equal(blocked(x,y),false);
+   // Every authored route joins the network containing the starting point.
+   const connected=new Set(['0,0']);let changed=true;
+   while(changed){changed=false;for(const route of map.rawPaths)if(route.some(p=>connected.has(p.join(','))))for(const p of route){const key=p.join(',');if(!connected.has(key)){connected.add(key);changed=true;}}}
+   for(const route of map.rawPaths)assert(route.every(p=>connected.has(p.join(','))),map.layoutId+' disconnected trail');
+  }
+ });
+ check('known recipe appears below weapon effects without leaking undiscovered combinations',()=>{
+  const {game,element}=createHarness();game.begin();
+  for(const recipe of game.AWAKENING_RECIPES){
+   game.saved.recipeDiscoveries=[];game.saved.awakeningDiscoveries=[];game.g.cards=[{type:'new',id:recipe.weapon,name:game.W[recipe.weapon].name,ico:'',desc:''}];game.renderCards();assert(!element('card-options').innerHTML.includes('choice-known-recipe'));
+   game.saved.recipeDiscoveries=[recipe.id];game.renderCards();let html=element('card-options').innerHTML;assert(html.includes('choice-known-recipe'));assert(html.includes(game.DATA.passives[recipe.passive][0]));assert(html.includes('Lv.5'));
+   assert(html.indexOf('choice-known-recipe')<html.indexOf('choice-meta'));
+   game.saved.recipeDiscoveries=[];game.saved.awakeningDiscoveries=[recipe.id];game.renderCards();assert(element('card-options').innerHTML.includes('choice-known-recipe'));
+   game.g.cards=[{type:'passive',id:recipe.passive,name:'패시브',ico:'',desc:''}];game.renderCards();assert(!element('card-options').innerHTML.includes('choice-known-recipe'));
+  }
+ });
+ check('campaign rewards are bounded and tickets stay at chapter endpoints',()=>{
+  const {game}=createHarness();const stages=game.NEMO_STAGES;
+  assert.equal(stages.reduce((n,s)=>n+s.firstClearTickets,0),8);
+  assert(stages.reduce((n,s)=>n+s.reward,0)<15000);
+  assert.equal(stages[22].reward,550);assert.equal(stages[29].reward,745);
+ });
+ const failures=results.filter(r=>r.error);return{passed:results.length-failures.length,total:results.length,failures,detail:'9 authored layouts, shared chapter geography, actual curved paths, hidden/known recipe hints and bounded campaign economy'};
+};

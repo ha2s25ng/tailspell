@@ -28,7 +28,7 @@ module.exports=function stageIntegrationChecks(){
   game.begin(1);
   assert.equal(game.g.stage,game.NEMO_STAGES[0]);assert.equal(game.g.map,game.CAMPAIGN_MAPS[0]);
   assert.equal(game.g.map.cleanGround,true);assert.equal(game.g.map.texture,undefined);
-  assert.equal(game.g.map.storybook,true);assert.ok(game.g.map.structures.length>=3);assert.ok(game.g.map.structures.every(p=>p.key==='storybook-garden-landmark'));
+  assert.equal(game.g.map.storybook,true);assert.equal(game.g.map.authoredTerrain,true);assert.equal(game.g.map.dressing.filter(p=>p.key===game.g.map.key).length,1);
   assert.ok(game.ASSET_DATA.renewalOak&&game.ASSET_DATA.renewalBlossom&&game.ASSET_DATA.renewalPond);
   game.begin();assert.equal(game.g.stage,null);assert.equal(game.g.map,game.SURVIVAL_MAP);assert.equal(game.g.map.cleanGround,true);
   for(const item of game.g.map.landmarks){
@@ -53,8 +53,8 @@ module.exports=function stageIntegrationChecks(){
   assert.deepEqual(Array.from(game.g.stageBossKills,kill=>kill.seconds),[10,20,30]);
   assert.equal(game.g.stageResult.medals,7,'last boss must be included in the swift seal');
   assert.equal(game.saved.stageRecords[1].bestBossSeconds,60);assert.equal(game.saved.stageRecords[1].clears,1);
-  assert.equal(game.saved.stageRecords[1].bestTime,270);assert.equal(game.saved.stagesCleared,1);assert.equal(game.saved.capsuleTickets,1);
-  assert.equal(game.readSave().stageRecords[1].bestBossSeconds,60);assert.ok(element('result-grid').innerHTML.includes('캡슐 교환권'));
+  assert.equal(game.saved.stageRecords[1].bestTime,270);assert.equal(game.saved.stagesCleared,1);assert.equal(game.saved.capsuleTickets,0);
+  assert.equal(game.readSave().stageRecords[1].bestBossSeconds,60);assert.ok(element('result-grid').innerHTML.includes('완주 보상'));
   const gold=game.saved.gold,tickets=game.saved.capsuleTickets,wins=game.saved.stats.wins;
   game.kill(final);game.finish(true);
   assert.equal(game.saved.gold,gold);assert.equal(game.saved.capsuleTickets,tickets);assert.equal(game.saved.stats.wins,wins);
@@ -67,11 +67,11 @@ module.exports=function stageIntegrationChecks(){
  check('chapter endpoint awards its ticket and regional reward only on the first claim',()=>{
   const {game}=fresh();game.saved=game.normalizeSave({...game.saved,stagesCleared:4});
   game.begin(5);game.g.hitCount=99;game.finish(true);
-  assert.equal(game.g.stageResult.clearGold,320);assert.equal(game.g.stageResult.chapterGold,300);assert.equal(game.g.stageResult.tickets,3);
-  assert.equal(game.saved.gold,620);assert.equal(game.saved.capsuleTickets,3);assert.deepEqual(Array.from(game.saved.chapterRewardsClaimed),[1]);
+  assert.equal(game.g.stageResult.clearGold,165);assert.equal(game.g.stageResult.chapterGold,180);assert.equal(game.g.stageResult.tickets,2);
+  assert.equal(game.saved.gold,345);assert.equal(game.saved.capsuleTickets,2);assert.deepEqual(Array.from(game.saved.chapterRewardsClaimed),[1]);
   game.begin(5);game.g.hitCount=99;game.finish(true);
-  assert.equal(game.g.stageResult.clearGold,115);assert.equal(game.g.stageResult.chapterGold,0);assert.equal(game.g.stageResult.tickets,0);
-  assert.equal(game.saved.gold,735);assert.equal(game.saved.capsuleTickets,3);assert.equal(game.saved.stageRecords[5].clears,2);
+  assert.equal(game.g.stageResult.clearGold,55);assert.equal(game.g.stageResult.chapterGold,0);assert.equal(game.g.stageResult.tickets,0);
+  assert.equal(game.saved.gold,400);assert.equal(game.saved.capsuleTickets,2);assert.equal(game.saved.stageRecords[5].clears,2);
  });
  check('failed or debug victories never advance campaign records or award campaign bonuses',()=>{
   for(const debug of [false,true]){

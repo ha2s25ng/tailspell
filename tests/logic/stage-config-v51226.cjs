@@ -26,9 +26,9 @@ for(const stage of campaign.stages){
  assert.equal(stage.id,original.id,'save-compatible stage IDs');
  assert.equal(stage.boss,original.boss,'boss mechanics and art identifiers are preserved');
  assert.equal(stage.chapter,original.chapter,'chapter grouping remains save-compatible');
- assert.equal(stage.reward,original.reward,'first-clear gold must not be silently inflated');
- assert.equal(stage.replayGold,original.replayGold,'replay economy remains intact');
- assert.equal(stage.firstClearTickets,1);
+ assert.ok(stage.reward>=100&&stage.reward<=745,'first clear curve is bounded');
+ assert.ok(stage.replayGold>=30&&stage.replayGold<stage.reward*.4,'repeat runs cannot farm the first-clear bonus');
+ assert.equal(stage.firstClearTickets,stage.id===campaign.chapters.find(c=>c.id===stage.chapterId).lastStage?1:0);
  assert.ok(stage.pressure>=previousPressure,'campaign pressure must rise gradually');
  assert.ok(stage.pressure-previousPressure<=.12||stage.id===1,'no sudden campaign pressure spike');
  previousPressure=stage.pressure;
@@ -51,8 +51,8 @@ for(const stage of campaign.stages){
  if(stage.id>=5)assert.equal(stage.hp,original.hp,'later-stage HP remains unchanged');
 }
 for(const reward of campaign.chapterRewards){
- assert.equal(reward.gold,200+reward.id*100);
- assert.equal(reward.tickets,2);
+ assert.equal(reward.gold,150+reward.id*30);
+ assert.equal(reward.tickets,1);
  assert.equal(campaign.stages.filter(stage=>stage.chapterId===reward.id).length,reward.lastStage-reward.firstStage+1);
  assert.equal(campaign.stages[reward.lastStage-1].chapter,reward.name);
 }
