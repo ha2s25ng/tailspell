@@ -1,0 +1,50 @@
+{
+  "mode": "built-in ImageGen",
+  "files": [
+    {
+      "file": "icon-180.png",
+      "dimensions": [
+        180,
+        180
+      ],
+      "bytes": 30413,
+      "sha256": "d048374ce390d871eb3d50233ad1e9d5abcebfb02e251aa5c4fc6f90a02d8f56"
+    },
+    {
+      "file": "icon-192.png",
+      "dimensions": [
+        192,
+        192
+      ],
+      "bytes": 34509,
+      "sha256": "536b7e98110b158e302b84b86481f3ba99c4a8d29781abfe9ed36b0eecbaa0d1"
+    },
+    {
+      "file": "icon-32.png",
+      "dimensions": [
+        32,
+        32
+      ],
+      "bytes": 1541,
+      "sha256": "c9838e2011ddbbf86344a0917730cb0a53824bf551a131284d4ec61ba1c3b1a7"
+    },
+    {
+      "file": "icon-512.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 241167,
+      "sha256": "e62a64d1fafcf43f1101871af65f83164c40972e548bc8b0d0bac3c07d93c86a"
+    },
+    {
+      "file": "icon-master.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 1428891,
+      "sha256": "18740b6d5442bd31482eade8477e278487c78baf4469aa4d4685aa8233ed3a23"
+    }
+  ]
+}
