@@ -99,7 +99,7 @@ const NEMO_CAMPAIGN_PROGRESS = (() => {
  function claimRecipes(old,recipes,random=Math.random){
   const pending=pendingRecipes(old);if(!pending.length)return null;
   const known=new Set([...(old.recipeDiscoveries||[]),...(old.awakeningDiscoveries||[])]);
-  let pool=recipes.filter(recipe=>!known.has(recipe.id));
+  let pool=recipes.filter(recipe=>!recipe.starter&&!known.has(recipe.id));
   const discoveries=[...(old.recipeDiscoveries||[])],rewards=[];
   let tickets=integer(old.capsuleTickets);
   for(const stage of pending){

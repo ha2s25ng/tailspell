@@ -3,7 +3,7 @@ const NEMO_DRAW = Object.freeze({
  costumeChance:.05,
  recipeChance:.10,
  costumePool(save,costumes=[]){const owned=new Set(save.costumesOwned||[]);return costumes.filter(item=>!owned.has(item.id));},
- recipePool(save,recipes=[]){const known=new Set([...(save.recipeDiscoveries||[]),...(save.awakeningDiscoveries||[])]);return recipes.filter(item=>!known.has(item.id));},
+ recipePool(save,recipes=[]){const known=new Set([...(save.recipeDiscoveries||[]),...(save.awakeningDiscoveries||[])]);return recipes.filter(item=>!item.starter&&!known.has(item.id));},
  photoRefund:25,
  costumeRefund:50,
  bulkCost:900,

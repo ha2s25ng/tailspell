@@ -81,8 +81,8 @@ module.exports=function(){
    const {game,g,enemy}=setup();g.weapons.moon.lv=level;if(awake)g.weapons.moon.awakened='moon-return';enemy(5);game.fireWeapon('moon');
    assert.equal(g.shots.length,1);const shot=g.shots[0];
    assert.equal(shot.returnAllowed,awake);assert.equal(shot.r,.435*(level>=4?1.12:1));
-   assert(Math.abs(shot.damage-108*({1:1,4:1.1,7:1.3}[level]))<1e-8);
-   assert(Math.abs(game.cooldown('moon')-1.58/(level>=6?1.15:level>=3?1.08:1))<1e-8);
+   assert(Math.abs(shot.damage-108*({1:1,4:1.21,7:1.42}[level]))<1e-8);
+   assert(Math.abs(game.cooldown('moon')-1.58/({1:1,4:1.075,7:1.15}[level]))<1e-8);
   }
  });
  const failures=results.filter(r=>!r.pass);return {passed:results.length-failures.length,total:results.length,failures,detail:'48 plane cases, 16 frisbee directions, swept piercing, delayed impact, return pass and evolution balance'};

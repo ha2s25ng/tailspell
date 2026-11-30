@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),{createHarness}=require('./harness.cjs');
 module.exports=async()=>{
  const results=[],check=async(name,fn)=>{try{await fn();results.push({name});}catch(e){results.push({name,error:e.stack});}};
- const {game}=createHarness(),api=game.NEMO_CAMPAIGN_PROGRESS,recipes=game.AWAKENING_RECIPES;
+ const {game}=createHarness(),api=game.NEMO_CAMPAIGN_PROGRESS,recipes=game.AWAKENING_RECIPES.filter(recipe=>!recipe.starter);
  await check('legacy clears retroactively unlock one reward per ten stages without auto-granting',()=>{
   for(const [cleared,count] of [[0,0],[9,0],[10,1],[19,1],[20,2],[30,3]]){
    const save=game.normalizeSave({stagesCleared:cleared,gold:725,charactersOwned:['nemo','dori'],costumesOwned:['default','rain'],upgrades:{hp:2}});

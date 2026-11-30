@@ -32,7 +32,8 @@ const suites = [
   ['Obstacle-aware horde pursuit', './pursuit-v5165.cjs'],
   ['Stage recipe milestone rewards', './stage-recipes-v5166.cjs'],
   ['Nickname moderation and alias migration', './nickname-v5169.cjs'],
-  ['Patch-note dialog and theme', './patch-notes-v5182.cjs']
+  ['Patch-note dialog and theme', './patch-notes-v5182.cjs'],
+  ['First awakening progression and save startup', './first-awakening-v5183.cjs']
 ];
 (async()=>{
 let failed = 0;

@@ -43,7 +43,7 @@ module.exports=()=>{
    g.passives={lucky:rank};assert(Math.abs(game.wpCrit('star')-(.05+.04*rank))<1e-9);
    g.passives={big:rank};assert(Math.abs(game.radiusMult()-(1+.04*rank))<1e-9);
    g.passives={leafguard:rank,jelly:rank};g.player.hp=g.player.maxHp=1000;g.player.invuln=0;
-   game.damagePlayer(100,'test',true);assert.equal(g.player.hp,1000-(100-(5+rank*5)));
+   game.damagePlayer(100,'test',true);assert.equal(g.player.hp,1000-(100-rank*6));
    assert(Math.abs(g.player.invuln-(1+rank*.1))<1e-9);
    g.passives={courage:rank};g.player.crit=0;
    const e=game.spawn('armor',{x:g.player.x+2,y:g.player.y});e.isBoss=true;e.hp=10000;

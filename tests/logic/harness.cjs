@@ -23,7 +23,7 @@ globalThis.__logicGame = {
   schedule, updateScheduledEvents, updateWorldEffects, updateZones, updateTraps, updateFlowerTrail, ringBell, explodeBubble, slow, statusReady, weaponReach, projectileCount,
   updateOrbit, orbitPosition, updateVortex, updateMonster, updateEndlessMonster, castEndlessAttack, updateCampaignMonster, drawBattle,
   setCodexCategory, selectCodexEntry, renderCodex, deal, renderEvo, drawProjectile, drawBookFamiliar, updateBookFamiliar, drawEffects, beam,
-  PASSIVE_LEVELS, PASSIVE_MAX_LEVEL, passiveValue, passiveOffer, radiusMult, wpCrit, damagePlayer, moveCastRate,
+  updateLoot, clockMult, knownAwakeningRecipes, PASSIVE_LEVELS, PASSIVE_MAX_LEVEL, passiveValue, passiveOffer, radiusMult, wpCrit, damagePlayer, moveCastRate,
   get g() { return g; },
   get screen() { return screen; },
   get saved() { return saved; },
@@ -65,7 +65,7 @@ function repositoryScripts() {
   throw new Error('Game engine script was not found in index.html.');
 }
 
-function createHarness(seed = 0x4e454d4f, captureDraws = false, reduceMotion = false) {
+function createHarness(seed = 0x4e454d4f, captureDraws = false, reduceMotion = false, initialSave = null) {
   const noop = () => {};
   const elements = new Map();
   function element(id = '') {
@@ -105,6 +105,7 @@ function createHarness(seed = 0x4e454d4f, captureDraws = false, reduceMotion = f
   element('canvas').getContext = () => drawing;
   element('canvas').parentElement = element('app');
   const storage = new Map();
+  if (initialSave) storage.set('nemo_strange_adventure_FULL_v1', JSON.stringify(initialSave));
   // The engine seeds its own RNG from Math.random. Keep reproductions stable.
   const math = Object.create(Math);
   let randomState = seed >>> 0;

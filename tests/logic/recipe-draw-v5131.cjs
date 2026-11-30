@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),{createHarness}=require('./harness.cjs');
 module.exports=()=>{
- const {game,element}=createHarness(),d=game.NEMO_DRAW,recipes=Array.from(game.AWAKENING_RECIPES,r=>({...r,name:r.name,art:'./assets/recipes-v5131/recipe-scroll.png'})),photos=[{id:'photo',rank:'R'}],costumes=[{id:'outfit'}];
+ const {game,element}=createHarness(),d=game.NEMO_DRAW,recipes=Array.from(game.AWAKENING_RECIPES.filter(r=>!r.starter),r=>({...r,name:r.name,art:'./assets/recipes-v5131/recipe-scroll.png'})),photos=[{id:'photo',rank:'R'}],costumes=[{id:'outfit'}];
  const base={gold:10000,photosOwned:[],costumesOwned:[],recipeDiscoveries:[],awakeningDiscoveries:[]};
  const results=[],check=(name,fn)=>{try{fn();results.push({name});}catch(e){results.push({name,error:e.stack});}};
  check('separate costume/recipe/photo buckets preserve costume probability',()=>{for(const [roll,type] of [[0,'costume'],[.049,'costume'],[.05,'recipe'],[.149,'recipe'],[.151,'photo'],[.99,'photo']])assert.equal(d.purchase(base,photos,costumes,()=>roll,1,recipes).reward.type,type);});

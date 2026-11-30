@@ -8,7 +8,7 @@ module.exports=function(){
   for(const [id,cap] of Object.entries(caps)){
    const values=Array.from(game.PASSIVE_LEVELS[id]);assert.equal(values.length,6);assert.equal(values[0],0);assert.equal(values[5],cap,id);
    for(let i=1;i<=5;i++)assert(values[i]>values[i-1],id);
-   if(!['magic','quick','lucky','big','leafguard','courage','jelly'].includes(id))assert(values[5]-values[4]>values[4]-values[3],id);
+   for(let i=1;i<=5;i++)assert(Math.abs(values[i]-values[i-1]-cap/5)<1e-9,id+' equal rank increment');
    assert.equal(game.passiveValue(id,99),cap);assert.equal(game.passiveValue(id,-1),0);
   }
  });
@@ -50,7 +50,7 @@ module.exports=function(){
  check('experience bonus is 30 percent, and UI descriptions show rank totals',game=>{
   game.begin();const g=game.g;g.passives.insight=5;game.collect({kind:'xp',xp:10,x:g.player.x,y:g.player.y});assert.equal(g.player.xp,13);
   for(const id of Object.keys(caps)){g.passives[id]=4;assert(!/NaN|undefined/.test(game.passiveOffer(id)));}
-  assert(game.passiveOffer('cloak').includes('36 → +60'));assert(game.passiveOffer('magic').includes('8% → +10%'));
+  assert(game.passiveOffer('cloak').includes('48 → +60'));assert(game.passiveOffer('magic').includes('8% → +10%'));
  });
  check('passive names are distinct and old misleading names are gone',game=>{
   const names=Object.values(game.DATA.passives).map(row=>row[0]);assert.equal(new Set(names).size,16);

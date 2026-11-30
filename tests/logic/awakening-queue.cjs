@@ -31,7 +31,7 @@ module.exports=()=>{
   game.renderCards();const cardHtml=element('card-options').innerHTML;
   assert(cardHtml.includes('별의 개수가 늘어나고 관통 효과가 생깁니다.'));
   assert(cardHtml.includes('class="awakening-combination"'));assert(cardHtml.includes(game.ASSET_DATA.ui_lucky));assert(cardHtml.includes('스타 샷'));assert(cardHtml.includes('행운의 리본'));assert(cardHtml.includes('Lv.7'));assert(cardHtml.includes('Lv.5'));
-  game.setCodexCategory('evolutions');assert(!element('codex-details').innerHTML.includes('행운의 리본'));
+  game.setCodexCategory('evolutions');assert(element('codex-details').innerHTML.includes('행운의 리본'));assert(!game.saved.awakeningDiscoveries.includes('star-piercing'));
   game.setScreen('cards');game.selectCard(0);assert.equal(g.weapons.star.lv,7);assert.equal(g.weapons.star.awakened,'star-piercing');
   assert(game.readSave().awakeningDiscoveries.includes('star-piercing'));game.setCodexCategory('evolutions');assert(element('codex-details').innerHTML.includes('행운의 리본'));
   const e=game.spawn('armor',{x:p.x+3,y:p.y});e.hp=1e6;g.shots=[];game.fireWeapon('star');assert.equal(g.shots.length,4);assert(g.shots.every(s=>s.chains===1&&Number.isFinite(s.vx)&&Number.isFinite(s.vy)));
@@ -60,7 +60,7 @@ module.exports=()=>{
   const {createHarness}=require('./harness.cjs'),{game,element}=createHarness();game.begin();game.setCodexCategory('evolutions');
   for(const recipe of game.AWAKENING_RECIPES){
    game.saved.awakeningDiscoveries=[];game.selectCodexEntry(recipe.id);let details=element('codex-details').innerHTML;
-   assert(details.includes('아직 발견하지 못한 각성'));assert(!details.includes(recipe.summary));assert(!details.includes(game.DATA.passives[recipe.passive][0]));
+   if(recipe.starter){assert(details.includes(recipe.summary));assert(details.includes(game.DATA.passives[recipe.passive][0]));}else{assert(details.includes('아직 발견하지 못한 각성'));assert(!details.includes(recipe.summary));assert(!details.includes(game.DATA.passives[recipe.passive][0]));}
    game.saved.awakeningDiscoveries=[recipe.id];game.selectCodexEntry(recipe.id);details=element('codex-details').innerHTML;
    assert(details.includes(recipe.name));assert(details.includes(recipe.summary));assert(details.includes(game.DATA.passives[recipe.passive][0]));
   }

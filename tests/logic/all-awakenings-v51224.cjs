@@ -21,7 +21,7 @@ module.exports=()=>{
    w.lv=7;g.passives[recipe.passive]=4;assert(!game.rollCards(null).some(c=>c.type==='awakening'),id);
    g.passives[recipe.passive]=5;
    for(let n=0;n<5;n++){g.cards=game.rollCards(null);assert.equal(g.cards[0].id,recipe.id,id);assert.equal(g.cards[0].type,'awakening');}
-   assert(!game.saved.awakeningDiscoveries.includes(recipe.id));game.setCodexCategory('evolutions');assert(!element('codex-details').innerHTML.includes(recipe.summary));
+   assert(!game.saved.awakeningDiscoveries.includes(recipe.id));game.setCodexCategory('evolutions');game.selectCodexEntry(recipe.id);assert.equal(element('codex-details').innerHTML.includes(recipe.summary),!!recipe.starter);
    game.setScreen('cards');game.selectCard(0);assert.equal(w.lv,7);assert.equal(w.awakened,recipe.id);assert(game.readSave().awakeningDiscoveries.includes(recipe.id));
    assert(!game.rollCards(null).some(c=>c.type==='awakening'),id);
   }
