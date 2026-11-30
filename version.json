@@ -1,5 +1,5 @@
 {
-  "version": "5.14.3",
+  "version": "5.14.4",
   "mode": "endless_survival_and_campaign",
-  "notes": "각성 조합법 캡슐 10%, 미보유 조합 발견과 도감 기록"
+  "notes": "보유 코스튬 추첨 제외, 10연속 코스튬 중복 방지와 실제 확률 표시"
 }
