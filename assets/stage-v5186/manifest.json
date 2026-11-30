@@ -35,14 +35,14 @@
       "transparent": true
     },
     {
-      "file": "crystal-ground.webp",
+      "file": "crystal-ground-v2.webp",
       "region": "crystal",
-      "bytes": 190888,
+      "bytes": 193546,
       "dimensions": [
-        994,
-        560
+        992,
+        542
       ],
-      "sha256": "9c7e435571d4ac6edae57d3f9a8650dfb05821d27c43f252909cb274815db243",
+      "sha256": "e24715bd833957db66879e38fbb65aebcd8370a0fa085fe2697e12e85d24e154",
       "transparent": false
     },
     {

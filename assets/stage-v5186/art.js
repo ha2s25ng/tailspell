@@ -3,7 +3,7 @@ const NEMO_STAGE_SCENE_ART=Object.freeze({
     "storybook-stage-twilight": "./assets/stage-v5186/twilight-scenery.webp",
     "storybook-stage-ground-twilight": "./assets/stage-v5186/twilight-ground.webp",
     "storybook-stage-crystal": "./assets/stage-v5186/crystal-scenery.webp",
-    "storybook-stage-ground-crystal": "./assets/stage-v5186/crystal-ground.webp",
+    "storybook-stage-ground-crystal": "./assets/stage-v5186/crystal-ground-v2.webp",
     "storybook-stage-frost": "./assets/stage-v5186/frost-scenery.webp",
     "storybook-stage-ground-frost": "./assets/stage-v5186/frost-ground.webp",
     "storybook-stage-ember": "./assets/stage-v5186/ember-scenery.webp",
