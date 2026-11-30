@@ -29,7 +29,7 @@ module.exports=()=>{
   const {game,element}=createHarness();game.begin();
   for(const recipe of game.AWAKENING_RECIPES){
    game.saved.recipeDiscoveries=[];game.saved.awakeningDiscoveries=[];game.g.cards=[{type:'new',id:recipe.weapon,name:game.W[recipe.weapon].name,ico:'',desc:''}];game.renderCards();assert(!element('card-options').innerHTML.includes('choice-known-recipe'));
-   game.saved.recipeDiscoveries=[recipe.id];game.renderCards();let html=element('card-options').innerHTML;assert(html.includes('choice-known-recipe'));assert(html.includes(game.DATA.passives[recipe.passive][0]));assert(html.includes('Lv.5'));
+   game.saved.recipeDiscoveries=[recipe.id];game.renderCards();let html=element('card-options').innerHTML;assert(html.includes('choice-known-recipe'));assert(html.includes(game.DATA.passives[recipe.passive][0]));assert(!/Lv\.[57]/.test(html.slice(html.indexOf('choice-known-recipe'),html.indexOf('choice-meta'))));
    assert(html.indexOf('choice-known-recipe')<html.indexOf('choice-meta'));
    game.saved.recipeDiscoveries=[];game.saved.awakeningDiscoveries=[recipe.id];game.renderCards();assert(element('card-options').innerHTML.includes('choice-known-recipe'));
    game.g.cards=[{type:'passive',id:recipe.passive,name:'패시브',ico:'',desc:''}];game.renderCards();assert(!element('card-options').innerHTML.includes('choice-known-recipe'));

@@ -1,5 +1,5 @@
 {
-  "notes": "선택 카드 폭과 안쪽 여백 확대, 선택 버튼 간격과 모서리 곡률 통일",
-  "version": "5.15.1",
-  "mode": "endless_survival_and_campaign"
+  "version": "5.15.2",
+  "mode": "endless_survival_and_campaign",
+  "notes": "무기 카드 각성 조합을 아이콘·패시브 이름 한 줄로 확대 표시"
 }
