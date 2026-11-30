@@ -9,9 +9,9 @@
 }
 #app #cards #card-options .choice-card::before{content:"";position:absolute;inset:5px;border:1px solid #ffffffc9;border-radius:18px;pointer-events:none;z-index:-1;}
 #app #cards #card-options .choice-identity{height:92px!important;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center!important;}
-#app #cards #card-options .choice-icon{display:grid;place-items:center;width:76px!important;height:76px!important;aspect-ratio:1;border:1px solid var(--edge)!important;border-radius:50%!important;background:linear-gradient(145deg,#fffefa,var(--wash))!important;box-shadow:inset 0 0 0 4px #fffaf0,0 3px 0 #846d4f14!important;}
+#app #cards #card-options .choice-icon{display:grid;place-items:center;width:76px!important;height:76px!important;aspect-ratio:1;border:0!important;border-radius:50%!important;background:radial-gradient(ellipse,var(--wash),transparent 73%)!important;box-shadow:none!important;}
 #app #cards #card-options .choice-icon img{width:84%!important;height:84%!important;object-fit:contain;}
-#app #cards #card-options .choice-type{display:inline-block;margin-bottom:6px;padding:3px 8px;border:1px solid var(--edge);border-radius:20px;background:#fffaf0ab;font-size:10px;line-height:1.3;}
+#app #cards #card-options .choice-type{display:inline-block;margin-bottom:6px;padding:2px 0;border:0;background:transparent;font-size:12px;font-weight:800;line-height:1.3;}
 #app #cards #card-options .choice-name{display:block;font-size:22px;line-height:1.25;letter-spacing:-.03em;}
 #app #cards #card-options .choice-effect{display:flex;flex-direction:column;justify-content:center;gap:5px;min-height:0!important;padding:6px 0!important;background:transparent!important;border:0!important;border-left:0!important;border-radius:0!important;box-shadow:none!important;}
 #app #cards #card-options .choice-effect>small{font-size:11px;opacity:.76;}
@@ -20,19 +20,30 @@
 #app #cards #card-options .choice-card .choice-known-recipe{width:100%;margin:0!important;padding:6px 8px!important;border-color:#c8b2d5;border-radius:12px!important;background:linear-gradient(110deg,#f5ecfa,#eee4f5);box-shadow:inset 0 1px #fff;color:#735286;}
 #app #cards #card-options .choice-meta{order:3;padding:8px 0 0!important;border-top:1px solid #c6bda544;color:#7b7c6a;font-size:11px;}
 #app #cards #card-options .choice-cta{order:4;height:44px!important;min-height:44px!important;border-radius:14px!important;background:linear-gradient(#fffaf099,var(--wash))!important;box-shadow:inset 0 1px #fff,0 2px 0 #8b987929!important;padding-inline:13px!important;font-size:14px;gap:7px;}
-#app #cards #card-options .choice-cta::after{content:'→';order:1;margin-left:auto;opacity:.65;font-size:18px;}
+#app #cards #card-options .choice-cta::after{content:none;}
+#app #cards #card-options .choice-card[data-kind="growth"] .effect-lines{font-size:20px;font-weight:900;color:#8b4f39;}
 #app #cards #card-options .choice-cta kbd{order:2;background:#fffaf0a6!important;font-size:12px;}
 #app #cards #card-options .choice-card[data-kind="awakening"] .choice-effect{background:transparent!important;border-left:0!important;}
 #app #cards #card-options .choice-card[data-kind="awakening"] .choice-meta{color:#e9d6f0;}
 #app #cards #card-options .choice-card[data-kind="awakening"] .choice-type{background:#674b65;color:#ffdf9a;border-color:#b99a64;}
 #app #cards #card-options .choice-card[data-kind="awakening"] .choice-cta{background:linear-gradient(#ffedbf,#e1bf7e)!important;color:#513e29!important;border-color:#d4b370!important;}
 #app #cards #card-options .choice-meta .awakening-combination{flex-wrap:wrap;justify-content:flex-start;row-gap:4px;}
+#app #cards #card-options .choice-card[data-kind="awakening"]{border-color:#d8b777!important;background:radial-gradient(ellipse at 90% 0%,#d5b26a36,transparent 55%),linear-gradient(145deg,#69477a,#332440)!important;box-shadow:0 4px #51405d,0 0 0 3px #e7ce983d,0 8px 24px #71508c35,inset 0 0 25px #e6bce917!important;grid-template-rows:92px minmax(62px,1fr) minmax(56px,auto) minmax(24px,auto) 44px!important;}
+#app #cards #card-options .choice-card[data-kind="awakening"]::after{content:'✦';color:#f8d68f;text-shadow:0 0 13px #f7d993aa;font-size:21px;right:14px;top:12px;}
+#app #cards #card-options .choice-card[data-kind="awakening"] .choice-type{padding:3px 9px;border:1px solid #d6b67d;border-radius:20px;background:#73566d;color:#ffdf9a;}
+#app #cards #card-options .choice-card[data-kind="awakening"] .effect-lines{color:#fff1d9;font-size:19px;font-weight:900;}
+#app #cards #card-options .choice-recipe-slot .awakening-combination{padding:6px 8px;border:1px solid #b595c7;border-radius:12px;background:#ffffff0d;color:#fff1df;justify-content:center;flex-wrap:wrap;}
+#app #cards #card-options .choice-recipe-slot .recipe-ingredient b{font-size:13px;}
+#app #cards #card-options .choice-card[data-kind="awakening"] .choice-meta{color:#f3d89e;border-top-color:#d9b77d44;}
 @media(max-height:600px) and (orientation:landscape){
  #app #cards #card-options .choice-card{grid-template-rows:66px minmax(52px,1fr) 44px minmax(22px,auto) 36px!important;padding:12px 14px 16px!important;gap:6px!important;min-height:300px;}
  #app #cards #card-options .choice-identity{height:66px!important;grid-template-columns:56px minmax(0,1fr);gap:9px;}
  #app #cards #card-options .choice-icon{width:56px!important;height:56px!important;}
  #app #cards #card-options .choice-name{font-size:18px;}
- #app #cards #card-options .choice-type{margin-bottom:3px;padding:2px 6px;font-size:9px;}
+ #app #cards #card-options .choice-type{margin-bottom:3px;padding:2px 0;font-size:11px;}
  #app #cards #card-options .effect-lines{font-size:15px;line-height:1.4;}
  #app #cards #card-options .choice-cta{height:36px!important;min-height:36px!important;font-size:12px;}
+ #app #cards #card-options .choice-card[data-kind="awakening"]{grid-template-rows:66px minmax(52px,1fr) minmax(56px,auto) minmax(22px,auto) 36px!important;}
+ #app #cards #card-options .choice-card[data-kind="growth"] .effect-lines{font-size:17px;}
+ #app #cards #card-options .choice-card[data-kind="awakening"] .effect-lines{font-size:16px;}
 }

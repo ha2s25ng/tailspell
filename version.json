@@ -1,5 +1,5 @@
 {
-  "version": "5.15.4",
+  "version": "5.15.5",
   "mode": "endless_survival_and_campaign",
-  "notes": "선택 카드 효과 설명의 불필요한 세로 구분선 제거"
+  "notes": "선택 카드 가독성 개선 및 7+5 각성 카드 보라색·금색 디자인 적용"
 }
