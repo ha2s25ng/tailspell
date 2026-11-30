@@ -3,6 +3,7 @@
 const NEMO_CAMPAIGN_PROGRESS = (() => {
  'use strict';
  const MAX=99999999;
+ const recipeMilestones=Object.freeze([10,20,30]);
  const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
  const integer=(value,max=MAX)=>Number.isFinite(value)&&value>=0?Math.min(max,Math.floor(value)):0;
  const best=value=>Number.isFinite(value)&&value>=0?Math.min(MAX,Math.floor(value)):null;
@@ -30,6 +31,7 @@ const NEMO_CAMPAIGN_PROGRESS = (() => {
   const validChapters=new Set(chapterRows(chapters).map(chapter=>chapter.id));
   const claimed=Array.isArray(source.chapterRewardsClaimed)?source.chapterRewardsClaimed:[];
   return {
+   stageRecipeRewardsClaimed:[...new Set((Array.isArray(source.stageRecipeRewardsClaimed)?source.stageRecipeRewardsClaimed:[]).filter(id=>recipeMilestones.includes(id)&&id<=cleared))].sort((a,b)=>a-b),
    stageRecords:records,
    chapterRewardsClaimed:[...new Set(claimed.filter(id=>positiveId(id)&&validChapters.has(id)))].sort((a,b)=>a-b),
    capsuleTickets:integer(source.capsuleTickets)
@@ -90,5 +92,24 @@ const NEMO_CAMPAIGN_PROGRESS = (() => {
   const discount=ticketsUsed*unit,goldCost=cost-discount;
   return {count:actualCount,ticketsUsed,cost,goldCost,discount,canAfford:actualCount>0&&integer(save?.gold)>=goldCost};
  }
- return Object.freeze({normalize,complete,drawQuote});
+ function pendingRecipes(save){
+  const claimed=new Set(Array.isArray(save?.stageRecipeRewardsClaimed)?save.stageRecipeRewardsClaimed:[]);
+  return recipeMilestones.filter(stage=>stage<=integer(save?.stagesCleared,30)&&!claimed.has(stage));
+ }
+ function claimRecipes(old,recipes,random=Math.random){
+  const pending=pendingRecipes(old);if(!pending.length)return null;
+  const known=new Set([...(old.recipeDiscoveries||[]),...(old.awakeningDiscoveries||[])]);
+  let pool=recipes.filter(recipe=>!known.has(recipe.id));
+  const discoveries=[...(old.recipeDiscoveries||[])],rewards=[];
+  let tickets=integer(old.capsuleTickets);
+  for(const stage of pending){
+   if(pool.length){
+    const roll=random(),index=Math.floor((Number.isFinite(roll)?Math.max(0,Math.min(.999999999,roll)):0)*pool.length);
+    const [recipe]=pool.splice(index,1);discoveries.push(recipe.id);rewards.push({stage,recipe,tickets:0});
+   }else{tickets=integer(tickets+1);rewards.push({stage,recipe:null,tickets:1});}
+  }
+  return {save:{...old,recipeDiscoveries:discoveries,capsuleTickets:tickets,
+   stageRecipeRewardsClaimed:[...new Set([...(old.stageRecipeRewardsClaimed||[]),...pending])].sort((a,b)=>a-b)},rewards};
+ }
+ return Object.freeze({normalize,complete,drawQuote,recipeMilestones,pendingRecipes,claimRecipes});
 })();
