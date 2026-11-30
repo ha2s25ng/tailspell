@@ -33,7 +33,8 @@ const suites = [
   ['Stage recipe milestone rewards', './stage-recipes-v5166.cjs'],
   ['Nickname moderation and alias migration', './nickname-v5169.cjs'],
   ['Patch-note dialog and theme', './patch-notes-v5182.cjs'],
-  ['First awakening progression and save startup', './first-awakening-v5183.cjs']
+  ['First awakening progression and save startup', './first-awakening-v5183.cjs'],
+  ['Terrain and frame performance', './performance-v5184.cjs']
 ];
 (async()=>{
 let failed = 0;

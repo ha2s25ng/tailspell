@@ -2,10 +2,49 @@
 // let a whole horde use the same route without per-enemy A* or teleporting.
 const NEMO_PURSUIT=(()=>{
  const STEP=.6, maps=new Map(),stats={grids:0,fields:0};
+ // Terrain footprints are static for a run. Short movement/route checks only
+ // need neighboring footprints; long sight lines keep the simple full scan.
+ const CELL=6,indices=new WeakMap();
+ function index(obs){
+  let value=indices.get(obs);if(value&&value.records.length===obs.length)return value;
+  const buckets=new Map(),records=obs.map((obstacle,order)=>({obstacle,order,seen:0}));
+  for(const record of records){
+   const o=record.obstacle;
+   for(let x=Math.floor((o.x-o.rx)/CELL);x<=Math.floor((o.x+o.rx)/CELL);x++)
+   for(let y=Math.floor((o.y-o.ry)/CELL);y<=Math.floor((o.y+o.ry)/CELL);y++){
+    const key=x+','+y;let bucket=buckets.get(key);if(!bucket){bucket=[];buckets.set(key,bucket);}bucket.push(record);
+   }
+  }
+  value={buckets,records,scratch:[],serial:0};indices.set(obs,value);return value;
+ }
+ function nearby(obs,left,top,right,bottom,pad){
+  const value=index(obs),x0=Math.floor((left-pad)/CELL),x1=Math.floor((right+pad)/CELL),y0=Math.floor((top-pad)/CELL),y1=Math.floor((bottom+pad)/CELL);
+  if(obs.length<12||(x1-x0+1)*(y1-y0+1)>12)return value.records;
+  const result=value.scratch;result.length=0;
+  if(++value.serial>=Number.MAX_SAFE_INTEGER){for(const record of value.records)record.seen=0;value.serial=1;}
+  for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){
+   const bucket=value.buckets.get(x+','+y);if(!bucket)continue;
+   for(const record of bucket)if(record.seen!==value.serial){record.seen=value.serial;result.push(record);}
+  }
+  return result;
+ }
+ function terrainAt(obs,x,y,r){
+  if(!obs.length)return null;
+  let first=null;const pad=r*.65;
+  for(const record of nearby(obs,x,y,x,y,pad)){
+   if(first&&record.order>=first.order)continue;
+   const o=record.obstacle,rx=o.rx+pad,ry=o.ry+pad,dx=x-o.x,dy=y-o.y;
+   if(Math.abs(dx)>rx||Math.abs(dy)>ry)continue;
+   if((dx/rx)**2+(dy/ry)**2<1)first=record;
+  }
+  return first?.obstacle??null;
+ }
  function clear(obs,x,y,tx,ty,r){
-  for(const o of obs){
-   const rx=o.rx+r*.65,ry=o.ry+r*.65;
-   if(Math.max(x,tx)<o.x-rx||Math.min(x,tx)>o.x+rx||Math.max(y,ty)<o.y-ry||Math.min(y,ty)>o.y+ry)continue;
+  if(!obs.length)return true;
+  const left=Math.min(x,tx),right=Math.max(x,tx),top=Math.min(y,ty),bottom=Math.max(y,ty),pad=r*.65;
+  for(const record of nearby(obs,left,top,right,bottom,pad)){
+   const o=record.obstacle,rx=o.rx+pad,ry=o.ry+pad;
+   if(right<o.x-rx||left>o.x+rx||bottom<o.y-ry||top>o.y+ry)continue;
    const ax=(x-o.x)/rx,ay=(y-o.y)/ry,dx=(tx-x)/rx,dy=(ty-y)/ry;
    const t=Math.max(0,Math.min(1,-(ax*dx+ay*dy)/(dx*dx+dy*dy||1)));
    if((ax+t*dx)**2+(ay+t*dy)**2<1)return false;
@@ -50,7 +89,18 @@ const NEMO_PURSUIT=(()=>{
    const d=Math.hypot(x*STEP-p.x,y*STEP-p.y);if(d<nearest)nearest=d;seeds.push([k,d]);
   }
   for(const [key,d] of seeds)if(d<=nearest+.18){v.dist[key]=0;v.queue[tail++]=key;}
-  while(head<tail){const key=v.queue[head++],distance=v.dist[key];neighbors(v,key,next=>{if(v.dist[next]<0&&Math.abs(next%v.n-px)<=74&&Math.abs(Math.floor(next/v.n)-py)<=74){v.dist[next]=distance+1;v.queue[tail++]=next;}});}
+  // Inline the flood so thousands of cells do not allocate callbacks or repeat
+  // coordinate division for every neighbor. Queue order and clearance match.
+  while(head<tail){
+   const key=v.queue[head++],distance=v.dist[key]+1,x=key%v.n,y=Math.floor(key/v.n);
+   for(let i=0;i<dirs.length;i++){
+    const dx=dirs[i][0],dy=dirs[i][1],nx=x+dx,ny=y+dy;
+    if(nx<0||ny<0||nx>=v.n||ny>=v.n||Math.abs(nx-px)>74||Math.abs(ny-py)>74)continue;
+    const next=ny*v.n+nx;if(v.dist[next]>=0||v.blocked[next])continue;
+    if(dx&&dy&&(v.blocked[y*v.n+nx]||v.blocked[ny*v.n+x]))continue;
+    v.dist[next]=distance;v.queue[tail++]=next;
+   }
+  }
   stats.fields++;
  }
  function advance(map,e,p,step,time,world){
@@ -80,5 +130,5 @@ const NEMO_PURSUIT=(()=>{
   if(!clear(map.landmarks,e.x,e.y,nx,ny,e.r))return false;
   e.x=nx;e.y=ny;e.detour=null;return true;
  }
- return Object.freeze({advance,clear,stats});
+ return Object.freeze({advance,clear,terrainAt,stats});
 })();
