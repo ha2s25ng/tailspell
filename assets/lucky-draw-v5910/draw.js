@@ -1,6 +1,8 @@
 const NEMO_DRAW = Object.freeze({
  cost:100,
  costumeChance:.05,
+ recipeChance:.10,
+ recipePool(save,recipes=[]){const known=new Set([...(save.recipeDiscoveries||[]),...(save.awakeningDiscoveries||[])]);return recipes.filter(item=>!known.has(item.id));},
  photoRefund:25,
  costumeRefund:50,
  bulkCost:900,
@@ -9,19 +11,24 @@ const NEMO_DRAW = Object.freeze({
   const counts={};for(const photo of remaining){const rank=photo.rank||'R';counts[rank]=(counts[rank]||0)+1;}
   return remaining.map(photo=>({...photo,weight:({R:65,SR:28,SSR:7}[photo.rank||'R']||65)/counts[photo.rank||'R']}));
  },
- purchaseMany(save,photos,costumes,count=1,random=Math.random,now=Date.now()){
+ purchaseMany(save,photos,costumes,count=1,random=Math.random,now=Date.now(),recipes=[]){
   if(count!==1&&count!==10)return null;
   const cost=count===10?this.bulkCost:this.cost;if(save.gold<cost)return null;
   let state={...save,gold:save.gold+count*this.cost-cost};const rewards=[];
   for(let i=0;i<count;i++){
-   const result=this.purchase(state,photos,costumes,random,now);
+   const result=this.purchase(state,photos,costumes,random,now,recipes);
    if(!result)return null;state=result.save;rewards.push(result.reward);
   }
   return {save:state,rewards,cost,count};
  },
- purchase(save,photos,costumes,random=Math.random,now=Date.now()){
+ purchase(save,photos,costumes,random=Math.random,now=Date.now(),recipes=[]){
   if(save.gold<this.cost||!photos.length||!costumes.length)return null;
-  const type=random()<this.costumeChance?'costume':'photo';
+  const remainingRecipes=this.recipePool(save,recipes),roll=random();
+  const type=roll<this.costumeChance?'costume':remainingRecipes.length&&roll<this.costumeChance+this.recipeChance?'recipe':'photo';
+  if(type==='recipe'){
+   const item=remainingRecipes[Math.floor(Math.max(0,Math.min(.999999999,random()))*remainingRecipes.length)];
+   return {save:{...save,gold:save.gold-this.cost,drawCount:(save.drawCount??0)+1,recipeDiscoveries:[...(save.recipeDiscoveries||[]),item.id]},reward:{type,item,duplicate:false,refund:0}};
+  }
   const pool=type==='costume'?costumes:this.photoPool(save,photos);
   if(type==='photo'&&!pool.length)return {
    save:{...save,gold:save.gold-this.cost+this.photoRefund,drawCount:(save.drawCount??0)+1,

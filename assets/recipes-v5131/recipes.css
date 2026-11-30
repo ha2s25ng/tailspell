@@ -1,0 +1,5 @@
+#app #draw-reward[data-tier="recipe"]{border:2px solid #ad88be;background:linear-gradient(140deg,#fff7e5,#eee1f4);box-shadow:0 3px #9e82ad;}
+#app #draw-reward[data-tier="recipe"] h3{color:#6b447e;}
+#app #draw-reward .awakening-combination{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px auto;color:#6b447e;}
+#app #draw-reward .awakening-combination img{width:36px;height:36px;object-fit:contain;}
+#app .draw-bundle-item[data-tier="recipe"]{border:2px solid #b899c8;background:#f4eaf7;}

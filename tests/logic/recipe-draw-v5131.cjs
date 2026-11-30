@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),{createHarness}=require('./harness.cjs');
+module.exports=()=>{
+ const {game,element}=createHarness(),d=game.NEMO_DRAW,recipes=Array.from(game.AWAKENING_RECIPES,r=>({...r,name:r.name,art:'./assets/recipes-v5131/recipe-scroll.png'})),photos=[{id:'photo',rank:'R'}],costumes=[{id:'outfit'}];
+ const base={gold:10000,photosOwned:[],costumesOwned:[],recipeDiscoveries:[],awakeningDiscoveries:[]};
+ const results=[],check=(name,fn)=>{try{fn();results.push({name});}catch(e){results.push({name,error:e.stack});}};
+ check('separate costume/recipe/photo buckets preserve costume probability',()=>{for(const [roll,type] of [[0,'costume'],[.049,'costume'],[.05,'recipe'],[.149,'recipe'],[.151,'photo'],[.99,'photo']])assert.equal(d.purchase(base,photos,costumes,()=>roll,1,recipes).reward.type,type);});
+ check('ten pulls discover ten different recipes and spend bulk price once',()=>{const r=d.purchaseMany(base,photos,costumes,10,()=>.1,1,recipes);assert.equal(new Set(r.rewards.map(x=>x.item.id)).size,10);assert.equal(r.save.gold,9100);assert.equal(r.save.recipeDiscoveries.length,10);});
+ check('known actual awakenings and recipes are excluded; exhausted share becomes photos',()=>{assert.equal(d.recipePool({...base,awakeningDiscoveries:[recipes[0].id],recipeDiscoveries:[recipes[1].id]},recipes).length,recipes.length-2);assert.equal(d.purchase({...base,recipeDiscoveries:recipes.map(x=>x.id)},photos,costumes,()=>.1,1,recipes).reward.type,'photo');});
+ check('save roundtrip keeps recipe hints separate from successful awakenings and reveals codex',()=>{game.saved=game.normalizeSave({...base,recipeDiscoveries:[recipes[0].id,'invalid']});assert.equal(game.saved.recipeDiscoveries.length,1);assert.equal(game.saved.awakeningDiscoveries.length,0);game.begin();game.setCodexCategory('evolutions');game.selectCodexEntry(recipes[0].id);assert(element('codex-details').innerHTML.includes('Lv.7')||element('codex-details').innerHTML.includes('레벨 7'));});
+ const failures=results.filter(r=>r.error);return{passed:results.length-failures.length,total:results.length,failures,detail:'5/10/85 reward buckets, unique bulk recipes, exhausted pool and persistent codex hints'};
+};
