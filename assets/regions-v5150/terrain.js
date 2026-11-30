@@ -3,6 +3,7 @@ const NEMO_REGION_ART=(()=>{
  const shadows=new Map();
  const trailSurfaces=new Map();
  function trailTexture(ctx,map,img,routes,originX=0,originY=0){
+  if(map.arenaTerrain)return;
   if(!img?.complete||!img.naturalWidth)return;
   let surface=trailSurfaces.get(map);
   if(!surface){
@@ -58,6 +59,17 @@ const NEMO_REGION_ART=(()=>{
    const x=center+p.x,y=center+p.y;
    if(Math.abs(x-c.x)>w/2+p.rx+2||Math.abs(y-c.y)>h/2+p.ry+2)continue;
    ctx.save();
+   if(p.kind==='paving'){
+    // Interrupted stonework identifies an arena without drawing a road through it.
+    ctx.lineWidth=.035;ctx.globalAlpha=.34;ctx.strokeStyle='#64716088';ctx.fillStyle=p.color;
+    for(let row=-Math.ceil(p.ry);row<=Math.ceil(p.ry);row++)for(let col=-Math.ceil(p.rx/1.3);col<=Math.ceil(p.rx/1.3);col++){
+     const px=col*1.3+(row%2)*.6,py=row*.84,seed=Math.sin(col*17.3+row*9.1+i*2.7)*43758.5453,q=seed-Math.floor(seed);
+     if(q<.3||(px/p.rx)**2+(py/p.ry)**2>1)continue;
+     const xx=x+px,yy=y+py,s=.06+q*.09;
+     ctx.beginPath();ctx.moveTo(xx-.52+s,yy-.3);ctx.lineTo(xx+.52,yy-.3+s);ctx.lineTo(xx+.55-s,yy+.29);ctx.lineTo(xx-.53,yy+.3-s);ctx.closePath();ctx.fill();ctx.stroke();
+    }
+    ctx.restore();continue;
+   }
    if(p.kind==='water'){
     contour(ctx,x,y,p.rx+.75,p.ry+.75,i);ctx.fillStyle=colors[0];ctx.fill();
     contour(ctx,x,y,p.rx+.46,p.ry+.46,i);ctx.fillStyle=map.trail;ctx.fill();

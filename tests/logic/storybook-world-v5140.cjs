@@ -31,7 +31,7 @@ module.exports=function storybookWorldChecks(){
    game.menu();game.begin(id);const g=game.g,map=g.map;
    assert.equal(map.storybook,true);assert.equal(map.groundCell,id?['garden','twilight','crystal','frost','ember','tide','clock','astral'].indexOf(map.region):8);
    assert.ok(g.deco.trees.length>20&&g.deco.trees.length<160,'bounded groves across scrolling world');
-   assert.ok(g.deco.dressing.length>100&&g.deco.dressing.length<700,'bounded dense small props');
+   assert.ok(g.deco.dressing.length>20&&g.deco.dressing.length<150,'sparse low props keep the combat floor readable');
    assert.equal(map.authoredTerrain,true);
    assert.equal(map.sceneAnchors.length,id?4:5,'named places, not a repeated points-of-interest grid');
    assert.ok(map.terrainAreas.some(p=>p.kind==='water'));
@@ -53,9 +53,9 @@ module.exports=function storybookWorldChecks(){
    const map=game.CAMPAIGN_MAPS.find(m=>m.region===region);game.menu();game.begin(map.id);
    drawCalls.length=0;game.drawBattle();
    const calls=drawCalls.filter(c=>c.src?.includes('/storybook-v5140/'));
-   assert.ok(calls.some(c=>c.src.endsWith('/ground.webp')));
-   assert.ok(calls.some(c=>c.src.endsWith('/'+region+'.webp')));
-   assert.ok(drawCalls.some(c=>c.src===game.ASSET_DATA[map.key]),'one regional monument must actually draw');const featureCalls=[];
+   assert.ok(drawCalls.some(c=>c.src?.endsWith('/arena-ground.webp')));
+   assert.ok(game.g.deco.trees.some(p=>p.key==='storybook-'+region+'-tree'));
+   assert.ok(drawCalls.some(c=>c.src?.endsWith('/arena-props.webp')),'combat ruins must actually draw');const featureCalls=[];
    const cell=regions.indexOf(region),audit=JSON.parse(fs.readFileSync(path.join(root,'assets/storybook-v5140/manifest.json'),'utf8')).assets.find(a=>a.file==='features.webp');
    for(const c of featureCalls)assert.deepEqual(c.args.slice(0,4),[(cell%4)*audit.width/4,Math.floor(cell/4)*audit.height/2,audit.width/4,audit.height/2],'region chooses the right landmark cell');
    assert.ok(calls.length<160,'view culling keeps atlas draw count bounded');
