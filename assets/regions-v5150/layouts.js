@@ -52,6 +52,16 @@ const NEMO_REGION_LAYOUTS=(()=>{
    if(chosen){const [px,py]=chosen;areas.push({kind:'water',x:px,y:py,rx,ry,color:d.waterColor});colliders.push({x:px,y:py,rx:rx-.3,ry:ry-.3});}
   }
   const waterBlocked=(x,y,r)=>colliders.some(p=>((x-p.x)/(p.rx+r+1))**2+((y-p.y)/(p.ry+r+1))**2<1);
+  // Group shoreline plants along the bank rather than scattering props in water.
+  for(const [n,lake] of areas.filter(p=>p.kind==='water').entries())for(let cluster=0;cluster<7;cluster++){
+   const a=cluster*Math.PI*2/7+n*.47;
+   for(let j=0;j<3;j++){
+    const angle=a+(j-1)*.07,x=lake.x+Math.cos(angle)*(lake.rx+1.1+j*.16),y=lake.y+Math.sin(angle)*(lake.ry+1.1+j*.16);
+    if(nearRoute(x,y,.55,d.paths,widths)||Math.hypot(x,y)<6)continue;
+    const key=j===0?'rock':j===1?'bush':'flowers';
+    details.push({key:kit+key,x,y,h:key==='bush'?.95:key==='rock'?.75:.58,flip:cluster%2?-1:1});
+   }
+  }
   for(const [x,y,rx,ry] of d.groves){
    areas.push({kind:'grove',x,y,rx:rx+2,ry:ry+2,color:d.fleck});
    for(let i=0;i<16;i++){const a=rand()*Math.PI*2,t=Math.sqrt(rand()),px=x+Math.cos(a)*rx*t,py=y+Math.sin(a)*ry*t;if(!safe(px,py,.65)||waterBlocked(px,py,.7)||trees.some(p=>Math.hypot(px-p.x,py-p.y)<3.2))continue;trees.push({key:kit+'tree',x:px,y:py,h:2.8+rand()*.7,rx:.40,ry:.27,flip:rand()<.5?-1:1});}

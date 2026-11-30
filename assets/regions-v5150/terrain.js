@@ -25,8 +25,11 @@ const NEMO_REGION_ART=(()=>{
     // Shade stays clipped to the same shoreline that defines the visible water.
     ctx.save();ctx.clip();const depth=ctx.createLinearGradient(x,y-p.ry,x,y+p.ry);
     depth.addColorStop(0,colors[2]+'88');depth.addColorStop(.65,p.color+'00');depth.addColorStop(1,colors[1]+'55');ctx.fillStyle=depth;ctx.fillRect(x-p.rx-1,y-p.ry-1,p.rx*2+2,p.ry*2+2);ctx.restore();
-    ctx.strokeStyle=colors[1];ctx.lineWidth=.045;ctx.globalAlpha=.52;
-    for(let k=0;k<5;k++){const py=y+(k-2)*p.ry*.28,px=x+Math.sin(i+k*2)*p.rx*.23;ctx.beginPath();ctx.moveTo(px-p.rx*.18,py);ctx.quadraticCurveTo(px,py+.10,px+p.rx*.18,py);ctx.stroke();}
+    ctx.strokeStyle=colors[1];ctx.lineWidth=.035;
+    for(let k=0;k<13;k++){
+     const phase=i*2.31+k*2.4,py=y+Math.sin(phase)*p.ry*.73,px=x+Math.cos(phase*1.7)*p.rx*.52,span=.28+(k%4)*.14;
+     ctx.globalAlpha=.20+(k%3)*.09;ctx.beginPath();ctx.moveTo(px-span,py);ctx.quadraticCurveTo(px,py+.06,px+span,py);ctx.stroke();
+    }
    }else{
     // A soft perimeter replaces hard, flat patches under flower beds and groves.
     const wash=ctx.createRadialGradient(x,y,0,x,y,Math.max(p.rx,p.ry)*1.13);
