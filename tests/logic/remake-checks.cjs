@@ -29,7 +29,7 @@ module.exports=function(){
   }
   assert.equal(new Set(save.photosOwned).size,183);
   const completed=game.NEMO_DRAW.purchase(save,game.DRAW_PHOTOS,game.drawCostumes(),()=>.9,999999);
-  assert.equal(completed.reward.type,'gold');assert.equal(completed.reward.amount,25);assert.equal(completed.save.photosOwned.length,183);
+  assert.equal(completed.reward.type,'costume');assert.equal(completed.reward.duplicate,false);assert.equal(completed.save.photosOwned.length,183);
   assert(game.DRAW_PHOTOS.filter(p=>p.character==='dori').every(p=>!p.name.startsWith('도리 ·')));
  });
  check('ten draws cost 900 atomically and cannot repeat photos within the batch',()=>{

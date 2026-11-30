@@ -84,11 +84,11 @@ const NEMO_CAMPAIGN_PROGRESS = (() => {
   return {save,result:{clearGold,medalGold,chapterGold,gold:integer(clearGold+medalGold+chapterGold),tickets,newMedals,medals,first,chapterReward}};
  }
 
- function drawQuote(save,count=1){
+ function drawQuote(save,count=1,available=count){
   if(count!==1&&count!==10)return null;
-  const cost=count===10?900:100,ticketsUsed=Math.min(count,integer(save?.capsuleTickets));
-  const discount=ticketsUsed*(count===10?90:100),goldCost=cost-discount;
-  return {count,ticketsUsed,cost,goldCost,discount,canAfford:integer(save?.gold)>=goldCost};
+  const unit=count===10?90:100,actualCount=Math.min(count,integer(available)),cost=actualCount*unit,ticketsUsed=Math.min(actualCount,integer(save?.capsuleTickets));
+  const discount=ticketsUsed*unit,goldCost=cost-discount;
+  return {count:actualCount,ticketsUsed,cost,goldCost,discount,canAfford:actualCount>0&&integer(save?.gold)>=goldCost};
  }
  return Object.freeze({normalize,complete,drawQuote});
 })();

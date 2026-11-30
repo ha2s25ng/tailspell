@@ -1,5 +1,5 @@
 {
-  "version": "5.14.4",
+  "version": "5.14.5",
   "mode": "endless_survival_and_campaign",
-  "notes": "보유 코스튬 추첨 제외, 10연속 코스튬 중복 방지와 실제 확률 표시"
+  "notes": "수집 완료 종류 추첨 제외, 미보유 선물만 획득·잔여 수량 결제"
 }
