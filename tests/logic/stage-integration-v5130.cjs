@@ -33,7 +33,7 @@ module.exports=function stageIntegrationChecks(){
   game.begin();assert.equal(game.g.stage,null);assert.equal(game.g.map,game.SURVIVAL_MAP);assert.equal(game.g.map.cleanGround,true);
   for(const item of game.g.map.landmarks){
    assert.ok(Number.isFinite(item.x)&&Number.isFinite(item.y));
-   assert.ok(Math.hypot(item.x-80,item.y-80)>8,'authored obstacles keep spawn clearing open');
+   assert.ok(Math.hypot(item.x-80,item.y-80)>(game.g.map.layeredWorld?2:8),'authored obstacles keep spawn clearing open');
   }
  });
  check('legacy saves preserve purchased progress and receive no retroactive clear tickets',()=>{

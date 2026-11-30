@@ -18,7 +18,8 @@ module.exports=()=>{
    game.begin(id);const map=game.g.map;
    const blocked=(x,y)=>map.landmarks.some(p=>((x-p.x)/(p.rx+.27))**2+((y-p.y)/(p.ry+.27))**2<1);
    for(const s of map.sections)for(const t of [0,.5,1])assert.equal(blocked(s.x+s.dx*t,s.y+s.dy*t),false,map.layoutId+' curved trail blocked');
-   for(let x=76;x<=84;x++)for(let y=76;y<=84;y++)assert.equal(blocked(x,y),false);
+   const radius=map.layeredWorld?2:4;
+   for(let x=80-radius;x<=80+radius;x++)for(let y=80-radius;y<=80+radius;y++)assert.equal(blocked(x,y),false);
    // Every authored route joins the network containing the starting point.
    const connected=new Set(['0,0']);let changed=true;
    while(changed){changed=false;for(const route of map.rawPaths)if(route.some(p=>connected.has(p.join(','))))for(const p of route){const key=p.join(',');if(!connected.has(key)){connected.add(key);changed=true;}}}
@@ -39,6 +40,7 @@ module.exports=()=>{
   const {game}=createHarness();game.saved=game.normalizeSave({...game.saved,stagesCleared:30});
   for(const id of [0,1,6,11,14,17,20,23,26]){
    game.begin(id);const map=game.g.map,trees=game.g.deco.trees.filter(p=>p.key.endsWith('-tree'));
+   if(map.layeredWorld){assert.equal(map.groundMarks.length,0);assert.equal(game.g.deco.trees.length,id?16:17);game.drawBattle();continue;}
    assert(trees.length>15&&trees.length<90,'sparse bounded groves');
    assert(trees.every(p=>p.h>=2.8&&p.h<=3.5),'tree sizes match the playable character scale');
    assert(map.groundMarks.length>400&&map.groundMarks.length<3000,'bounded ground-paint budget');

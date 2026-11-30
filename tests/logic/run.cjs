@@ -27,7 +27,8 @@ const suites = [
   ['Storybook environments', './storybook-world-v5140.cjs'],
   ['Capsule awakening recipes', './recipe-draw-v5131.cjs'],
   ['Authored regions and recipe guidance', './authored-regions-v5150.cjs'],
-  ['Combat arenas and obstacle detours', './arena-world-v5160.cjs']
+  ['Combat arenas and obstacle detours', './arena-world-v5160.cjs'],
+  ['Approved layered forest', './approved-forest-v5163.cjs']
 ];
 (async()=>{
 let failed = 0;

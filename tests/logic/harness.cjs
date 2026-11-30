@@ -13,7 +13,7 @@ const ENGINE_MARKER = 'const $ = id => document.getElementById(id)';
 const STARTUP_MARKER = 'rankWire();renderMenu();syncFullscreen();setScreen';
 const TEST_EXPORTS = `
 globalThis.__logicGame = {
-  AWAKENING_RECIPES, DATA, W, ASSET_DATA, RARE_CARDS, NEMO_STAGES:STAGES, NEMO_DRAW, NEMO_CAMPAIGN_PROGRESS, CAMPAIGN_MAPS, SURVIVAL_MAP, stageReward, renderStageChapter, buyLuckyDraw, updateDrawWallet, stageOpen, weaponAvailableForCharacter,
+  AWAKENING_RECIPES, DATA, W, ASSET_DATA, RARE_CARDS, NEMO_STAGES:STAGES, NEMO_DRAW, NEMO_CAMPAIGN_PROGRESS, CAMPAIGN_MAPS, SURVIVAL_MAP, stageReward, renderStageChapter, buyLuckyDraw, updateDrawWallet, stageOpen, weaponAvailableForCharacter, blockedByTree, updateMovement, keys,
   begin, menu, pause, resume, setScreen, openCodex, closeCodex, update, finish,
   hasGrowth, makeGrowth, rollRareCard, rollCards, renderCards, selectCard, chooseEvo, weaponNumbers,
   parseImportedSave, normalizeSave, readSave, spawn,
@@ -129,6 +129,11 @@ function createHarness(seed = 0x4e454d4f, captureDraws = false, reduceMotion = f
       }
       set src(value) {
         this._src=value;
+        if(value.includes('/forest-v5163/')){
+          const manifest=JSON.parse(fs.readFileSync(path.join(ROOT,'assets/forest-v5163/manifest.json'),'utf8'));
+          const asset=manifest.files.find(item=>value.endsWith('/'+item.file));
+          if(asset){this.naturalWidth=this.width=asset.dimensions[0];this.naturalHeight=this.height=asset.dimensions[1];}
+        }
         if(value.includes('/regions-v5150/arena-')){
           const manifest=JSON.parse(fs.readFileSync(path.join(ROOT,'assets/regions-v5150/arena-art-manifest.json'),'utf8'));
           const asset=manifest.files.find(item=>value.endsWith('/'+item.file));

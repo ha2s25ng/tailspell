@@ -30,15 +30,16 @@ module.exports=function storybookWorldChecks(){
   for(const id of modes){
    game.menu();game.begin(id);const g=game.g,map=g.map;
    assert.equal(map.storybook,true);assert.equal(map.groundCell,id?['garden','twilight','crystal','frost','ember','tide','clock','astral'].indexOf(map.region):8);
-   assert.ok(g.deco.trees.length>20&&g.deco.trees.length<160,'bounded groves across scrolling world');
-   assert.ok(g.deco.dressing.length>20&&g.deco.dressing.length<150,'sparse low props keep the combat floor readable');
+   assert.ok(map.layeredWorld?g.deco.trees.length===(id?16:17):g.deco.trees.length>20&&g.deco.trees.length<160,'bounded scenery groups across scrolling world');
+   assert.ok(map.layeredWorld?g.deco.dressing.length===0:g.deco.dressing.length>20&&g.deco.dressing.length<150,'approved scenery must not be covered in legacy scattered props');
    assert.equal(map.authoredTerrain,true);
    assert.equal(map.sceneAnchors.length,id?4:5,'named places, not a repeated points-of-interest grid');
-   assert.ok(map.terrainAreas.some(p=>p.kind==='water'));
+   assert.ok(map.layeredWorld?map.terrainAreas.length===0:map.terrainAreas.some(p=>p.kind==='water'));
    assert.equal(g.deco.trees.filter(p=>p.key===map.key).length,1,'one recognizable regional monument');
-   const obstacles=[...map.structures,...map.pools,...g.deco.trees];
+   const obstacles=map.landmarks;
    const blocked=(x,y)=>obstacles.some(p=>((x-p.x)/((p.rx??.4)+.3))**2+((y-p.y)/((p.ry??.25)+.3))**2<1);
-   for(let x=76;x<=84;x+=1)for(let y=76;y<=84;y+=1)assert.equal(blocked(x,y),false,'safe starting clearing');
+   const radius=map.layeredWorld?2:4;
+   for(let x=80-radius;x<=80+radius;x+=1)for(let y=80-radius;y<=80+radius;y+=1)assert.equal(blocked(x,y),false,'safe starting clearing');
    // Traverse all authored route centerlines using the actual obstacle footprints.
    for(const route of map.rawPaths)for(let i=1;i<route.length;i++){
     const a=route[i-1],b=route[i],steps=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])*2);
@@ -53,9 +54,10 @@ module.exports=function storybookWorldChecks(){
    const map=game.CAMPAIGN_MAPS.find(m=>m.region===region);game.menu();game.begin(map.id);
    drawCalls.length=0;game.drawBattle();
    const calls=drawCalls.filter(c=>c.src?.includes('/storybook-v5140/'));
-   assert.ok(drawCalls.some(c=>c.src?.endsWith('/arena-ground.webp')));
-   assert.ok(game.g.deco.trees.some(p=>p.key==='storybook-'+region+'-tree'));
-   assert.ok(drawCalls.some(c=>c.src?.endsWith('/arena-props.webp')),'combat ruins must actually draw');const featureCalls=[];
+   const layered=game.g.map.layeredWorld;
+   assert.ok(drawCalls.some(c=>c.src===game.ASSET_DATA[layered?'forestSceneGround':'arenaGround']));
+   assert.ok(game.g.deco.trees.some(p=>layered?p.key==='forest-trees':p.key==='storybook-'+region+'-tree'));
+   assert.ok(drawCalls.some(c=>c.src===game.ASSET_DATA[layered?'storybook-forest-scene':'storybook-arena']),'combat ruins must actually draw');const featureCalls=[];
    const cell=regions.indexOf(region),audit=JSON.parse(fs.readFileSync(path.join(root,'assets/storybook-v5140/manifest.json'),'utf8')).assets.find(a=>a.file==='features.webp');
    for(const c of featureCalls)assert.deepEqual(c.args.slice(0,4),[(cell%4)*audit.width/4,Math.floor(cell/4)*audit.height/2,audit.width/4,audit.height/2],'region chooses the right landmark cell');
    assert.ok(calls.length<160,'view culling keeps atlas draw count bounded');

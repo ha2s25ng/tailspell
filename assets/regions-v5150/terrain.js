@@ -67,6 +67,7 @@ const NEMO_REGION_ART=(()=>{
   for(let i=0;i<16;i++){const n=points[(i+1)%16];ctx.quadraticCurveTo(...points[i],(points[i][0]+n[0])/2,(points[i][1]+n[1])/2);}ctx.closePath();
  }
  function terrain(ctx,map,center,c,w,h,material=null){
+  if(map.layeredWorld)return;
   const colors=palettes[map.region]||palettes.garden;
   for(const [i,p] of map.terrainAreas.entries()){
    const x=center+p.x,y=center+p.y;
@@ -100,6 +101,7 @@ const NEMO_REGION_ART=(()=>{
   }
  }
  function verges(ctx,map,center,c,w,h){
+  if(map.layeredWorld)return;
   const colors=palettes[map.region]||palettes.garden;
   ctx.save();ctx.lineCap='round';
   for(const p of map.groundMarks||[]){
