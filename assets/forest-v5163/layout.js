@@ -1,13 +1,17 @@
 // Approved scene rebuilt from a clean ground plate and independent depth layers.
 const NEMO_FOREST_SCENE=(()=>{
- const kinds=['wall','trees','gate','rampart'];
+ const kinds=['wall','trees','gate','rampart','well','camp','hollow','cottage'];
  // Local footprints refer to the trimmed art rectangle. The opening of the gate
  // is intentionally absent; the visual bounding box is never a solid collider.
  const feet={
   wall:[[.10,.66,.11,.045],[.32,.73,.13,.045],[.54,.81,.13,.045],[.75,.88,.13,.045],[.86,.87,.07,.08]],
   trees:[[.20,.80,.18,.10],[.50,.84,.20,.11],[.80,.91,.18,.07]],
   gate:[[.12,.88,.09,.07],[.25,.94,.12,.055],[.38,.94,.07,.045],[.62,.83,.075,.065],[.77,.78,.10,.055],[.93,.75,.075,.05]],
-  rampart:[[.12,.88,.11,.055],[.30,.77,.11,.055],[.48,.65,.11,.055],[.66,.55,.11,.055],[.84,.45,.11,.055],[.96,.42,.07,.06]]
+  rampart:[[.12,.88,.11,.055],[.30,.77,.11,.055],[.48,.65,.11,.055],[.66,.55,.11,.055],[.84,.45,.11,.055],[.96,.42,.07,.06]],
+  well:[[.30,.86,.12,.07],[.53,.90,.16,.075],[.75,.87,.12,.065]],
+  camp:[[.15,.88,.12,.07],[.43,.87,.19,.09],[.73,.88,.16,.09],[.90,.83,.09,.06]],
+  hollow:[[.13,.78,.13,.11],[.34,.84,.13,.10],[.58,.87,.15,.085],[.80,.88,.13,.08]],
+  cottage:[[.19,.79,.14,.08],[.40,.84,.16,.09],[.64,.89,.15,.08],[.83,.82,.12,.085]]
  };
  const regions={
   garden:{name:'오래된 숲의 관문',ground:'#adbd65',trail:'#c5b180',fleck:'#849a4e',mx:1,sx:1,sy:1},
@@ -19,10 +23,10 @@ const NEMO_FOREST_SCENE=(()=>{
   clock:{name:'멈춘 시계의 공방 뜰',ground:'#aab084',trail:'#bfab7e',fleck:'#91996a',mx:1,sx:.98,sy:1.08},
   astral:{name:'달빛을 품은 별의 유적',ground:'#617992',trail:'#8c88a4',fleck:'#738b9d',mx:-1,sx:1.06,sy:1.14}
  };
- function frameFor(prop){return NEMO_STAGE_SCENE_ART.frames[prop.artKey]??NEMO_FOREST_SCENE_ART.frames[prop.artKey??'forest-'+prop.sceneKind];}
+ function frameFor(prop){return NEMO_SCENERY_EXPANSION_ART.frames[prop.artKey]??NEMO_STAGE_SCENE_ART.frames[prop.artKey]??NEMO_FOREST_SCENE_ART.frames[prop.artKey??'forest-'+prop.sceneKind];}
  function compose(base,survival=false,region='garden'){
   const style=regions[region],kit=NEMO_STAGE_SCENE_ART.regions[region];
-  const keyFor=kind=>kit?'stage-'+region+'-'+kind:'forest-'+kind;
+  const keyFor=kind=>NEMO_SCENERY_EXPANSION_ART.kinds.includes(kind)?'scenery-'+region+'-'+kind:kit?'stage-'+region+'-'+kind:'forest-'+kind;
   const dressing=[],colliders=[];
   function cluster(kind,x,y,w,flip=1,primary=false){
    x*=style.mx*style.sx;y*=style.sy;flip*=style.mx;
@@ -34,23 +38,23 @@ const NEMO_FOREST_SCENE=(()=>{
   cluster('wall',-9.4,-2.7,11.8);
   cluster('trees',9.0,-1.7,13.6);
   cluster('gate',-9.8,9.1,11.2,1,true);
-  cluster('rampart',10.0,9.2,11.9);
+  cluster('well',10.0,7.4,7.0);
   // Outlying encounters continue the same language without enclosing the field.
   for(const [kind,x,y,w,flip] of [
-   ['wall',-31,-22,12.4,-1],['trees',-39,-29,12.0,1],
-   ['gate',31,-20,10.5,-1],['rampart',40,-16,11.4,1],
-   ['trees',-31,35,13.0,-1],['wall',-40,39,10.5,1],
-   ['rampart',32,37,12.0,-1],['trees',45,42,12.5,1],
+   ['camp',-31,-22,10.2,-1],['trees',-39,-29,12.0,1],
+   ['cottage',31,-20,10.2,-1],['rampart',40,-16,11.4,1],
+   ['hollow',-31,35,11.8,-1],['wall',-40,39,10.5,1],
+   ['rampart',32,37,12.0,-1],['camp',45,42,10.2,1],
    ['wall',-57,7,11.0,1],['gate',56,8,10.5,-1],
-   ['rampart',-13,-49,11.4,1],['trees',18,60,12.0,1]
+   ['hollow',-13,-49,11.8,1],['trees',18,60,12.0,1]
   ])cluster(kind,x,y,w,flip);
   if(survival)cluster('wall',36,57,11.6,-1);
-  const places=[{name:'옛 관문의 뜰',x:0,y:0},{name:'덩굴 성벽',x:-31,y:-21},{name:'돌문 쉼터',x:31,y:-22},{name:'고목 언덕',x:-31,y:32}];
+  const places=[{name:'옛 관문의 뜰',x:0,y:0},{name:'보급 수레 쉼터',x:-31,y:-22},{name:'작은 오두막',x:31,y:-20},{name:'속 빈 고목',x:-31,y:35}];
   if(survival)places.push({name:'무너진 동쪽 성벽',x:32,y:34});
   for(const place of places){place.x*=style.mx*style.sx;place.y*=style.sy;}
   const sceneGroundKey=kit?.ground??'forestSceneGround',sceneSheetKey=kit?.sheet??'storybook-forest-scene';
   return {...base,name:survival?'초록 유적의 숲':style.name,ground:style.ground,trail:style.trail,fleck:style.fleck,
-   layeredWorld:true,artDirection:kit?'storybook-regions-v5186':'approved-v5162',primaryLandmarkKey:keyFor('gate'),groundMaterial:sceneGroundKey,sceneGroundKey,sceneSheetKey,
+   layeredWorld:true,artDirection:kit?'storybook-regions-v5186':'approved-v5162',primaryLandmarkKey:keyFor('gate'),groundMaterial:sceneGroundKey,sceneGroundKey,sceneSheetKey,sceneExtraSheetKey:NEMO_SCENERY_EXPANSION_ART.regions[region].sheet,
    terrainAreas:[],terrainColliders:colliders,dressing,authoredDetails:[],groundMarks:[],places,sceneAnchors:places};
  }
  function ground(ctx,img,c,w,h,center=80){
@@ -69,7 +73,11 @@ const NEMO_FOREST_SCENE=(()=>{
   wall:[[0,.68],[.20,.77],[.45,.85],[.70,.94],[1,.94]],
   trees:[[0,.83],[.25,.85],[.50,.91],[.75,.98],[1,.96]],
   gate:[[0,.94],[.18,.99],[.40,.96],[.46,.88],[.55,.87],[.67,.86],[.80,.81],[1,.78]],
-  rampart:[[0,.94],[.20,.93],[.40,.78],[.60,.66],[.80,.55],[1,.48]]
+  rampart:[[0,.94],[.20,.93],[.40,.78],[.60,.66],[.80,.55],[1,.48]],
+  well:[[0,.85],[.20,.90],[.50,.97],[.80,.94],[1,.87]],
+  camp:[[0,.89],[.25,.94],[.50,.96],[.75,.94],[1,.85]],
+  hollow:[[0,.88],[.25,.96],[.50,.96],[.75,.92],[1,.86]],
+  cottage:[[0,.81],[.25,.91],[.55,.98],[.75,.94],[1,.86]]
  };
  const partitionCache=new WeakMap();
  function partitions(prop){

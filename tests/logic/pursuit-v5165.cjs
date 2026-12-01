@@ -42,7 +42,8 @@ module.exports=()=>{
  });
  check('walkable wall pockets across the full composition remain reachable',()=>{
   const {game}=createHarness(37);game.begin(1);let cases=0;
-  for(const prop of game.g.deco.trees.slice(0,4))for(const u of [.15,.3,.45,.6,.75,.9])for(const v of [.7,.85,1,1.15]){
+  const representatives=game.g.deco.trees.filter((prop,i,all)=>all.findIndex(p=>p.sceneKind===prop.sceneKind)===i);
+  for(const prop of representatives)for(const u of [.15,.3,.45,.6,.75,.9])for(const v of [.7,.85,1,1.15]){
    const p=game.g.player;p.x=prop.x+(u-.5)*prop.w;p.y=prop.y+(v-1)*prop.h;if(game.blockedByTerrain(p.x,p.y,p.r))continue;
    for(const side of [-1,1]){
     const e={id:1,x:prop.x+side*(prop.w/2+2),y:p.y,r:.4,speed:2.5,slowUntil:0,slowAmount:0};
@@ -53,6 +54,6 @@ module.exports=()=>{
   }
   assert(cases>=140);
  });
- const failures=results.filter(r=>r.error);return{passed:results.length-failures.length,total:results.length,failures,detail:'163 stationary-player approaches, swept movement, shared paths, new-run clocks and large arch pursuers'};
+ const failures=results.filter(r=>r.error);return{passed:results.length-failures.length,total:results.length,failures,detail:'stationary-player approaches across every scenery silhouette, swept movement, shared paths, new-run clocks and large arch pursuers'};
 };
 if(require.main===module){const r=module.exports();console.log(r.passed+'/'+r.total);for(const f of r.failures)console.error(f.name+'\n'+f.error);process.exitCode=r.failures.length?1:0;}

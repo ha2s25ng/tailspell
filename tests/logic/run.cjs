@@ -36,7 +36,8 @@ const suites = [
   ['First awakening progression and save startup', './first-awakening-v5183.cjs'],
   ['Terrain and frame performance', './performance-v5184.cjs'],
   ['Opening choices and passive labels', './opening-cards-v5185.cjs'],
-  ['Layered regional stage scenery', './stage-scenery-v5186.cjs']
+  ['Layered regional stage scenery', './stage-scenery-v5186.cjs'],
+  ['Scenery variety and landmark traversal', './scenery-variety-v5188.cjs']
 ];
 (async()=>{
 let failed = 0;

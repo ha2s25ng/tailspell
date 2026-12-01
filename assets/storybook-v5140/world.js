@@ -18,12 +18,14 @@ const NEMO_STORYBOOK_WORLD = (() => {
  Object.assign(assetPaths,NEMO_FOREST_SCENE_ART.assetPaths);
  Object.assign(frames,NEMO_STAGE_SCENE_ART.frames);
  Object.assign(assetPaths,NEMO_STAGE_SCENE_ART.assetPaths);
+ Object.assign(frames,NEMO_SCENERY_EXPANSION_ART.frames);
+ Object.assign(assetPaths,NEMO_SCENERY_EXPANSION_ART.assetPaths);
  function random(seed){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
  function decorate(map,index){
   const survival=index<0,region=map.region,arena=NEMO_ARENA_WORLD.build(region,survival),plan=NEMO_FOREST_SCENE.compose(arena,survival,region);
   return {...map,...plan,storybook:true,groundCell:survival?8:regions.indexOf(region),
    landmarkKey:'storybook-'+region+'-landmark',poolArt:'storybook-'+region+'-pool',storybookFeatures:true,
-   storybookKits:[plan.sceneSheetKey.slice('storybook-'.length)],preview:map.art,decorSeed:7817+regions.indexOf(region)*139};
+   storybookKits:[plan.sceneSheetKey,plan.sceneExtraSheetKey].map(key=>key.slice('storybook-'.length)),preview:map.art,decorSeed:7817+regions.indexOf(region)*139};
  }
  function makeDecor(map,world,center){
   const dressing=map.authoredDetails.map(p=>({...p,x:p.x+center,y:p.y+center})),trees=[...map.dressing],trailFlecks=[];

@@ -131,8 +131,8 @@ function createHarness(seed = 0x4e454d4f, captureDraws = false, reduceMotion = f
       set src(value) {
         this._src=value;
         imageLoads.push(value);
-        if(value.includes('/forest-v5163/')||value.includes('/stage-v5186/')){
-          const folder=value.includes('/stage-v5186/')?'stage-v5186':'forest-v5163';
+        if(value.includes('/forest-v5163/')||value.includes('/stage-v5186/')||value.includes('/scenery-v5188/')){
+          const folder=value.includes('/scenery-v5188/')?'scenery-v5188':value.includes('/stage-v5186/')?'stage-v5186':'forest-v5163';
           const manifest=JSON.parse(fs.readFileSync(path.join(ROOT,'assets',folder,'manifest.json'),'utf8'));
           const asset=manifest.files.find(item=>value.endsWith('/'+item.file));
           if(asset){this.naturalWidth=this.width=asset.dimensions[0];this.naturalHeight=this.height=asset.dimensions[1];}

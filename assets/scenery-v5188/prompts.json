@@ -1,0 +1,46 @@
+{
+  "tool": "built-in image_gen",
+  "prompt": "Use case: stylized-concept. Asset type: a production 2D overhead RPG TRANSPARENT SCENERY ATLAS expanding the supplied existing regional kit. The reference is STYLE AND MATERIAL GUIDANCE only. Make FOUR genuinely NEW and DIFFERENT environmental compositions, NOT more walls, gates or a pair of trees. Match the exact lovely painted-cel storybook craft, tidy warm contour lines, overhead oblique game camera, upper-left illumination, textured material detail and local down-right contact shadows of that reference. Square high resolution atlas, exactly TWO COLUMNS by TWO ROWS, each sprite wholly inside its own equal square cell with a transparent margin.\nTOP LEFT: a charming old ROUND STONE WELL with two timber supports and a small peaked wooden shingle roof, rope spool and bucket, small attached ivy, a few tiny flat stones at foot. Three-quarter view. Well has a clearly grounded circular stone base low in the cell; roof stays narrow enough to match the well. No broad platform, no walls behind.\nTOP RIGHT: a PARKED WOODEN SUPPLY WAGON with a curved simple canvas awning, two visible wooden wheels, one pair of barrels and a crate stacked tightly at its LEFT side, a small hanging lantern. A compact coherent supply-camp silhouette, broad horizontal footprint, NOT a tent or large stall. No people or animals.\nBOTTOM LEFT: a LARGE FALLEN HOLLOW TREE TRUNK, left-to-right on the ground, the open dark circular cut end at LEFT, gnarled roots at RIGHT, one low broken standing stump attached behind the left end, a few local small mushrooms and leaves growing out of the log. Strong horizontal low silhouette, fully complete ends, no canopy.\nBOTTOM RIGHT: a small OLD FORESTER'S COTTAGE, one compact single-story stone-and-timber hut with a pitched shingled roof, a round window and closed wooden door, short worn doorstep, a few planted flowers tightly against its side, a small woodpile. Viewed from the same overhead game camera, complete roof and base, no rear trees, no fence, no detached flying ornaments, no chimney smoke. It should read as a place to walk AROUND, not a backdrop or icon.\nEMPTY TRUE ALPHA background around all four compositions, including gaps. No opaque background, no haze, no painted rectangle, no fake checkerboard. Local little translucent shadows only, no broad grass platform or scenery floor. No labels, no writing, no grid lines, no border, no UI, no characters, no pickups, no spell effects. Good scale and weight, lovingly crafted materials, cohesive scenic groups with naturally finished edges.",
+  "regions": [
+    {
+      "region": "garden",
+      "ref": "assets/forest-v5163/compositions.webp",
+      "theme": "FRESH WOODLAND: creamy limestone, warm ochre timber, yellow-sage green ivy and moss, faded coral canvas on the wagon, muted terracotta cottage shingles. Gentle sunlit woodland. Exactly the fresh warm forest materials of the reference."
+    },
+    {
+      "region": "twilight",
+      "ref": "assets/stage-v5186/twilight-scenery.webp",
+      "theme": "DUSK WOODLAND: weathered lavender-gray stone, dark warm brown timber, indigo/violet leaves, teal moss, plum canvas and deep slate cottage roof. Tiny warm honey lantern light. Consistent with the supplied dusk kit; no neon or glowing haze."
+    },
+    {
+      "region": "crystal",
+      "ref": "assets/stage-v5186/crystal-scenery.webp",
+      "theme": "CRYSTAL GROVE: pale jade limestone and silvery teal plants, fine tiny rose quartz and pale lilac crystal seams in stone and roots, warm aged timber. Soft lilac wagon canvas, muted pale jade cottage roof, subtle mineral edge details. No large giant crystals, no strong glow."
+    },
+    {
+      "region": "frost",
+      "ref": "assets/stage-v5186/frost-scenery.webp",
+      "theme": "SNOWY OUTPOST: cream blue-gray stone, warm aged wood, soft small snow caps on well and cottage roof, on log, crates and awning edges. Muted blue wagon canvas, blue slate cottage roof, local red winter berries and sage leaves, warm amber lantern. No large snow ground platform."
+    },
+    {
+      "region": "ember",
+      "ref": "assets/stage-v5186/ember-scenery.webp",
+      "theme": "AUTUMN EMBER FORT: charcoal brown weathered basalt, warm dark timber, rusty amber and red-orange ivy, tawny dry plants and leaves. Burnt-orange wagon canvas, dark terracotta cottage roof with subtle copper fasteners. Cozy small lantern; no fire, lava or damaging-looking ground."
+    },
+    {
+      "region": "tide",
+      "ref": "assets/stage-v5186/tide-scenery.webp",
+      "theme": "TIDAL COAST RUINS: pale porous sandy limestone, silver driftwood grain, seafoam green leaves and small local attached coral, rope details, muted coral pink wagon canvas and pale sandy green cottage shingles. A weathered fisher's hut feeling. No water backdrop or large beach platform."
+    },
+    {
+      "region": "clock",
+      "ref": "assets/stage-v5186/clock-scenery.webp",
+      "theme": "CLOCKWORK COURTYARD: warm golden sandstone and aged ochre timber, small integrated brass corner brackets and gear motifs on the well spool and wagon hubs, olive-sage ivy. Muted ochre wagon canvas, warm brown cottage roof and one small circular clock above its door. Fine machinery detail but no clutter of floating gears."
+    },
+    {
+      "region": "astral",
+      "ref": "assets/stage-v5186/astral-scenery.webp",
+      "theme": "MOONLIT ASTRAL RUINS: indigo-gray stone with subtle star carvings, dark warm wood, silver-blue and periwinkle foliage, midnight-blue wagon canvas and cottage roof with very sparse small gold trim. Tiny crescent crest integrated in well roof. Solid physical materials and local warm lantern light, no fog, no particle cloud or space background."
+    }
+  ]
+}
