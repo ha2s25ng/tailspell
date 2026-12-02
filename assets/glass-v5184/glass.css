@@ -340,14 +340,14 @@
 /* Moving canvas content must not be blurred again behind the live HUD. */
 /* Category badges remain readable independently of the scenery behind the glass. */
 #app[data-ui="glass"]:is(#app) #cards #card-options .choice-card[data-category="attack"]:not([data-kind="awakening"]):not([data-kind="rare"]){border:2px solid #d89b80!important;background:radial-gradient(ellipse at 85% 0%,#f5bb9b80,transparent 62%),linear-gradient(150deg,#fffaf0e8,#f7f8e0c9)!important}
-#app[data-ui="glass"]:is(#app) #cards #card-options .choice-card[data-category="passive"]{border:2px solid #b198c7!important;background:radial-gradient(ellipse at 85% 0%,#d9bce880,transparent 62%),linear-gradient(150deg,#fffaf0e8,#f4eefac9)!important}
+#app[data-ui="glass"]:is(#app) #cards #card-options .choice-card[data-category="passive"]:not([data-kind="awakening"]):not([data-kind="rare"]){border:2px solid #b198c7!important;background:radial-gradient(ellipse at 85% 0%,#d9bce880,transparent 62%),linear-gradient(150deg,#fffaf0e8,#f4eefac9)!important}
 #app[data-ui="glass"]:is(#app) #cards #card-options .choice-card .choice-type{display:inline-flex!important;align-items:center;gap:6px;max-width:100%;padding:5px 9px!important;margin:0 0 7px!important;border:1px solid #be9a60!important;border-radius:9px!important;background:#f8e6ba!important;color:#654919!important;font-size:clamp(14px,1.2vw,17px)!important;font-weight:900!important;line-height:1.25!important;text-shadow:none!important;white-space:nowrap}
 #app[data-ui="glass"]:is(#app) #cards #card-options .choice-type::before{content:none!important}
 #app[data-ui="glass"]:is(#app) #cards #card-options .choice-type svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;overflow:visible}
 #app[data-ui="glass"]:is(#app) #cards #card-options .choice-card[data-category="attack"] .choice-type{background:#ffe0cb!important;border-color:#d49c80!important;color:#743c27!important}
 #app[data-ui="glass"]:is(#app) #cards #card-options .choice-card[data-category="passive"] .choice-type{background:#eadcf5!important;border-color:#b99dce!important;color:#593675!important}
 #app[data-ui="glass"]:is(#app) #cards #card-options .choice-card:is([data-kind="awakening"],[data-kind="rare"]) .choice-type{background:#f6e4b8!important;color:#5b3d28!important;border-color:#edc67d!important}
-#app[data-ui="glass"]:is(#app) #cards #card-options .choice-card[data-kind="blessing"]{border:2px solid #c6aa70!important;background:radial-gradient(ellipse at 85% 0%,#f4dca56b,transparent 62%),linear-gradient(150deg,#fffaf0e8,#f7f4d6c9)!important}
+#app[data-ui="glass"]:is(#app) #cards #card-options .choice-card[data-kind="blessing"]:not([data-kind="awakening"]):not([data-kind="rare"]){border:2px solid #c6aa70!important;background:radial-gradient(ellipse at 85% 0%,#f4dca56b,transparent 62%),linear-gradient(150deg,#fffaf0e8,#f7f4d6c9)!important}
 @media(max-height:600px) and (orientation:landscape){
  #app[data-ui="glass"]:is(#app) #cards #card-options .choice-card{grid-template-rows:80px minmax(52px,1fr) 44px minmax(22px,auto) 36px!important}
  #app[data-ui="glass"]:is(#app) #cards #card-options .choice-card[data-kind="awakening"]{grid-template-rows:80px minmax(52px,1fr) minmax(56px,auto) minmax(22px,auto) 36px!important}
