@@ -1,18 +1,18 @@
 const NEMO_SURVIVAL_BOSSES = (() => {
  const TAU=2*Math.PI;
  const openingOrder=['flower','horn','crown','thorn','moon'];
- const openingHp=[6800,13800,48000,62000,75000];
+ const openingHp=[5460,11540,48000,62000,75000];
  const returnOrder=['owl','crown','thorn','moon'];
  const cycles={
   flower:[
-   ['flower-pollen','flower-bloom','dash'],
-   ['flower-bloom','flower-pollen','dash'],
-   ['flower-pollen','dash','flower-bloom','flower-pollen']
+   ['flower-pollen','flower-bloom','flower-sweep'],
+   ['flower-bloom','flower-sweep','flower-pollen'],
+   ['flower-sweep','flower-pollen','flower-bloom']
   ],
   horn:[
-   ['horn-skewer','dash','horn-sparks'],
-   ['horn-sparks','horn-skewer','dash'],
-   ['dash','horn-skewer','horn-sparks','dash']
+   ['horn-cut','horn-skewer','horn-sparks'],
+   ['horn-skewer','horn-cut','horn-sparks'],
+   ['horn-cut','horn-sparks','horn-skewer']
   ],
   owl:[
    ['wind-shear','wing','dash'],
@@ -53,7 +53,7 @@ const NEMO_SURVIVAL_BOSSES = (() => {
    hp:openingHp[count]??89000+7500*index+2600*round,
    speed:base.speed*(1+speedBonus),
    tier:base.tier??1,
-   chargeWake:form==='horn',contact:true,
+   chargeWake:false,contact:true,
    projectileTempo,projectileDamage
   };
  }
@@ -73,38 +73,59 @@ const NEMO_SURVIVAL_BOSSES = (() => {
  function openWheel(angle,count,open){
   return Array.from({length:count-open*2},(_,i)=>angle-1.28+i*2.56/(count-open*2-1));
  }
+ function lockedAim(boss,player,lead=0){
+  const dx=player.x-boss.x,dy=player.y-boss.y;
+  const ahead=Math.min(lead,Math.hypot(dx,dy)/8);
+  return Math.atan2(dy+(player.velocityY||0)*ahead,dx+(player.velocityX||0)*ahead);
+ }
 
  const patterns={
   'flower-pollen':{
-   name:'꽃모자 버섯 꽃가루 탄막',color:'#ffc78d',paint:'moth',windup:.80,interval:.54,volleys:[2,3,4],damage:8,
+   name:'꽃모자 버섯 엇갈린 꽃잎',color:'#ffc78d',paint:'moth',windup:.86,interval:.58,volleys:[3,3,4],damage:8,retarget:true,
    fire(a,shot){
     const side=a.index%2?1:-1;
-    spray(a,shot,prongs(a.aim+side*.28,5,.25),2.95+.16*a.phase);
+    spray(a,shot,prongs(a.aim+side*.34,4,.23),3.10+.16*a.phase);
    }
   },
   'flower-bloom':{
-   name:'꽃모자 버섯 겹꽃 분화',color:'#f4afb8',paint:'petal',windup:.83,interval:.63,volleys:[2,2,3],damage:8,
+   name:'꽃모자 버섯 꽃잎 커튼',color:'#f4afb8',paint:'petal',windup:.92,interval:.70,volleys:[3,3,4],damage:8,
    fire(a,shot){
-    const count=11+a.phase*2;
-    const heading=a.aim+(a.index%2?.65:0);
-    spray(a,shot,openWheel(heading,count,1),2.70+.17*a.phase);
+    // Every petal starts at the caster; a three-ray opening shifts across each row.
+    const safe=a.index%2?1:-1;
+    for(let lane=-5;lane<=5;lane++){
+     if(Math.abs(lane-safe)<=1)continue;
+     spray(a,shot,[a.aim+lane*.22],3.10+.14*a.phase);
+    }
+   }
+  },
+  'flower-sweep':{
+   name:'꽃모자 버섯 꽃잎 부채',color:'#ffd3a5',paint:'petal',windup:.88,interval:.47,volleys:[4,5,6],damage:8,
+   fire(a,shot){
+    const turn=-.82+1.64*a.index/Math.max(1,a.volleys-1);
+    spray(a,shot,prongs(a.aim+turn,2,.19),3.35+.14*a.phase);
    }
   },
   'horn-skewer':{
-   name:'별뿔 슬라임 별뿔 협공',color:'#ffd187',paint:'fan',windup:.78,interval:.53,volleys:[2,3,3],damage:9,
+   name:'별뿔 슬라임 조이는 별뿔',color:'#ffd187',paint:'fan',windup:.88,interval:.62,volleys:[2,3,3],damage:9,retarget:true,lead:.32,
    fire(a,shot){
-    const spread=[.52,.36,.69][a.index%3];
+    const spread=[.27,.13,.34][a.index%3];
     for(const side of [-1,1]){
-     const angles=prongs(a.aim-side*spread,3,.22);
-     spray(a,shot,angles,3.02+.18*a.phase,side*1.12);
+     const angles=prongs(a.aim-side*spread,3,.20);
+     spray(a,shot,angles,3.35+.18*a.phase,side*1.12);
     }
    }
   },
   'horn-sparks':{
-   name:'별뿔 슬라임 지그재그 별탄',color:'#f4aedf',paint:'shard',windup:.80,interval:.48,volleys:[2,3,4],damage:8,
+   name:'별뿔 슬라임 추격 별탄',color:'#f4aedf',paint:'shard',windup:.85,interval:.56,volleys:[3,3,4],damage:8,retarget:true,lead:.38,
    fire(a,shot){
     const side=a.index%2?1:-1;
-    spray(a,shot,prongs(a.aim+side*.50,4,.29),3.28+.12*a.phase,side*.55);
+    spray(a,shot,prongs(a.aim+side*.12,3,.24),3.75+.12*a.phase,side*.48);
+   }
+  },
+  'horn-brake':{
+   name:'별뿔 슬라임 제동 별탄',color:'#ffe3a3',paint:'fan',windup:.68,interval:.57,volleys:[1,2,2],damage:9,retarget:true,
+   fire(a,shot){
+    spray(a,shot,prongs(a.aim,5,.23),3.55+.15*a.phase);
    }
   },
   'wind-shear':{
@@ -182,12 +203,17 @@ const NEMO_SURVIVAL_BOSSES = (() => {
  };
 
  function start(kind,boss,player,phase,pressure=1){
+  if(kind==='horn-cut')return {
+   type:'dash-warn',kind,timer:.86,aim:lockedAim(boss,player,.38),
+   reach:Math.min(10.5,Math.max(5.5,Math.hypot(player.x-boss.x,player.y-boss.y)+1.1)),
+   remaining:1,followup:'horn-brake',color:'#ffe3a3'
+  };
   const rule=patterns[kind];
   if(!rule)return null;
-  const dx=player.x-boss.x,dy=player.y-boss.y;
   return {
-   type:'survival-warn',kind,rule,phase,pressure,volleys:rule.volleys[phase]+Math.floor((pressure-1)*3),x:boss.x,y:boss.y,
-   aim:Math.atan2(dy,dx),color:rule.color,index:0,timer:Math.max(.75,rule.windup-.045*phase)
+   type:'survival-warn',kind,rule,phase,pressure,volleys:rule.volleys[phase]+(kind==='horn-brake'?0:Math.floor((pressure-1)*3)),x:boss.x,y:boss.y,
+   target:rule.retarget?player:null,
+   aim:lockedAim(boss,player,rule.lead),color:rule.color,index:0,timer:Math.max(kind==='horn-brake'?.62:.75,rule.windup-.045*phase)
   };
  }
 
@@ -200,8 +226,10 @@ const NEMO_SURVIVAL_BOSSES = (() => {
    onDone();
    return;
   }
-  action.type='survival-fire';
-  action.timer=Math.max(.20,(action.rule.interval-.04*action.phase)/action.pressure);
+  // Lock each aimed volley at the beginning of its warning; fired bullets never steer.
+  if(action.target)action.aim=lockedAim(action,action.target,action.rule.lead);
+  action.type=action.target?'survival-warn':'survival-fire';
+  action.timer=Math.max(.40,(action.rule.interval-.04*action.phase)/action.pressure);
  }
 
  return {definition,start,advance};

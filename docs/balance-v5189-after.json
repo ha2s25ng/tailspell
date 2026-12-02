@@ -1,0 +1,183 @@
+{
+  "seed": "0x5189 + encounter",
+  "duration": 90,
+  "terrain": "open clearing, boss only",
+  "fixedPickBudgets": [
+    10,
+    17
+  ],
+  "upgrades": 0,
+  "costume": "default",
+  "rows": [
+    {
+      "character": "nemo",
+      "encounter": 1,
+      "style": "combat",
+      "picks": 10,
+      "hp": 7098,
+      "seconds": 20.5,
+      "killed": true,
+      "playerHp": 112,
+      "bossRemaining": -43,
+      "hits": 0,
+      "hitReasons": {},
+      "phase": 2,
+      "maxShots": 40,
+      "patterns": [
+        "flower-pollen",
+        "flower-sweep",
+        "flower-bloom"
+      ]
+    },
+    {
+      "character": "nemo",
+      "encounter": 1,
+      "style": "runner",
+      "picks": 10,
+      "hp": 7098,
+      "seconds": 59.8,
+      "killed": true,
+      "playerHp": 86.2,
+      "bossRemaining": -25,
+      "hits": 1,
+      "hitReasons": {
+        "꽃모자 버섯 꽃잎 부채": 1
+      },
+      "phase": 2,
+      "maxShots": 8,
+      "patterns": [
+        "flower-sweep",
+        "flower-pollen",
+        "flower-bloom"
+      ]
+    },
+    {
+      "character": "nemo",
+      "encounter": 2,
+      "style": "combat",
+      "picks": 17,
+      "hp": 15002,
+      "seconds": 36.4,
+      "killed": true,
+      "playerHp": 105.6,
+      "bossRemaining": -99,
+      "hits": 1,
+      "hitReasons": {
+        "별뿔 슬라임 추격 별탄": 1
+      },
+      "phase": 2,
+      "maxShots": 30,
+      "patterns": [
+        "horn-cut",
+        "horn-brake",
+        "horn-skewer",
+        "horn-sparks"
+      ]
+    },
+    {
+      "character": "nemo",
+      "encounter": 2,
+      "style": "runner",
+      "picks": 17,
+      "hp": 15002,
+      "seconds": 90,
+      "killed": false,
+      "playerHp": 94.2,
+      "bossRemaining": 1514,
+      "hits": 1,
+      "hitReasons": {
+        "별뿔 슬라임 추격 별탄": 1
+      },
+      "phase": 2,
+      "maxShots": 9,
+      "patterns": [
+        "horn-sparks",
+        "horn-skewer",
+        "horn-cut",
+        "horn-brake"
+      ]
+    },
+    {
+      "character": "dori",
+      "encounter": 1,
+      "style": "combat",
+      "picks": 10,
+      "hp": 7098,
+      "seconds": 18.9,
+      "killed": true,
+      "playerHp": 112,
+      "bossRemaining": -6,
+      "hits": 0,
+      "hitReasons": {},
+      "phase": 2,
+      "maxShots": 32,
+      "patterns": [
+        "flower-sweep",
+        "flower-pollen",
+        "flower-bloom"
+      ]
+    },
+    {
+      "character": "dori",
+      "encounter": 1,
+      "style": "runner",
+      "picks": 10,
+      "hp": 7098,
+      "seconds": 47,
+      "killed": true,
+      "playerHp": 100,
+      "bossRemaining": -89,
+      "hits": 0,
+      "hitReasons": {},
+      "phase": 2,
+      "maxShots": 24,
+      "patterns": [
+        "flower-bloom",
+        "flower-sweep",
+        "flower-pollen"
+      ]
+    },
+    {
+      "character": "dori",
+      "encounter": 2,
+      "style": "combat",
+      "picks": 17,
+      "hp": 15002,
+      "seconds": 34.3,
+      "killed": true,
+      "playerHp": 124,
+      "bossRemaining": -166,
+      "hits": 0,
+      "hitReasons": {},
+      "phase": 2,
+      "maxShots": 28,
+      "patterns": [
+        "horn-cut",
+        "horn-brake",
+        "horn-sparks",
+        "horn-skewer"
+      ]
+    },
+    {
+      "character": "dori",
+      "encounter": 2,
+      "style": "runner",
+      "picks": 17,
+      "hp": 15002,
+      "seconds": 84.4,
+      "killed": true,
+      "playerHp": 112,
+      "bossRemaining": -105,
+      "hits": 0,
+      "hitReasons": {},
+      "phase": 2,
+      "maxShots": 11,
+      "patterns": [
+        "horn-cut",
+        "horn-brake",
+        "horn-skewer",
+        "horn-sparks"
+      ]
+    }
+  ]
+}

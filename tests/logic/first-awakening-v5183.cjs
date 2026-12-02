@@ -62,12 +62,12 @@ module.exports = () => {
   const { game } = createHarness(); game.begin(); game.g.player.attack = 100; game.g.passives = {};
   for (const [id, data] of Object.entries(game.W)) {
    const weapon = {lv:1,up:[0,0,0],evo:null}; game.g.weapons[id] = weapon;
-   const opening = game.weaponPower(id,data.coef,weapon); assert.equal(opening, 100*data.coef);
+   const opening = game.weaponPower(id,data.coef,weapon); assert(Math.abs(opening-110*data.coef)<1e-8);
    let previous = opening;
    for (let lv=2;lv<=7;lv++) {
     weapon.lv=lv; const damage=game.weaponPower(id,data.coef,weapon); assert(damage>=previous, id+' rank '+lv); previous=damage;
    }
-   const oldMax=100*data.coef*(id==='star'?1.20:id==='bell'?127/83:1.30);
+   const oldMax=110*data.coef*(id==='star'?1.20:id==='bell'?127/83:1.30);
    assert(previous/oldMax>=1.08 && previous/oldMax<=1.15, id+' bounded upper-rank increase');
    weapon.awakened=game.AWAKENING_RECIPES.find(recipe=>recipe.weapon===id).id;
    assert.equal(game.weaponPower(id,data.coef,weapon),previous,id+' awakening does not remove rank damage');

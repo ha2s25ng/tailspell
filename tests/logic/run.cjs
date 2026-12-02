@@ -5,6 +5,7 @@
 const suites = [
   ['Engine invariants', './checks.cjs'],
   ['Boss definitions', './boss-checks.cjs'],
+  ['Opening boss combat and pursuit', './boss-v5189.cjs'],
   ['Legacy enhancement removal', './rare-checks.cjs'],
   ['Drop/economy remake', './remake-checks.cjs'],
   ['Photocard collection', './photo-cards.cjs'],
