@@ -6299,7 +6299,14 @@ function testBossEncounter(index){
  g.passives={magic:index?3:2,cloak:index?2:1};
  g.player.maxHp+=passiveValue('cloak');g.player.hp=g.player.maxHp;
  g.player.level=index?18:11;g.t=g.worldClock=index?360:180;g.bossEncounters=index;
- updateBossEncounter(0);updateHUD();
+ g.milestones.first=!!index;g.rushFired.sporeRush=!!index;g.nextForestEvent=g.t+60;
+ updateBossEncounter(0);
+ const p=g.player,b=g.boss;
+ if(b){
+  const entry=[[6.5,0],[-6.5,0],[0,4.5],[0,-4.5]].map(([x,y])=>({x:p.x+x,y:p.y+y})).find(at=>!blockedByTree(at.x,at.y,b.r));
+  if(entry){b.x=entry.x;b.y=entry.y;}b.specialClock=.9;
+ }
+ updateHUD();
  return {ok:true,message:(index?'둘째':'첫')+' 보스 · 각성 전 공격 빌드 테스트'};
 }
 globalThis.NEMO_TEST_CONTROLS={setInfiniteGold:testSetInfiniteGold,levelUp:testLevelUp,bossEncounter:testBossEncounter,get infiniteGold(){return testInfiniteGold;}};
