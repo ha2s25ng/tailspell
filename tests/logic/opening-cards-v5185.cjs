@@ -42,7 +42,8 @@ module.exports=()=>{
   for(const id of Object.keys(game.DATA.passives))for(let rank=0;rank<5;rank++){
    game.g.passives[id]=rank;game.g.cards=[{type:'passive',id,name:game.DATA.passives[id][0]}];game.renderCards();
    const html=element('card-options').innerHTML;
-   assert(html.includes('class="choice-type">'+(rank?'패시브 강화':'새로운 패시브')));
+   assert(html.includes('data-category="passive"'));
+   assert(html.includes('<span>'+(rank?'패시브 · 강화':'패시브 · 신규')+'</span>'));
    assert(html.includes('class="choice-meta">Lv.'+(rank+1)));
    assert(!/\d\/5|Lv\.0|→/.test(html),id+' duplicate rank notation');
   }
