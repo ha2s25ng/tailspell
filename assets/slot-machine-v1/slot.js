@@ -52,7 +52,7 @@
   }else if(result.id==='skill'){
    note(659,0,.18);note(880,.12,.22);$('result-title').textContent='발바닥이 모였어요!';$('result-copy').textContent='이번 모험을 더 든든하게. 강화 하나를 골라 보세요.';$('machine-caption').textContent='강화 선택 1회 획득';choiceTotal=1;
   }else if(result.id==='heal'){
-   $('result-title').textContent=result.fallback?'체력이 가득해요!':'따뜻한 간식 한 입';$('result-copy').textContent=result.fallback?'회복 대신 모의 골드 100 G를 받았어요.':`최대 체력의 25%를 회복해요. 이번에는 체력 ${result.healed}을 회복했어요.`;$('machine-caption').textContent=result.fallback?'회복 보상을 골드로 교환했어요.':'체력이 회복됐어요!';
+   $('result-title').textContent=result.fallback?'체력이 가득해요!':'따뜻한 간식 한 입';$('result-copy').textContent=result.fallback?'회복 대신 모의 골드 100 G를 받았어요.':`최대 체력의 25%를 회복해요. 이번에는 체력을 ${result.healed} 회복했어요.`;$('machine-caption').textContent=result.fallback?'회복 보상을 골드로 교환했어요.':'체력이 회복됐어요!';
    document.querySelector('.demo-stats').classList.add('healing');if(result.healed){const pop=document.createElement('div');pop.className='heal-pop';pop.textContent='♥ +'+result.healed;stage.append(pop);healTimer=setTimeout(()=>pop.remove(),1500);}note(523,0,.22);note(784,.17,.28);
   }else{
    $('result-title').textContent='반짝이는 골드 꾸러미';$('result-copy').textContent='모의 골드 100 G를 받았어요. 실제 게임의 골드는 바뀌지 않아요.';$('machine-caption').textContent='모의 골드 +100 G';note(880,0,.16);note(1047,.10,.24);
