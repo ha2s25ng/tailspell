@@ -8,6 +8,7 @@ const suites = [
   ['Opening boss combat and pursuit', './boss-v5189.cjs'],
   ['Legacy enhancement removal', './rare-checks.cjs'],
   ['Drop/economy remake', './remake-checks.cjs'],
+  ['Isolated slot machine preview', './slot-preview-v1.cjs'],
   ['Photocard collection', './photo-cards.cjs'],
   ['Playable characters', './characters-checks.cjs'],
   ['Fair monster attacks and targeting', './combat-v5123.cjs'],

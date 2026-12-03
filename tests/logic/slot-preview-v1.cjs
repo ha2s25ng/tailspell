@@ -1,0 +1,58 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const api=require('../../assets/slot-machine-v1/model.js'),root=path.resolve(__dirname,'../..'),sandbox={window:{}};
+vm.runInNewContext(fs.readFileSync(path.join(root,'assets/slot-machine-v1/catalog.js'),'utf8'),sandbox);
+const catalog=sandbox.window.TAILSPELL_SLOT_CATALOG;
+module.exports=()=>{
+ const results=[],check=(name,fn)=>{try{fn();results.push({name});}catch(error){results.push({name,error:error.stack});}};
+ check('disclosed random weights have exact boundaries and deterministic frequency',()=>{
+  assert.equal(api.outcomes.reduce((n,o)=>n+o.weight,0),100);
+  for(const [value,id] of [[0,'jackpot'],[.099999,'jackpot'],[.10,'skill'],[.449999,'skill'],[.45,'heal'],[.799999,'heal'],[.80,'gold'],[.999999,'gold']])assert.equal(api.roll(()=>value).id,id);
+  let seed=51811;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;},counts={};
+  for(let i=0;i<100000;i++){const id=api.roll(random).id;counts[id]=(counts[id]||0)+1;}
+  for(const o of api.outcomes)assert(Math.abs(counts[o.id]/1000-o.weight)<.5,o.id+' frequency');
+ });
+ check('777 grants exactly three sequential valid choices, without a character level or XP grant',()=>{
+  const m=api.create(catalog,()=>.25),spin=m.start('jackpot');assert(!m.start('gold'));assert.equal(m.finish(spin).choices,3);assert.equal(m.state.pending,3);assert.equal(m.finish(spin),null);
+  for(let i=0;i<3;i++){
+   const offers=m.getOffers();assert.equal(new Set(offers.map(c=>c.id)).size,3);const before=m.state;
+   assert.equal(m.choose('not-an-offer'),false);assert.equal(m.state.pending,before.pending);
+   assert(m.choose(offers[0].id));assert.equal(m.state.pending,2-i);
+  }
+  assert.equal(m.state.bonusChoices,3);assert.equal(m.state.gold,0);assert.equal(m.state.hp,58);assert.equal(m.state.phase,'ready');assert(!('xp' in m.state));
+ });
+ check('a paw reward gives one selection and test presets do not affect random-spin counts',()=>{
+  const m=api.create(catalog,()=>.2);m.finish(m.start('skill'));assert.equal(m.state.pending,1);assert.equal(m.state.randomSpins,0);m.choose(m.getOffers()[0].id);assert.equal(m.state.pending,0);
+  m.finish(m.start());assert.equal(m.state.randomSpins,1);assert.equal(m.state.pending,1);
+ });
+ check('healing clamps to maximum and full health converts to the disclosed gold reward',()=>{
+  const m=api.create(catalog);let r=m.finish(m.start('heal'));assert.equal(r.healed,25);assert.equal(m.state.hp,83);
+  r=m.finish(m.start('heal'));assert.equal(r.healed,17);assert.equal(m.state.hp,100);
+  r=m.finish(m.start('heal'));assert(r.fallback);assert.equal(r.gold,100);assert.equal(m.state.hp,100);
+  m.finish(m.start('gold'));assert.equal(m.state.gold,200);for(let i=0;i<9;i++)m.hurt();assert.equal(m.state.hp,1);
+ });
+ check('reset invalidates an in-flight award and clears all demo rewards',()=>{
+  const m=api.create(catalog),old=m.start('jackpot');m.reset();assert.equal(m.finish(old),null);assert.equal(m.state.pending,0);assert.equal(m.state.spins,0);
+  m.finish(m.start('gold'));assert.equal(m.state.gold,100);m.reset();assert.equal(m.state.gold,0);assert.equal(m.state.hp,58);
+ });
+ check('repeat rewards respect five slots per kind and skill caps, and exhausted choices do not trap the dialog',()=>{
+  const m=api.create(catalog,()=>.1);
+  for(let i=0;i<40;i++){
+   m.finish(m.start('jackpot'));
+   while(m.state.pending){const offers=m.getOffers();if(offers.length)assert(m.choose(offers[0].id));}
+   const state=m.state;
+   for(const kind of ['attack','passive'])assert(catalog.filter(c=>c.kind===kind&&state.levels[c.id]>0).length<=5);
+   for(const c of catalog)assert((state.levels[c.id]||0)<=c.max);
+   assert.equal(state.phase,'ready');
+  }
+  assert(m.state.gold>0,'all-capped fallback');
+ });
+ check('preview assets exist, descriptions stay qualitative, and the main game has no demo hooks',()=>{
+  for(const c of catalog){assert(fs.existsSync(path.join(root,c.icon)));assert(!/%|\+\d|→/.test(c.description),c.id+' detailed stats');}
+  const source=fs.readFileSync(path.join(root,'assets/slot-machine-v1/slot.js'),'utf8');assert(!/localStorage|sessionStorage|fetch\(|rankUpload/.test(source));
+  assert(!fs.readFileSync(path.join(root,'index.html'),'utf8').includes('slot-machine-v1'));
+  const art=path.join(root,'assets/slot-machine-v1/machine.png');assert(fs.statSync(art).size>100000);
+ });
+ const failures=results.filter(r=>r.error);return {passed:results.length-failures.length,total:results.length,failures,detail:'100000 random draws, sequential skill picks, reward locks, heal/gold fallback, cancellation, caps and isolated real-game labels'};
+};
+if(require.main===module){const r=module.exports();console.log(`${r.passed}/${r.total} slot preview checks passed`);for(const f of r.failures)console.error(f.name+'\n'+f.error);process.exitCode=r.failures.length?1:0;}
