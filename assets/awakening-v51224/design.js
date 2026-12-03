@@ -8,10 +8,10 @@
  ['bloom','bloom-petal','honeypouch','꽃밭의 빛나는 꽃잎을 밟으면 체력이 회복됩니다.'],
  ['cloud','cloud-chain','courage','번개가 다른 적에게 이어지고 첫 대상에게 한 번 더 떨어집니다.'],
  ['ribbon','ribbon-echo','claw','반대 방향으로 리본이 다시 휘둘러집니다.'],
- ['book','book-chain','insight','종이비행기가 다른 적을 향해 한 번 더 날아갑니다.'],
+ ['book','book-chain','insight','종이비행기가 여러 적을 차례로 찾아가 연속으로 공격합니다.'],
  ['comet','comet-embers','emberheart','유성이 떨어진 자리에 별빛 잔불이 남습니다.'],
- ['frost','frost-freeze','cloak','반복 적중 시 서리꽃이 깨지며 추가 공격하고 일반 적을 얼립니다.'],
- ['vortex','vortex-pulse','big','소용돌이가 주기적으로 퍼지며 더 넓고 강하게 공격합니다.'],
+ ['frost','frost-freeze','cloak','반복 적중 시 서리꽃이 깨지며 주변까지 공격하고 일반 적을 얼립니다.'],
+ ['vortex','vortex-pulse','big','소용돌이가 넓게 퍼지고 중심 가까운 적을 더 강하게 공격합니다.'],
  ['seed','seed-trail','shoes','씨앗 덫에 더해 걸어간 자리에 공격하는 꽃길이 피어납니다.'],
  ['bell','bell-ward','leafguard','종이 울리면 적을 밀어내고 가까운 탄환을 지웁니다.'],
  ['feather','feather-guide','windstep','돌아오는 깃털이 다른 적을 찾아 꺾여 날아옵니다.']

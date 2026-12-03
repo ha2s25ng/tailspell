@@ -37,7 +37,7 @@ module.exports=function(){
   const a=game.spawn('green',{x:p.x+4,y:p.y}),b=game.spawn('green',{x:p.x+4.5,y:p.y}),far=game.spawn('green',{x:p.x+8,y:p.y});
   for(const enemy of [a,b,far])enemy.hp=enemy.maxHp=10000;
   assert(game.fireWeapon('cannon'));assert.equal(p.cannonRecoil,.18);const shot=g.shots[0];assert.equal(shot.kind,'cannon');assert.equal(shot.r,.26);
-  game.impactCannon(shot,a);assert.equal(a.hp,10000-shot.damage);assert.equal(b.hp,10000-Math.round(shot.damage*.35*100)/100);assert.equal(far.hp,10000);
+  game.impactCannon(shot,a);assert.equal(a.hp,10000-shot.damage);assert.equal(b.hp,10000-Math.round(shot.damage*.45*100)/100);assert.equal(far.hp,10000);
   const before=b.hp;game.impactCannon({...shot},a);assert.equal(b.hp,before);
  });
  check('ranking loadouts retain character and the cannon without changing old records',({game})=>{

@@ -36,7 +36,7 @@ module.exports=()=>{
    if(id==='star'){assert.equal(g.shots.length,4);assert(g.shots.every(s=>s.chains===2));}
    if(id==='cannon')assert(g.shots.every(s=>s.bounces===1));
    if(id==='moon')assert(g.shots.every(s=>s.returnAllowed));
-   if(id==='book')assert(g.shots.every(s=>s.chains===1));
+   if(id==='book')assert(g.shots.every(s=>s.chains===3));
    if(id==='feather'){
     const s=g.shots[0];s.x=a.x;s.y=a.y;s.life=0;s.hit=new Set([a.id]);s.vx=1;s.vy=0;g.shots=[s];game.updateShots(.001,false);
     assert(s.returning);assert.equal(s.returnTarget,b.id);assert(!s.returnTarget||s.returnTarget!==a.id);

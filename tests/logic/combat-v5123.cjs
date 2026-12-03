@@ -68,15 +68,15 @@ module.exports=function(){
  check('battle rendering has no stale removed hazard callbacks',game=>{
   for(const stage of [0,1]){game.menu();game.begin(stage);game.drawBattle();}
  });
- check('cute orbit preserves contact radius and .36 second per-enemy cooldown',game=>{
+ check('cute orbit preserves contact radius and .30 second per-enemy cooldown',game=>{
   game.begin();const g=game.g,p=g.player;p.crit=0;
   const w=g.weapons.orbit={lv:1,up:[0,0,0],evo:null,break:false,angle:0};
   const pos=game.orbitPosition(p,w,0,2,game.W.orbit.range);
   const near=game.spawn('green',{x:pos.x+.48+.27,y:pos.y});near.hp=near.maxHp=10000;
   const far=game.spawn('green',{x:pos.x+.48+.29,y:pos.y});far.hp=far.maxHp=10000;
   game.updateOrbit(0);assert(near.hp<10000);assert.equal(far.hp,10000);assert(w.popUntil[0]>0);
-  const damage=10000-near.hp;g.worldClock=.35;game.updateOrbit(0);assert.equal(10000-near.hp,damage);
-  g.worldClock=.36;game.updateOrbit(0);assert(Math.abs(10000-near.hp-damage*2)<1e-6);
+  const damage=10000-near.hp;g.worldClock=.29;game.updateOrbit(0);assert.equal(10000-near.hp,damage);
+  g.worldClock=.30;game.updateOrbit(0);assert(Math.abs(10000-near.hp-damage*2)<1e-6);
  });
  check('orbit evolutions and matching effects render; guardian retains .8 second block cooldown',game=>{
   for(const evo of [null,0,1]){

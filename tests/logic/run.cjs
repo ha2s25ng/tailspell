@@ -21,6 +21,7 @@ const suites = [
   ['Independent attack schedule', './schedule-v51224.cjs'],
   ['All weapon awakenings', './all-awakenings-v51224.cjs'],
   ['Stronger weapons and midgame encounters', './awakening-v51811.cjs'],
+  ['Frisbee baseline weapon rebalance', './weapon-v51813.cjs'],
   ['Weapon balance and actual descriptions', './weapon-refresh-v51226.cjs'],
   ['Renewed stage configuration', './stage-config-v51226.cjs'],
   ['Campaign medals and ticket accounting', './stage-progress-v51226.cjs'],

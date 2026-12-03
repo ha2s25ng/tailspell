@@ -4,7 +4,7 @@ module.exports=()=>{
  const results=[],check=(name,fn)=>{try{fn();results.push({name,pass:true});}catch(error){results.push({name,pass:false,error:error.stack});}};
  check('starter cadence slows together and keeps Dori restrained, with growth still meaningful',()=>{
   const {game}=createHarness();game.begin();const w=game.g.weapons.star;
-  assert.equal(game.W.star.cd,.85);assert.equal(game.W.cannon.cd,1.4);assert.equal(game.W.ribbon.coef,1.02);
+  assert.equal(game.W.star.cd,.85);assert.equal(game.W.cannon.cd,1.4);assert.equal(game.W.ribbon.coef,1.08);
   const ratios=[];
   for(let lv=1;lv<=7;lv++){
    w.lv=lv;const a=game.weaponPower('star',game.W.star.coef,w)/game.cooldown('star',w),b=game.weaponPower('cannon',game.W.cannon.coef,w)/game.cooldown('cannon',w);ratios.push(b/a);

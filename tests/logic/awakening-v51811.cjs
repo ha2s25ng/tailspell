@@ -16,7 +16,7 @@ module.exports=()=>{
   const {game}=fixture('star',false),w={lv:1,up:[0,0,0]};
   assert.equal(game.W.star.cd,.85);assert.equal(game.W.cannon.cd,1.4);
   const oldStar=110*.6,newStar=game.weaponPower('star',game.W.star.coef,w);
-  assert(newStar/oldStar>1.22&&newStar/oldStar<1.25);
+  assert(newStar/oldStar>1.33&&newStar/oldStar<1.35);
   const ratio=(game.weaponPower('cannon',game.W.cannon.coef,w)/1.4)/(newStar/.85);
   assert(ratio>.95&&ratio<1.10);
  });
@@ -41,8 +41,8 @@ module.exports=()=>{
  check('frost shatter works on bosses but neither freezes nor repeatedly triggers inside its cooldown',()=>{
   const {game,g,enemy}=fixture('frost'),boss=enemy(1,0,true);
   const hit=()=>{g.shots=[{kind:'frost',weapon:'frost',x:boss.x,y:boss.y,vx:0,vy:0,r:.2,life:1,damage:100,chains:0,hit:new Set(),trail:[],dead:false}];game.updateShots(.001,false);};
-  hit();hit();hit();assert.equal(boss.hp,999670);assert(!boss.frozenUntil);assert(g.effects.some(e=>e.kind==='frostBurst'&&e.awakened));
-  hit();hit();hit();assert.equal(boss.hp,999370);
+  hit();hit();hit();assert.equal(boss.hp,999645);assert(!boss.frozenUntil);assert(g.effects.some(e=>e.kind==='frostBurst'&&e.awakened));
+  hit();hit();hit();assert.equal(boss.hp,999345);
  });
  check('returning frisbee gains a stronger return only after its physical outbound trip',()=>{
   const {game,g,enemy}=fixture('moon');enemy(3);game.fireWeapon('moon');const s=g.shots[0],damage=s.damage;
