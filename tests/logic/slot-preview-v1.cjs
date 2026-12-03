@@ -53,6 +53,12 @@ module.exports=()=>{
   assert(!fs.readFileSync(path.join(root,'index.html'),'utf8').includes('slot-machine-v1'));
   const art=path.join(root,'assets/slot-machine-v1/machine.png');assert(fs.statSync(art).size>100000);
  });
+ check('SVG paint servers cannot shadow the visible gold counter or any other UI ID',()=>{
+  const html=fs.readFileSync(path.join(root,'slot-machine-test.html'),'utf8');
+  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,'duplicate SVG/HTML id');
+  assert(html.includes('<strong id="gold">'));assert(html.includes('id="slot-gold-fill"'));
+  for(const m of html.matchAll(/url\(#([^)]*)\)/g))assert(ids.includes(m[1]),'unresolved paint server '+m[1]);
+ });
  const failures=results.filter(r=>r.error);return {passed:results.length-failures.length,total:results.length,failures,detail:'100000 random draws, sequential skill picks, reward locks, heal/gold fallback, cancellation, caps and isolated real-game labels'};
 };
 if(require.main===module){const r=module.exports();console.log(`${r.passed}/${r.total} slot preview checks passed`);for(const f of r.failures)console.error(f.name+'\n'+f.error);process.exitCode=r.failures.length?1:0;}
