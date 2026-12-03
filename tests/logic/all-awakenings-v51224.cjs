@@ -33,7 +33,7 @@ module.exports=()=>{
  check('projectile awakenings attach bounded extra mechanics to actual fired shots',()=>{
   for(const id of ['star','cannon','moon','book','feather']){
    const {game,g,p,w,enemy}=setup(id,true);const a=enemy(3),b=enemy(5,1);game.fireWeapon(id);assert(g.shots.length,id);
-   if(id==='star'){assert.equal(g.shots.length,4);assert(g.shots.every(s=>s.chains===1));}
+   if(id==='star'){assert.equal(g.shots.length,4);assert(g.shots.every(s=>s.chains===2));}
    if(id==='cannon')assert(g.shots.every(s=>s.bounces===1));
    if(id==='moon')assert(g.shots.every(s=>s.returnAllowed));
    if(id==='book')assert(g.shots.every(s=>s.chains===1));

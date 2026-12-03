@@ -30,8 +30,8 @@ module.exports=function(){
  });
  check('attack, speed, critical chance, area and low-health bonuses use cumulative amounts',game=>{
   game.begin();const g=game.g,w=g.weapons.star;g.passives={magic:5,quick:5,lucky:5,big:5,emberheart:5,windstep:5};
-  assert(Math.abs(game.weaponPower('star',.6,w)-72.6)<1e-9);
-  g.player.hp=50;assert(Math.abs(game.weaponPower('star',.6,w)-92.4)<1e-9);
+  assert(Math.abs(game.weaponPower('star',.6,w)-76.56)<1e-9);
+  g.player.hp=50;assert(Math.abs(game.weaponPower('star',.6,w)-97.44)<1e-9);
   assert(Math.abs(game.cooldown('star',w)-game.W.star.cd/1.1)<1e-9);
   assert.equal(game.wpCrit('star'),.25);assert.equal(game.radiusMult(),1.20);
   assert.equal(game.moveCastRate(),1);g.player.moving=true;assert.equal(game.moveCastRate(),1.15);

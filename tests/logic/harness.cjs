@@ -13,7 +13,7 @@ const ENGINE_MARKER = 'const $ = id => document.getElementById(id)';
 const STARTUP_MARKER = 'rankWire();renderMenu();syncFullscreen();setScreen';
 const TEST_EXPORTS = `
 globalThis.__logicGame = {
-  bossPhase, bossPressure, difficulty, NEMO_SURVIVAL_BOSSES, campaignDashTravel, drawEnemy,
+  bossPhase, bossPressure, difficulty, NEMO_SURVIVAL_BOSSES, SURVIVAL_VISITORS, waveWeights, spawnGroup, campaignDashTravel, drawEnemy,
   rankMigrateLegacyNickname, rankNameBlocked, confirmNickname, rankPersist, rankUpload, nicknameConfirmed, get rankCfg(){return rankCfg;}, set rankCfg(value){rankCfg=value;}, claimStageRecipeRewards, renderStageRecipeRewards, NEMO_PURSUIT, chase, blockedByTerrain, NEMO_FOREST_SCENE_ART, AWAKENING_RECIPES, DATA, W, ASSET_DATA, RARE_CARDS, NEMO_STAGES:STAGES, NEMO_DRAW, NEMO_CAMPAIGN_PROGRESS, CAMPAIGN_MAPS, SURVIVAL_MAP, stageReward, renderStageChapter, buyLuckyDraw, updateDrawWallet, stageOpen, weaponAvailableForCharacter, blockedByTree, updateMovement, keys,
   begin, menu, pause, resume, setScreen, openCodex, closeCodex, update, finish,
   hasGrowth, makeGrowth, rollRareCard, rollCards, renderCards, selectCard, reroll, chooseEvo, weaponNumbers,

@@ -34,25 +34,25 @@ module.exports=()=>{
   game.setCodexCategory('evolutions');assert(element('codex-details').innerHTML.includes('행운의 리본'));assert(!game.saved.awakeningDiscoveries.includes('star-piercing'));
   game.setScreen('cards');game.selectCard(0);assert.equal(g.weapons.star.lv,7);assert.equal(g.weapons.star.awakened,'star-piercing');
   assert(game.readSave().awakeningDiscoveries.includes('star-piercing'));game.setCodexCategory('evolutions');assert(element('codex-details').innerHTML.includes('행운의 리본'));
-  const e=game.spawn('armor',{x:p.x+3,y:p.y});e.hp=1e6;g.shots=[];game.fireWeapon('star');assert.equal(g.shots.length,4);assert(g.shots.every(s=>s.chains===1&&Number.isFinite(s.vx)&&Number.isFinite(s.vy)));
+  const e=game.spawn('armor',{x:p.x+3,y:p.y});e.hp=1e6;g.shots=[];game.fireWeapon('star');assert.equal(g.shots.length,4);assert(g.shots.every(s=>s.chains===2&&Number.isFinite(s.vx)&&Number.isFinite(s.vy)));
   const shot=g.shots[0];g.shots=[shot];g.enemies=[e];shot.x=p.x;shot.y=p.y;shot.vx=17;shot.vy=0;shot.target=null;p.crit=-1;
   const second=game.spawn('armor',{x:p.x+5,y:p.y}),third=game.spawn('armor',{x:p.x+7,y:p.y});second.hp=third.hp=1e6;
   for(let i=0;i<30;i++)game.updateShots(.02,false);
-  assert(e.hp<1e6);assert(second.hp<1e6);assert.equal(third.hp,1e6);assert(1e6-second.hp<1e6-e.hp);
+  assert(e.hp<1e6);assert(second.hp<1e6);assert(third.hp<1e6);assert(1e6-second.hp<1e6-e.hp);assert(1e6-third.hp<1e6-second.hp);
  });
  check('larger stars use matching contact radii and awakened-only dust, respecting reduced motion',()=>{
   const {createHarness}=require('./harness.cjs');
   for(const reduced of [false,true]){
    const {game,drawCalls,vectorCalls}=createHarness(123,true,reduced);game.begin();const g=game.g,p=g.player;g.weapons.star.lv=7;
-   const e=game.spawn('armor',{x:p.x+3,y:p.y});e.hp=1e6;game.fireWeapon('star');const ordinary=g.shots[0];assert.equal(ordinary.r,.28);assert.equal(ordinary.awakened,false);
-   g.weapons.star.awakened='star-piercing';game.fireWeapon('star');const awake=g.shots.at(-1);assert.equal(awake.r,.32);assert.equal(awake.awakened,true);assert.equal(ordinary.r,.28);
+   const e=game.spawn('armor',{x:p.x+3,y:p.y});e.hp=1e6;game.fireWeapon('star');const ordinary=g.shots[0];assert.equal(ordinary.r,.30);assert.equal(ordinary.awakened,false);
+   g.weapons.star.awakened='star-piercing';game.fireWeapon('star');const awake=g.shots.at(-1);assert.equal(awake.r,.36);assert.equal(awake.awakened,true);assert.equal(ordinary.r,.30);
    for(const shot of [ordinary,awake])shot.trail=Array.from({length:6},(_,i)=>({x:p.x-i*.1,y:p.y}));
    let normalFills=0;
    for(const shot of [ordinary,awake]){
     drawCalls.length=0;vectorCalls.length=0;game.drawProjectile(shot);
     const body=drawCalls.find(c=>c.src===game.ASSET_DATA.spell_star);assert(body);assert.equal(body.args[2],shot.r*2);assert.equal(body.args[3],shot.r*2);
     const fills=vectorCalls.filter(c=>c.kind==='fill').length;
-    if(shot===ordinary)normalFills=fills;else {assert(fills>normalFills);if(reduced)assert.equal(fills,1);else assert.equal(fills,7);}
+    if(shot===ordinary)normalFills=fills;else {assert(fills>normalFills);if(reduced)assert.equal(fills,4);else assert.equal(fills,10);}
    }
   }
  });

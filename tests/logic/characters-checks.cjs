@@ -28,9 +28,9 @@ module.exports=function(){
   game.menu();game.selectCharacter('nemo');game.begin();assert(game.g.weapons.star);assert(!game.g.weapons.cannon);
   assert.equal(game.fireWeapon('cannon'),false);for(let i=0;i<200;i++)assert(!game.rollCards(null).some(c=>c.type==='new'&&c.id==='cannon'));
  });
- check('cannon has a heavier hit and restrained single-target DPS advantage',({game})=>{
+ check('star and cannon retain distinct cadence with comparable starter DPS',({game})=>{
   game.begin();const w={lv:1,up:[0,0,0],evo:null},star=game.weaponPower('star',game.W.star.coef,w),cannon=game.weaponPower('cannon',game.W.cannon.coef,w);
-  assert(cannon>star*1.8);assert(game.cooldown('cannon',w)>game.cooldown('star',w));const ratio=(cannon/game.cooldown('cannon',w))/(star/game.cooldown('star',w));assert(ratio>1.1&&ratio<1.25);
+  assert(cannon>star*1.5);assert(game.cooldown('cannon',w)>game.cooldown('star',w));const ratio=(cannon/game.cooldown('cannon',w))/(star/game.cooldown('star',w));assert(ratio>.95&&ratio<1.10);
  });
  check('cannon splash hits each nearby enemy once per volley, far enemies stay safe',({game})=>{
   game.saved.gold=2000;game.selectCharacter('dori');game.begin();const g=game.g,p=g.player;p.crit=0;

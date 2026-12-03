@@ -116,6 +116,7 @@ function createCampaignMonsterBehavior({
    for(const offset of [-.14,0,.14])shot(a.aim+offset,4.1,8,'prism-pulse');
    break;
   case 'prism-wisp':
+   if(distance(e.x,e.y,getGame().player.x,getGame().player.y)<2.4){e.attackState=null;return;}
    for(const aim of a.rays)shot(aim,4.45,8,'prism-pulse');
    if(!a.echo){
     // The narrow delayed volley converges on the original line of sight.

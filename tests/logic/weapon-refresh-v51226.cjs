@@ -10,11 +10,11 @@ module.exports=()=>{
    w.lv=lv;const a=game.weaponPower('star',game.W.star.coef,w)/game.cooldown('star',w),b=game.weaponPower('cannon',game.W.cannon.coef,w)/game.cooldown('cannon',w);ratios.push(b/a);
    assert(game.cooldown('star',w)>0);assert(game.cooldown('cannon',w)>game.cooldown('star',w));
   }
-  assert(ratios[0]>1.1&&ratios[0]<1.25);w.lv=7;assert(game.cooldown('star',w)<game.W.star.cd);
+  assert(ratios[0]>.95&&ratios[0]<1.10);w.lv=7;assert(game.cooldown('star',w)<game.W.star.cd);
  });
  check('every codex entry displays the actual qualitative base behavior, without old branch claims',()=>{
   const {game,element}=createHarness();game.begin();game.setCodexCategory('weapons');
-  const cues={star:'세 갈래',cannon:'직격과 주변 폭발',orbit:'회전하는 별',moon:'직선으로 날아가',bubble:'주변 적을 느리게',bloom:'지속적으로 공격',cloud:'체력이 높은 적',ribbon:'반대 방향',book:'보조 비행기',comet:'별빛 잔불',frost:'일반 적',feather:'경로를 꺾',vortex:'주기적으로 넓게',seed:'덫 대신',bell:'일정한 간격'};
+  const cues={star:'세 갈래',cannon:'직격과 주변 폭발',orbit:'회전하는 별',moon:'직선으로 날아가',bubble:'주변 적을 느리게',bloom:'지속적으로 공격',cloud:'체력이 높은 적',ribbon:'반대 방향',book:'보조 비행기',comet:'별빛 잔불',frost:'일반 적',feather:'경로를 꺾',vortex:'주기적으로 넓게',seed:'덫과 함께',bell:'일정한 간격'};
   for(const [id,cue] of Object.entries(cues)){
    game.selectCodexEntry(id);const html=element('codex-details').innerHTML;
    assert(html.includes('codex-behavior'),id);assert(html.includes(cue),id);assert(!/돌파하면|최종 진화에서|130도|70%|35%/.test(html),id);
