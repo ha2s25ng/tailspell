@@ -16,7 +16,7 @@
    return catalog.filter(c=>(state.levels[c.id]||0)<c.max&&(state.levels[c.id]>0||used(c.kind)<5));
   }
   function start(force){
-   if(state.phase==='spinning'||state.pending)return null;
+   if(state.phase==='spinning'||state.phase==='collecting'||state.pending)return null;
    const outcome=force?outcomes.find(o=>o.id===force):roll(random);if(!outcome)return null;
    offers=[];state.phase='spinning';const token=++serial;
    return {token,outcome,forced:!!force};
@@ -47,9 +47,11 @@
   }
   return {
    start,finish,getOffers,choose,
+   collect(force){const ticket=start(force);if(ticket)state.phase='collecting';return ticket;},
+   activate(ticket){if(!ticket||ticket.token!==serial||state.phase!=='collecting')return false;state.phase='spinning';return true;},
    get state(){return {...state,levels:{...state.levels},picks:state.picks.map(p=>({...p})),last:state.last?{...state.last}:null};},
    reset(){serial++;offers=[];state=initial();},
-   hurt(){if(state.phase==='spinning'||state.pending)return false;state.hp=Math.max(1,state.hp-25);return true;}
+   hurt(){if(state.phase==='spinning'||state.phase==='collecting'||state.pending)return false;state.hp=Math.max(1,state.hp-25);return true;}
   };
  }
  return {outcomes,roll,create};

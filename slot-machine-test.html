@@ -1,15 +1,13 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#d6dfbb"><meta name="robots" content="noindex"><title>행운의 슬롯머신 · 테일스펠 테스트</title><link rel="icon" href="./favicon.ico"><link rel="stylesheet" href="./assets/slot-machine-v1/slot.css?v=3"><script defer src="./assets/slot-machine-v1/model.js?v=3"></script><script defer src="./assets/slot-machine-v1/catalog.js?v=3"></script><script defer src="./assets/slot-machine-v1/slot.js?v=3"></script></head>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#d6dfbb"><meta name="robots" content="noindex"><title>행운의 슬롯머신 · 테일스펠 테스트</title><link rel="icon" href="./favicon.ico"><link rel="stylesheet" href="./assets/slot-machine-v1/slot.css?v=4"><script defer src="./assets/slot-machine-v1/model.js?v=4"></script><script defer src="./assets/slot-machine-v1/catalog.js?v=4"></script><script defer src="./assets/slot-machine-v1/reel-motion.js?v=4"></script><script defer src="./assets/slot-machine-v1/slot.js?v=4"></script></head>
 <body><main id="slot-app" data-phase="idle">
- <header class="page-header"><div><a class="brand" href="./">TAILSPELL<span>테스트 공방</span></a><h1>행운의 슬롯머신</h1><p>발바닥 버튼을 누르고, 작은 행운을 만나 보세요.</p></div><button class="quiet" id="sound" aria-pressed="false">효과음 꺼짐</button></header>
+ <header class="page-header"><div><a class="brand" href="./">TAILSPELL<span>테스트 공방</span></a><h1>행운의 슬롯머신</h1><p>행운의 아이템을 먹으면 자동으로 선물이 펼쳐져요.</p></div><button class="quiet" id="sound" aria-pressed="false">효과음 꺼짐</button></header>
  <section class="playground" aria-label="슬롯머신 연출 테스트">
   <div class="machine-stage" id="machine-stage">
    <div class="jackpot-halo" aria-hidden="true"></div>
-   <div class="machine" id="machine"><img class="machine-art" src="./assets/slot-machine-v1/machine.png" alt="니모 장식, 뼈다귀 손잡이와 발바닥 버튼이 있는 슬롯머신" width="1254" height="1254" fetchpriority="high">
+   <div class="machine" id="machine"><img class="machine-art" src="./assets/slot-machine-v1/machine-blank.png" alt="아이템 획득 후 자동으로 작동하는 강아지 테마 슬롯머신" width="1254" height="1254" fetchpriority="high">
     <svg id="reels" viewBox="0 0 1254 1254" aria-hidden="true">
      <defs>
-      <linearGradient id="reel-paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dfb191"/><stop offset=".16" stop-color="#ffe5ce"/><stop offset=".48" stop-color="#fff2df"/><stop offset=".78" stop-color="#ffe4cc"/><stop offset="1" stop-color="#dcae90"/></linearGradient>
-      <linearGradient id="reel-shade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7d402747"/><stop offset=".2" stop-color="#7d402700"/><stop offset=".8" stop-color="#7d402700"/><stop offset="1" stop-color="#7d40272b"/></linearGradient>
       <linearGradient id="pink" x2=".3" y2="1"><stop stop-color="#ffbaa9"/><stop offset="1" stop-color="#ee8c83"/></linearGradient>
       <linearGradient id="slot-gold-fill" x2=".4" y2="1"><stop stop-color="#fff6ad"/><stop offset=".55" stop-color="#ffcd65"/><stop offset="1" stop-color="#e5a045"/></linearGradient>
       <clipPath id="window-0"><path d="M276 398H421Q444 400 441 424L430 645Q428 676 402 676H252Q219 676 221 641L232 447Q235 409 251 402Z"/></clipPath>
@@ -21,21 +19,20 @@
       <g id="symbol-coin"><circle r="79" fill="url(#slot-gold-fill)" stroke="#8c5531" stroke-width="8"/><circle r="64" fill="none" stroke="#c18a43" stroke-width="5"/><use href="#symbol-paw" transform="scale(.58)"/><path d="m-47-43 15-11" stroke="#fff7c6" stroke-width="8" stroke-linecap="round"/></g>
       <g id="symbol-seven"><text x="0" y="60" text-anchor="middle" font-family="Trebuchet MS,Arial,sans-serif" font-size="180" font-weight="900" fill="url(#slot-gold-fill)" stroke="#8b4b2d" stroke-width="8" paint-order="stroke">7</text><path d="M-42-65H28" stroke="#fff9d0" stroke-width="6" stroke-linecap="round"/></g>
      </defs>
-     <g class="reel" clip-path="url(#window-0)"><rect x="218" y="395" width="230" height="285" fill="url(#reel-paper)"/><g id="track-0"></g><rect x="218" y="395" width="230" height="285" fill="url(#reel-shade)"/></g>
-     <g class="reel" clip-path="url(#window-1)"><rect x="448" y="397" width="233" height="285" fill="url(#reel-paper)"/><g id="track-1"></g><rect x="448" y="397" width="233" height="285" fill="url(#reel-shade)"/></g>
-     <g class="reel" clip-path="url(#window-2)"><rect x="687" y="399" width="216" height="285" fill="url(#reel-paper)"/><g id="track-2"></g><rect x="687" y="399" width="216" height="285" fill="url(#reel-shade)"/></g>
+     <g class="reel" clip-path="url(#window-0)"><g id="track-0"></g></g>
+     <g class="reel" clip-path="url(#window-1)"><g id="track-1"></g></g>
+     <g class="reel" clip-path="url(#window-2)"><g id="track-2"></g></g>
     </svg>
-    <button class="paw-trigger" id="paw-trigger" aria-label="발바닥 버튼으로 랜덤 돌리기"></button><button class="lever-trigger" id="lever-trigger" aria-label="뼈다귀 손잡이로 랜덤 돌리기"></button>
    </div>
    <div class="jackpot-word" aria-hidden="true"><span>777</span><b>행운이 활짝!</b></div>
    <div class="particles" id="particles" aria-hidden="true"></div>
-   <p class="machine-caption" id="machine-caption">발바닥 버튼이나 손잡이를 눌러 보세요.</p>
+   <p class="machine-caption" id="machine-caption">아이템을 획득하면 자동으로 돌아가요.</p>
   </div>
   <aside class="control-panel">
-   <div class="section-kicker">작은 선물, 특별한 순간</div><h2 id="result-title">오늘의 행운은?</h2><p class="result-copy" id="result-copy">세 개의 릴이 멈추면 선물이 나타나요. 꽝은 없어요.</p>
-   <button class="primary" id="spin">무료로 돌리기 <span>골드 소모 없음</span></button><button class="primary reward-action" id="claim" hidden>강화 고르기</button>
+   <div class="section-kicker">작은 선물, 특별한 순간</div><h2 id="result-title">오늘의 행운은?</h2><p class="result-copy" id="result-copy">바닥의 행운 아이템을 먹으면 릴이 자동으로 돌아가요. 꽝은 없어요.</p>
+   <button class="primary" id="collect-item"><img src="./assets/slot-machine-v1/machine.png" alt="" width="40" height="40"><span class="pickup-label">아이템 획득 테스트<small>먹는 순간 자동으로 돌아가요</small></span></button><button class="primary reward-action" id="claim" hidden>강화 고르기</button>
    <section class="reward-rates" aria-label="랜덤 보상 확률"><h3>어떤 선물이 나올까요?</h3><ul id="rates"></ul></section>
-   <section class="test-presets" aria-label="원하는 연출 바로 보기"><h3>연출 바로 보기 <small>테스트 전용</small></h3><div><button data-force="jackpot" class="jackpot-preset">777 당첨</button><button data-force="skill">스킬 선택 1회</button><button data-force="heal">체력 회복</button><button data-force="gold">골드 보상</button></div></section>
+   <p class="pickup-hint">테스트 버튼으로 바닥 아이템을 먹는 순간을 재현해요.</p><section class="test-presets" aria-label="원하는 아이템 보상 미리보기"><h3>획득 보상 미리보기 <small>테스트 전용</small></h3><div><button data-force="jackpot" class="jackpot-preset">777 당첨</button><button data-force="skill">스킬 선택 1회</button><button data-force="heal">체력 회복</button><button data-force="gold">골드 보상</button></div></section>
    <div class="demo-stats" aria-label="테스트 보상 상태"><div><span>체력</span><strong id="hp">58 / 100</strong><i><b id="hp-fill"></b></i></div><div><span>강화 선택</span><strong id="picks">0회</strong></div><div><span>모의 골드</span><strong id="gold">0 G</strong></div></div>
    <div class="small-actions"><button id="hurt">체력 낮추기</button><button id="reset">테스트 초기화</button><span id="spin-count">랜덤 0회</span></div>
    <p class="isolation-note">연출 테스트 전용이에요. 실제 게임의 골드·저장·랭킹에는 반영되지 않아요.</p>

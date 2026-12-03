@@ -1,25 +1,33 @@
 (()=>{
  'use strict';
  const $=id=>document.getElementById(id),catalog=window.TAILSPELL_SLOT_CATALOG,api=window.TAILSPELL_SLOT;
- const model=api.create(catalog),stage=$('machine-stage'),tracks=[0,1,2].map(i=>$('track-'+i)),xs=[329,563,795],pitch=280;
- const controls=[$('spin'),$('paw-trigger'),$('lever-trigger'),...document.querySelectorAll('[data-force]')];
- const namespace='http://www.w3.org/2000/svg',symbols=['paw','bone','ball','coin','seven'];
- let animation=0,epoch=0,sound=false,audio=null,lastSymbols=['paw','bone','ball'],sequences=[],choiceTotal=0,healTimer=0;
+ const motion=window.TAILSPELL_REELS,model=api.create(catalog),stage=$('machine-stage'),tracks=[0,1,2].map(i=>$('track-'+i)),xs=[329,563,795];
+ const controls=[$('collect-item'),...document.querySelectorAll('[data-force]')];
+ const namespace='http://www.w3.org/2000/svg',cells=tracks.map(track=>{
+  const children=[-1,0,1].map(row=>{const use=document.createElementNS(namespace,'use');use.setAttribute('transform',`translate(0 ${row*motion.pitch})`);return use;});track.replaceChildren(...children);return children;
+ });
+ let animation=0,epoch=0,sound=false,audio=null,lastSymbols=['paw','bone','ball'],sequences=[],choiceTotal=0,healTimer=0,pickupTimer=0,rewardTimer=0;
  const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function tinySymbol(symbol){return `<svg viewBox="-105 -105 210 210" aria-hidden="true"><use href="#symbol-${symbol}"/></svg>`;}
- function buildTrack(index,items){
-  const fragment=document.createDocumentFragment();
-  items.forEach((item,j)=>{const use=document.createElementNS(namespace,'use');use.setAttribute('href','#symbol-'+item);use.setAttribute('transform',`translate(0 ${j*pitch})`);fragment.append(use);});
-  tracks[index].replaceChildren(fragment);tracks[index].setAttribute('transform',`translate(${xs[index]} 541)`);
+ function paintReel(index,frame){
+  frame.items.forEach((item,j)=>{const node=cells[index][j];if(node.dataset.symbol!==item){node.setAttribute('href','#symbol-'+item);node.dataset.symbol=item;}});
+  tracks[index].setAttribute('transform',`translate(${xs[index]} ${541+frame.offset})`);
+ }
+ function stillReels(){lastSymbols.forEach((symbol,i)=>paintReel(i,motion.frame([symbol],1)));}
+ function cancelTimers(){clearTimeout(pickupTimer);clearTimeout(rewardTimer);clearTimeout(healTimer);}
+ function pickupLabel(){return '<img src="./assets/slot-machine-v1/machine.png" alt="" width="40" height="40"><span class="pickup-label">아이템 획득 테스트<small>먹는 순간 자동으로 돌아가요</small></span>';}
+ function autoChoose(result){
+  if(!result.choices)return;const current=epoch,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  rewardTimer=setTimeout(()=>{if(current===epoch&&model.state.pending)showChoices();},reduced?180:result.id==='jackpot'?1500:700);
  }
  function announce(text){$('announcer').textContent=text;}
  function paint(){
-  const s=model.state,busy=s.phase==='spinning'||s.pending>0;
+  const s=model.state,busy=s.phase==='collecting'||s.phase==='spinning'||s.pending>0;
   $('slot-app').dataset.phase=s.phase;controls.forEach(b=>b.disabled=busy);$('hurt').disabled=busy;
   $('hp').textContent=`${s.hp} / ${s.maxHp}`;$('hp-fill').style.width=(s.hp/s.maxHp*100)+'%';
   $('gold').textContent=s.gold.toLocaleString('ko-KR')+' G';$('picks').textContent=s.bonusChoices+'회';$('spin-count').textContent='랜덤 '+s.randomSpins+'회';
-  $('claim').hidden=!s.pending;$('claim').textContent=`강화 고르기 · ${s.pending}회 남음`;
-  $('spin').innerHTML=s.phase==='spinning'?'행운을 돌리는 중…':s.pending?'남은 강화를 먼저 골라 주세요':'무료로 돌리기 <span>골드 소모 없음</span>';
+  $('claim').hidden=!s.pending;$('claim').textContent=`보상 선택 이어하기 · ${s.pending}회 남음`;
+  $('collect-item').innerHTML=s.phase==='collecting'?'행운의 아이템 획득!':s.phase==='spinning'?'자동으로 돌아가는 중…':s.pending?'강화 보상을 고르는 중':pickupLabel();
   $('picked-panel').hidden=!s.picks.length;
   $('picked-list').innerHTML=s.picks.map(p=>{const c=catalog.find(c=>c.id===p.id);return `<li data-kind="${p.kind}"><img src="${escape(c.icon)}" alt=""><b>${escape(p.name)}</b><small>Lv.${p.level}</small></li>`;}).join('');
  }
@@ -32,7 +40,7 @@
   if(!sound||!audio)return;
   try{const oscillator=audio.createOscillator(),volume=audio.createGain(),at=audio.currentTime+offset;oscillator.type='sine';oscillator.frequency.value=frequency;volume.gain.setValueAtTime(.001,at);volume.gain.exponentialRampToValueAtTime(gain,at+.015);volume.gain.exponentialRampToValueAtTime(.001,at+length);oscillator.connect(volume);volume.connect(audio.destination);oscillator.start(at);oscillator.stop(at+length+.025);}catch{}
  }
- function clearFx(){stage.classList.remove('spinning','jackpot');document.querySelector('.demo-stats').classList.remove('healing');$('particles').replaceChildren();document.querySelectorAll('.heal-pop').forEach(e=>e.remove());document.querySelectorAll('.reel').forEach(e=>e.classList.remove('stopped'));clearTimeout(healTimer);}
+ function clearFx(){stage.classList.remove('collected','spinning','jackpot');document.querySelector('.demo-stats').classList.remove('healing');$('particles').replaceChildren();document.querySelectorAll('.heal-pop').forEach(e=>e.remove());document.querySelectorAll('.reel').forEach(e=>e.classList.remove('stopped'));clearTimeout(healTimer);}
  function burst(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const fragment=document.createDocumentFragment();
@@ -57,21 +65,26 @@
   }else{
    $('result-title').textContent='반짝이는 골드 꾸러미';$('result-copy').textContent='모의 골드 100 G를 받았어요. 실제 게임의 골드는 바뀌지 않아요.';$('machine-caption').textContent='모의 골드 +100 G';note(880,0,.16);note(1047,.10,.24);
   }
-  paint();announce($('result-title').textContent+' '+$('result-copy').textContent);
+  paint();announce($('result-title').textContent+' '+$('result-copy').textContent);autoChoose(result);
  }
- function spin(force){
-  const ticket=model.start(force);if(!ticket)return;
-  epoch++;const current=epoch;cancelAnimationFrame(animation);clearFx();ensureSound();stage.classList.add('spinning');
-  $('result-title').textContent='작은 행운을 돌려요';$('result-copy').textContent=force?'선택한 보상의 연출 미리보기예요. 랜덤 확률에는 포함하지 않아요.':'발바닥, 간식, 장난감… 어떤 조합이 나타날까요?';$('machine-caption').textContent='또르르… 릴이 차례로 멈춰요.';paint();announce('슬롯머신을 돌립니다.');
+ function collectItem(force){
+  const ticket=model.collect(force);if(!ticket)return;
+  epoch++;const current=epoch;cancelAnimationFrame(animation);cancelTimers();clearFx();ensureSound();stage.classList.add('collected');
+  $('result-title').textContent='행운의 아이템 획득!';$('result-copy').textContent=force?'선택한 보상의 획득 연출을 미리 봐요. 랜덤 확률에는 포함하지 않아요.':'아이템을 먹었어요. 잠시 후 자동으로 릴이 돌아가요.';$('machine-caption').textContent='아이템 획득 · 자동 회전 준비';paint();announce('아이템을 획득했어요. 슬롯머신이 자동으로 작동합니다.');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  pickupTimer=setTimeout(()=>{if(current===epoch&&model.activate(ticket))spin(ticket,current);},reduced?80:440);
+ }
+ function spin(ticket,current){
+  stage.classList.remove('collected');stage.classList.add('spinning');
+  $('result-title').textContent='선물이 자동으로 펼쳐져요';$('machine-caption').textContent='또르르… 릴이 차례로 멈춰요.';paint();
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,durations=reduced?[280,340,400]:[1680,2140,2600],stopped=[false,false,false];
-  sequences=tracks.map((_,index)=>{const list=[lastSymbols[index]],turns=15+index*2;for(let j=1;j<turns;j++)list.push(symbols[(j+index)%symbols.length]);list.push(ticket.outcome.symbols[index]);buildTrack(index,list);return list;});
+  sequences=tracks.map((_,index)=>motion.sequence(lastSymbols[index],ticket.outcome.symbols[index],index));
   let start;
   function frame(now){
    if(current!==epoch)return;start??=now;const elapsed=now-start;
    tracks.forEach((track,i)=>{
-    const progress=Math.min(1,elapsed/durations[i]),ease=1-(1-progress)**3;
-    const distance=(sequences[i].length-1)*pitch;
-    track.setAttribute('transform',`translate(${xs[i]} ${541-distance*ease})`);
+    const progress=Math.min(1,elapsed/durations[i]);
+    paintReel(i,motion.frame(sequences[i],progress));
     if(progress===1&&!stopped[i]){stopped[i]=true;track.parentElement.classList.add('stopped');note(450+i*90,0,.07,.022);}
    });
    if(stopped.every(Boolean)){complete(ticket);return;}animation=requestAnimationFrame(frame);
@@ -79,6 +92,7 @@
   animation=requestAnimationFrame(frame);
  }
  function showChoices(){
+  clearTimeout(rewardTimer);
   const offers=model.getOffers(),s=model.state;if(!offers.length){paint();$('result-copy').textContent='고를 수 있는 강화가 없어 모의 골드로 바꿨어요.';if($('skill-dialog').open)$('skill-dialog').close();return;}
   $('choice-count').textContent=`${choiceTotal-s.pending+1} / ${choiceTotal}번째 선택 · ${s.pending}회 남음`;
   $('skill-options').innerHTML=offers.map((c,i)=>`<button class="skill-choice" data-kind="${c.kind}" data-skill="${escape(c.id)}"><img src="${escape(c.icon)}" alt=""><span class="badge">${c.kind==='attack'?'공격 마법':'패시브'} · ${c.level?'강화':'신규'}</span><strong>${escape(c.name)}</strong><p>${escape(c.description)}</p><small>${c.level?'Lv.'+c.level+' → ':''}Lv.${c.next}</small><span class="select">선택하기 <b>${i+1}</b></span></button>`).join('');
@@ -88,17 +102,17 @@
  $('skill-options').addEventListener('click',event=>{
   const button=event.target.closest('[data-skill]');if(!button||!model.choose(button.dataset.skill))return;
   note(660,0,.08,.022);paint();
-  if(model.state.pending)showChoices();else{$('skill-dialog').close();$('result-copy').textContent='선택한 강화는 아래에서 확인할 수 있어요. 다시 행운을 돌려 보세요.';announce('모든 강화를 선택했어요.');$('spin').focus();}
+  if(model.state.pending)showChoices();else{$('skill-dialog').close();$('result-copy').textContent='선택한 강화는 아래에서 확인할 수 있어요. 다음 아이템을 획득해 보세요.';announce('모든 강화를 선택했어요.');$('collect-item').focus();}
  });
  $('skill-dialog').addEventListener('keydown',event=>{if(['1','2','3'].includes(event.key)){event.preventDefault();$('skill-options').querySelectorAll('button')[Number(event.key)-1]?.click();}});
- $('spin').onclick=() =>spin();$('paw-trigger').onclick=()=>spin();$('lever-trigger').onclick=()=>spin();
- document.querySelectorAll('[data-force]').forEach(button=>button.onclick=()=>spin(button.dataset.force));
+ $('collect-item').onclick=()=>collectItem();
+ document.querySelectorAll('[data-force]').forEach(button=>button.onclick=()=>collectItem(button.dataset.force));
  $('claim').onclick=showChoices;$('close-dialog').onclick=()=>$('skill-dialog').close();
  $('hurt').onclick=()=>{model.hurt();paint();announce('테스트 체력을 낮췄어요.');};
- $('reset').onclick=()=>{epoch++;cancelAnimationFrame(animation);model.reset();clearFx();if($('skill-dialog').open)$('skill-dialog').close();lastSymbols=['paw','bone','ball'];lastSymbols.forEach((s,i)=>buildTrack(i,[s]));$('result-title').textContent='오늘의 행운은?';$('result-copy').textContent='세 개의 릴이 멈추면 선물이 나타나요. 꽝은 없어요.';$('machine-caption').textContent='발바닥 버튼이나 손잡이를 눌러 보세요.';paint();announce('테스트를 초기화했어요.');};
+ $('reset').onclick=()=>{epoch++;cancelAnimationFrame(animation);cancelTimers();model.reset();clearFx();if($('skill-dialog').open)$('skill-dialog').close();lastSymbols=['paw','bone','ball'];stillReels();$('result-title').textContent='오늘의 행운은?';$('result-copy').textContent='바닥의 행운 아이템을 먹으면 릴이 자동으로 돌아가요. 꽝은 없어요.';$('machine-caption').textContent='아이템을 획득하면 자동으로 돌아가요.';paint();announce('테스트를 초기화했어요.');};
  $('sound').onclick=()=>{sound=!sound;ensureSound();$('sound').textContent=sound?'효과음 켜짐':'효과음 꺼짐';$('sound').setAttribute('aria-pressed',String(sound));if(sound)note(660,0,.1,.025);};
  const summaries={jackpot:'강화 선택 3회',skill:'강화 선택 1회',heal:'최대 체력 25% 회복',gold:'모의 골드 100 G'},icons={jackpot:'seven',skill:'paw',heal:'bone',gold:'coin'};
  $('rates').innerHTML=api.outcomes.map(o=>`<li><span class="rate-icon">${tinySymbol(icons[o.id])}</span><span><strong>${o.name}</strong><small>${summaries[o.id]}</small></span><b>${o.weight}%</b></li>`).join('');
- lastSymbols.forEach((symbol,i)=>buildTrack(i,[symbol]));paint();
- window.addEventListener('pagehide',()=>{epoch++;cancelAnimationFrame(animation);clearTimeout(healTimer);if(audio)audio.close().catch(()=>{});});
+ stillReels();paint();
+ window.addEventListener('pagehide',()=>{epoch++;cancelAnimationFrame(animation);cancelTimers();if(audio)audio.close().catch(()=>{});});
 })();
