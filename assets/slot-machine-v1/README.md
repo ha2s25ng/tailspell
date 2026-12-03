@@ -1,6 +1,6 @@
 # Slot machine animation preview
 
-`/slot-machine-test.html` is a separate presentation and reward-flow test. It does not import the production game, contact the ranking service, or read/write localStorage. Main-game random drops are not enabled by this preview.
+`/slot-machine-test.html` is a separate presentation and reward-flow test. It does not import the production game, contact the ranking service, or read/write localStorage. This preview itself does not enable main-game drops. Since v5.18.12 the main game imports the shared outcome/reel modules and integrates its own real drop and reward flow via slot-machine-v51812. It never imports this demo controller or catalog.
 
 The approved cream/apricot chihuahua machine illustration was made with the built-in ImageGen tool on 2026-12-02. `machine.png` remains an unchanged copy of that approved preview. `machine-blank.png` is a separate built-in ImageGen edit that removes only the printed reel symbols and reconstructs the original paper. The edit prompt is saved in `machine-blank-prompt.md`. The cabinet and reel outlines remain in the illustration; code paints only moving symbols, with no second paper surface or artificial inner frame.
 

@@ -1,0 +1,23 @@
+#slot-reward{z-index:110;display:grid;place-items:center;background:#203b3370;padding:3%;color:#304a3e}
+#slot-reward .slot-reward-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);align-items:center;gap:16px;width:min(760px,96%);max-height:100%;padding:18px 25px;background:linear-gradient(135deg,#fff7e8e8,#e3e9d3e8);border:1px solid #fff9e9;border-radius:30px;box-shadow:0 18px 70px #24332d66;overflow:auto}
+#slot-reward .slot-machine{position:relative;width:100%;max-width:340px;justify-self:center;line-height:0;border-radius:24px;overflow:hidden}
+#slot-reward .slot-machine>img{display:block;width:100%;height:auto}
+#loot-slot-reels{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#slot-reward .slot-reward-copy{text-align:center;min-width:0}
+#slot-reward .slot-kicker{font-size:12px;letter-spacing:.12em;color:#877052;margin-bottom:12px}
+#loot-slot-title{font-size:clamp(19px,2.8vw,31px);line-height:1.2;word-break:keep-all}
+#loot-slot-copy{font-size:clamp(13px,1.8vw,18px);line-height:1.6;word-break:keep-all;margin:15px 0 20px}
+#loot-slot-continue{width:100%;padding:12px;border:1px solid #a68d61;border-radius:15px;background:linear-gradient(#fff1b6,#eecb80);color:#4f3b32;font-size:16px;box-shadow:0 3px #9c8756}
+#slot-reward .slot-stars{display:none;color:#d4a756;font-size:33px;letter-spacing:.3em;margin:14px 0}
+#slot-reward.slot-jackpot .slot-stars{display:block;animation:slot-stars-bloom .55s ease-out}
+#slot-reward.slot-jackpot .slot-reward-panel{border-color:#ffe6a4;box-shadow:0 0 0 3px #ffe9a743,0 0 65px #ffd36a60}
+#slot-reward.slot-jackpot #loot-slot-title{color:#885b38;text-shadow:0 1px #fff4c5}
+#slot-reward .slot-reward-panel{position:relative;isolation:isolate}
+#slot-reward .slot-fireworks{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit;z-index:2}
+#slot-reward .slot-fireworks span{position:absolute;left:25%;top:50%;width:27px;height:27px;opacity:0}
+#slot-reward .slot-fireworks svg{width:100%;height:100%}
+#slot-reward.slot-jackpot .slot-fireworks span{animation:slot-paws-fly 1.25s ease-out var(--delay) both}
+@keyframes slot-paws-fly{0%{opacity:0;transform:translate(0,0) scale(.3)}12%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--turn)) scale(.95)}}
+@keyframes slot-stars-bloom{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1)}}
+@media(max-height:470px){#slot-reward{padding:2%}#slot-reward .slot-reward-panel{padding:10px 16px;gap:8px;border-radius:20px}#slot-reward .slot-machine{max-width:220px}#loot-slot-title{font-size:20px}#loot-slot-copy{margin:10px 0;font-size:13px}#slot-reward .slot-kicker{font-size:10px;margin-bottom:7px}#loot-slot-continue{padding:8px;font-size:13px}#slot-reward .slot-stars{font-size:20px;margin:6px 0}}
+@media(prefers-reduced-motion:reduce){#slot-reward *{animation:none!important}}

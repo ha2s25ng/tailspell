@@ -9,6 +9,7 @@ const suites = [
   ['Legacy enhancement removal', './rare-checks.cjs'],
   ['Drop/economy remake', './remake-checks.cjs'],
   ['Isolated slot machine preview', './slot-preview-v1.cjs'],
+  ['Live slot drops and actual rewards', './slot-game-v51812.cjs'],
   ['Photocard collection', './photo-cards.cjs'],
   ['Playable characters', './characters-checks.cjs'],
   ['Fair monster attacks and targeting', './combat-v5123.cjs'],
