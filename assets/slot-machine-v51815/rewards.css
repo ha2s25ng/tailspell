@@ -1,0 +1,12 @@
+#slot-reward.slot-gold .slot-fireworks span{width:34px;height:34px;animation:slot-coins-pop 1.3s cubic-bezier(.16,.7,.3,1) var(--delay) both}
+#slot-reward.slot-gold .slot-reward-panel{border-color:#f1cc74;box-shadow:0 0 0 3px #ffedb455,0 0 65px #eac16160}
+#slot-reward.slot-gold .slot-stars{font-size:clamp(24px,3.5vw,42px);font-weight:900;color:#ae6b20;letter-spacing:.02em}
+#slot-reward.slot-heal .slot-reward-panel{border-color:#b6d7a5;box-shadow:0 0 0 3px #d8efc855,0 0 60px #a1c88c55}
+#slot-reward.slot-heal .slot-stars{font-size:clamp(18px,2.6vw,29px);font-weight:900;color:#547740;letter-spacing:0}
+#slot-reward .slot-odds{margin-top:13px;color:#617160;text-align:left;font-size:12px;line-height:1.5}
+#slot-reward .slot-odds summary{cursor:pointer;font-weight:700}
+#slot-reward .slot-odds ul{list-style:none;padding:8px 0 0;margin:0;display:grid;gap:4px}
+#slot-reward .slot-odds li{display:flex;justify-content:space-between;gap:10px}
+#slot-reward .slot-odds small{display:block;margin-top:8px;color:#687360}
+@keyframes slot-coins-pop{0%{opacity:0;transform:translate(0,0) scale(.15)}12%{opacity:1;transform:translate(calc(var(--dx)*.12),calc(var(--dy)*.12 - 15px)) scale(1.15)}75%{opacity:1}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 35px)) rotate(var(--turn)) scale(.8)}}
+@media(prefers-reduced-motion:reduce){#slot-reward.slot-gold .slot-fireworks span{animation:none!important}}

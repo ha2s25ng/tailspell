@@ -36,7 +36,7 @@ module.exports=()=>{
  check('healing and gold rewards affect the current run exactly once; full health converts healing',()=>{
   for(const id of ['heal','gold']){const h=setup(),{game,g,p}=h;p.hp=40;const token=collect(h,id),wallet=game.saved.gold;const result=game.finishSlotMachine(token);
    assert.equal(p.hp,40);assert.equal(g.gold,0);assert.equal(g.slotSpin.phase,'result');assert.equal(game.saved.gold,wallet);assert.equal(game.finishSlotMachine(token),false);game.continueSlotMachine(token);
-   if(id==='heal'){assert.equal(p.hp,65);assert.equal(result.healed,25);}else{assert.equal(g.gold,100);assert.equal(result.gold,100);}
+   if(id==='heal'){assert.equal(p.hp,100);assert.equal(result.healed,60);}else{assert.equal(g.gold,100);assert.equal(result.gold,100);}
   }
   const h=setup(),token=collect(h,'heal');h.game.finishSlotMachine(token);assert.equal(h.g.gold,0);h.game.continueSlotMachine(token);assert.equal(h.g.gold,100);
  });
