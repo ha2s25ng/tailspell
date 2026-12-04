@@ -1,6 +1,9 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.NEMO_MOTH_FLIGHT=api;})(globalThis,()=>{
  'use strict';
  const TAU=Math.PI*2,OCTANT=Math.PI/4,directions=['right','down-right','down','down-left','left','up-left','up','up-right'];
+ // Audited atlas headings: the two side rows face opposite to the shared atlas
+ // convention; the final row also faces left. Mirror the coherent up-left row.
+ const sourceRows=[4,1,2,3,0,5,6,5];
  // Body pivots, not full-wing bounds, of the existing 887 × 1774 atlas.
  // Ignore thin dangling ornaments when measuring the lower body silhouette.
  const anchors=[
@@ -27,10 +30,10 @@
   enemy.mothBank=(enemy.mothBank||0)+(bank-(enemy.mothBank||0))*(-Math.expm1(-10*dt));
  }
  function pose(enemy,time,fallback='down',still=false){
-  const direction=enemy.mothDirection||fallback,row=Math.max(0,directions.indexOf(direction));
+  const direction=enemy.mothDirection||fallback,heading=Math.max(0,directions.indexOf(direction)),row=sourceRows[heading];
   const cycle=((time*2.1+(enemy.phase||0)/TAU)%1+1)%1,cell=still?0:Math.floor(cycle*4);
   const [pivotX,pivotY]=anchors[row][cell];
-  return {direction,cell,pivotX,pivotY,stretch:1,widthScale:1,lean:still?0:(enemy.mothBank||0),bob:still?-.16:-.16+Math.sin(time*3.2+(enemy.phase||0))*.032};
+  return {direction,row,flipX:heading===7,cell,pivotX,pivotY,stretch:1,widthScale:1,lean:still?0:(enemy.mothBank||0),bob:still?-.16:-.16+Math.sin(time*3.2+(enemy.phase||0))*.032};
  }
  return Object.freeze({advance,pose,anchors:Object.freeze(anchors.map(row=>Object.freeze(row.map(point=>Object.freeze(point))))),directions:Object.freeze(directions)});
 });

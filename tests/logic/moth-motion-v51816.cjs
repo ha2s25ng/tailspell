@@ -4,15 +4,26 @@ const near=(a,b)=>assert(Math.abs(a-b)<1e-8,`${a} != ${b}`),wrap=a=>Math.atan2(M
 module.exports=()=>{
  const rows=[],check=(name,fn)=>{try{fn();rows.push({name});}catch(e){rows.push({name,error:e.stack});}};
  function setup(still=false){const h=createHarness(51816,true,still),{game}=h;game.begin();const g=game.g,p=g.player;g.map={landmarks:[]};g.treeDecor=[];g.enemies=[];g.bossEncounters=4;const [kind,t,def]=game.nextBossEncounter();g.t=g.worldClock=t;const b=game.spawn(kind,{x:p.x+4,y:p.y},def);g.boss=b;b.spawnedAt=t;b.specialClock=10;b.phase=0;g.spawnClock=-1e6;g.nextForestEvent=1e6;g.milestones={first:true,second:true,mastery:true};return {...h,g,p,b};}
- check('all 32 fractional atlas cells use a body pivot instead of the old wing baseline',()=>{
+ check('all 32 directional wing poses use body pivots with the audited source headings',()=>{
   const png=fs.readFileSync(path.join(__dirname,'../../assets/creature-storybook-v597/moonwing-queen.png')),w=png.readUInt32BE(16),h=png.readUInt32BE(20);assert.equal(w,887);assert.equal(h,1774);const tile=w/4;
   const {game,g,b,drawCalls,vectorCalls}=setup();
   for(const [row,direction] of flight.directions.entries())for(let cell=0;cell<4;cell++){
    b.mothDirection=direction;g.worldClock=(cell+.1)/(2.1*4);drawCalls.length=0;vectorCalls.length=0;game.drawEnemy(b);
    const call=drawCalls.find(c=>c.src.endsWith('creature-storybook-v597/moonwing-queen.png'));assert(call);const [sx,sy,sw,sh,dx,dy,dw,dh]=call.args;
-   near(sx,cell*tile);near(sy,row*tile);near(sw,tile);near(sh,tile);assert(sx+sw<=w&&sy+sh<=h);near(dw,dh);
-   const pose=flight.pose(b,g.worldClock,direction),at=vectorCalls.find(c=>c.kind==='translate');near(at.args[0],b.x);near(at.args[1],b.y+pose.bob);near(dx+pose.pivotX*dw,0);near(dy+pose.pivotY*dh,0);
+   const pose=flight.pose(b,g.worldClock,direction),at=vectorCalls.find(c=>c.kind==='translate');
+   near(sx,cell*tile);near(sy,pose.row*tile);near(sw,tile);near(sh,tile);assert(sx+sw<=w&&sy+sh<=h);near(dw,dh);
+   near(at.args[0],b.x);near(at.args[1],b.y+pose.bob);near(dx+pose.pivotX*dw,0);near(dy+pose.pivotY*dh,0);
+   assert.equal(vectorCalls.some(c=>c.kind==='scale'&&c.args[0]===-1&&c.args[1]===1),pose.flipX);
   }
+ });
+ check('side flight faces forwards and up-right mirrors the matching up-left silhouette',()=>{
+  const expected=[4,1,2,3,0,5,6,5];
+  for(let i=0;i<8;i++){
+   const e={phase:0,mothDirection:flight.directions[i]},p=flight.pose(e,.2);
+   assert.equal(p.row,expected[i]);assert.equal(p.flipX,i===7);
+  }
+  const left=flight.pose({mothDirection:'up-left'},.2),right=flight.pose({mothDirection:'up-right'},.2);
+  near(left.pivotX,right.pivotX);near(left.pivotY,right.pivotY);
  });
  check('warning, firing and charge poses preserve body size instead of crouching or pumping it',()=>{
   const {game,g,b,drawCalls,vectorCalls}=setup();b.mothDirection='down';
@@ -39,6 +50,6 @@ module.exports=()=>{
   const {game,g,b}=setup(),before={x:b.x,y:b.y,r:b.r,hp:b.hp,speed:b.speed};game.update(1/60);assert(Number.isFinite(b.mothHeading));assert.equal(b.mothDirection,'left');near(Math.hypot(b.x-before.x,b.y-before.y),b.speed/60);assert.equal(b.r,before.r);assert.equal(b.hp,before.hp);assert.equal(b.speed,before.speed);
   const e={x:8,y:4,r:1.52,hp:100,speed:1.2};flight.advance(e,.1,-.1,0);assert.deepEqual([e.x,e.y,e.r,e.hp,e.speed],[8,4,1.52,100,1.2]);
  });
- const failures=rows.filter(r=>r.error);return {passed:rows.length-failures.length,total:rows.length,failures,detail:'32 actual PNG cells, fixed body pivots and size, smooth eight-way turning, charge facing, idle flight and reduced motion without combat stat changes'};
+ const failures=rows.filter(r=>r.error);return {passed:rows.length-failures.length,total:rows.length,failures,detail:'32 directional wing poses, audited heading mapping, fixed body pivots and size, smooth eight-way turning, charge facing, idle flight and reduced motion without combat stat changes'};
 };
 if(require.main===module){const r=module.exports();console.log(JSON.stringify(r,null,2));process.exitCode=r.failures.length?1:0;}
