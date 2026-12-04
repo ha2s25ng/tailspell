@@ -33,6 +33,14 @@ module.exports=()=>{
  check('old ranking records keep their original meaning and new explicit stages persist',()=>{
   const {game}=setup();const old=game.normalizeRankLoadout({weapons:[{id:'star',level:7}]});assert(!('stage' in old.weapons[0]));const fresh=game.normalizeRankLoadout({weapons:[{id:'star',level:7,stage:1},{id:'bell',level:7,stage:2}]});assert.equal(fresh.weapons[0].stage,1);assert.equal(fresh.weapons[1].stage,2);
  });
+ check('second-stage feather adds a bounded companion without weakening or redirecting its piercing main shot',()=>{
+  const {game,g,w,p}=setup('feather');w.lv=7;w.awakened='feather-guided';
+  const a=game.spawn('armor',{x:p.x+1,y:p.y}),b=game.spawn('armor',{x:p.x+2,y:p.y+.3});a.hp=b.hp=1e6;
+  game.fireWeapon('feather');const main=g.shots[0],power=main.damage,originalTarget=main.target;g.shots=[main];main.x=a.x;main.y=a.y;main.vx=main.vy=0;
+  game.updateShots(.001,false);assert.equal(main.damage,power);assert.equal(main.target,originalTarget);assert.equal(main.chains,0);
+  const children=g.shots.filter(s=>s.sub);assert.equal(children.length,1);assert.equal(children[0].chains,0);assert.equal(children[0].damage,power*.40);
+  children[0].life=0;game.updateShots(.001,false);assert(children[0].dead);assert(!children[0].returning);
+ });
  check('slot view requires SPIN and confirmation, has bounded reels, and never auto-advances even after long waits',()=>{
   const nodes=new Map(),get=id=>{if(!nodes.has(id))nodes.set(id,{hidden:false,disabled:false,dataset:{},attrs:{},classList:{remove(){},toggle(){}},setAttribute(k,v){this.attrs[k]=v;},focus(){}});return nodes.get(id);};
   const frames=new Map();let next=0,spins=0,settled=0,confirmed=0;const context={console,requestAnimationFrame:fn=>{frames.set(++next,fn);return next;},cancelAnimationFrame:id=>frames.delete(id),setTimeout:()=>{throw Error('automatic slot advance timer');}};

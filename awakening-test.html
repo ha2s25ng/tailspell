@@ -3811,7 +3811,7 @@ function splitStar(s,e,splitShots){
  }
 }
 function updateShots(dt,hostiles=true){const splitShots=[],step=dt*spellTravelRate();for(const s of g.shots){if(s.dead)continue;if(s.kind==='frisbee'){updateFrisbee(s,dt);continue;}s.life-=dt;
- if(s.kind==='feather'&&!s.returning&&(s.life<=0||outsideWorld(s.x,s.y))){
+ if(s.kind==='feather'&&!s.sub&&!s.returning&&(s.life<=0||outsideWorld(s.x,s.y))){
   const outboundHits=new Set(s.hit);s.returning=true;s.target=null;s.hit.clear();s.life=1.48;
   s.speed=13.5;s.damage*=fullyAwakened('feather')?.70:.5;
   if(awakened('feather')){const next=targetNearest(s.x,s.y,10,outboundHits);s.returnTarget=next?.id??null;}
@@ -3876,7 +3876,7 @@ function updateShots(dt,hostiles=true){const splitShots=[],step=dt*spellTravelRa
    deal(e,s.damage,'feather');s.lastHit=e.id;if(s.returning&&s.returnTarget===e.id){s.returnTarget=null;burstAwakening('feather',e.x,e.y,.35);}
    if(!s.returning&&s.chains>0){
     const next=targetNearest(e.x,e.y,6,s.hit);
-    if(next){s.target=next.id;s.chains--;s.damage*=.76;s.life=Math.max(s.life,.34);}
+    if(next){const a=Math.atan2(next.y-e.y,next.x-e.x),speed=14;s.chains--;splitShots.push({kind:'feather',weapon:'feather',x:e.x,y:e.y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,speed,life:.55,r:s.r,damage:s.damage*.40,target:next.id,chains:0,sub:true,returning:false,hit:new Set(s.hit),trail:[],dead:false,awakeningStage:2});}
    }
   }else if(s.kind==='fairy'){
    deal(e,s.damage,'book');if(s.chains>0){let excl=new Set(s.hit);if(g.weapons.book.evo===1)excl=new Set([e.id]);let nxt=targetNearest(e.x,e.y,10,excl);

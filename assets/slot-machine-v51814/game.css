@@ -5,7 +5,7 @@
 #loot-slot-reels{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #slot-reward .slot-reward-copy{text-align:center;min-width:0}
 #slot-reward .slot-kicker{font-size:12px;letter-spacing:.12em;color:#877052;margin-bottom:12px}
-#loot-slot-title{font-size:clamp(19px,2.8vw,31px);line-height:1.2;word-break:keep-all}
+#loot-slot-title{font-size:clamp(19px,2.8vw,31px);line-height:1.2;word-break:keep-all;outline:none!important}
 #loot-slot-copy{font-size:clamp(13px,1.8vw,18px);line-height:1.6;word-break:keep-all;margin:15px 0 20px}
 #loot-slot-continue,#loot-slot-spin{width:100%;padding:12px;border:1px solid #a68d61;border-radius:15px;background:linear-gradient(#fff1b6,#eecb80);color:#4f3b32;font-size:16px;box-shadow:0 3px #9c8756}
 #slot-reward .slot-stars{display:none;color:#d4a756;font-size:33px;letter-spacing:.3em;margin:14px 0}
