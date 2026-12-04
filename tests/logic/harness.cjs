@@ -13,6 +13,7 @@ const ENGINE_MARKER = 'const $ = id => document.getElementById(id)';
 const STARTUP_MARKER = 'rankWire();renderMenu();syncFullscreen();setScreen';
 const TEST_EXPORTS = `
 globalThis.__logicGame = {
+  checkpointAchievements,openAchievements,closeAchievements,claimAchievements,renderAchievements,TAILSPELL_ACHIEVEMENTS,
   weaponStage,fullyAwakened,awakened,syncBloomWeapons,maybeCards,NEMO_AWAKENING_STAGES,spinSlotMachine,
   startSlotMachine,finishSlotMachine,continueSlotMachine,trySlotMachineDrop,TAILSPELL_SLOT,TAILSPELL_SLOT_DROPS,
   bossPhase, bossPressure, difficulty, NEMO_SURVIVAL_BOSSES, SURVIVAL_VISITORS, waveWeights, spawnGroup, campaignDashTravel, drawEnemy,

@@ -7,6 +7,7 @@ const suites = [
   ['Boss definitions', './boss-checks.cjs'],
   ['Opening boss combat and pursuit', './boss-v5189.cjs'],
   ['Moth boss flight', './moth-motion-v51816.cjs'],
+  ['Thirty one-time achievements', './achievements-v51818.cjs'],
   ['Legacy enhancement removal', './rare-checks.cjs'],
   ['Drop/economy remake', './remake-checks.cjs'],
   ['Isolated slot machine preview', './slot-preview-v1.cjs'],
