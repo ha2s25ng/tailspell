@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '../../assets/patch-notes/patch-notes.js'), 'utf8');
 
-function popup({ theme = 'glass', responses = [] } = {}) {
+function popup({ theme = 'glass', responses = [], version = '5.18.14' } = {}) {
   class Element {
     constructor(tag) { this.tagName = tag; this.children = []; this.dataset = {}; this.events = {}; this.open = false; }
     append(...nodes) { this.children.push(...nodes); }
@@ -27,17 +27,18 @@ function popup({ theme = 'glass', responses = [] } = {}) {
   }
   const trigger = new Element('button'), body = new Element('body'), head = new Element('head');
   const app = theme == null ? null : { dataset: { ui: theme } };
-  let requests = 0;
-  const document = { body, head, createElement: tag => new Element(tag), getElementById: id => id === 'app' ? app : id === 'patch-notes-btn' ? trigger : null };
+  let requests = 0;const fetches=[];
+  const document = { body, head, createElement: tag => new Element(tag), querySelector:selector=>selector==='meta[name="nemo-version"]'?{content:version}:null, getElementById: id => id === 'app' ? app : id === 'patch-notes-btn' ? trigger : null };
   vm.runInNewContext(source, {
     document,
-    fetch: async () => {
+    fetch: async (url,options) => {
+      fetches.push({url,options});
       const response = responses[requests++] ?? [{ version: '5.18.2', notes: '업데이트 내용' }];
       if (response instanceof Error) throw response;
       return { ok: true, json: async () => response };
     }
   });
-  return { trigger, dialog: body.children.find(el => el.tagName === 'dialog'), requests: () => requests };
+  return { trigger, dialog: body.children.find(el => el.tagName === 'dialog'), requests: () => requests, fetches };
 }
 
 module.exports = async () => {
@@ -47,6 +48,9 @@ module.exports = async () => {
     assert.equal(popup().dialog.dataset.ui, 'glass');
     assert.equal(popup({ theme: 'paper' }).dialog.dataset.ui, 'paper');
     assert.equal(popup({ theme: null }).dialog.dataset.ui, 'paper');
+  });
+  await check('a new game release revalidates its own history instead of reusing a fixed old URL',async()=>{
+    for(const version of ['5.18.14','5.19.0']){const ui=popup({version});await ui.trigger.onclick();assert.equal(ui.fetches[0].url,'./assets/patch-notes/history.json?v='+version);assert.equal(ui.fetches[0].options.cache,'no-cache');}
   });
   await check('open, render latest badge once, close, and reopen without refetch', async () => {
     const ui = popup({ responses: [[{ version: '5.18.2', notes: '첫 내용' }, { version: '5.18.1', notes: '이전 내용' }]] });
