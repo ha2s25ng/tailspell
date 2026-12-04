@@ -101,7 +101,7 @@ function createHarness(seed = 0x4e454d4f, captureDraws = false, reduceMotion = f
     createLinearGradient: () => ({ addColorStop: noop }),
     createRadialGradient: () => ({ addColorStop: noop })
   }, {
-    get: (target, key) => key in target ? target[key] : ['rotate','scale','ellipse','arc','moveTo','lineTo','quadraticCurveTo','closePath','fill','stroke'].includes(key)
+    get: (target, key) => key in target ? target[key] : ['translate','rotate','scale','ellipse','arc','moveTo','lineTo','quadraticCurveTo','closePath','fill','stroke'].includes(key)
       ? (...args) => { if (captureDraws) vectorCalls.push({ kind:key, args, alpha:target.globalAlpha, fill:target.fillStyle, stroke:target.strokeStyle }); } : noop,
     set: (target, key, value) => { target[key] = value; return true; }
   });
@@ -134,6 +134,10 @@ function createHarness(seed = 0x4e454d4f, captureDraws = false, reduceMotion = f
       set src(value) {
         this._src=value;
         imageLoads.push(value);
+        if(value.includes('/creature-storybook-v597/')){
+          const png=fs.readFileSync(path.join(ROOT,value.split('?')[0]));
+          this.naturalWidth=this.width=png.readUInt32BE(16);this.naturalHeight=this.height=png.readUInt32BE(20);
+        }
         if(value.includes('/forest-v5163/')||value.includes('/stage-v5186/')||value.includes('/scenery-v5188/')){
           const folder=value.includes('/scenery-v5188/')?'scenery-v5188':value.includes('/stage-v5186/')?'stage-v5186':'forest-v5163';
           const manifest=JSON.parse(fs.readFileSync(path.join(ROOT,'assets',folder,'manifest.json'),'utf8'));
