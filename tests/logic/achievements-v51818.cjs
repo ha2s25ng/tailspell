@@ -7,15 +7,23 @@ module.exports=async()=>{
  await check('thirty reachable goals in six groups have a finite one-time reward budget and real icons',()=>{
   assert.equal(A.entries.length,30);assert.equal(new Set(A.entries.map(a=>a.id)).size,30);assert.equal(A.groups.length,6);
   for(const g of A.groups){assert.equal(A.entries.filter(a=>a.group===g.id).length,5);assert(fs.existsSync(path.join(__dirname,'../..',g.icon)));}
-  assert.equal(A.entries.reduce((n,a)=>n+a.gold,0),2370);assert.equal(A.entries.reduce((n,a)=>n+a.tickets,0),6);
+  assert.equal(A.entries.reduce((n,a)=>n+a.gold,0),15000);assert.equal(A.entries.reduce((n,a)=>n+a.tickets,0),20);
   const full={stagesCleared:30,photosOwned:Array.from({length:100},(_,i)=>'p'+i),costumesOwned:['default','a','b','c','d','e'],stats:{plays:30},drawCount:10,charactersOwned:['nemo','dori'],achievements:{kills:5000,bosses:10,survival:1200,blooms:['star','moon','frost'],awakenings:['star','moon','frost','seed','bell','orbit','bubble','bloom','cloud','book']}};
   assert.equal(A.list(full).filter(a=>a.complete).length,30);
-  const claimed=A.claim(full,'all');assert.equal(claimed.gold,2370);assert.equal(claimed.tickets,6);assert.equal(A.claim(claimed.save,'all'),null);
+  const claimed=A.claim(full,'all');assert.equal(claimed.gold,15000);assert.equal(claimed.tickets,20);assert.equal(A.claim(claimed.save,'all'),null);
  });
  await check('save normalization drops unknown IDs, duplicates and non-finite progress',()=>{
   const a=A.normalize({claimed:['plays-1','plays-1','unknown'],kills:Infinity,bosses:-1,survival:NaN,blooms:['moon','x','moon'],awakenings:['star','??'],legacyImported:'yes'});
   assert.deepEqual(a.claimed,['plays-1']);assert.equal(a.kills,0);assert.equal(a.bosses,0);assert.equal(a.survival,0);assert.deepEqual(a.blooms,['moon']);assert.deepEqual(a.awakenings,['star']);assert.equal(a.legacyImported,false);
   assert.deepEqual(A.normalize(a),a);
+ });
+ await check('old claimed rewards receive only the increase, once, even without retained combat totals',()=>{
+  const old={gold:2370,capsuleTickets:6,achievements:{version:1,claimed:A.entries.map(e=>e.id),legacyImported:true}};
+  const pending=A.list(old);assert.equal(pending.filter(a=>a.adjustment).length,30);
+  const r=A.claim(old,'all');assert.equal(r.gold,12630);assert.equal(r.tickets,14);assert.equal(r.save.gold,15000);assert.equal(r.save.capsuleTickets,20);assert.equal(r.save.achievements.claimed.length,30);
+  const reloaded={...r.save,achievements:A.normalize(JSON.parse(JSON.stringify(r.save.achievements)))};assert.equal(A.claim(reloaded,'all'),null);
+  const view=V.render(pending,A.groups,'ready');assert(view.cards.includes('차액 받기'));assert(view.cards.includes('추가 보상'));
+  const one=A.claim(old,'stage-1');assert.equal(one.gold,100);assert.equal(one.tickets,0);assert.equal(A.claim(one.save,'stage-1'),null);assert.equal(A.list(one.save).filter(a=>a.adjustment).length,29);
  });
  await check('retained survival and stage records migrate once without changing existing progress or exposing recipes',()=>{
   const old={gold:321,stagesCleared:10,stageRecords:{1:{clears:2}},recipeDiscoveries:['hidden-recipe'],awakeningDiscoveries:['star-piercing'],photosOwned:['photo'],stats:{plays:10}};
@@ -35,7 +43,7 @@ module.exports=async()=>{
  await check('claims require completion and preserve unrelated save fields across reloads and wallet caps',()=>{
   const save={gold:20,capsuleTickets:2,stats:{plays:1},photosOwned:['a'],upgrades:{attack:2},achievements:A.normalize({})};
   assert.equal(A.claim(save,'stage-30'),null);assert.equal(A.claim(save,'bogus'),null);
-  const r=A.claim(save,'plays-1');assert.equal(r.save.gold,50);assert.equal(r.save.capsuleTickets,2);assert.equal(save.gold,20);assert.deepEqual(r.save.upgrades,{attack:2});
+  const r=A.claim(save,'plays-1');assert.equal(r.save.gold,120);assert.equal(r.save.capsuleTickets,2);assert.equal(save.gold,20);assert.deepEqual(r.save.upgrades,{attack:2});
   assert.equal(A.claim({...r.save,achievements:A.normalize(r.save.achievements)},'plays-1'),null);
   const capped=A.claim({...save,gold:99999990},'plays-1');assert.equal(capped.save.gold,99999999);
  });
@@ -52,10 +60,10 @@ module.exports=async()=>{
  });
  await check('actual claims are atomic, repeat clicks are ignored and storage failures leave rewards claimable',async()=>{
   const {game,storage,element}=createHarness();game.saved=game.normalizeSave({version:1,gold:5,stats:{plays:1},achievements:{legacyImported:true}});storage.set(game.DATA.saveKey,JSON.stringify(game.saved));game.openAchievements();
-  await Promise.all([game.claimAchievements('plays-1'),game.claimAchievements('plays-1')]);assert.equal(game.saved.gold,35);assert.equal(game.readSave().gold,35);assert.equal(game.saved.achievements.claimed.length,1);
+  await Promise.all([game.claimAchievements('plays-1'),game.claimAchievements('plays-1')]);assert.equal(game.saved.gold,105);assert.equal(game.readSave().gold,105);assert.equal(game.saved.achievements.claimed.length,1);
   game.saved.stats.plays=10;storage.set(game.DATA.saveKey,JSON.stringify(game.saved));const before=storage.get(game.DATA.saveKey),original=storage.set;
-  storage.set=()=>{throw Error('quota');};await game.claimAchievements('plays-10');assert.equal(game.saved.gold,35);assert(!game.saved.achievements.claimed.includes('plays-10'));assert.equal(storage.get(game.DATA.saveKey),before);assert(element('achievement-status').textContent.includes('다시 받을'));
-  storage.set=original;await game.claimAchievements('plays-10');assert.equal(game.saved.gold,105);assert(game.saved.achievements.claimed.includes('plays-10'));
+  storage.set=()=>{throw Error('quota');};await game.claimAchievements('plays-10');assert.equal(game.saved.gold,105);assert(!game.saved.achievements.claimed.includes('plays-10'));assert.equal(storage.get(game.DATA.saveKey),before);assert(element('achievement-status').textContent.includes('다시 받을'));
+  storage.set=original;await game.claimAchievements('plays-10');assert.equal(game.saved.gold,305);assert(game.saved.achievements.claimed.includes('plays-10'));
  });
  await check('debug checkpoints do not grant combat progress and normalized exports retain claims',()=>{
   const {game}=createHarness();game.begin();game.g.debugUsed=true;game.g.totalKills=999;game.g.t=999;game.g.achievementBossKills=10;game.g.weapons.star.lv=7;game.checkpointAchievements();assert.equal(game.saved.achievements.kills,0);assert.equal(game.saved.achievements.survival,0);assert.equal(game.saved.achievements.blooms.length,0);
