@@ -4,7 +4,7 @@
  const number=n=>n.toLocaleString('ko-KR');
  const time=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
  const ticket='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4Z" fill="#ead6f2" stroke="#9273a2" stroke-width="1.5"/><path d="M8 7v10" stroke="#9273a2" stroke-dasharray="2 2"/><path d="m15 8 1.2 2.5 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4Z" fill="#e1b760"/></svg>';
- function reward(gold,tickets){return (gold?`<span class="achievement-reward"><img src="./assets/icon_coin.png" alt="">${number(gold)} 골드</span>`:'')+(tickets?`<span class="achievement-reward">${ticket}교환권 ${tickets}장</span>`:'');}
+ function reward(gold,tickets){return (gold?`<span class="achievement-reward"><img src="./assets/woodland-ui-v5614/coin.webp" alt="">${number(gold)} 골드</span>`:'')+(tickets?`<span class="achievement-reward">${ticket}교환권 ${tickets}장</span>`:'');}
  function render(rows,groups,filter='all'){
   const ready=rows.filter(a=>a.status==='ready').length,complete=rows.filter(a=>a.complete||a.claimed).length,claimed=rows.filter(a=>a.claimed).length;
   const filters=[{id:'all',name:'전체',count:rows.length},{id:'ready',name:'받을 보상',count:ready},...groups.map(g=>({...g,count:rows.filter(a=>a.group===g.id).length}))];
