@@ -71,13 +71,13 @@ module.exports=()=>{
   const art=path.join(root,'assets/slot-machine-v1/machine.png');assert(fs.statSync(art).size>100000);
  });
  check('SVG paint servers cannot shadow the visible gold counter or any other UI ID',()=>{
-  const html=fs.readFileSync(path.join(root,'slot-machine-test.html'),'utf8');
+  const html=fs.readFileSync(path.join(root,'slot-machine-preview-v4.html'),'utf8');
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,'duplicate SVG/HTML id');
   assert(html.includes('<strong id="gold">'));assert(html.includes('id="slot-gold-fill"'));
   for(const m of html.matchAll(/url\(#([^)]*)\)/g))assert(ids.includes(m[1]),'unresolved paint server '+m[1]);
  });
  check('blank reel art supplies the only paper surface, with no painted overlay or manual lever controls',()=>{
-  const html=fs.readFileSync(path.join(root,'slot-machine-test.html'),'utf8');
+  const html=fs.readFileSync(path.join(root,'slot-machine-preview-v4.html'),'utf8');
   assert(html.includes('machine-blank.png'));assert(!html.includes('reel-paper'));assert(!html.includes('reel-shade'));
   assert(!html.includes('paw-trigger'));assert(!html.includes('lever-trigger'));assert(html.includes('id="collect-item"'));
   for(const group of html.matchAll(/<g class="reel"[^\n]+/g))assert(!group[0].includes('<rect'),'reel paper must not be painted twice');

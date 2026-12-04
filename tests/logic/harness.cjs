@@ -13,6 +13,7 @@ const ENGINE_MARKER = 'const $ = id => document.getElementById(id)';
 const STARTUP_MARKER = 'rankWire();renderMenu();syncFullscreen();setScreen';
 const TEST_EXPORTS = `
 globalThis.__logicGame = {
+  weaponStage,fullyAwakened,awakened,syncBloomWeapons,maybeCards,NEMO_AWAKENING_STAGES,spinSlotMachine,
   startSlotMachine,finishSlotMachine,continueSlotMachine,trySlotMachineDrop,TAILSPELL_SLOT,TAILSPELL_SLOT_DROPS,
   bossPhase, bossPressure, difficulty, NEMO_SURVIVAL_BOSSES, SURVIVAL_VISITORS, waveWeights, spawnGroup, campaignDashTravel, drawEnemy,
   rankMigrateLegacyNickname, rankNameBlocked, confirmNickname, rankPersist, rankUpload, nicknameConfirmed, get rankCfg(){return rankCfg;}, set rankCfg(value){rankCfg=value;}, claimStageRecipeRewards, renderStageRecipeRewards, NEMO_PURSUIT, chase, blockedByTerrain, NEMO_FOREST_SCENE_ART, AWAKENING_RECIPES, DATA, W, ASSET_DATA, RARE_CARDS, NEMO_STAGES:STAGES, NEMO_DRAW, NEMO_CAMPAIGN_PROGRESS, CAMPAIGN_MAPS, SURVIVAL_MAP, stageReward, renderStageChapter, buyLuckyDraw, updateDrawWallet, stageOpen, weaponAvailableForCharacter, blockedByTree, updateMovement, keys,
@@ -101,7 +102,7 @@ function createHarness(seed = 0x4e454d4f, captureDraws = false, reduceMotion = f
     createRadialGradient: () => ({ addColorStop: noop })
   }, {
     get: (target, key) => key in target ? target[key] : ['rotate','scale','ellipse','arc','moveTo','lineTo','quadraticCurveTo','closePath','fill','stroke'].includes(key)
-      ? (...args) => { if (captureDraws) vectorCalls.push({ kind:key, args, alpha:target.globalAlpha }); } : noop,
+      ? (...args) => { if (captureDraws) vectorCalls.push({ kind:key, args, alpha:target.globalAlpha, fill:target.fillStyle, stroke:target.strokeStyle }); } : noop,
     set: (target, key, value) => { target[key] = value; return true; }
   });
   element('canvas').getContext = () => drawing;

@@ -11,13 +11,14 @@
   seed:['#81865b','#f9d7df','#fff1b5'],bell:['#86629c','#f7dc90','#fff8d5'],
   feather:['#71978a','#f8dfa7','#f3fff0']
  };
- function create({ctx,star,ellipse,line}){
+ function create({ctx,star,ellipse,line,getStage=()=>2}){
+  function stagePaint(id,grade=getStage(id)){return grade===1?['#64978b','#c4ead6','#f3ffe3']:(palettes[id]||palettes.star);}
   function gleam(x,y,r,color,edge){
    star(x,y,r,Math.PI/4,color,edge);
   }
   function trail(id,s,time,still,particles){
    if(still||!particles||!s.trail?.length)return;
-   const [edge,fill,light]=palettes[id]||palettes.star,points=s.trail;
+   const [edge,fill,light]=stagePaint(id,s.awakeningStage??getStage(id)),points=s.trail;
    ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
    // A short two-colour tail makes the awakening readable without enlarging its body.
    if(points.length>2){
@@ -40,7 +41,7 @@
    ctx.restore();
   }
   function trim(id,s,angle,time){
-   const [edge,fill,light]=palettes[id]||palettes.star,r=s.r;
+   const [edge,fill,light]=stagePaint(id,s.awakeningStage??getStage(id)),r=s.r;
    ctx.save();ctx.translate(s.x,s.y);ctx.rotate(angle);ctx.lineCap='round';
    if(id==='moon'){
     // The outline is inside the same elliptical collision body.
@@ -68,7 +69,7 @@
    ctx.restore();
   }
   function bloom(id,x,y,r,f,still=false,particles=true){
-   const [edge,fill,light]=palettes[id]||palettes.star;
+   const [edge,fill,light]=stagePaint(id);
    const progress=1-f,spread=r*(still?.72:.22+.74*Math.sin(progress*Math.PI/2));
    const count=particles?6:3;
    ctx.save();ctx.globalAlpha*=Math.min(1,f*2.5);

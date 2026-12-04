@@ -34,7 +34,7 @@ module.exports=()=>{
   for(const id of ['star','cannon','moon','book','feather']){
    const {game,g,p,w,enemy}=setup(id,true);const a=enemy(3),b=enemy(5,1);game.fireWeapon(id);assert(g.shots.length,id);
    if(id==='star'){assert.equal(g.shots.length,4);assert(g.shots.every(s=>s.chains===2));}
-   if(id==='cannon')assert(g.shots.every(s=>s.bounces===1));
+   if(id==='cannon')assert(g.shots.every(s=>s.bounces===2));
    if(id==='moon')assert(g.shots.every(s=>s.returnAllowed));
    if(id==='book')assert(g.shots.every(s=>s.chains===3));
    if(id==='feather'){
@@ -55,15 +55,15 @@ module.exports=()=>{
   {const {game,g,enemy}=setup('comet',true);enemy(2);game.fireWeapon('comet');g.worldClock+=1;game.updateScheduledEvents(1);assert(g.zones.some(z=>z.kind==='comet'&&z.weapon==='comet'));}
  });
  check('bloom petals heal at most once per four seconds and consume the picked petal',()=>{
-  const {game,g,p,enemy}=setup('bloom',true);enemy(1);p.hp=50;game.fireWeapon('bloom');const z=g.zones[0];assert(z.petal);p.x=z.x;p.y=z.y;game.updateZones(.01);assert.equal(p.hp,52);assert.equal(z.petal,false);
-  g.zones.push({...z,id:g.n++,remain:2,petal:true});game.updateZones(.01);assert.equal(p.hp,52);
+  const {game,g,p,enemy}=setup('bloom',true);enemy(1);p.hp=50;game.fireWeapon('bloom');const z=g.zones[0];assert(z.petal);p.x=z.x;p.y=z.y;game.updateZones(.01);assert.equal(p.hp,54.5);assert.equal(z.petal,false);
+  g.zones.push({...z,id:g.n++,remain:2,petal:true});game.updateZones(.01);assert.equal(p.hp,54.5);
  });
- check('bell rings without targets; base has no clear or knock, awakening clears nearest two and never knocks bosses',()=>{
-  const {game,g,p,w,enemy,awaken}=setup('bell');assert.equal(game.fireWeapon('bell'),true);const cooldown=game.cooldown('bell'),radius=game.weaponReach('bell');
+ check('bell bloom clears one bullet; second stage shares a three-bullet budget across both pulses and never knocks bosses',()=>{
+  const {game,g,p,w,enemy,awaken}=setup('bell');const cooldown=game.cooldown('bell'),radius=game.weaponReach('bell');
   const mob=enemy(1),boss=enemy(1,1,true);g.enemyShots=[1,1.5,2,8].map((x,i)=>({id:i,x:p.x+x,y:p.y,r:.1,dead:false}));
-  game.ringBell(p,w,game.W.bell);assert(g.enemyShots.every(b=>!b.dead));assert.equal(mob.pushTime,undefined);assert.equal(boss.pushTime,undefined);assert.equal(mob.slowAmount,0);
-  awaken();assert.equal(game.cooldown('bell'),cooldown);assert.equal(game.weaponReach('bell'),radius);game.ringBell(p,w,game.W.bell);
-  assert.equal(g.enemyShots.filter(b=>b.dead).length,2);assert(g.enemyShots[0].dead&&g.enemyShots[1].dead);assert(!g.enemyShots[2].dead&&!g.enemyShots[3].dead);assert(mob.pushTime>0);assert.equal(boss.pushTime,undefined);
+  game.ringBell(p,w,game.W.bell);assert.equal(g.enemyShots.filter(b=>b.dead).length,1);assert(mob.pushTime>0);assert.equal(boss.pushTime,undefined);
+  g.enemyShots.forEach(b=>b.dead=false);awaken();assert.equal(game.cooldown('bell'),cooldown);assert.equal(game.weaponReach('bell'),radius);game.ringBell(p,w,game.W.bell);
+  assert.equal(g.enemyShots.filter(b=>b.dead).length,2);g.worldClock+=.29;game.updateScheduledEvents(.29);assert.equal(g.enemyShots.filter(b=>b.dead).length,3);assert(!g.enemyShots[3].dead);assert.equal(boss.pushTime,undefined);
  });
  check('split bubbles are staged, armed, exclude parent victims, share hits and never split recursively',()=>{
   const {game,g,p,enemy}=setup('bubble',true);const parentVictim=enemy(0),a=enemy(4),b=enemy(5,1);

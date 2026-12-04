@@ -9,9 +9,9 @@
   run.awakeningQueue=queue;return queue;
  }
  function next(run,recipes,reason){
-  const queue=sync(run,recipes);if(reason!=='level'||!queue.length)return null;
+  const queue=sync(run,recipes);if(!['level','ready'].includes(reason)||!queue.length)return null;
   const recipe=recipes.find(recipe=>recipe.id===queue[0]);
-  return {type:'awakening',id:recipe.id,weapon:recipe.weapon,name:recipe.name,desc:recipe.summary,ico:'✦',meta:'각성'};
+  return {type:'awakening',id:recipe.id,weapon:recipe.weapon,name:recipe.name,desc:recipe.summary,ico:'✦',meta:'2차 · 각성'};
  }
  function apply(run,recipes,id){
   const recipe=recipes.find(recipe=>recipe.id===id);if(!eligible(run,recipe))return null;

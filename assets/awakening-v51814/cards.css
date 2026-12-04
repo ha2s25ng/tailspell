@@ -1,0 +1,20 @@
+#app #card-options .choice-card[data-tier="bloom"]{border:2px solid #6cbcaf!important;background:linear-gradient(140deg,#edfff5ed,#c5ebe1de)!important;box-shadow:inset 0 1px #fff,0 5px 0 #5c978a60,0 9px 25px #335d4520!important;color:#234d47!important}
+#app #card-options .choice-card[data-tier="bloom"] .choice-type{color:#276e64!important;background:#e3fff1!important;border-color:#7db6a1!important}
+#app #card-options .choice-card[data-tier="bloom"] .choice-effect{background:#effff5b5!important;border-color:#85baa6!important;color:#295c50!important}
+#app #card-options .choice-card[data-tier="bloom"] .choice-name{color:#234d47!important}
+#app #card-options .choice-card[data-tier="bloom"] .choice-cta{background:#d8f5e4!important;border-color:#75ad98!important;color:#285348!important}
+#app #card-options .choice-card[data-tier="awakening"]{border:2px solid #e5c27c!important;background:linear-gradient(140deg,#634473f2,#352c4bf5)!important;box-shadow:inset 0 1px #fff1c3a0,0 5px 0 #634b3e60,0 9px 28px #62437c35!important;color:#fff1c9!important}
+#app #card-options .choice-card[data-tier="awakening"] .choice-type{color:#ffe5a7!important;background:#694c7d!important;border-color:#c6a26d!important}
+#app #card-options .choice-card[data-tier="awakening"] .choice-name,#app #card-options .choice-card[data-tier="awakening"] .choice-effect strong{color:#fff3d4!important}
+#app #card-options .choice-card[data-tier="awakening"] .choice-effect{background:#87639155!important;border-color:#b292b7!important;color:#fff1d5!important}
+#app #card-options .choice-card[data-tier="awakening"] .choice-effect small,#app #card-options .choice-card[data-tier="awakening"] .choice-meta{color:#f2d5eb!important}
+#app #card-options .choice-card[data-tier="awakening"] .choice-cta{background:linear-gradient(#fff0bb,#e8c77e)!important;border-color:#ffe8af!important;color:#553c49!important}
+#app #card-options .choice-card[data-tier="awakening"] .awakening-combination{background:#8f6aa360!important;border-color:#cba6d0!important;color:#fff1d9!important}
+#app #weapon-slots .slot[data-stage="1"]{background:linear-gradient(#edfff4e8,#b9dfd3e8)!important;border-color:#7ab7a2!important;box-shadow:0 0 0 1px #ecfff1b0,inset 0 0 9px #f2ffd5a0!important}
+#app #weapon-slots .slot[data-stage="1"] small{color:#295b4b!important}
+#app #weapon-slots .slot[data-stage="2"]{border-color:#e6c584!important}
+#app #pause-loadout li[data-stage="1"]{background:#d2eddfaa!important;border-color:#77b29c!important;color:#2a5747!important}
+#app .bloom-codex{border:1px solid #8fbca8;background:#e6f5e6a8;border-radius:16px;padding:14px 17px;margin:14px 0;color:#315a4a}
+#app .bloom-codex h4{margin-bottom:8px;font-size:17px}
+
+#app #card-options[data-count="1"]{grid-template-columns:minmax(0,1fr)!important;max-width:380px!important;width:100%;margin-inline:auto;justify-content:center}#app .rank-spell[data-stage="1"] img{box-shadow:0 0 0 1px #76b99f;border-radius:5px}#app .rank-spell[data-stage="2"] img{box-shadow:0 0 0 1px #ba8ac7;border-radius:5px}

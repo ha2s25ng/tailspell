@@ -5,7 +5,7 @@ module.exports=()=>{
  const recipes=[{id:'fixture-star',weapon:'star',passive:'lucky',name:'test',summary:'test',apply:g=>g.applied=(g.applied||0)+1},{id:'fixture-bell',weapon:'bell',passive:'leafguard',name:'test2',apply:g=>g.applied=(g.applied||0)+1}];
  const state=()=>({weapons:{star:{lv:7},bell:{lv:7}},passives:{lucky:5,leafguard:5}});
  check('requires both full ranks and a real approved effect',()=>{const g=state();g.weapons.star.lv=6;assert(!A.eligible(g,recipes[0]));g.weapons.star.lv=7;g.passives.lucky=4;assert(!A.eligible(g,recipes[0]));g.passives.lucky=5;assert(A.eligible(g,recipes[0]));assert(!A.eligible(g,{...recipes[0],apply:null}));assert.equal(A.next(g,[],'level'),null);});
- check('available on the next level choice, not timed or bonus choices',()=>{const g=state();assert.equal(A.next(g,recipes,'bonus'),null);assert.equal(A.next(g,recipes,'milestone'),null);assert.equal(A.next(g,recipes,'level').id,'fixture-star');});
+ check('available immediately through ready polling; unrelated bonus rolls stay ordinary',()=>{const g=state();assert.equal(A.next(g,recipes,'bonus'),null);assert.equal(A.next(g,recipes,'milestone'),null);assert.equal(A.next(g,recipes,'level').id,'fixture-star');assert.equal(A.next(g,recipes,'ready').id,'fixture-star');});
  check('unselected and rerolled offers stay queued until actually selected',()=>{const g=state();for(let i=0;i<30;i++)assert.equal(A.next(g,recipes,'level').id,'fixture-star');assert(!g.weapons.star.awakened);assert(!g.applied);});
  check('queues in readiness order and applies each effect once',()=>{const g=state();g.passives.lucky=4;A.sync(g,recipes);g.passives.lucky=5;assert.equal(A.next(g,recipes,'level').id,'fixture-bell');assert.equal(A.apply(g,recipes,'fixture-bell').id,'fixture-bell');assert.equal(g.applied,1);assert.equal(A.apply(g,recipes,'fixture-bell'),null);assert.equal(A.next(g,recipes,'level').id,'fixture-star');A.apply(g,recipes,'fixture-star');assert.equal(g.applied,2);assert.equal(A.next(g,recipes,'level'),null);});
  check('stale offers cannot bypass missing conditions',()=>{const g=state();A.next(g,recipes,'level');g.passives.lucky=0;assert.equal(A.apply(g,recipes,'fixture-star'),null);assert(!g.applied);});
@@ -29,7 +29,7 @@ module.exports=()=>{
   }
   assert(!game.rollCards(null).some(c=>c.type==='awakening'));g.passives.lucky=5;g.cards=game.rollCards(null);assert.equal(g.cards[0].id,'star-piercing');
   game.renderCards();const cardHtml=element('card-options').innerHTML;
-  assert(cardHtml.includes('별의 개수가 늘어나고 관통 효과가 생깁니다.'));
+  assert(cardHtml.includes('별의 개수가 늘어나고 더 많은 적을 관통합니다.'));
   assert(cardHtml.includes('class="awakening-combination"'));assert(cardHtml.includes(game.ASSET_DATA.ui_lucky));assert(cardHtml.includes('스타 샷'));assert(cardHtml.includes('행운의 리본'));assert(cardHtml.includes('Lv.7'));assert(cardHtml.includes('Lv.5'));
   game.setCodexCategory('evolutions');assert(element('codex-details').innerHTML.includes('행운의 리본'));assert(!game.saved.awakeningDiscoveries.includes('star-piercing'));
   game.setScreen('cards');game.selectCard(0);assert.equal(g.weapons.star.lv,7);assert.equal(g.weapons.star.awakened,'star-piercing');
@@ -43,9 +43,9 @@ module.exports=()=>{
  check('larger stars use matching contact radii and awakened-only dust, respecting reduced motion',()=>{
   const {createHarness}=require('./harness.cjs');
   for(const reduced of [false,true]){
-   const {game,drawCalls,vectorCalls}=createHarness(123,true,reduced);game.begin();const g=game.g,p=g.player;g.weapons.star.lv=7;
+   const {game,drawCalls,vectorCalls}=createHarness(123,true,reduced);game.begin();const g=game.g,p=g.player;g.weapons.star.lv=6;
    const e=game.spawn('armor',{x:p.x+3,y:p.y});e.hp=1e6;game.fireWeapon('star');const ordinary=g.shots[0];assert.equal(ordinary.r,.30);assert.equal(ordinary.awakened,false);
-   g.weapons.star.awakened='star-piercing';game.fireWeapon('star');const awake=g.shots.at(-1);assert.equal(awake.r,.36);assert.equal(awake.awakened,true);assert.equal(ordinary.r,.30);
+   g.weapons.star.lv=7;g.weapons.star.awakened='star-piercing';game.fireWeapon('star');const awake=g.shots.at(-1);assert.equal(awake.r,.36);assert.equal(awake.awakened,true);assert.equal(ordinary.r,.30);
    for(const shot of [ordinary,awake])shot.trail=Array.from({length:6},(_,i)=>({x:p.x-i*.1,y:p.y}));
    let normalFills=0;
    for(const shot of [ordinary,awake]){
