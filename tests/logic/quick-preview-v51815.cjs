@@ -21,7 +21,7 @@ module.exports=()=>{
   for(const mode of ['survival','campaign'])for(let index=0;index<(mode==='survival'?12:30);index++)for(let wave=0;wave<(mode==='survival'?1:3);wave++)for(let phase=0;phase<3;phase++){
    const result=tools.bossPreview({mode,index,wave,phase,weapon:'star',build:'awake',invincible:true});assert(result.ok,JSON.stringify({mode,index,wave,phase,result}));const g=game.g,b=g.boss;
    assert(b);assert.equal(game.bossPhase(b),phase);assert.equal(g.stage?.id||0,mode==='campaign'?index+1:0);assert.equal(game.saved.stagesCleared,cleared);assert.equal(g.enemies.length,1);assert(game.weaponStage(g.weapons.star)===2);
-   assert(Number.isFinite(b.maxHp)&&b.maxHp>0);assert(Math.hypot(b.x-g.player.x,b.y-g.player.y)<=6.51);game.update(1/60);assert.equal(game.screen,'playing');
+   assert(Number.isFinite(b.maxHp)&&b.maxHp>0);assert(Math.hypot(b.x-g.player.x,b.y-g.player.y)<=6.51);assert(g.bossRestUntil>g.t+1000);game.update(1/60);assert.equal(game.screen,'playing');
   }
  });
  check('next-boss navigation crosses stage waves and survival rounds with the selected build',()=>{

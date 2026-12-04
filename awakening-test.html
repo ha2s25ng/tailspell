@@ -6461,7 +6461,8 @@ function testBeginWeapon(id='star',level=7,stageId=0){
  g.milestones={first:true,second:true,mastery:true};g.rushFired={sporeRush:true,finalRush:true,trailRush:true,groveRush:true,ridgeRush:true,campaignFrenzy:true};
  return w;
 }
-function testAwakenWeapon(id){const recipe=AWAKENING_RECIPES.find(r=>r.weapon===id);g.passives[recipe.passive]=5;return NEMO_AWAKENING.apply(g,AWAKENING_RECIPES,recipe.id);}
+function testPartner(id){const recipe=AWAKENING_RECIPES.find(r=>r.weapon===id),before=passiveValue('cloak');g.passives[recipe.passive]=5;const extra=passiveValue('cloak')-before;g.player.maxHp+=extra;g.player.hp=Math.min(g.player.maxHp,g.player.hp+extra);return recipe;}
+function testAwakenWeapon(id){const recipe=testPartner(id);return NEMO_AWAKENING.apply(g,AWAKENING_RECIPES,recipe.id);}
 function testWeaponPreview(id='star',mode='awake-skill'){
  if(!['bloom-card','awake-card','bloom-skill','awake-skill'].includes(mode)||!W[id])return {ok:false,message:'무기를 선택해 주세요.'};
  const w=testBeginWeapon(id,mode==='bloom-card'?6:7);if(!w)return {ok:false,message:'뽑기가 끝난 뒤 다시 눌러 주세요.'};testLastBoss=null;
@@ -6471,7 +6472,7 @@ function testWeaponPreview(id='star',mode='awake-skill'){
  if(mode.endsWith('-card')){
   g.cardReason='awakening';
   if(mode==='bloom-card')g.cards=[makeGrowth(id)];
-  else{const recipe=AWAKENING_RECIPES.find(r=>r.weapon===id);g.passives[recipe.passive]=5;g.cards=[NEMO_AWAKENING.next(g,AWAKENING_RECIPES,'ready')];}
+  else{testPartner(id);g.cards=[NEMO_AWAKENING.next(g,AWAKENING_RECIPES,'ready')];}
   setScreen('cards');renderCards();$('cards-title').textContent=(mode==='bloom-card'?'1차 개화':'2차 각성')+' · 카드 미리보기';$('choice-description').textContent='선택하면 해당 스킬을 바로 사용합니다.';
  }else syncBloomWeapons();
  updateHUD();return {ok:true,message:W[id].name+' · '+(mode.startsWith('bloom')?'개화':'각성')+(mode.endsWith('card')?' 카드':' 스킬 · 무적 미리보기')};
@@ -6484,7 +6485,7 @@ function testBossPreview(input={}){
  const count=mode==='campaign'?wave:index;
  g.t=g.worldClock=mode==='campaign'?stageBossTime(g.stage,wave):testCatalog().bosses[index].at;
  g.bossEncounters=count;g.nextForestEvent=g.t+1e6;g.achievedMinutes=Math.floor(g.t/60);g.lateWave=Math.floor(Math.max(0,g.t-480)/90);
- updateBossEncounter(0);const b=g.boss,p=g.player;if(!b)return {ok:false,message:'보스를 배치할 공간을 찾지 못했어요.'};
+ updateBossEncounter(0);const b=g.boss,p=g.player;if(!b)return {ok:false,message:'보스를 배치할 공간을 찾지 못했어요.'};g.bossRestUntil=1e9;
  const entry=Array.from({length:24},(_,i)=>({x:p.x+Math.cos(i*TAU/24)*6.5,y:p.y+Math.sin(i*TAU/24)*6.5})).find(at=>!blockedByTerrain(at.x,at.y,b.r));
  if(entry){b.x=entry.x;b.y=entry.y;}
  b.hp=b.maxHp*[1,.5,.2][phase];b.spawnedAt=g.t-phase*60;b.hitLast=g.worldClock;b.specialClock=.7;
