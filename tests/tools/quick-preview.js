@@ -78,9 +78,20 @@ function testSlotItem(outcome){
  loot(g.player.x,g.player.y,0,'slotMachine',0,45);collect(g.loot.at(-1));if(forced&&g.slotSpin)g.slotSpin.outcome=forced;
  return {ok:true,message:forced?forced.name+' · 보상 테스트':'실제 슬롯 아이템 획득'};
 }
-globalThis.NEMO_TEST_CONTROLS={setInfiniteGold:testSetInfiniteGold,levelUp:testLevelUp,slotItem:testSlotItem,bossEncounter:testBossEncounter,bossPreview:testBossPreview,nextBoss:testNextBoss,weaponPreview:testWeaponPreview,catalog:testCatalog,get infiniteGold(){return testInfiniteGold;}};
+function testEquipmentPreview(grade='C'){
+ if(drawBusy||gearBusy)return {ok:false,message:'진행 중인 처리가 끝난 뒤 눌러 주세요.'};
+ const E=TAILSPELL_EQUIPMENT;if(!E.grades.includes(grade))return {ok:false,message:'등급을 선택해 주세요.'};
+ if(g&&!g.done){g.debugUsed=true;menu();}
+ const before=saved,data=E.normalize(saved.equipment);for(const item of E.entries)data.inventory[item.id+':'+grade]=(data.inventory[item.id+':'+grade]||0)+3;
+ saved={...saved,equipment:data};if(!persist()){saved=before;return {ok:false,message:'테스트 장비를 저장하지 못했어요.'};}
+ setScreen('menu');openEquipment('inventory');gearState={tab:'inventory',slot:'all',grade,selected:'bone:'+grade};renderEquipment();
+ return {ok:true,message:grade+'등급 장비 10종을 3개씩 지급했어요.'};
+}
+globalThis.NEMO_TEST_CONTROLS={equipment:testEquipmentPreview,openEquipment:()=>openEquipment('inventory'),setInfiniteGold:testSetInfiniteGold,levelUp:testLevelUp,slotItem:testSlotItem,bossEncounter:testBossEncounter,bossPreview:testBossPreview,nextBoss:testNextBoss,weaponPreview:testWeaponPreview,catalog:testCatalog,get infiniteGold(){return testInfiniteGold;}};
 function testShowResult(result){$('test-status').textContent=result.message;$('test-boss-next-quick').disabled=!testLastBoss;if(result.ok){const panel=$('test-quick-panel');if(panel)panel.open=false;if(screen==='playing')document.activeElement?.blur?.();}}
 window.addEventListener('nemo-test-infinite-gold',()=>{const result=testSetInfiniteGold(!testInfiniteGold),button=$('test-infinite-gold');button.setAttribute('aria-pressed',String(testInfiniteGold));button.textContent='골드 무한 '+(testInfiniteGold?'ON':'OFF');testShowResult(result);});
+window.addEventListener('nemo-test-equipment',event=>testShowResult(testEquipmentPreview(event.detail)));
+window.addEventListener('nemo-test-gear-open',()=>{openEquipment('inventory');testShowResult({ok:true,message:'장비실을 열었어요.'});});
 window.addEventListener('nemo-test-level-up',()=>testShowResult(testLevelUp()));
 window.addEventListener('nemo-test-slot',event=>testShowResult(testSlotItem(event.detail)));
 window.addEventListener('nemo-test-boss',event=>testShowResult(testBossEncounter(event.detail)));

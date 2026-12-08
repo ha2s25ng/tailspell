@@ -3,6 +3,7 @@
 // Run from any working directory: node tests/logic/run.cjs
 // Uses only Node's built-in modules and writes no generated files.
 const suites = [
+  ['Permanent equipment, capsule drops and S effects', './equipment-v51821.cjs'],
   ['Engine invariants', './checks.cjs'],
   ['Boss definitions', './boss-checks.cjs'],
   ['Opening boss combat and pursuit', './boss-v5189.cjs'],

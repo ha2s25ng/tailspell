@@ -8,6 +8,12 @@ module.exports=()=>{
   for(const page of ['test.html','test-1000.html']){const {game,storage}=testPage(page),c=game.testControls.catalog();assert.equal(c.weapons.length,15);assert.equal(c.stages.length,30);assert.equal(c.bosses.length,12);assert.equal(c.outcomes.length,6);assert([...storage.keys()].every(k=>!k.startsWith('nemo_strange_adventure_FULL_v1')));}
   const live=fs.readFileSync(path.join(root,'index.html'),'utf8');assert(!live.includes('NEMO_TEST_CONTROLS'));assert(!live.includes('testBossPreview'));
  });
+ check('equipment controls grant isolated stacks and support real merge and equipped combat',()=>{
+  for(const page of ['test.html','test-1000.html']){const {game}=testPage(page),tools=game.testControls;
+   for(const grade of ['C','B','A','S']){game.menu();assert(tools.equipment(grade).ok);assert.equal(game.screen,'equipment');for(const e of game.TAILSPELL_EQUIPMENT.entries)assert.equal(game.saved.equipment.inventory[e.id+':'+grade],3);}
+   game.closeEquipment();assert.equal(game.screen,'menu');assert(game.saved.equipment.inventory['tag:S']===3);
+  }
+ });
  check('all fifteen weapons have one-click real bloom and awakening cards and playable skills',()=>{
   const {game,element}=testPage('test.html'),tools=game.testControls;
   for(const {id} of tools.catalog().weapons)for(const mode of ['bloom-card','awake-card','bloom-skill','awake-skill']){

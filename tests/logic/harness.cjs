@@ -13,6 +13,7 @@ const ENGINE_MARKER = 'const $ = id => document.getElementById(id)';
 const STARTUP_MARKER = 'rankWire();renderMenu();syncFullscreen();setScreen';
 const TEST_EXPORTS = `
 globalThis.__logicGame = {
+  TAILSPELL_EQUIPMENT,TAILSPELL_EQUIPMENT_VIEW,openEquipment,closeEquipment,changeEquipment,renderEquipment,updateEquipment,equipmentHit,healPlayer,healingMultiplier,gearValue,hasGear,
   checkpointAchievements,openAchievements,closeAchievements,claimAchievements,renderAchievements,TAILSPELL_ACHIEVEMENTS,
   weaponStage,fullyAwakened,awakened,syncBloomWeapons,maybeCards,NEMO_AWAKENING_STAGES,spinSlotMachine,
   startSlotMachine,finishSlotMachine,continueSlotMachine,trySlotMachineDrop,TAILSPELL_SLOT,TAILSPELL_SLOT_DROPS,
