@@ -14,13 +14,13 @@ module.exports=async function(){
   const {game,element}=ready(0,1);game.updateDrawWallet();assert.equal(element('draw-buy').disabled,false);
   await game.buyLuckyDraw(1);
   assert.equal(game.saved.gold,0);assert.equal(game.saved.capsuleTickets,0);assert.equal(game.saved.drawCount,1);
-  assert.equal(game.readSave().drawCount,1);assert.equal(game.saved.photosOwned.length+game.saved.costumesOwned.length-1+game.saved.recipeDiscoveries.length+(game.saved.equipment?.draws||0),1);
+  assert.equal(game.readSave().drawCount,1);assert.equal(game.saved.photosOwned.length+game.saved.costumesOwned.length-1,1);
   await game.buyLuckyDraw(1);assert.equal(game.saved.drawCount,1,'unopened capsule prevents a repeated purchase');
  });
  await check('bulk purchase combines three tickets with 630 gold for ten actual rewards',async()=>{
   const {game}=ready(630,3);await game.buyLuckyDraw(10);
   assert.equal(game.saved.capsuleTickets,0);assert.equal(game.saved.drawCount,10);assert.equal(game.saved.gold,0);
-  assert.equal(game.readSave().capsuleTickets,0);assert.equal(game.saved.photosOwned.length+game.saved.costumesOwned.length-1+game.saved.recipeDiscoveries.length+(game.saved.equipment?.draws||0),10);
+  assert.equal(game.readSave().capsuleTickets,0);assert.equal(game.saved.photosOwned.length+game.saved.costumesOwned.length-1,10);
  });
  await check('insufficient mixed payment spends neither tickets nor gold',async()=>{
   const {game,element}=ready(629,3);game.updateDrawWallet();assert.equal(element('draw-buy-ten').disabled,true);
@@ -33,11 +33,11 @@ module.exports=async function(){
   assert.equal(game.saved.gold,100);assert.equal(game.saved.capsuleTickets,1);assert.equal(game.saved.drawCount,0);
   assert.equal(storage.get(game.DATA.saveKey),original);assert.equal(game.saved.photosOwned.length,0);
  });
- await check('completed collections keep ten-ticket draws available for equipment',async()=>{
+ await check('last remaining reward consumes only one of ten tickets during bulk purchase',async()=>{
   const {game,storage,element}=ready(0,10),pool=game.drawCostumes();
-  game.saved=game.normalizeSave({...game.saved,photosOwned:game.DRAW_PHOTOS.map(p=>p.id),costumesOwned:['default',...pool.map(p=>p.id)],recipeDiscoveries:game.AWAKENING_RECIPES.map(r=>r.id)});
-  storage.set(game.DATA.saveKey,JSON.stringify(game.saved));game.updateDrawWallet();assert.equal(element('draw-buy-ten').disabled,false);
-  await game.buyLuckyDraw(10);assert.equal(game.saved.capsuleTickets,0);assert.equal(game.saved.gold,0);assert.equal(game.saved.drawCount,10);assert.equal(game.saved.equipment.draws,10);
+  game.saved=game.normalizeSave({...game.saved,photosOwned:game.DRAW_PHOTOS.map(p=>p.id),costumesOwned:['default',...pool.slice(1).map(p=>p.id)],recipeDiscoveries:game.AWAKENING_RECIPES.map(r=>r.id)});
+  storage.set(game.DATA.saveKey,JSON.stringify(game.saved));game.updateDrawWallet();assert(element('draw-buy-ten').textContent.includes('남은 1개'));
+  await game.buyLuckyDraw(10);assert.equal(game.saved.capsuleTickets,9);assert.equal(game.saved.gold,0);assert.equal(game.saved.drawCount,1);assert.equal(element('draw-buy-ten').disabled,true);
  });
  const failures=results.filter(r=>!r.pass);
  return {passed:results.length-failures.length,total:results.length,failures,detail:'real single/bulk purchases, insufficient funds, duplicate-click guard and failed-save rollback'};

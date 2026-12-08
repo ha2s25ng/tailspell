@@ -12,7 +12,11 @@ const ROOT = path.resolve(__dirname, '../..');
 const ENGINE_MARKER = 'const $ = id => document.getElementById(id)';
 const STARTUP_MARKER = 'rankWire();renderMenu();syncFullscreen();setScreen';
 const TEST_EXPORTS = `
+// Animation timing is browser-tested; wallet transactions run without fake pending timers.
+NEMO_CAPSULE.dispense=async()=>NEMO_CAPSULE.ready();NEMO_CAPSULE.reveal=async()=>{};
 globalThis.__logicGame = {
+  openDrawCapsule,setDrawMode,openLuckyDraw,drawQuote,drawModel,TAILSPELL_EQUIPMENT_BOX,
+  updateSchool,buySchool,finishGearForge,gearSurging,gearProcRank,
   TAILSPELL_EQUIPMENT,TAILSPELL_EQUIPMENT_VIEW,openEquipment,closeEquipment,changeEquipment,renderEquipment,updateEquipment,equipmentHit,healPlayer,healingMultiplier,gearValue,hasGear,
   checkpointAchievements,openAchievements,closeAchievements,claimAchievements,renderAchievements,TAILSPELL_ACHIEVEMENTS,
   weaponStage,fullyAwakened,awakened,syncBloomWeapons,maybeCards,NEMO_AWAKENING_STAGES,spinSlotMachine,
@@ -81,7 +85,7 @@ function createHarness(seed = 0x4e454d4f, captureDraws = false, reduceMotion = f
       classList: { add: noop, remove: noop, toggle: noop, contains: () => false },
       addEventListener: noop, setAttribute: noop, getAttribute: () => null,
       focus: noop, select: noop, scrollIntoView: noop, removeAttribute: noop,
-      append: noop, appendChild: noop, click: noop,
+      append: noop, appendChild: noop, replaceChildren: noop, click: noop,
       hasPointerCapture: () => false, releasePointerCapture: noop,
       contains: () => false, matches: () => false,
       querySelector: selector => element(`${id} ${selector}`), querySelectorAll: () => [],

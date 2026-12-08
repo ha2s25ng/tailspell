@@ -10,8 +10,8 @@ module.exports=()=>{
  });
  check('equipment controls grant isolated stacks and support real merge and equipped combat',()=>{
   for(const page of ['test.html','test-1000.html']){const {game}=testPage(page),tools=game.testControls;
-   for(const grade of ['C','B','A','S']){game.menu();assert(tools.equipment(grade).ok);assert.equal(game.screen,'equipment');for(const e of game.TAILSPELL_EQUIPMENT.entries)assert.equal(game.saved.equipment.inventory[e.id+':'+grade],3);}
-   game.closeEquipment();assert.equal(game.screen,'menu');assert(game.saved.equipment.inventory['tag:S']===3);
+   for(const grade of ['C','B','A','S']){game.menu();assert(tools.equipment(grade).ok);assert.equal(game.screen,'equipment');for(const e of game.TAILSPELL_EQUIPMENT.entries)assert.equal(game.saved.equipment.inventory[e.id+':'+grade],6);}
+   game.closeEquipment();assert.equal(game.screen,'menu');assert(game.saved.equipment.inventory['tag:S']===6);
   }
  });
  check('all fifteen weapons have one-click real bloom and awakening cards and playable skills',()=>{

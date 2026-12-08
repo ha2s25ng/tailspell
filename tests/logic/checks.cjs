@@ -121,7 +121,7 @@ module.exports = function engineChecks() {
     const normalized = game.parseImportedSave(JSON.stringify(old));
     assert.equal(normalized.gold, 440);
     assert.equal(normalized.upgrades.reroll, 1);
-    assert.equal(normalized.upgrades.attack, 10);
+    assert.equal(normalized.upgrades.attack, 50);
     assert.equal(normalized.upgrades.hp, 0);
     assert.equal(normalized.stagesCleared, stageCount);
     assert.equal(normalized.costumeEquipped, 'default');

@@ -97,3 +97,78 @@
 #app #draw-reward .draw-bundle-item .gear-icon{width:90px!important;height:90px!important}
 #app #draw-reward .gear-icon>img{width:86%!important;height:86%!important;min-height:0!important;max-height:none!important;max-width:none!important;margin:0!important;object-fit:contain!important}
 @media(max-width:760px){#app #equipment .gear-detail{position:static;height:auto;min-height:0}#app #equipment .gear-detail-scroll{overflow:visible}}
+
+.gear-icon>.gear-enhance-badge{position:absolute;left:3px;top:3px;z-index:1;font:800 11px/1 system-ui;font-style:normal;color:#355b3c;background:#fffc;padding:3px 4px;border-radius:6px}
+#app #equipment .gear-detail-scroll>.gear-large{display:grid;width:110px;height:110px;margin:0 auto 12px}
+#app #equipment .gear-tabs{gap:7px}#app #equipment .gear-tabs .btn{padding-inline:15px}
+#app #equipment .gear-action-pair{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#app #equipment .gear-affixes{margin:15px 0}#app #equipment .gear-affixes h4{display:flex;justify-content:space-between;gap:10px}
+#app #equipment .gear-affixes h4 small{font:12px system-ui;opacity:.7}
+#app #equipment .gear-affixes article{display:flex;gap:9px;padding:10px;border:1px solid #b8cba9aa;border-radius:12px;background:#ffffff70;margin:7px 0}
+#app #equipment .gear-affixes article>span{color:#698d67;font:800 20px/1.2 system-ui}
+#app #equipment .gear-affixes article[data-proc="true"]{border-color:#bfa5d1;background:#f3eaf9ae}
+#app #equipment .gear-affixes article[data-proc="true"]>span{color:#9570ab}
+#app #equipment .gear-affixes strong{font:750 13px/1.4 system-ui;color:#36543e}
+#app #equipment .gear-affixes p{font:12px/1.55 system-ui;margin:4px 0 0;color:#49634c;word-break:keep-all}
+#app #equipment .gear-materials{display:flex!important;flex-wrap:wrap;gap:4px;justify-content:center;max-width:120px}
+#app #equipment .gear-materials .gear-icon{width:36px;height:36px;flex-basis:36px;border-radius:10px}
+#app #equipment .gear-materials .gear-icon>b{font-size:8px;min-width:9px;right:0;bottom:0;padding:1px}
+#app #equipment .gear-materials .gear-enhance-badge{font-size:8px;padding:1px;top:0;left:0}
+#app #equipment .gear-enhance-hero{display:grid;justify-items:center;gap:8px;margin:14px 0}
+#app #equipment .gear-enhance-hero .gear-icon{width:100px;height:100px}
+#app #equipment .gear-enhance-hero>strong{font-size:19px;color:#6a4a81}
+#app #equipment .gear-random-preview{border:1px dashed #b295c8;border-radius:13px;background:#f0e6f29e;text-align:center;padding:13px;font-size:14px;color:#704d83;margin:14px 0}
+#app #equipment .gear-random-preview small{font:12px system-ui}
+#app #equipment .gear-material-line{display:flex;align-items:center;gap:10px;font-size:13px}
+#app #equipment .gear-material-line .gear-icon{width:50px;height:50px;flex-basis:50px}
+#app #equipment .gear-pages{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:16px;font:13px system-ui}
+#app #equipment .gear-pages button{padding:7px 12px;border:1px solid #abc5a2;border-radius:10px;color:#36573c;background:#ffffff9c;font:inherit}
+#app #equipment .gear-forge{position:absolute;inset:0;z-index:10;display:grid;place-items:center;padding:20px;background:#10251d8c;backdrop-filter:blur(9px)}
+#app #equipment .gear-forge-board{width:min(440px,86vw);max-height:90dvh;overflow:auto;padding:25px;border:1px solid #fff9;border-radius:25px;background:linear-gradient(145deg,#f7fff1ed,#e4f0dfef);box-shadow:0 15px 60px #182c324d,inset 0 1px #fff;text-align:center}
+#app #equipment .gear-forge-board h2{font-size:28px!important}#app #equipment .gear-forge-board h3{font-size:20px!important;margin:6px 0 12px!important}
+#app #equipment .gear-forge-board>p{font:13px/1.5 system-ui;margin:10px 0}
+#app #equipment .gear-forge-stage{height:210px;position:relative;display:grid;place-items:center;overflow:hidden}
+#app #equipment .gear-forge-materials{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:12px;animation:gear-material-in .6s both}
+#app #equipment .gear-forge-burst{position:absolute;font:160px/1 system-ui;color:#ffe09b;animation:gear-burst .9s .3s both;text-shadow:0 0 40px #ffd464}
+#app #equipment .gear-forge-result{position:relative;animation:gear-result .65s .5s both}
+#app #equipment .gear-forge-result .gear-icon{width:150px;height:150px;box-shadow:0 0 24px #ffe9b988}
+#app #equipment .gear-forge-result .gear-enhance-badge{font-size:20px;padding:6px}
+#app #equipment .gear-forge-spark{position:absolute;font-style:normal;font-size:27px;color:#c8a252;animation:gear-spark 1.4s .45s both;pointer-events:none}
+#app #equipment .gear-forge-spark.s1{left:15%;top:15%}#app #equipment .gear-forge-spark.s2{right:16%;top:24%;animation-delay:.6s}#app #equipment .gear-forge-spark.s3{right:20%;bottom:10%;animation-delay:.7s}
+#app #equipment .gear-new-affix{padding:15px;border:1px solid #c5a8d7;background:linear-gradient(120deg,#f4e9f7,#fff6df);border-radius:15px;margin-bottom:18px;animation:gear-result .5s .9s both}
+#app #equipment .gear-new-affix small{display:block;font:12px system-ui;color:#80618c;margin-bottom:6px}
+#app #equipment .gear-new-affix strong{font-size:18px;color:#65477a}
+#app #equipment .gear-new-affix p{font:14px/1.6 system-ui;color:#4f4858;margin-top:7px;word-break:keep-all}
+#app #equipment .gear-forge-board>.btn{width:100%;font-size:16px;min-height:42px}
+#app .hud-player[data-power="true"]{box-shadow:inset 0 0 0 2px #edc66e,0 0 14px #ffe3a98c!important}
+@keyframes gear-material-in{0%,20%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.15) rotate(12deg)}}
+@keyframes gear-burst{0%{opacity:0;transform:scale(.15) rotate(0)}45%{opacity:.9}100%{opacity:0;transform:scale(1.6) rotate(70deg)}}
+@keyframes gear-result{0%{opacity:0;transform:translateY(10px) scale(.82)}70%{transform:translateY(0) scale(1.04)}100%{opacity:1;transform:none}}
+@keyframes gear-spark{0%{opacity:0;transform:scale(.4) rotate(0)}40%{opacity:1}100%{opacity:0;transform:scale(1.2) rotate(70deg) translateY(-18px)}}
+@media(prefers-reduced-motion:reduce){#app #equipment .gear-forge-board *{animation:none!important}#app #equipment :is(.gear-forge-materials,.gear-forge-burst,.gear-forge-spark){display:none}}
+@media(max-width:480px){#app #equipment .gear-tabs .btn{font-size:13px;padding:7px 11px}#app #equipment .gear-forge-board{padding:20px}.gear-forge-stage{height:180px!important}}
+
+#app #lucky-draw .draw-mode-tabs{display:flex;gap:10px;margin:12px 0 20px}
+#app #lucky-draw .draw-mode-tabs button{flex:1;padding:11px;border:1px solid #ffffffb8;border-radius:14px;background:#ffffff63;color:#31553b;font:inherit;font-size:16px}
+#app #lucky-draw .draw-mode-tabs [aria-pressed="true"]{background:linear-gradient(135deg,#edf7dcdd,#dceccdcc);border-color:#91ae83;box-shadow:inset 0 1px #fff,0 3px 9px #45633b22}
+#app #lucky-draw[data-draw-mode="equipment"] .draw-exclusive-gallery{display:none}
+#app #lucky-draw[data-draw-mode="equipment"] .capsule-machine{width:min(350px,94%);aspect-ratio:1;height:auto}
+#app #lucky-draw[data-draw-mode="equipment"] .machine-art{width:100%;height:100%;object-fit:contain}
+#app #lucky-draw[data-draw-mode="equipment"] :is(.machine-crank,.machine-coin){display:none!important}
+#app #lucky-draw[data-draw-mode="equipment"] .capsule-open{width:82%;height:82%;max-width:none;left:9%;top:2%;bottom:auto;transform:none;background:url('./chest.png') center/contain no-repeat;box-shadow:none;border:0;animation:gear-chest-ready 1.4s ease-in-out infinite alternate}
+#app #lucky-draw[data-draw-mode="equipment"] .capsule-open>span{display:none}
+#app #lucky-draw[data-draw-mode="equipment"] .capsule-stage:is([data-phase="ready"],[data-phase="drop"],[data-phase="opening"]) .capsule-machine{opacity:0}
+#app #lucky-draw[data-draw-mode="equipment"] .capsule-stage[data-phase="opening"] .capsule-open{animation:gear-chest-open .65s forwards}
+#app #lucky-draw .gear-box-guide{padding:24px 20px;border:1px solid #fff9;border-radius:23px;background:linear-gradient(145deg,#f5f8e3c7,#f7efd694);text-align:center}
+#app #lucky-draw .gear-box-guide>small{font-size:12px;color:#886c37}
+#app #lucky-draw .gear-box-guide h3{font-size:22px;margin:12px 0 19px}
+#app #lucky-draw .gear-box-grades{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+#app #lucky-draw .gear-box-grades>div{display:grid;justify-items:center;gap:8px;font:13px system-ui}
+#app #lucky-draw .gear-box-grades .gear-icon{width:58px;height:58px}
+#app #lucky-draw .gear-box-guide p{margin:24px 0 20px;font:15px/1.9 system-ui;color:#3d5a3d}
+#app #lucky-draw .gear-box-guide>strong{display:block;border-radius:11px;background:#ffffff7a;padding:11px;font-size:12px;color:#6b6844}
+#app #lucky-draw[data-draw-mode="equipment"] .draw-rates>p:not(#draw-rate-summary){display:none}
+@keyframes gear-chest-ready{from{scale:1;filter:drop-shadow(0 0 7px #ffe3a788)}to{scale:1.025;filter:drop-shadow(0 0 18px #ffe3a7bb)}}
+@keyframes gear-chest-open{0%{scale:1;opacity:1;filter:brightness(1)}50%{scale:1.1;opacity:1;filter:brightness(1.8)}100%{scale:1.2;opacity:0;filter:brightness(2)}}
+@media(prefers-reduced-motion:reduce){#app #lucky-draw[data-draw-mode="equipment"] .capsule-open{animation:none}}
+@media(max-width:600px){#app #lucky-draw .gear-box-guide{padding:18px 12px}#app #lucky-draw .gear-box-grades .gear-icon{width:48px;height:48px}#app #lucky-draw .gear-box-guide h3{font-size:19px}#app #lucky-draw .draw-mode-tabs button{font-size:14px}}

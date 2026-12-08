@@ -2,20 +2,15 @@ const NEMO_DRAW = Object.freeze({
  cost:100,
  costumeChance:.05,
  recipeChance:.10,
- equipment(){return typeof TAILSPELL_EQUIPMENT==='object'?TAILSPELL_EQUIPMENT:null;},
  costumePool(save,costumes=[]){const owned=new Set(save.costumesOwned||[]);return costumes.filter(item=>!owned.has(item.id));},
  recipePool(save,recipes=[]){const known=new Set([...(save.recipeDiscoveries||[]),...(save.awakeningDiscoveries||[])]);return recipes.filter(item=>!item.starter&&!known.has(item.id));},
  photoRefund:25,
  costumeRefund:50,
  bulkCost:900,
- remainingCount(save,photos,costumes,recipes=[]){return this.equipment()?99999999:this.photoPool(save,photos).length+this.costumePool(save,costumes).length+this.recipePool(save,recipes).length;},
+ remainingCount(save,photos,costumes,recipes=[]){return this.photoPool(save,photos).length+this.costumePool(save,costumes).length+this.recipePool(save,recipes).length;},
  rates(save,photos,costumes,recipes=[]){
-  if(this.equipment()){
-   const photo=this.photoPool(save,photos).length?.45:0,costume=this.costumePool(save,costumes).length?this.costumeChance:0,recipe=this.recipePool(save,recipes).length?this.recipeChance:0;
-   return {photo,costume,recipe,equipment:1-photo-costume-recipe};
-  }
   const photo=this.photoPool(save,photos).length?.85:0,costume=this.costumePool(save,costumes).length?this.costumeChance:0,recipe=this.recipePool(save,recipes).length?this.recipeChance:0,total=photo+costume+recipe;
-  return {photo:total?photo/total:0,costume:total?costume/total:0,recipe:total?recipe/total:0};
+  return {photo:total?photo/total:0,costume:total?costume/total:0,recipe:total?recipe/total:0,equipment:0};
  },
  photoPool(save,photos){
   const owned=new Set(save.photosOwned||[]),remaining=photos.filter(photo=>!owned.has(photo.id));
@@ -38,10 +33,7 @@ const NEMO_DRAW = Object.freeze({
   const remainingRecipes=this.recipePool(save,recipes),roll=random();
   const remainingCostumes=this.costumePool(save,costumes);
   const rates=this.rates(save,photos,costumes,recipes);
-  const type=roll<rates.costume?'costume':roll<rates.costume+rates.recipe?'recipe':roll<rates.costume+rates.recipe+rates.photo?'photo':this.equipment()?'equipment':'photo';
-  if(type==='equipment'){
-   return this.equipment().grant({...save,gold:save.gold-this.cost,drawCount:(save.drawCount??0)+1},random);
-  }
+  const type=roll<rates.costume?'costume':roll<rates.costume+rates.recipe?'recipe':'photo';
   if(type==='recipe'){
    const item=remainingRecipes[Math.floor(Math.max(0,Math.min(.999999999,random()))*remainingRecipes.length)];
    return {save:{...save,gold:save.gold-this.cost,drawCount:(save.drawCount??0)+1,recipeDiscoveries:[...(save.recipeDiscoveries||[]),item.id]},reward:{type,item,duplicate:false,refund:0}};

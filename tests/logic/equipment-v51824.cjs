@@ -1,0 +1,69 @@
+'use strict';
+const assert=require('node:assert/strict'),E=require('../../assets/equipment-v51821/model.js'),V=require('../../assets/equipment-v51821/view.js'),{createHarness}=require('./harness.cjs');
+const plain=x=>JSON.parse(JSON.stringify(x)),near=(a,b)=>assert(Math.abs(a-b)<.001,`${a} != ${b}`);
+function state(rows,gold=50000){let save={version:1,gold};for(const row of rows){const x=typeof row==='string'?{key:row}:row;save=E.add(save,x.key,x).save;}return save;}
+function ready(save){const h=createHarness(51824);h.game.saved=h.game.normalizeSave(save);h.storage.set(h.game.DATA.saveKey,JSON.stringify(h.game.saved));h.game.setScreen('menu');return h;}
+function battle(rows,character='nemo',stage=0){const save=state(rows);save.charactersOwned=['nemo','dori'];save.characterEquipped=character;save.stagesCleared=30;for(const e of E.instances(save))Object.assign(save,E.equip(save,e.uid));const h=ready(save);h.game.begin(stage);return h;}
+function enemy(game,dx=3){const e=game.spawn('green',{x:game.g.player.x+dx,y:game.g.player.y});e.hp=e.maxHp=100000;return e;}
+module.exports=async()=>{
+ const checks=[],check=async(name,fn)=>{try{await fn();checks.push({name});}catch(e){checks.push({name,error:e.stack});}};
+ await check('legacy stacks migrate into stable individual IDs with no duplicate grants',()=>{
+  const legacy={inventory:{'tag:S':3,'bone:C':2},equipped:{tag:'tag:S'},dryCount:87,draws:10},n=E.normalize(legacy);assert.equal(n.items.length,5);assert.equal(new Set(n.items.map(e=>e.uid)).size,5);assert.equal(n.version,2);assert.equal(n.dryCount,87);assert.equal(n.draws,10);assert.equal(n.items.find(e=>e.uid===n.equippedInstances.tag).key,'tag:S');assert.deepEqual(E.normalize(n),n);
+  const tampered=E.normalize({...n,inventory:{'tag:S':999}});assert.equal(tampered.items.length,5);assert.equal(tampered.inventory['tag:S'],3);
+ });
+ await check('only the exact selected copy is equipped and new IDs are not recycled after merges',()=>{
+  let save=state(['tag:C','tag:C','tag:C']);const third=E.instances(save)[2];save=E.equip(save,third.uid);assert.equal(E.instances(save).filter(e=>e.equipped).length,1);assert(E.get(save,third.uid).equipped);const merged=E.merge(save,third.uid);assert.equal(merged.save.equipment.equippedInstances.tag,third.uid);const added=E.add(merged.save,'tag:C');assert.equal(added.item.uid,'eq4');
+ });
+ await check('enhancement spends one unenhanced matching copy plus exact gold and changes only the target',()=>{
+  let save=state(['tag:S','tag:S','tag:A']);const [target,material]=E.instances(save).filter(e=>e.grade==='S'),before=JSON.stringify(save),q=E.enhanceQuote(save,target.uid);assert.equal(q.cost,400);const r=E.enhance(save,target.uid,()=>0);assert.equal(r.item.enhance,1);assert.equal(r.item.affixes[0],'power');assert.equal(r.save.gold,49600);assert.equal(r.save.equipment.items.length,2);assert(!E.get(r.save,material.uid));assert(E.instances(r.save).find(e=>e.grade==='A'));assert.equal(JSON.stringify(save),before);near(E.numbers(r.item).xp,.3328);
+  assert.equal(E.enhance({...save,gold:399},target.uid),null);assert.equal(E.enhance(state(['tag:S','bone:S']),'tag:S'),null);
+ });
+ await check('five upgrades consume five copies, retain distinct saved effects and stop at +5',()=>{
+  let save=state(Array(6).fill('bone:C')),target=E.instances(save)[0],spent=0;for(let i=0;i<5;i++){const q=E.enhanceQuote(save,target.uid),r=E.enhance(save,target.uid,()=>.7);spent+=q.cost;assert(r);save=r.save;target=r.item;}
+  assert.equal(target.enhance,5);assert.equal(target.affixes.length,5);assert.equal(new Set(target.affixes).size,5);assert.equal(save.gold,50000-spent);assert.equal(E.instances(save).length,1);assert.equal(E.enhance(save,target.uid),null);assert.equal(E.enhanceQuote(save,target.uid),null);assert.deepEqual(plain(E.get({equipment:E.normalize(JSON.parse(JSON.stringify(save.equipment)))},target.uid).affixes),plain(target.affixes));
+ });
+ await check('enhanced or equipped spares cannot be silently consumed as enhancement materials',()=>{
+  const save=state([{key:'tag:S',enhance:1,affixes:['power']},{key:'tag:S',enhance:2,affixes:['echo','edge']}]);assert.equal(E.enhance(save,E.instances(save)[0].uid),null);
+  let two=state(['tag:S','tag:S']);const [a,b]=E.instances(two);two=E.equip(two,b.uid);assert.equal(E.enhanceQuote(two,a.uid).material,undefined);
+ });
+ await check('grade merge refunds actual enhancement gold and resets levels so S needs S materials',()=>{
+  let save=state(Array(8).fill('star:A')),uid=E.instances(save)[0].uid;save=E.equip(save,uid);let spent=0;for(let i=0;i<5;i++){const r=E.enhance(save,uid,()=>0);spent+=r.cost;save=r.save;}assert.equal(E.get(save,uid).enhance,5);const r=E.merge(save,uid);assert.equal(r.item.grade,'S');assert.equal(r.item.enhance,0);assert.equal(r.item.affixes.length,0);assert.equal(r.refund,spent);assert.equal(r.save.gold,50000);assert.equal(r.save.equipment.equippedInstances.collar,uid);assert.equal(r.save.equipment.items.length,1);assert.equal(E.enhance(r.save,uid),null);
+ });
+ await check('individual inventory is paginated and never presents copies as a stack',()=>{
+  const save={equipment:{inventory:{'tag:C':70}}},hero={art:'hero.webp',name:'니모'};const one=V.render(E,save,{tab:'inventory',slot:'all',grade:'all',page:0},hero),last=V.render(E,save,{tab:'inventory',slot:'all',grade:'all',page:2},hero);assert.equal((one.match(/data-gear-select=/g)||[]).length,30);assert.equal((last.match(/data-gear-select=/g)||[]).length,10);assert.equal(new Set([...one.matchAll(/data-gear-select="([^"]+)"/g)].map(m=>m[1])).size,30);assert(!one.includes('보유 70개'));assert(one.includes('1 / 3'));
+ });
+ await check('forge transactions are atomic, block repeated operations and retain results after reload',async()=>{
+  const h=ready(state(['tag:S','tag:S','tag:S'])),{game,storage,element}=h;game.openEquipment('enhance');const uid=E.instances(game.saved)[0].uid;await Promise.all([game.changeEquipment('enhance',uid),game.changeEquipment('enhance',uid)]);assert.equal(E.get(game.saved,uid).enhance,1);assert.equal(game.saved.gold,49600);assert.equal(E.instances(game.saved).length,2);assert(element('gear-forge-content').innerHTML.includes('새로운 추가 효과'));assert.equal(E.get(game.readSave(),uid).enhance,1);game.finishGearForge();const before=JSON.stringify(game.saved);storage.set=()=>{throw Error('quota');};await game.changeEquipment('enhance',uid);assert.equal(JSON.stringify(game.saved),before);assert(element('gear-status').textContent.includes('유지'));
+ });
+ await check('all random options have real bounded stats or implemented procs and no untrusted names survive',()=>{
+  assert.equal(E.affixes.length,18);assert.equal(E.affixes.filter(a=>a.proc).length,6);const n=E.normalize({version:2,items:[{uid:'eq1',key:'bone:S',enhance:99,affixes:['echo','<script>','echo','power']}],equippedInstances:{toy:'eq1'}});assert.equal(n.items[0].enhance,5);assert.deepEqual(n.items[0].affixes,['echo','power']);const totals=E.totals({equipment:n});assert.equal(totals.procs.echo,1);near(totals.attack,.212);
+ });
+ await check('rare grades use 85/12/2.9/0.1 odds and a retained 500-item guarantee',()=>{
+  assert.deepEqual(E.weights,[85,12,2.9,.1]);const old=E.normalize({inventory:{'tag:C':1},dryCount:99});assert.equal(old.dryCount,99);assert.equal(E.grant({equipment:old},()=>0).reward.item.grade,'C');assert.equal(E.grant({equipment:{dryCount:499}},()=>0).reward.item.grade,'S');
+  let seed=51824,counts={C:0,B:0,A:0,S:0};for(let i=0;i<50000;i++){seed=(Math.imul(1664525,seed)+1013904223)>>>0;const r=E.grant({},()=>seed/4294967296);counts[r.reward.item.grade]++;}assert(counts.C>42000&&counts.C<43000);assert(counts.S>20&&counts.S<90);assert(counts.A>counts.S*10&&counts.B>counts.A*3);
+ });
+ await check('permanent growth keeps old prices, has strictly increasing extension costs and mode-neutral attack',()=>{
+  const h=ready({version:1,gold:100000,stagesCleared:30,upgrades:{attack:20,hp:30}}),{game}=h;assert.equal(game.DATA.economy.upgrades.attack[2],50);assert.equal(game.DATA.economy.upgrades.hp[2],50);assert.equal(game.DATA.economy.upgrades.reroll[2],1);assert.deepEqual(Array.from(game.DATA.economy.costs.attack.slice(0,10)),[110,170,250,350,490,660,870,1120,1430,1800]);for(const [key,rows] of Object.entries(game.DATA.economy.costs)){assert.equal(rows.length,game.DATA.economy.upgrades[key][2]);for(let i=1;i<rows.length;i++)assert(rows[i]>rows[i-1]);}game.begin();const attack=game.g.player.attack;game.begin(1);assert.equal(game.g.player.attack,attack);assert.equal(attack,140);assert.equal(game.saved.upgrades.hp,30);
+ });
+ await check('high permanent purchases charge exact gold, enforce maxima and roll back storage failure',async()=>{
+  const {game,storage}=ready({version:1,gold:50000,upgrades:{attack:10}});game.setScreen('school');await game.buySchool('attack');assert.equal(game.saved.upgrades.attack,11);assert.equal(game.saved.gold,47890);const before=JSON.stringify(game.saved);storage.set=()=>{throw Error('quota');};await game.buySchool('attack');assert.equal(JSON.stringify(game.saved),before);
+ });
+ await check('burst, heal, boss strike and push affixes trigger once per cooldown without recursive hits',()=>{
+  const game=battle([{key:'bone:C',enhance:1,affixes:['burst']},{key:'walk:C',enhance:1,affixes:['leech']},{key:'star:C',enhance:1,affixes:['mark']},{key:'tag:C',enhance:1,affixes:['push']}]).game,g=game.g,target=enemy(game),others=Array.from({length:5},(_,i)=>enemy(game,3.05+i*.02));g.player.hp=10;game.deal(target,100,'star',{critAllowed:false});assert.equal(others.filter(e=>e.hp<e.maxHp).length,3);near(others.reduce((s,e)=>s+e.maxHp-e.hp,0),60);near(g.player.hp,10+g.player.maxHp*.01);assert.equal(g.gearTimers.affixPush,6);game.deal(target,100,'star',{critAllowed:false});near(others.reduce((s,e)=>s+e.maxHp-e.hp,0),60);target.isBoss=true;const before=target.hp;game.deal(target,100,'star',{critAllowed:false});near(before-target.hp,130);
+ });
+ await check('echo and shield affixes work for both starters and timers do not bypass pause',()=>{
+  for(const character of ['nemo','dori']){const game=battle([{key:'bone:C',enhance:2,affixes:['echo','barrier']}],character).game,g=game.g;enemy(game);g.shots=[];g.worldClock=12;game.updateEquipment();assert(g.shots.length);assert(g.shots.every(s=>s.gearProc));const shots=g.shots.length;game.updateEquipment();assert.equal(g.shots.length,shots);g.worldClock=24;game.updateEquipment();near(g.gearShield,g.player.maxHp*.05);game.pause();const clock=g.worldClock;game.update(.1);assert.equal(g.worldClock,clock);}
+ });
+
+ await check('equipment boxes use separate prices and cannot consume collection tickets',async()=>{
+  const {game}=ready({version:1,gold:9000,capsuleTickets:12});game.openLuckyDraw('equipment');await game.buyLuckyDraw(10);assert.equal(game.saved.gold,0);assert.equal(game.saved.capsuleTickets,12);assert.equal(game.saved.equipment.draws,10);assert.equal(game.saved.equipment.items.length,10);assert.equal(game.saved.photosOwned.length,0);assert.equal(game.saved.drawCount,10);
+ });
+ await check('insufficient box gold and failed storage consume no gold, tickets or equipment',async()=>{
+  for(const fail of [false,true]){const {game,storage}=ready({version:1,gold:fail?1000:999,capsuleTickets:100});game.openLuckyDraw('equipment');if(fail)storage.set=()=>{throw Error('quota');};const before=JSON.stringify(game.saved);await game.buyLuckyDraw(1);assert.equal(JSON.stringify(game.saved),before);}
+ });
+ await check('collection rolls have no equipment and completed finite collections stop cleanly',()=>{
+  const {game}=ready({version:1,gold:10000}),d=game.NEMO_DRAW;assert.equal(d.rates(game.saved,game.DRAW_PHOTOS,game.drawCostumes(),game.AWAKENING_RECIPES).equipment,0);const full={...game.saved,photosOwned:game.DRAW_PHOTOS.map(p=>p.id),costumesOwned:['default',...game.drawCostumes().map(c=>c.id)],recipeDiscoveries:game.AWAKENING_RECIPES.map(r=>r.id)};assert.equal(d.purchaseMany(full,game.DRAW_PHOTOS,game.drawCostumes(),10,Math.random,1,game.AWAKENING_RECIPES),null);
+ });
+ const failures=checks.filter(c=>c.error);return {passed:checks.length-failures.length,total:checks.length,failures,detail:'stable per-copy migration, +5 exact duplicate/gold costs, persistent random effects, grade refunds, animated transaction locks, 50000 rare rolls, long permanent growth and six real proc mechanics'};
+};
+if(require.main===module)module.exports().then(r=>{console.log(JSON.stringify(r,null,2));process.exitCode=r.failures.length?1:0;});

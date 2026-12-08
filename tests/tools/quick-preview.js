@@ -82,10 +82,10 @@ function testEquipmentPreview(grade='C'){
  if(drawBusy||gearBusy)return {ok:false,message:'진행 중인 처리가 끝난 뒤 눌러 주세요.'};
  const E=TAILSPELL_EQUIPMENT;if(!E.grades.includes(grade))return {ok:false,message:'등급을 선택해 주세요.'};
  if(g&&!g.done){g.debugUsed=true;menu();}
- const before=saved,data=E.normalize(saved.equipment);for(const item of E.entries)data.inventory[item.id+':'+grade]=(data.inventory[item.id+':'+grade]||0)+3;
- saved={...saved,equipment:data};if(!persist()){saved=before;return {ok:false,message:'테스트 장비를 저장하지 못했어요.'};}
+ const before=saved;for(const item of E.entries)for(let i=0;i<6;i++)saved=E.add(saved,item.id+':'+grade).save;
+if(!persist()){saved=before;return {ok:false,message:'테스트 장비를 저장하지 못했어요.'};}
  setScreen('menu');openEquipment('inventory');gearState={tab:'inventory',slot:'all',grade,selected:'bone:'+grade};renderEquipment();
- return {ok:true,message:grade+'등급 장비 10종을 3개씩 지급했어요.'};
+ return {ok:true,message:grade+'등급 장비 10종을 6개씩 지급했어요.'};
 }
 globalThis.NEMO_TEST_CONTROLS={equipment:testEquipmentPreview,openEquipment:()=>openEquipment('inventory'),setInfiniteGold:testSetInfiniteGold,levelUp:testLevelUp,slotItem:testSlotItem,bossEncounter:testBossEncounter,bossPreview:testBossPreview,nextBoss:testNextBoss,weaponPreview:testWeaponPreview,catalog:testCatalog,get infiniteGold(){return testInfiniteGold;}};
 function testShowResult(result){$('test-status').textContent=result.message;$('test-boss-next-quick').disabled=!testLastBoss;if(result.ok){const panel=$('test-quick-panel');if(panel)panel.open=false;if(screen==='playing')document.activeElement?.blur?.();}}
