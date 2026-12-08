@@ -58,7 +58,7 @@ module.exports = () => {
   assert.equal(game.rollCards(null)[0].id, 'star-piercing');
   game.g.cardReason = 'bonus'; assert(!game.rollCards(null).some(card => card.type === 'awakening'));
  });
- check('upper ranks gain bounded damage with no damage loss on awakening', () => {
+ check('upper ranks keep bounded base growth and gain clear persistent promotion steps', () => {
   const { game } = createHarness(); game.begin(); game.g.player.attack = 100; game.g.passives = {};
   for (const [id, data] of Object.entries(game.W)) {
    const weapon = {lv:1,up:[0,0,0],evo:null}; game.g.weapons[id] = weapon;
@@ -68,12 +68,13 @@ module.exports = () => {
     weapon.lv=lv; const damage=game.weaponPower(id,data.coef,weapon); assert(damage>=previous, id+' rank '+lv); previous=damage;
    }
    const oldMax=116*data.coef*(id==='star'?1.20:id==='bell'?127/83:1.30);
-   assert(previous/oldMax>=1.08 && previous/oldMax<=1.15, id+' bounded upper-rank increase');
+   const beforeBloom=previous/game.NEMO_AWAKENING_STAGES.damageScale(id,weapon);
+   assert(beforeBloom/oldMax>=1.08 && beforeBloom/oldMax<=1.15, id+' bounded base upper-rank increase');
    weapon.awakened=game.AWAKENING_RECIPES.find(recipe=>recipe.weapon===id).id;
-   assert.equal(game.weaponPower(id,data.coef,weapon),previous,id+' awakening does not remove rank damage');
+   const awakenedPower=game.weaponPower(id,data.coef,weapon);assert(awakenedPower>previous*1.20&&awakenedPower<previous*1.50,id+' second-stage power jump');
   }
  });
- check('every normal weapon upgrade adds the same damage, cast-rate and native critical increments', () => {
+ check('ordinary ranks grow evenly before the seventh-rank bloom; native crit stays even at seven', () => {
   const { game } = createHarness(); game.begin(); game.g.passives={}; game.g.player.attack=100;
   for(const [id,data] of Object.entries(game.W)){
    const weapon={lv:1,up:[0,0,0],evo:null};game.g.weapons[id]=weapon;
@@ -82,7 +83,7 @@ module.exports = () => {
     weapon.lv=lv;
     rows.push([game.weaponPower(id,data.coef,weapon),game.clockMult(id,weapon),game.wpCrit(id)]);
    }
-   for(let stat=0;stat<3;stat++)for(let rank=2;rank<7;rank++){
+   for(let stat=0;stat<3;stat++)for(let rank=2;rank<(stat===2?7:6);rank++){
     assert(Math.abs((rows[rank][stat]-rows[rank-1][stat])-(rows[1][stat]-rows[0][stat]))<1e-8,id+' equal stat '+stat+' at rank '+(rank+1));
    }
    if(id==='star'||id==='cannon')for(const [rank,count] of [[3,1],[4,3],[7,3]]){weapon.lv=rank;assert.equal(game.projectileCount(id,weapon),count,id+' Lv.4 gimmick');}

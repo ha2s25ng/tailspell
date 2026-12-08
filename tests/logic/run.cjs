@@ -3,6 +3,7 @@
 // Run from any working directory: node tests/logic/run.cjs
 // Uses only Node's built-in modules and writes no generated files.
 const suites = [
+  ['Awakening power and unchanged enemy progression', './awakening-power-v51830.cjs'],
   ['Individual equipment and +5 random enhancements', './equipment-v51824.cjs'],
   ['Permanent equipment, capsule drops and S effects', './equipment-v51821.cjs'],
   ['Engine invariants', './checks.cjs'],

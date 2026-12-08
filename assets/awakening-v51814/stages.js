@@ -21,10 +21,19 @@
   feather:'나가는 깃털도 다른 적에게 이어지고 돌아오는 공격이 강해집니다.'
  };
  function stage(weapon){return weapon?.awakened?2:weapon?.lv>=7?1:0;}
+ // Persistent power jumps belong to the weapon stage, never the enemy curve.
+ const power=Object.freeze(Object.fromEntries(Object.entries({
+  star:[1.16,1.50],cannon:[1.16,1.50],orbit:[1.18,1.55],moon:[1.16,1.50],
+  bubble:[1.16,1.50],bloom:[1.16,1.50],cloud:[1.16,1.50],ribbon:[1.16,1.50],
+  book:[1.16,1.50],comet:[1.18,1.55],frost:[1.20,1.60],vortex:[1.18,1.55],
+  seed:[1.20,1.60],bell:[1.12,1.40],feather:[1.16,1.50]
+ }).map(([id,values])=>[id,Object.freeze(values)])));
+ function damageScale(id,weapon){return power[id]?.[stage(weapon)-1]??1;}
+ function castScale(weapon){return [1,1.04,1.10][stage(weapon)];}
  function syncFirst(run,recipes){
   const opened=[];
   for(const recipe of recipes){const w=run.weapons[recipe.weapon];if(!w||w.lv<7||w.bloomed)continue;w.bloomed=recipe.id;if(!w.awakened)opened.push(recipe.weapon);}
   return opened;
  }
- root.NEMO_AWAKENING_STAGES=Object.freeze({stage,syncFirst,first:Object.freeze(first),second:Object.freeze(second),names:Object.freeze(['','개화','각성'])});
+ root.NEMO_AWAKENING_STAGES=Object.freeze({stage,syncFirst,damageScale,castScale,power,first:Object.freeze(first),second:Object.freeze(second),names:Object.freeze(['','개화','각성'])});
 })(globalThis);

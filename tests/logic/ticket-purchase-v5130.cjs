@@ -36,7 +36,7 @@ module.exports=async function(){
  await check('last remaining reward consumes only one of ten tickets during bulk purchase',async()=>{
   const {game,storage,element}=ready(0,10),pool=game.drawCostumes();
   game.saved=game.normalizeSave({...game.saved,photosOwned:game.DRAW_PHOTOS.map(p=>p.id),costumesOwned:['default',...pool.slice(1).map(p=>p.id)],recipeDiscoveries:game.AWAKENING_RECIPES.map(r=>r.id)});
-  storage.set(game.DATA.saveKey,JSON.stringify(game.saved));game.updateDrawWallet();assert(element('draw-buy-ten').textContent.includes('남은 1개'));
+  storage.set(game.DATA.saveKey,JSON.stringify(game.saved));game.updateDrawWallet();assert(element('draw-buy-ten').innerHTML.includes('남은 1개'));
   await game.buyLuckyDraw(10);assert.equal(game.saved.capsuleTickets,9);assert.equal(game.saved.gold,0);assert.equal(game.saved.drawCount,1);assert.equal(element('draw-buy-ten').disabled,true);
  });
  const failures=results.filter(r=>!r.pass);

@@ -62,7 +62,7 @@ module.exports=()=>{
   const {game,g,p,w,enemy,awaken}=setup('bell');const cooldown=game.cooldown('bell'),radius=game.weaponReach('bell');
   const mob=enemy(1),boss=enemy(1,1,true);g.enemyShots=[1,1.5,2,8].map((x,i)=>({id:i,x:p.x+x,y:p.y,r:.1,dead:false}));
   game.ringBell(p,w,game.W.bell);assert.equal(g.enemyShots.filter(b=>b.dead).length,1);assert(mob.pushTime>0);assert.equal(boss.pushTime,undefined);
-  g.enemyShots.forEach(b=>b.dead=false);awaken();assert.equal(game.cooldown('bell'),cooldown);assert.equal(game.weaponReach('bell'),radius);game.ringBell(p,w,game.W.bell);
+  g.enemyShots.forEach(b=>b.dead=false);awaken();assert(Math.abs(game.cooldown('bell')-cooldown*1.04/1.10)<1e-8);assert.equal(game.weaponReach('bell'),radius);game.ringBell(p,w,game.W.bell);
   assert.equal(g.enemyShots.filter(b=>b.dead).length,2);g.worldClock+=.29;game.updateScheduledEvents(.29);assert.equal(g.enemyShots.filter(b=>b.dead).length,3);assert(!g.enemyShots[3].dead);assert.equal(boss.pushTime,undefined);
  });
  check('split bubbles are staged, armed, exclude parent victims, share hits and never split recursively',()=>{
