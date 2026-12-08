@@ -1,0 +1,153 @@
+/* A single reading surface, anchored artwork and a stable reward area. */
+#app #lucky-draw{background:#173c3052!important}
+#app #lucky-draw .draw-board{
+ --glass-pane:linear-gradient(135deg,#fafcf3ed,#e5eee3e3);
+ width:min(1120px,96%);max-height:94%;padding:25px 30px 20px!important;
+ border-radius:28px!important;border:1px solid #fffefa!important;
+ background:var(--glass-pane)!important;box-shadow:inset 0 1px #fff,0 24px 70px #0d2b3066!important;
+ backdrop-filter:blur(18px) saturate(.85);-webkit-backdrop-filter:blur(18px) saturate(.85);
+ color:#294b3c;text-align:left;overflow:auto;scrollbar-width:thin;scrollbar-color:#aabfae transparent;
+}
+#app #lucky-draw .draw-board::before,#app #lucky-draw .draw-board::after{content:none!important}
+#app #lucky-draw .draw-heading{display:flex;align-items:center;gap:16px;margin:0 0 17px;padding:0 0 16px;border-bottom:1px solid #6f8b7029}
+#app #lucky-draw .draw-heading>div{display:flex;align-items:center;gap:20px;flex:1;min-width:0}
+#app #lucky-draw #draw-title{margin:0!important;font-size:30px!important;line-height:1.25;letter-spacing:-.7px;white-space:nowrap}
+#app #lucky-draw #draw-wallet{display:block;width:fit-content;padding:8px 12px;border:1px solid #e5d8aa;border-radius:12px;background:#fff7dfc7;color:#6a5936;font:700 14px/1.3 system-ui;white-space:nowrap}
+#app #lucky-draw #draw-back{min-height:40px;padding:8px 17px;font-size:15px;border-radius:12px!important;box-shadow:none!important;background:#ffffffa8!important}
+#app #lucky-draw .draw-mode-tabs{display:flex;gap:3px;width:fit-content;max-width:100%;margin:0 0 19px;padding:4px;border:1px solid #b9cbb7;border-radius:15px;background:#dce6d6b3}
+#app #lucky-draw .draw-mode-tabs button{display:flex;align-items:center;justify-content:center;gap:8px;flex:none;min-width:145px;padding:8px 17px;border:0;border-radius:11px;background:transparent;color:#66806b;font-size:16px;line-height:1.3;box-shadow:none}
+#app #lucky-draw .draw-mode-tabs button>img{width:26px;height:26px;object-fit:contain}
+#app #lucky-draw .draw-mode-tabs [aria-pressed="true"]{color:#244d38;background:#fffffff2;box-shadow:0 2px 7px #304b3621,inset 0 1px #fff}
+#app #lucky-draw .draw-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.07fr);align-items:stretch;gap:28px}
+#app #lucky-draw .draw-main{min-width:0;display:flex;flex-direction:column}
+#app #lucky-draw .capsule-stage{height:285px;min-height:285px!important;flex:1;max-height:325px;padding:0 0 26px;background:radial-gradient(ellipse at 50% 42%,#fff5d5b8,transparent 68%);overflow:visible}
+#app #lucky-draw .capsule-stage::after{content:'';position:absolute;width:52%;height:16px;bottom:39px;left:24%;border-radius:50%;background:#47684b1a;box-shadow:0 6px 14px #4d674d1a;z-index:-1}
+#app #lucky-draw[data-draw-mode="equipment"] .capsule-machine{width:285px;max-width:83%;align-self:center;opacity:1}
+#app #lucky-draw[data-draw-mode="equipment"] .capsule-stage[data-phase="revealed"] .capsule-machine{width:250px;opacity:.55;filter:none}
+#app #lucky-draw[data-draw-mode="equipment"] .capsule-open{width:285px;height:285px;max-width:83%;left:50%;top:0;translate:-50% 0}
+#app #lucky-draw[data-draw-mode="collection"] .capsule-machine{width:175px;max-height:270px;opacity:1}
+#app #lucky-draw[data-draw-mode="collection"] .capsule-stage[data-phase="revealed"] .capsule-machine{width:160px;opacity:.5}
+#app #lucky-draw .capsule-hint{font-size:14px!important;line-height:1.45;color:#65765f;bottom:2px;margin:0}
+#app #lucky-draw .draw-controls{padding:14px 15px 12px;margin-top:9px;background:#f7fbf2c9;border:1px solid #ffffffd9;border-radius:19px;box-shadow:inset 0 1px #fff,0 5px 14px #4561440c}
+#app #lucky-draw .draw-buy-options{display:grid;grid-template-columns:1fr 1.2fr;gap:10px}
+#app #lucky-draw #draw-buy,#app #lucky-draw #draw-buy-ten{width:100%;min-height:55px;padding:11px 8px;font-size:16px;line-height:1.35;border-radius:13px!important;transition:transform .15s,box-shadow .15s}
+#app #lucky-draw #draw-buy{background:linear-gradient(140deg,#fffefa,#f0f4e6)!important;color:#35553d!important;border-color:#b6c6a8!important;box-shadow:inset 0 1px #fff,0 2px 4px #48633e12!important}
+#app #lucky-draw #draw-buy-ten{background:linear-gradient(135deg,#397658,#24593f)!important;color:#fff9df!important;border-color:#2e674a!important;box-shadow:inset 0 1px #b6d3b8,0 4px 10px #2a5d4529!important}
+#app #lucky-draw #draw-buy:hover:not(:disabled),#app #lucky-draw #draw-buy-ten:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 5px 12px #264e402e!important}
+#app #lucky-draw #draw-status{font:13px/1.4 system-ui;color:#6c6550;margin:10px 0 0;min-height:0;text-align:center}
+#app #lucky-draw #draw-status:empty{display:none}
+#app #lucky-draw .draw-pity{margin-top:14px;color:#5c6f5a}
+#app #lucky-draw .draw-pity>div:first-child{display:flex;justify-content:space-between;gap:10px;margin-bottom:7px;font:12px/1.4 system-ui}
+#app #lucky-draw .draw-pity strong{font-weight:750;color:#526b7d;white-space:nowrap}
+#app #lucky-draw #draw-pity-track{height:6px;overflow:hidden;border-radius:20px;background:#dce6d6;box-shadow:inset 0 1px 2px #40533c17}
+#app #lucky-draw #draw-pity-fill{height:100%;display:block;width:0;background:linear-gradient(90deg,#9ab8d9,#7ba1d0);border-radius:inherit;transition:width .3s}
+#app #lucky-draw .draw-collection{min-width:0;display:flex;flex-direction:column;gap:13px}
+#app #lucky-draw .gear-box-guide{display:flex;flex-direction:column;justify-content:center;flex:1;padding:24px;border:1px solid #d0ddc7;border-radius:21px;background:linear-gradient(135deg,#fffdf3de,#f4f8edb8);text-align:left;box-shadow:inset 0 1px #fff}
+#app #lucky-draw .gear-box-guide>small{font-size:13px;letter-spacing:0;color:#819078}
+#app #lucky-draw .gear-box-guide h3{font-size:24px!important;line-height:1.3;margin:7px 0 23px!important;color:#2e503d!important;letter-spacing:-.4px}
+#app #lucky-draw .gear-box-grades{gap:10px;margin-bottom:21px}
+#app #lucky-draw .gear-box-grades>div{gap:6px;font-size:13px;color:#78836e}
+#app #lucky-draw .gear-box-grades .gear-icon{width:77px;height:77px;border-radius:18px}
+#app #lucky-draw .gear-box-grades .gear-icon>b{display:none}
+#app #lucky-draw .gear-box-grades strong{font:750 14px/1.3 system-ui;color:#52634e}
+#app #lucky-draw .gear-box-grades [data-grade="B"]>strong{color:#52845a}
+#app #lucky-draw .gear-box-grades [data-grade="A"]>strong{color:#5984b0}
+#app #lucky-draw .gear-box-grades [data-grade="S"]>strong{color:#a17d25}
+#app #lucky-draw .gear-growth-info{display:grid;gap:10px;padding-top:17px;border-top:1px solid #738a5f26;color:#6a7c60;font:13px/1.45 system-ui}
+#app #lucky-draw .gear-growth-info>div{display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:center}
+#app #lucky-draw .gear-growth-info b{font-size:13px;color:#506b4c;border:1px solid #cfdbbc;background:#eaf0df;border-radius:8px;padding:4px 6px;text-align:center}
+#app #lucky-draw .gear-box-guide>strong{display:none}
+#app #lucky-draw .draw-links{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;margin-top:auto}
+#app #lucky-draw .draw-links :is(.btn,.album-entry){min-width:0;min-height:62px;margin:0;padding:10px 8px;border:1px solid #c2d2b8!important;border-radius:14px!important;background:#ffffff95!important;box-shadow:none!important;font:700 14px/1.3 system-ui;color:#536b50!important;text-align:center}
+#app #lucky-draw .draw-links .album-entry{grid-column:auto;display:grid;grid-template-columns:31px 1fr;gap:2px 7px;align-content:center;text-align:left}
+#app #lucky-draw .album-entry-art{width:31px;height:39px;grid-row:span 2}
+#app #lucky-draw .album-entry strong{font-size:14px;line-height:1.3}
+#app #lucky-draw .album-entry span{font:11px/1.3 system-ui;color:#7b8970}
+#app #lucky-draw .album-entry small{display:none}
+#app #lucky-draw .draw-costumes-link{display:flex;align-items:center;justify-content:center;gap:7px}
+#app #lucky-draw .draw-costumes-link>img{width:27px;height:30px;object-fit:contain}
+#app #lucky-draw .draw-collection:has(#draw-reward:not([hidden]))> :is(.gear-box-guide,.draw-exclusive){display:none!important}
+#app #lucky-draw #draw-reward{flex:1;min-height:315px;max-height:356px;overflow:auto;padding:22px 20px;margin:0;border:1px solid #cad9c2!important;border-radius:21px!important;background:linear-gradient(145deg,#fffdf5e8,#edf5e8d9)!important;box-shadow:inset 0 1px #fff!important;text-align:center;scrollbar-width:thin}
+#app #lucky-draw #draw-reward[data-gear-grade="A"]{border-color:#96b4d6!important;background:linear-gradient(135deg,#f9fcfff2,#e6eff8dc)!important}
+#app #lucky-draw #draw-reward[data-gear-grade="S"]{border-color:#d4b76d!important;background:linear-gradient(135deg,#fff8e0f2,#f5edcbdc)!important}
+#app #lucky-draw #draw-reward .gear-reward-icon{width:113px;height:113px;margin:0 auto 15px}
+#app #lucky-draw #draw-reward h3{font-size:23px!important;line-height:1.3;margin:0 0 9px!important;color:#32503f!important;word-break:keep-all}
+#app #lucky-draw #draw-reward>p{font:13px/1.6 system-ui;color:#76806a;margin:7px 0 13px}
+#app #lucky-draw #draw-reward .gear-reward-stats{display:grid;grid-template-columns:1fr auto;gap:7px 18px;max-width:310px;margin:16px auto;text-align:left;font:14px/1.4 system-ui;color:#64745d}
+#app #lucky-draw #draw-reward .gear-reward-stats strong{font-weight:750;color:#355d43;text-align:right}
+#app #lucky-draw #draw-reward .gear-reward-effect{font-size:12px;line-height:1.5;padding:10px 12px;border-radius:11px;background:#e9dca65c;color:#8b712d}
+#app #lucky-draw #draw-reward>.btn{font-size:14px;min-height:37px;padding:7px 18px;box-shadow:none!important}
+#app #lucky-draw #draw-reward .draw-reward-art{height:158px;width:100%;max-width:225px;object-fit:contain;margin:0 auto 12px}
+#app #lucky-draw #draw-reward[data-tier="bundle"]{padding:17px 13px}
+#app #lucky-draw #draw-reward[data-tier="bundle"]>h3{font-size:21px!important;margin:0 0 13px!important}
+#app #lucky-draw #draw-reward .draw-bundle-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#app #lucky-draw #draw-reward .draw-bundle-item{min-width:0;min-height:128px;padding:10px 5px 8px;border-radius:13px!important;box-shadow:none!important;display:flex;flex-direction:column;align-items:center;gap:5px;background:#ffffffe0!important}
+#app #lucky-draw #draw-reward .draw-bundle-item .gear-icon{width:62px!important;height:62px!important;margin:0 auto 3px}
+#app #lucky-draw #draw-reward .draw-bundle-item>img{width:100%;height:65px;object-fit:contain;margin-bottom:3px}
+#app #lucky-draw #draw-reward .draw-bundle-item>strong{font:700 11px/1.35 system-ui;color:#3c5b40;word-break:keep-all}
+#app #lucky-draw #draw-reward .draw-bundle-item>small{font:10px/1.4 system-ui;color:#7a836a;margin-top:auto}
+#app #lucky-draw .draw-exclusive-gallery{flex:1;margin:0;padding:17px 14px;border-color:#d1d5be;background:#fffdf3c9!important;border-radius:21px;box-shadow:inset 0 1px #fff!important;gap:9px}
+#app #lucky-draw .draw-exclusive-gallery>small{font-size:13px;color:#828e72}
+#app #lucky-draw .costume-character-switch{font-size:13px;color:#728367}
+#app #lucky-draw .exclusive-costumes{gap:9px}
+#app #lucky-draw .exclusive-costumes figure{border:1px solid #e3dec7;border-radius:13px;background:#fffcf0b0;padding:10px 5px}
+#app #lucky-draw .exclusive-costumes img{height:116px}
+#app #lucky-draw .exclusive-costumes strong{font-size:13px;min-height:34px}
+#app #lucky-draw .draw-rates{margin:15px 0 0;padding:0;border:0;background:none;font:13px/1.5 system-ui;color:#7b896f;text-align:right}
+#app #lucky-draw .draw-rates summary{width:fit-content;margin-left:auto;cursor:pointer;padding:4px 0}
+#app #lucky-draw .draw-rates[open]{padding-top:10px;border-top:1px solid #6b855c24;text-align:left}
+#app #lucky-draw .draw-rates[open] summary{margin-left:0}
+#app #lucky-draw .draw-rates p{font-size:12px;line-height:1.6;margin:9px 0}
+#app #lucky-draw #draw-rates{max-height:180px;overflow:auto;padding-left:18px;display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;font-size:12px;scrollbar-width:thin}
+@media(max-width:900px){
+ #app #lucky-draw .draw-board{padding:20px!important}
+ #app #lucky-draw .draw-layout{gap:17px}
+ #app #lucky-draw .gear-box-guide{padding:18px 15px}
+ #app #lucky-draw .gear-box-grades .gear-icon{width:62px;height:62px}
+ #app #lucky-draw .draw-links{grid-template-columns:1.2fr 1fr 1fr}
+ #app #lucky-draw .draw-links :is(.btn,.album-entry){font-size:12px}
+ #app #lucky-draw .draw-costumes-link>img{display:none}
+ #app #lucky-draw #draw-buy,#app #lucky-draw #draw-buy-ten{font-size:14px}
+}
+@media(max-width:650px){
+ #app #lucky-draw .draw-board{width:96%;padding:18px 14px!important;max-height:96%}
+ #app #lucky-draw .draw-heading{gap:10px;margin-bottom:13px;padding-bottom:13px}
+ #app #lucky-draw .draw-heading>div{display:grid;gap:7px}
+ #app #lucky-draw #draw-title{font-size:25px!important}
+ #app #lucky-draw #draw-wallet{font-size:12px;padding:5px 8px}
+ #app #lucky-draw #draw-back{min-height:37px;font-size:13px;padding:7px 12px;align-self:start}
+ #app #lucky-draw .draw-mode-tabs{width:100%;margin-bottom:12px}
+ #app #lucky-draw .draw-mode-tabs button{flex:1;min-width:0;padding:8px 10px;font-size:15px}
+ #app #lucky-draw .draw-layout{grid-template-columns:1fr;gap:17px}
+ #app #lucky-draw .capsule-stage{height:232px;min-height:232px!important;max-height:232px}
+ #app #lucky-draw[data-draw-mode="equipment"] .capsule-machine,#app #lucky-draw[data-draw-mode="equipment"] .capsule-open{width:225px;height:225px}
+ #app #lucky-draw[data-draw-mode="equipment"] .capsule-stage[data-phase="revealed"] .capsule-machine{width:210px}
+ #app #lucky-draw[data-draw-mode="collection"] .capsule-machine{width:132px;height:auto}
+ #app #lucky-draw .capsule-hint{font-size:12px!important}
+ #app #lucky-draw .draw-controls{padding:12px;margin-top:5px}
+ #app #lucky-draw #draw-buy,#app #lucky-draw #draw-buy-ten{min-height:53px;font-size:14px}
+ #app #lucky-draw .gear-box-guide{padding:19px}
+ #app #lucky-draw .gear-box-guide h3{font-size:22px!important;margin-bottom:18px!important}
+ #app #lucky-draw .gear-box-grades .gear-icon{width:68px;height:68px}
+ #app #lucky-draw .draw-links{gap:7px}
+ #app #lucky-draw .draw-links :is(.btn,.album-entry){min-height:58px}
+ #app #lucky-draw #draw-reward{max-height:445px;min-height:300px;padding:20px}
+ #app #lucky-draw #draw-reward .draw-bundle-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #app #lucky-draw #draw-reward .draw-bundle-item>strong{font-size:12px}
+ #app #lucky-draw #draw-rates{grid-template-columns:1fr}
+}
+@media(max-height:620px) and (min-width:651px){
+ #app #lucky-draw .draw-board{padding:17px 23px!important}
+ #app #lucky-draw .draw-heading{margin-bottom:10px;padding-bottom:10px}
+ #app #lucky-draw #draw-title{font-size:26px!important}
+ #app #lucky-draw .draw-mode-tabs{margin-bottom:10px}
+ #app #lucky-draw .capsule-stage{height:220px;min-height:220px!important;max-height:220px}
+ #app #lucky-draw[data-draw-mode="equipment"] .capsule-machine,#app #lucky-draw[data-draw-mode="equipment"] .capsule-open{width:225px;height:225px}
+ #app #lucky-draw .gear-box-guide{padding:18px}
+ #app #lucky-draw .gear-box-guide h3{font-size:21px!important;margin-bottom:14px!important}
+ #app #lucky-draw .gear-box-grades{margin-bottom:13px}
+ #app #lucky-draw #draw-reward{min-height:260px;max-height:285px;padding:15px}
+ #app #lucky-draw #draw-reward .gear-reward-icon{width:85px;height:85px;margin-bottom:8px}
+ #app #lucky-draw .draw-rates{margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){#app #lucky-draw #draw-pity-fill{transition:none}#app #lucky-draw #draw-buy:hover,#app #lucky-draw #draw-buy-ten:hover{transform:none}}
