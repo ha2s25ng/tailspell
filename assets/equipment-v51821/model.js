@@ -33,7 +33,7 @@
   ['push','바람 충격','6초마다 적중한 일반 적을 짧게 밀쳐요.',null,'push']
  ].map(([id,name,description,stats,proc])=>Object.freeze({id,name,description,stats:stats||{},proc:proc||null}));
  const successRates=Object.freeze([100,70,50,30,20]);
- const affixMap=new Map(affixes.map(a=>[a.id,a])),pity=500,maxEnhance=5,gradePower=[1,1,1.20,1.60];
+ const affixMap=new Map(affixes.map(a=>[a.id,a])),pity=40,maxEnhance=5,gradePower=[1,1,1.20,1.60];
  const integer=(v,max=99999999)=>typeof v==='number'&&Number.isFinite(v)?Math.max(0,Math.min(max,Math.floor(v))):0;
  function item(key){if(typeof key!=='string')return null;const [id,grade,...rest]=key.split(':');if(rest.length||!grades.includes(grade))return null;const base=entries.find(e=>e.id===id);if(!base)return null;return {...base,grade,key,color:colors[grade],rank:grades.indexOf(grade),enhance:0,affixes:[]};}
  function normalize(raw){
@@ -83,10 +83,10 @@
  }
  const roll=random=>{const r=random();return Number.isFinite(r)?Math.max(0,Math.min(.999999999,r)):0;};
  function add(save,key,extra={}){const data=normalize(save.equipment),base=item(key);if(!base)return null;let id=integer(data.nextId,999999999)||1;const used=new Set(data.items.map(e=>e.uid));while(used.has('eq'+id))id=id>=999999999?1:id+1;const uid='eq'+id;data.items.push({uid,key,enhance:integer(extra.enhance,maxEnhance),affixes:Array.isArray(extra.affixes)?extra.affixes:[],investedGold:integer(extra.investedGold)});data.nextId=id+1;const next=finish(save,data);return {save:next,item:get(next,uid)};}
- function grant(save,random=Math.random){const data=normalize(save.equipment),forced=data.dryCount>=pity-1;let index=3;
-  if(!forced){let cursor=roll(random)*100;index=weights.findIndex(weight=>(cursor-=weight)<0);}
+ function drawWeights(save){return normalize(save?.equipment).dryCount>=pity-1?[0,0,100-weights[3],weights[3]]:weights.slice();}
+ function grant(save,random=Math.random){const data=normalize(save.equipment),forced=data.dryCount>=pity-1,chances=drawWeights({equipment:data});let cursor=roll(random)*100,index=chances.findIndex(weight=>(cursor-=weight)<0);
   const grade=grades[index],base=entries[Math.floor(roll(random)*entries.length)],added=add({...save,equipment:data},base.id+':'+grade);
-  added.save.equipment.dryCount=grade==='S'?0:Math.min(pity-1,data.dryCount+1);added.save.equipment.draws=integer(data.draws+1);
+  added.save.equipment.dryCount=index>=2?0:Math.min(pity-1,data.dryCount+1);added.save.equipment.draws=integer(data.draws+1);
   return {save:added.save,reward:{type:'equipment',item:added.item,duplicate:false,count:1,guaranteed:forced,refund:0}};
  }
  function enhanceQuote(save,ref){const entry=get(save,ref);if(!entry||entry.enhance>=maxEnhance)return null;
@@ -112,5 +112,5 @@
   const next=finish({...save,gold:save.gold-q.cost},data);
   return {save:next,from:q.entry,item:outcome==='destroyed'?null:get(next,entry.uid),materials:[q.entry,q.material],affix,reactivated,success,outcome,cost:q.cost,chance:q.chance};
  }
- return Object.freeze({grades:Object.freeze(grades),colors:Object.freeze(colors),weights:Object.freeze(weights),slots:Object.freeze(slots.map(Object.freeze)),entries:Object.freeze(entries),labels:Object.freeze(labels),affixes:Object.freeze(affixes),successRates,pity,maxEnhance,normalize,item,get,owned,instances,numbers,describe,totals,equip,mergeQuote,merge,add,grant,enhanceQuote,enhance});
+ return Object.freeze({grades:Object.freeze(grades),colors:Object.freeze(colors),weights:Object.freeze(weights),slots:Object.freeze(slots.map(Object.freeze)),entries:Object.freeze(entries),labels:Object.freeze(labels),affixes:Object.freeze(affixes),successRates,pity,maxEnhance,normalize,item,get,owned,instances,numbers,describe,totals,equip,mergeQuote,merge,add,drawWeights,grant,enhanceQuote,enhance});
 });

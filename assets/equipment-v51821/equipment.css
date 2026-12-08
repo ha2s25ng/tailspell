@@ -196,7 +196,6 @@
 #app #lucky-draw .gear-draw-fx::before{content:'';position:absolute;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,var(--draw-light),transparent 63%);opacity:.5}
 #app #lucky-draw .gear-draw-fx::after{content:'';position:absolute;inset:0;background:repeating-conic-gradient(from 0deg,transparent 0deg 13deg,var(--draw-light) 15deg 18deg,transparent 20deg 30deg);mask-image:radial-gradient(circle,transparent 17%,#000 32% 57%,transparent 68%);opacity:.35}
 #app #lucky-draw .gear-draw-fx i{position:absolute;left:50%;top:50%;font-style:normal;font-size:22px;color:var(--draw-light);text-shadow:0 0 9px var(--draw-light);animation:gear-draw-spark 1s both}
-#app #lucky-draw .gear-draw-fx strong{position:absolute;top:18%;color:#786541;background:#fff7d9ed;border:1px solid #e1ca7b;border-radius:15px;padding:5px 16px;font:800 24px/1.2 system-ui;z-index:2}
 #app #lucky-draw .capsule-stage[data-gear-grade="B"] .gear-draw-fx{--draw-light:#bceab6}
 #app #lucky-draw .capsule-stage[data-gear-grade="A"] .gear-draw-fx{--draw-light:#a6d7ff}
 #app #lucky-draw .capsule-stage[data-gear-grade="S"] .gear-draw-fx{--draw-light:#ffda6a}
@@ -204,7 +203,6 @@
 #app #lucky-draw .capsule-stage[data-gear-grade="C"] .gear-draw-fx::after,#app #lucky-draw .capsule-stage[data-gear-grade="C"] .gear-draw-fx i{display:none}
 #app #lucky-draw .capsule-stage[data-gear-grade="B"] .gear-draw-fx::after{opacity:.15}
 #app #lucky-draw .capsule-stage[data-gear-grade="S"] .gear-draw-fx::after{animation:gear-rays 1.5s ease-out both;opacity:.65}
-#app #lucky-draw .capsule-stage[data-gear-grade="S"] .gear-draw-fx strong{font-size:33px;box-shadow:0 0 30px #ffe08f}
 #app #lucky-draw #draw-reward .draw-bundle-item[data-grade="C"]{border-color:#d5ddd0!important}
 #app #lucky-draw #draw-reward .draw-bundle-item[data-grade="B"]{border-color:#80b584!important;background:linear-gradient(145deg,#e7f8e5b3,#f4fbed8c)!important}
 #app #lucky-draw #draw-reward .draw-bundle-item[data-grade="A"]{border-color:#7aafdb!important;background:linear-gradient(145deg,#e1effbbd,#f3faff8c)!important;box-shadow:inset 0 1px #fff,0 0 12px #9ecbeb55!important}

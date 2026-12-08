@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict'),E=require('../../assets/equipment-v51821/model.js'),V=require('../../assets/equipment-v51821/view.js'),{createHarness}=require('./harness.cjs');
+const assert=require('node:assert/strict'),E=require('../../assets/equipment-v51821/model.js'),B=require('../../assets/equipment-v51821/box.js'),V=require('../../assets/equipment-v51821/view.js'),{createHarness}=require('./harness.cjs');
 const plain=x=>JSON.parse(JSON.stringify(x)),near=(a,b)=>assert(Math.abs(a-b)<.001,`${a} != ${b}`);
 function state(rows,gold=50000){let save={version:1,gold};for(const row of rows){const x=typeof row==='string'?{key:row}:row;save=E.add(save,x.key,x).save;}return save;}
 function ready(save){const h=createHarness(51824);h.game.saved=h.game.normalizeSave(save);h.storage.set(h.game.DATA.saveKey,JSON.stringify(h.game.saved));h.game.setScreen('menu');return h;}
@@ -8,7 +8,7 @@ function enemy(game,dx=3){const e=game.spawn('green',{x:game.g.player.x+dx,y:gam
 module.exports=async()=>{
  const checks=[],check=async(name,fn)=>{try{await fn();checks.push({name});}catch(e){checks.push({name,error:e.stack});}};
  await check('legacy stacks migrate into stable individual IDs with no duplicate grants',()=>{
-  const legacy={inventory:{'tag:S':3,'bone:C':2},equipped:{tag:'tag:S'},dryCount:87,draws:10},n=E.normalize(legacy);assert.equal(n.items.length,5);assert.equal(new Set(n.items.map(e=>e.uid)).size,5);assert.equal(n.version,2);assert.equal(n.dryCount,87);assert.equal(n.draws,10);assert.equal(n.items.find(e=>e.uid===n.equippedInstances.tag).key,'tag:S');assert.deepEqual(E.normalize(n),n);
+  const legacy={inventory:{'tag:S':3,'bone:C':2},equipped:{tag:'tag:S'},dryCount:87,draws:10},n=E.normalize(legacy);assert.equal(n.items.length,5);assert.equal(new Set(n.items.map(e=>e.uid)).size,5);assert.equal(n.version,2);assert.equal(n.dryCount,39);assert.equal(n.draws,10);assert.equal(n.items.find(e=>e.uid===n.equippedInstances.tag).key,'tag:S');assert.deepEqual(E.normalize(n),n);
   const tampered=E.normalize({...n,inventory:{'tag:S':999}});assert.equal(tampered.items.length,5);assert.equal(tampered.inventory['tag:S'],3);
  });
  await check('only the exact selected copy is equipped and new IDs are not recycled after merges',()=>{
@@ -38,9 +38,26 @@ module.exports=async()=>{
  await check('all random options have real bounded stats or implemented procs and no untrusted names survive',()=>{
   assert.equal(E.affixes.length,18);assert.equal(E.affixes.filter(a=>a.proc).length,6);const n=E.normalize({version:2,items:[{uid:'eq1',key:'bone:S',enhance:99,affixes:['echo','<script>','echo','power']}],equippedInstances:{toy:'eq1'}});assert.equal(n.items[0].enhance,5);assert.deepEqual(n.items[0].affixes,['echo','power']);const totals=E.totals({equipment:n});assert.equal(totals.procs.echo,1);near(totals.attack,.212);
  });
- await check('rare grades use 85/12/2.9/0.1 odds and a retained 500-item guarantee',()=>{
-  assert.deepEqual(E.weights,[85,12,2.9,.1]);const old=E.normalize({inventory:{'tag:C':1},dryCount:99});assert.equal(old.dryCount,99);assert.equal(E.grant({equipment:old},()=>0).reward.item.grade,'C');assert.equal(E.grant({equipment:{dryCount:499}},()=>0).reward.item.grade,'S');
+ await check('rare grades use 85/12/2.9/0.1 odds and a 40-item A-or-better guarantee',()=>{
+  assert.deepEqual(E.weights,[85,12,2.9,.1]);const old=E.normalize({inventory:{'tag:C':1},dryCount:99});assert.equal(old.dryCount,39);assert.equal(E.grant({equipment:old},()=>0).reward.item.grade,'A');assert.equal(E.grant({equipment:{dryCount:39}},()=>.9999).reward.item.grade,'S');
   let seed=51824,counts={C:0,B:0,A:0,S:0};for(let i=0;i<50000;i++){seed=(Math.imul(1664525,seed)+1013904223)>>>0;const r=E.grant({},()=>seed/4294967296);counts[r.reward.item.grade]++;}assert(counts.C>42000&&counts.C<43000);assert(counts.S>20&&counts.S<90);assert(counts.A>counts.S*10&&counts.B>counts.A*3);
+ });
+ await check('A or S drops restart the forty-item guarantee and reloading preserves progress',()=>{
+  assert.equal(E.pity,40);let save={};for(let i=0;i<17;i++)save=E.grant(save,()=>0).save;
+  save=E.grant(save,()=>.98).save;assert.equal(save.equipment.dryCount,0);
+  for(let i=0;i<39;i++)save=E.grant(save,()=>0).save;
+  save=JSON.parse(JSON.stringify(save));assert.equal(E.normalize(save.equipment).dryCount,39);assert.deepEqual(E.drawWeights(save),[0,0,99.9,.1]);
+  const guaranteed=E.grant(save,()=>0);assert.equal(guaranteed.reward.item.grade,'A');assert.equal(guaranteed.save.equipment.dryCount,0);
+  const next=E.grant(guaranteed.save,()=>0);assert.equal(next.reward.item.grade,'C');assert.equal(next.save.equipment.dryCount,1);
+  const rare=E.grant(next.save,()=>.9999);assert.equal(rare.reward.item.grade,'S');assert.equal(rare.save.equipment.dryCount,0);assert.deepEqual(E.drawWeights(rare.save),E.weights);
+ });
+ await check('ten-item boxes apply the guarantee at its exact position then restart within the same receipt',()=>{
+  const save={gold:20000,equipment:{dryCount:35}},before=JSON.stringify(save),r=B.purchaseMany(save,[],[],10,()=>0);
+  assert.equal(r.rewards.map(x=>x.item.grade).join(''),'CCCCACCCCC');assert.equal(r.rewards.filter(x=>x.guaranteed).length,1);assert.equal(r.save.equipment.dryCount,5);assert.equal(r.save.gold,11000);assert.equal(JSON.stringify(save),before);
+ });
+ await check('invalid or failed purchases and test grants cannot advance or reset the guarantee',()=>{
+  const save={gold:999,equipment:{dryCount:12}},before=JSON.stringify(save);assert.equal(B.purchaseMany(save,[],[],1,()=>0),null);assert.equal(JSON.stringify(save),before);
+  const added=E.add(save,'tag:A');assert.equal(added.save.equipment.dryCount,12);assert.equal(added.save.equipment.draws,0);
  });
  await check('permanent growth keeps old prices, has strictly increasing extension costs and mode-neutral attack',()=>{
   const h=ready({version:1,gold:100000,stagesCleared:30,upgrades:{attack:20,hp:30}}),{game}=h;assert.equal(game.DATA.economy.upgrades.attack[2],50);assert.equal(game.DATA.economy.upgrades.hp[2],50);assert.equal(game.DATA.economy.upgrades.reroll[2],1);assert.deepEqual(Array.from(game.DATA.economy.costs.attack.slice(0,10)),[110,170,250,350,490,660,870,1120,1430,1800]);for(const [key,rows] of Object.entries(game.DATA.economy.costs)){assert.equal(rows.length,game.DATA.economy.upgrades[key][2]);for(let i=1;i<rows.length;i++)assert(rows[i]>rows[i-1]);}game.begin();const attack=game.g.player.attack;game.begin(1);assert.equal(game.g.player.attack,attack);assert.equal(attack,140);assert.equal(game.saved.upgrades.hp,30);

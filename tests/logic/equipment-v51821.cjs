@@ -14,7 +14,7 @@ module.exports=async()=>{
  });
  await check('untrusted saves cannot equip unowned, invalid or wrong-slot gear and normalize idempotently',()=>{
   const n=E.normalize({inventory:{'bone:C':3.8,'star:S':1,'tag:A':Infinity,'bogus:S':5},equipped:{toy:'bone:C',collar:'star:S',harness:'bone:C',tag:'tag:A'},dryCount:999});
-  assert.deepEqual(n.inventory,{'bone:C':3,'star:S':1});assert.deepEqual(n.equipped,{toy:'bone:C',collar:'star:S'});assert.equal(n.dryCount,499);assert.deepEqual(E.normalize(n),n);
+  assert.deepEqual(n.inventory,{'bone:C':3,'star:S':1});assert.deepEqual(n.equipped,{toy:'bone:C',collar:'star:S'});assert.equal(n.dryCount,39);assert.deepEqual(E.normalize(n),n);
  });
  await check('equip, swap and remove exactly one per slot without consuming inventory',()=>{
   const save=gearSave(['bone:C','tennis:A','walk:B','tag:S']);let r=E.equip(save,'bone:C');assert.equal(r.equipment.equipped.toy,'bone:C');r=E.equip(r,'tennis:A');assert.equal(r.equipment.equipped.toy,'tennis:A');r=E.equip(r,'tennis:A');assert.equal(r.equipment.equipped.toy,undefined);assert.deepEqual(r.equipment.inventory,save.equipment.inventory);assert.equal(E.equip(r,'duck:S'),null);
@@ -23,9 +23,9 @@ module.exports=async()=>{
   const save=gearSave(['bone:C'],{stagesCleared:17,photosOwned:['p'],achievements:{kills:55}}),before=JSON.stringify(save),r=E.merge(save,'bone:C');
   assert.equal(r.save.equipment.inventory['bone:C'],undefined);assert.equal(r.save.equipment.inventory['bone:B'],1);assert.equal(r.save.equipment.equipped.toy,'bone:B');assert.equal(r.save.gold,500);assert.equal(r.save.stagesCleared,17);assert.deepEqual(r.save.photosOwned,['p']);assert.equal(JSON.stringify(save),before);assert.equal(E.merge(r.save,'bone:B'),null);assert.equal(E.merge(gearSave(['tag:S']),'tag:S'),null);
  });
- await check('conditional grade boundaries, duplicate stacks and the five-hundredth gear guarantee',()=>{
+ await check('conditional grade boundaries, duplicate stacks and the fortieth A-or-better gear guarantee',()=>{
   for(const [r,grade] of [[0,'C'],[.8499,'C'],[.85,'B'],[.9699,'B'],[.97,'A'],[.9989,'A'],[.999,'S'],[.9999,'S']])assert.equal(E.grant({},()=>r).reward.item.grade,grade);
-  let save={};for(let i=0;i<499;i++)save=E.grant(save,()=>0).save;assert.equal(save.equipment.dryCount,499);assert.equal(save.equipment.inventory['bone:C'],499);const r=E.grant(save,()=>0);assert.equal(r.reward.item.grade,'S');assert(r.reward.guaranteed);assert.equal(r.save.equipment.dryCount,0);assert.equal(r.save.equipment.draws,500);
+  let save={};for(let i=0;i<39;i++)save=E.grant(save,()=>0).save;assert.equal(save.equipment.dryCount,39);assert.equal(save.equipment.inventory['bone:C'],39);const r=E.grant(save,()=>0);assert.equal(r.reward.item.grade,'A');assert(r.reward.guaranteed);assert.equal(r.save.equipment.dryCount,0);assert.equal(r.save.equipment.draws,40);
  });
  await check('collection capsules stay separate from equipment boxes and preserve unique finite rewards',()=>{
   const {game}=createHarness(),d=game.NEMO_DRAW,photos=[{id:'p',rank:'R'}],costumes=[{id:'c',drawWeight:1}],recipes=[{id:'r'}],save={gold:10000};const rates=d.rates(save,photos,costumes,recipes);assert.equal(rates.equipment,0);assert.equal(rates.photo,.85);assert.equal(rates.recipe,.1);assert.equal(rates.costume,.05);
