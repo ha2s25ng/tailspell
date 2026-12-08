@@ -16,7 +16,7 @@ const TEST_EXPORTS = `
 NEMO_CAPSULE.dispense=async()=>NEMO_CAPSULE.ready();NEMO_CAPSULE.reveal=async()=>{};
 globalThis.__logicGame = {
   openDrawCapsule,setDrawMode,openLuckyDraw,drawQuote,drawModel,TAILSPELL_EQUIPMENT_BOX,
-  updateSchool,buySchool,finishGearForge,gearSurging,gearProcRank,
+  setEnhanceRandom:fn=>{gearEnhancementRandom=fn;},updateSchool,buySchool,finishGearForge,gearSurging,gearProcRank,
   TAILSPELL_EQUIPMENT,TAILSPELL_EQUIPMENT_VIEW,openEquipment,closeEquipment,changeEquipment,renderEquipment,updateEquipment,equipmentHit,healPlayer,healingMultiplier,gearValue,hasGear,
   checkpointAchievements,openAchievements,closeAchievements,claimAchievements,renderAchievements,TAILSPELL_ACHIEVEMENTS,
   weaponStage,fullyAwakened,awakened,syncBloomWeapons,maybeCards,NEMO_AWAKENING_STAGES,spinSlotMachine,

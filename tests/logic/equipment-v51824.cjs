@@ -19,15 +19,15 @@ module.exports=async()=>{
   assert.equal(E.enhance({...save,gold:399},target.uid),null);assert.equal(E.enhance(state(['tag:S','bone:S']),'tag:S'),null);
  });
  await check('five upgrades consume five copies, retain distinct saved effects and stop at +5',()=>{
-  let save=state(Array(6).fill('bone:C')),target=E.instances(save)[0],spent=0;for(let i=0;i<5;i++){const q=E.enhanceQuote(save,target.uid),r=E.enhance(save,target.uid,()=>.7);spent+=q.cost;assert(r);save=r.save;target=r.item;}
+  let save=state(Array(6).fill('bone:C')),target=E.instances(save)[0],spent=0;for(let i=0;i<5;i++){const q=E.enhanceQuote(save,target.uid),r=E.enhance(save,target.uid,()=>0);spent+=q.cost;assert(r);save=r.save;target=r.item;}
   assert.equal(target.enhance,5);assert.equal(target.affixes.length,5);assert.equal(new Set(target.affixes).size,5);assert.equal(save.gold,50000-spent);assert.equal(E.instances(save).length,1);assert.equal(E.enhance(save,target.uid),null);assert.equal(E.enhanceQuote(save,target.uid),null);assert.deepEqual(plain(E.get({equipment:E.normalize(JSON.parse(JSON.stringify(save.equipment)))},target.uid).affixes),plain(target.affixes));
  });
  await check('enhanced or equipped spares cannot be silently consumed as enhancement materials',()=>{
   const save=state([{key:'tag:S',enhance:1,affixes:['power']},{key:'tag:S',enhance:2,affixes:['echo','edge']}]);assert.equal(E.enhance(save,E.instances(save)[0].uid),null);
   let two=state(['tag:S','tag:S']);const [a,b]=E.instances(two);two=E.equip(two,b.uid);assert.equal(E.enhanceQuote(two,a.uid).material,undefined);
  });
- await check('grade merge refunds actual enhancement gold and resets levels so S needs S materials',()=>{
-  let save=state(Array(8).fill('star:A')),uid=E.instances(save)[0].uid;save=E.equip(save,uid);let spent=0;for(let i=0;i<5;i++){const r=E.enhance(save,uid,()=>0);spent+=r.cost;save=r.save;}assert.equal(E.get(save,uid).enhance,5);const r=E.merge(save,uid);assert.equal(r.item.grade,'S');assert.equal(r.item.enhance,0);assert.equal(r.item.affixes.length,0);assert.equal(r.refund,spent);assert.equal(r.save.gold,50000);assert.equal(r.save.equipment.equippedInstances.collar,uid);assert.equal(r.save.equipment.items.length,1);assert.equal(E.enhance(r.save,uid),null);
+ await check('grade merge never refunds gold and resets levels so S needs S materials',()=>{
+  let save=state(Array(8).fill('star:A')),uid=E.instances(save)[0].uid;save=E.equip(save,uid);let spent=0;for(let i=0;i<5;i++){const r=E.enhance(save,uid,()=>0);spent+=r.cost;save=r.save;}assert.equal(E.get(save,uid).enhance,5);const r=E.merge(save,uid);assert.equal(r.item.grade,'S');assert.equal(r.item.enhance,0);assert.equal(r.item.affixes.length,0);assert.equal(r.refund,0);assert.equal(r.save.gold,50000-spent);assert.equal(r.save.equipment.equippedInstances.collar,uid);assert.equal(r.save.equipment.items.length,1);assert.equal(E.enhance(r.save,uid),null);
  });
  await check('individual inventory is paginated and never presents copies as a stack',()=>{
   const save={equipment:{inventory:{'tag:C':70}}},hero={art:'hero.webp',name:'니모'};const one=V.render(E,save,{tab:'inventory',slot:'all',grade:'all',page:0},hero),last=V.render(E,save,{tab:'inventory',slot:'all',grade:'all',page:2},hero);assert.equal((one.match(/data-gear-select=/g)||[]).length,30);assert.equal((last.match(/data-gear-select=/g)||[]).length,10);assert.equal(new Set([...one.matchAll(/data-gear-select="([^"]+)"/g)].map(m=>m[1])).size,30);assert(!one.includes('보유 70개'));assert(one.includes('1 / 3'));
@@ -64,6 +64,50 @@ module.exports=async()=>{
  await check('collection rolls have no equipment and completed finite collections stop cleanly',()=>{
   const {game}=ready({version:1,gold:10000}),d=game.NEMO_DRAW;assert.equal(d.rates(game.saved,game.DRAW_PHOTOS,game.drawCostumes(),game.AWAKENING_RECIPES).equipment,0);const full={...game.saved,photosOwned:game.DRAW_PHOTOS.map(p=>p.id),costumesOwned:['default',...game.drawCostumes().map(c=>c.id)],recipeDiscoveries:game.AWAKENING_RECIPES.map(r=>r.id)};assert.equal(d.purchaseMany(full,game.DRAW_PHOTOS,game.drawCostumes(),10,Math.random,1,game.AWAKENING_RECIPES),null);
  });
- const failures=checks.filter(c=>c.error);return {passed:checks.length-failures.length,total:checks.length,failures,detail:'stable per-copy migration, +5 exact duplicate/gold costs, persistent random effects, grade refunds, animated transaction locks, 50000 rare rolls, long permanent growth and six real proc mechanics'};
+
+ await check('enhancement success boundaries are exact at every target rank',()=>{
+  assert.deepEqual(E.successRates,[100,70,50,30,20]);
+  for(let level=0;level<5;level++){
+   const save=state([{key:'tag:C',enhance:level,affixes:['power','haste','focus','edge'].slice(0,level)},'tag:C']),uid=E.instances(save).find(e=>e.enhance===level).uid,rate=E.successRates[level]/100;
+   assert(E.enhance(save,uid,()=>Math.max(0,rate-.000001)).success);
+   if(rate<1){const r=E.enhance(save,uid,p=>p==='success'?rate:.99);assert.equal(r.success,false);assert.equal(r.item.enhance,level);}
+  }
+ });
+ await check('failed enhancement consumes gold and material while early ranks remain unchanged',()=>{
+  const save=state([{key:'tag:S',enhance:1,affixes:['power']},'tag:S']),target=E.instances(save).find(e=>e.enhance===1),q=E.enhanceQuote(save,target.uid),r=E.enhance(save,target.uid,()=>.99);
+  assert(!r.success);assert.equal(r.outcome,'failure');assert.equal(r.item.enhance,1);assert.deepEqual(r.item.affixes,['power']);assert.equal(r.save.gold,save.gold-q.cost);assert.equal(E.instances(r.save).length,1);assert.equal(r.save.equipment.enhancementAttempts,1);
+ });
+ await check('downgrade locks history and recovery restores the same effect without rerolling',()=>{
+  let save=state([{key:'tag:S',enhance:3,affixes:['power','haste','echo']},'tag:S','tag:S']),target=E.instances(save).find(e=>e.enhance===3);save=E.equip(save,target.uid);
+  const down=E.enhance(save,target.uid,p=>p==='success'?.99:.2);assert.equal(down.outcome,'downgrade');assert.equal(down.item.enhance,2);assert.deepEqual(down.item.affixes,['power','haste','echo']);assert.equal(E.totals(down.save).procs.echo,undefined);
+  const reload={...down.save,equipment:E.normalize(JSON.parse(JSON.stringify(down.save.equipment)))},up=E.enhance(reload,target.uid,()=>0);assert(up.success&&up.reactivated);assert.equal(up.affix.id,'echo');assert.equal(up.item.enhance,3);assert.equal(E.totals(up.save).procs.echo,1);assert.equal(up.item.affixes.length,3);
+ });
+ await check('success and failure views disclose risks and distinguish dormant effects and lost levels',()=>{
+  const save=state([{key:'tag:C',enhance:3,affixes:['power','haste','echo']},'tag:C']),uid=E.instances(save).find(e=>e.enhance===3).uid,preview=V.render(E,save,{tab:'enhance',slot:'all',grade:'all',selected:uid},{art:'hero.webp',name:'니모'});
+  assert(preview.includes('성공 확률 30%'));assert(preview.includes('파괴 10% · 하락 30% · 유지 60%'));assert(preview.includes('실패해도 재료·골드는 소모'));const r=E.enhance(save,uid,p=>p==='success'?.99:.2),body=V.render(E,r.save,{tab:'inventory',slot:'all',grade:'all',selected:uid},{art:'hero.webp',name:'니모'});assert(body.includes('data-locked="true"'));assert(body.includes('+3에서 활성화'));assert(V.forge(E,r,'enhance').includes('강화 단계 하락'));
+ });
+ await check('all probability ranks follow their rates in deterministic sampled attempts',()=>{
+  let seed=51825;const random=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;};
+  for(let level=1;level<5;level++){const save=state([{key:'tag:C',enhance:level,affixes:['power','haste','focus','edge'].slice(0,level)},'tag:C']),uid=E.instances(save).find(e=>e.enhance===level).uid;let count=0;for(let i=0;i<4000;i++)if(E.enhance(save,uid,random).success)count++;assert(Math.abs(count/40-E.successRates[level])<3);}
+ });
+
+ await check('failure outcomes use disjoint conditional 10 percent destruction, 30 downgrade, 60 retention',()=>{
+  for(const [roll,outcome] of [[0,'destroyed'],[.099999,'destroyed'],[.1,'downgrade'],[.39999,'downgrade'],[.4,'failure'],[.99999,'failure']]){
+   let save=state([{key:'tag:S',enhance:2,affixes:['power','echo']},'tag:S','walk:B']),target=E.instances(save).find(e=>e.key==='tag:S'&&e.enhance===2);save=E.equip(save,target.uid);const cost=E.enhanceQuote(save,target.uid).cost,r=E.enhance(save,target.uid,p=>p==='success'?.999999:roll);
+   assert.equal(r.outcome,outcome);assert.equal(r.save.gold,save.gold-cost);assert(E.instances(r.save).some(e=>e.key==='walk:B'));
+   if(outcome==='destroyed'){assert.equal(r.item,null);assert.equal(E.instances(r.save).length,1);assert.equal(r.save.equipment.equippedInstances.tag,undefined);}
+   else{assert.equal(r.item.enhance,outcome==='downgrade'?1:2);assert.deepEqual(r.item.affixes,['power','echo']);assert.equal(E.instances(r.save).length,2);}
+  }
+ });
+ await check('downgrade to zero preserves inactive options but the copy cannot be used as a pristine material',()=>{
+  let save=state([{key:'tag:C',enhance:1,affixes:['echo']},'tag:C','tag:C']),uid=E.instances(save).find(e=>e.enhance===1).uid;const down=E.enhance(save,uid,p=>p==='success'?.99:.2);assert.equal(down.item.enhance,0);assert.deepEqual(down.item.affixes,['echo']);const newTarget=E.instances(down.save).find(e=>e.uid!==uid).uid;assert.equal(E.enhanceQuote(down.save,newTarget).material,undefined);const restored=E.enhance(down.save,uid,()=>0);assert(restored.success&&restored.reactivated);assert.equal(restored.affix.id,'echo');
+ });
+ await check('destruction commits atomically, clears the equipped slot and is rolled back on failed storage',async()=>{
+  let save=state([{key:'tag:S',enhance:1,affixes:['echo']},'tag:S']);const uid=E.instances(save).find(e=>e.enhance===1).uid;save=E.equip(save,uid);const {game,storage,element}=ready(save);game.setEnhanceRandom(p=>p==='success'?.99:.05);game.openEquipment('enhance');const oldSet=storage.set,before=JSON.stringify(game.saved);storage.set=()=>{throw Error('quota');};await game.changeEquipment('enhance',uid);assert.equal(JSON.stringify(game.saved),before);assert(E.get(game.saved,uid));storage.set=oldSet;await game.changeEquipment('enhance',uid);assert.equal(E.get(game.saved,uid),null);assert.equal(game.saved.equipment.equippedInstances.tag,undefined);assert(element('gear-forge-content').innerHTML.includes('장비 파괴'));assert.equal(game.readSave().equipment.items.length,0);game.finishGearForge();
+ });
+ await check('conditional failure sampling follows the requested 10/30/60 split',()=>{
+  const save=state([{key:'tag:C',enhance:1,affixes:['power']},'tag:C']),uid=E.instances(save).find(e=>e.enhance===1).uid;let seed=51826,counts={destroyed:0,downgrade:0,failure:0};for(let i=0;i<10000;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const r=E.enhance(save,uid,p=>p==='success'?.99999:seed/4294967296);counts[r.outcome]++;}assert(Math.abs(counts.destroyed-1000)<130);assert(Math.abs(counts.downgrade-3000)<180);assert(Math.abs(counts.failure-6000)<200);
+ });
+ const failures=checks.filter(c=>c.error);return {passed:checks.length-failures.length,total:checks.length,failures,detail:'stable per-copy migration, +5 exact duplicate/gold costs, persistent random effects, no-refund grade merges and probabilistic downgrades, animated transaction locks, 50000 rare rolls, long permanent growth and six real proc mechanics'};
 };
 if(require.main===module)module.exports().then(r=>{console.log(JSON.stringify(r,null,2));process.exitCode=r.failures.length?1:0;});

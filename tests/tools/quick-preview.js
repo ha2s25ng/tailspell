@@ -78,6 +78,17 @@ function testSlotItem(outcome){
  loot(g.player.x,g.player.y,0,'slotMachine',0,45);collect(g.loot.at(-1));if(forced&&g.slotSpin)g.slotSpin.outcome=forced;
  return {ok:true,message:forced?forced.name+' · 보상 테스트':'실제 슬롯 아이템 획득'};
 }
+let testGearOutcome='random';
+gearEnhancementRandom=purpose=>testGearOutcome==='random'?Math.random():testGearOutcome==='success'?0:purpose==='success'?.999999999:purpose==='failure'?({failure:.99,downgrade:.2,destroyed:.05}[testGearOutcome]):0;
+function testSetGearOutcome(mode){if(drawBusy||gearBusy)return {ok:false,message:'진행 중인 처리를 먼저 마쳐 주세요.'};testGearOutcome=['random','success','failure','downgrade','destroyed'].includes(mode)?mode:'random';return {ok:true,message:'강화 테스트: '+({random:'실제 확률',success:'성공 고정',failure:'실패·유지 고정 (+1 제외)',downgrade:'단계 하락 고정 (+1 제외)',destroyed:'장비 파괴 고정 (+1 제외)'}[testGearOutcome])};}
+async function testChestPreview(grade='S'){
+ if(drawBusy||gearBusy||!TAILSPELL_EQUIPMENT.grades.includes(grade))return {ok:false,message:'진행 중인 처리를 먼저 마쳐 주세요.'};
+ if(g&&!g.done){g.debugUsed=true;menu();}setScreen('menu');openLuckyDraw('equipment');
+ const before=saved,r=TAILSPELL_EQUIPMENT.add(saved,'bone:'+grade);saved=r.save;
+ if(!persist()){saved=before;return {ok:false,message:'테스트 장비를 저장하지 못했어요.'};}
+ drawPending={type:'equipment',item:r.item,duplicate:false,count:1,refund:0};drawBusy=true;NEMO_CAPSULE.ready();$('test-quick-panel').open=false;await openDrawCapsule();
+ return {ok:true,message:grade+'등급 연출 테스트 · 실제 확률과 무관한 강제 지급'};
+}
 function testEquipmentPreview(grade='C'){
  if(drawBusy||gearBusy)return {ok:false,message:'진행 중인 처리가 끝난 뒤 눌러 주세요.'};
  const E=TAILSPELL_EQUIPMENT;if(!E.grades.includes(grade))return {ok:false,message:'등급을 선택해 주세요.'};
@@ -87,9 +98,11 @@ if(!persist()){saved=before;return {ok:false,message:'테스트 장비를 저장
  setScreen('menu');openEquipment('inventory');gearState={tab:'inventory',slot:'all',grade,selected:'bone:'+grade};renderEquipment();
  return {ok:true,message:grade+'등급 장비 10종을 6개씩 지급했어요.'};
 }
-globalThis.NEMO_TEST_CONTROLS={equipment:testEquipmentPreview,openEquipment:()=>openEquipment('inventory'),setInfiniteGold:testSetInfiniteGold,levelUp:testLevelUp,slotItem:testSlotItem,bossEncounter:testBossEncounter,bossPreview:testBossPreview,nextBoss:testNextBoss,weaponPreview:testWeaponPreview,catalog:testCatalog,get infiniteGold(){return testInfiniteGold;}};
+globalThis.NEMO_TEST_CONTROLS={chestPreview:testChestPreview,enhancementOutcome:testSetGearOutcome,equipment:testEquipmentPreview,openEquipment:()=>openEquipment('inventory'),setInfiniteGold:testSetInfiniteGold,levelUp:testLevelUp,slotItem:testSlotItem,bossEncounter:testBossEncounter,bossPreview:testBossPreview,nextBoss:testNextBoss,weaponPreview:testWeaponPreview,catalog:testCatalog,get infiniteGold(){return testInfiniteGold;}};
 function testShowResult(result){$('test-status').textContent=result.message;$('test-boss-next-quick').disabled=!testLastBoss;if(result.ok){const panel=$('test-quick-panel');if(panel)panel.open=false;if(screen==='playing')document.activeElement?.blur?.();}}
 window.addEventListener('nemo-test-infinite-gold',()=>{const result=testSetInfiniteGold(!testInfiniteGold),button=$('test-infinite-gold');button.setAttribute('aria-pressed',String(testInfiniteGold));button.textContent='골드 무한 '+(testInfiniteGold?'ON':'OFF');testShowResult(result);});
+window.addEventListener('nemo-test-chest-preview',async event=>testShowResult(await testChestPreview(event.detail)));
+window.addEventListener('nemo-test-enhance-outcome',event=>{$('test-status').textContent=testSetGearOutcome(event.detail).message;});
 window.addEventListener('nemo-test-equipment',event=>testShowResult(testEquipmentPreview(event.detail)));
 window.addEventListener('nemo-test-gear-open',()=>{openEquipment('inventory');testShowResult({ok:true,message:'장비실을 열었어요.'});});
 window.addEventListener('nemo-test-level-up',()=>testShowResult(testLevelUp()));

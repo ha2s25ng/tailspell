@@ -172,3 +172,51 @@
 @keyframes gear-chest-open{0%{scale:1;opacity:1;filter:brightness(1)}50%{scale:1.1;opacity:1;filter:brightness(1.8)}100%{scale:1.2;opacity:0;filter:brightness(2)}}
 @media(prefers-reduced-motion:reduce){#app #lucky-draw[data-draw-mode="equipment"] .capsule-open{animation:none}}
 @media(max-width:600px){#app #lucky-draw .gear-box-guide{padding:18px 12px}#app #lucky-draw .gear-box-grades .gear-icon{width:48px;height:48px}#app #lucky-draw .gear-box-guide h3{font-size:19px}#app #lucky-draw .draw-mode-tabs button{font-size:14px}}
+
+#app #equipment .gear-chance{display:grid;gap:6px;padding:12px;border:1px solid #bd9b8c;border-radius:12px;background:#fff0dfc9;color:#704c3d;text-align:center;margin:12px 0}
+#app #equipment .gear-chance strong{font-size:17px}#app #equipment .gear-chance span{font:12px/1.5 system-ui;word-break:keep-all}#app #equipment .gear-chance small{font:11px system-ui}
+#app #equipment .gear-affixes article[data-locked="true"]{opacity:.48;filter:grayscale(.5)}
+#app #equipment .gear-affix-lock{display:block;margin-top:5px;font:700 11px system-ui;color:#815b64}
+#app #equipment .gear-failure-copy{padding:16px;border:1px solid #c6a793;border-radius:14px;background:#fff4e8;margin-bottom:15px}
+#app #equipment .gear-failure-copy>strong{font-size:22px;color:#915a4e}
+#app #equipment .gear-failure-copy p{font:13px/1.6 system-ui;margin:10px 0;color:#66534a}
+#app #equipment .gear-failure-copy small{font:12px/1.5 system-ui;color:#7a6257}
+#app #equipment .gear-forge-board[data-outcome="failure"] .gear-forge-burst,#app #equipment .gear-forge-board[data-outcome="downgrade"] .gear-forge-burst{color:#bcc8d0;text-shadow:0 0 25px #c6d5d5}
+#app #equipment .gear-forge-board:not([data-outcome="success"]) .gear-forge-spark{display:none}
+#app #equipment .gear-forge-board[data-outcome="downgrade"] .gear-forge-result{animation:gear-downgrade .85s .3s both}
+#app #equipment .gear-forge-board[data-outcome="destroyed"] .gear-forge-result{animation:gear-destroy .95s .4s both}
+#app #equipment .gear-forge-board[data-outcome="destroyed"] .gear-forge-burst{color:#d1a89c;text-shadow:0 0 30px #a87e70}
+#app #equipment .gear-destruction-dust{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+#app #equipment .gear-destruction-dust i{position:absolute;font-style:normal;color:#d1ac87;font-size:19px;animation:gear-dust 1.1s .6s both}
+#app #equipment .gear-destroy-mark{position:absolute;color:#a16454;font:800 70px/1 system-ui;animation:gear-result .3s 1s both}
+@keyframes gear-downgrade{0%{opacity:0;transform:translateY(-18px) scale(.9)}40%{opacity:1;transform:translateY(3px) scale(1.02)}100%{opacity:1;transform:none}}
+@keyframes gear-destroy{0%,15%{opacity:1;transform:scale(1)}30%{transform:rotate(-7deg)}45%{transform:rotate(6deg)}60%{filter:grayscale(.8);opacity:.8}100%{filter:grayscale(1) blur(3px);opacity:.14;transform:translateY(17px) scale(.82)}}
+@keyframes gear-dust{0%{opacity:0;transform:translate(0,0) scale(.1)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--spin)) scale(.6)}}
+#app #lucky-draw .gear-draw-fx{--draw-light:#fff4ce;position:absolute;inset:-25%;display:none;place-items:center;pointer-events:none;z-index:4}
+#app #lucky-draw .gear-draw-fx::before{content:'';position:absolute;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,var(--draw-light),transparent 63%);opacity:.5}
+#app #lucky-draw .gear-draw-fx::after{content:'';position:absolute;inset:0;background:repeating-conic-gradient(from 0deg,transparent 0deg 13deg,var(--draw-light) 15deg 18deg,transparent 20deg 30deg);mask-image:radial-gradient(circle,transparent 17%,#000 32% 57%,transparent 68%);opacity:.35}
+#app #lucky-draw .gear-draw-fx i{position:absolute;left:50%;top:50%;font-style:normal;font-size:22px;color:var(--draw-light);text-shadow:0 0 9px var(--draw-light);animation:gear-draw-spark 1s both}
+#app #lucky-draw .gear-draw-fx strong{position:absolute;top:18%;color:#786541;background:#fff7d9ed;border:1px solid #e1ca7b;border-radius:15px;padding:5px 16px;font:800 24px/1.2 system-ui;z-index:2}
+#app #lucky-draw .capsule-stage[data-gear-grade="B"] .gear-draw-fx{--draw-light:#bceab6}
+#app #lucky-draw .capsule-stage[data-gear-grade="A"] .gear-draw-fx{--draw-light:#a6d7ff}
+#app #lucky-draw .capsule-stage[data-gear-grade="S"] .gear-draw-fx{--draw-light:#ffda6a}
+#app #lucky-draw .capsule-stage[data-phase="opening"][data-gear-grade] .gear-draw-fx{display:grid;animation:gear-grade-reveal 1.5s both}
+#app #lucky-draw .capsule-stage[data-gear-grade="C"] .gear-draw-fx::after,#app #lucky-draw .capsule-stage[data-gear-grade="C"] .gear-draw-fx i{display:none}
+#app #lucky-draw .capsule-stage[data-gear-grade="B"] .gear-draw-fx::after{opacity:.15}
+#app #lucky-draw .capsule-stage[data-gear-grade="S"] .gear-draw-fx::after{animation:gear-rays 1.5s ease-out both;opacity:.65}
+#app #lucky-draw .capsule-stage[data-gear-grade="S"] .gear-draw-fx strong{font-size:33px;box-shadow:0 0 30px #ffe08f}
+#app #lucky-draw #draw-reward .draw-bundle-item[data-grade="C"]{border-color:#d5ddd0!important}
+#app #lucky-draw #draw-reward .draw-bundle-item[data-grade="B"]{border-color:#80b584!important;background:linear-gradient(145deg,#e7f8e5b3,#f4fbed8c)!important}
+#app #lucky-draw #draw-reward .draw-bundle-item[data-grade="A"]{border-color:#7aafdb!important;background:linear-gradient(145deg,#e1effbbd,#f3faff8c)!important;box-shadow:inset 0 1px #fff,0 0 12px #9ecbeb55!important}
+#app #lucky-draw #draw-reward .draw-bundle-item[data-grade="S"]{border:2px solid #d9af4f!important;background:linear-gradient(135deg,#fff0bbb8,#fff9dfcc)!important;box-shadow:inset 0 1px #fff,0 0 20px #ecca7077!important}
+#app #lucky-draw #draw-reward[data-gear-grade="B"]>.gear-reward-icon{box-shadow:0 0 25px #93ce8f88}
+#app #lucky-draw #draw-reward[data-gear-grade="A"]>.gear-reward-icon{box-shadow:0 0 32px #7cb7e499}
+#app #lucky-draw #draw-reward[data-gear-grade="S"]>.gear-reward-icon{box-shadow:0 0 40px #e7bd5ebb;animation:gear-s-gleam 2.5s ease-in-out infinite alternate}
+@keyframes gear-grade-reveal{0%{opacity:0;transform:scale(.6)}20%,75%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
+@keyframes gear-rays{from{transform:rotate(-15deg) scale(.75)}to{transform:rotate(24deg) scale(1.2)}}
+@keyframes gear-draw-spark{0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--spin)) scale(1)}}
+@keyframes gear-s-gleam{from{filter:brightness(1)}to{filter:brightness(1.08)}}
+@media(prefers-reduced-motion:reduce){#app #lucky-draw :is(.gear-draw-fx,.gear-draw-fx::after,.gear-draw-fx i,.gear-reward-icon){animation:none!important}#app #lucky-draw .gear-draw-fx i{display:none}}
+
+#app #equipment .gear-random-preview>strong,#app #equipment .gear-random-preview>small{display:block;margin-top:6px}
+@media(prefers-reduced-motion:reduce){#app #equipment .gear-destruction-dust{display:none}#app #equipment .gear-forge-board[data-outcome="destroyed"] .gear-forge-result{opacity:.18;filter:grayscale(1)}}
