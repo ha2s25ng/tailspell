@@ -85,3 +85,15 @@
 @media(max-width:640px) and (orientation:portrait){#app[data-screen="equipment"]{width:100vw!important;height:100dvh!important;aspect-ratio:auto!important}#app #equipment .equipment-board{width:96%;height:96%;max-height:96%}}
 @media(max-height:480px){#app #equipment .equipment-board{padding:13px!important;gap:8px}#app #equipment header>img{width:35px;height:35px}#app #equipment h2{font-size:25px!important}#app #equipment .gear-tabs{padding-bottom:8px}#app #equipment .gear-tabs .btn{min-height:32px;padding:5px 13px}}
 #app #lucky-draw .draw-links{grid-template-columns:1fr 1fr}#app #lucky-draw .draw-links .album-entry{grid-column:1/-1}#app #equipment .gear-bag-layout:has(.gear-empty){grid-template-columns:1fr}
+
+#app #equipment .equipment-board{background:linear-gradient(135deg,#f0f9e5c7,#e7f3e0ad)!important;backdrop-filter:blur(22px) saturate(.9)}
+#app #equipment header p{color:#304f38;font-size:14px}
+#app #equipment .gear-detail{position:sticky;top:0;display:flex;flex-direction:column;height:min(610px,calc(min(100dvh,56.25vw)*.94 - 220px));min-height:275px}
+#app #equipment .gear-detail-scroll{min-height:0;flex:1;overflow:auto;padding-right:4px;scrollbar-width:thin}
+#app #equipment .gear-detail-actions{flex-shrink:0;border-top:1px solid #71896a2b;padding-top:7px;margin-top:10px}
+#app #equipment .gear-detail-actions .gear-hint{font-size:11px}
+#app #equipment .gear-detail-actions .gear-action{margin-top:6px}
+#app #draw-reward .gear-icon{flex:none!important}
+#app #draw-reward .draw-bundle-item .gear-icon{width:90px!important;height:90px!important}
+#app #draw-reward .gear-icon>img{width:86%!important;height:86%!important;min-height:0!important;max-height:none!important;max-width:none!important;margin:0!important;object-fit:contain!important}
+@media(max-width:760px){#app #equipment .gear-detail{position:static;height:auto;min-height:0}#app #equipment .gear-detail-scroll{overflow:visible}}
