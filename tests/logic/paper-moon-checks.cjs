@@ -76,12 +76,12 @@ module.exports=function(){
   for(let i=0;i<12;i++)game.updateShots(.1,false);
   assert.equal(e.hp,9838);assert.equal(g.shots.length,0);
  });
- check('frisbee keeps one disc while promotion adds return, power and tempo',()=>{
+ check('frisbee keeps one disc until second awakening splits it into two returning lanes',()=>{
   for(const level of [1,4,7])for(const awake of [false,true]){
    const {game,g,enemy}=setup();g.weapons.moon.lv=level;if(awake)g.weapons.moon.awakened='moon-return';enemy(5);game.fireWeapon('moon');
-   assert.equal(g.shots.length,1);const shot=g.shots[0];
+   assert.equal(g.shots.length,awake?2:1);const shot=g.shots[0];
    assert.equal(shot.returnAllowed,awake||level===7);assert.equal(shot.r,.435*(level>=4?1.12:1));
-   assert(Math.abs(shot.damage-125.28*({1:1,4:1.21,7:1.42}[level])*(awake?1.50:level===7?1.16:1))<1e-8);
+   assert(Math.abs(shot.damage-125.28*({1:1,4:1.21,7:1.42}[level])*(awake?1.50*.70:level===7?1.16:1))<1e-8);
    assert(Math.abs(game.cooldown('moon')-1.58/(({1:1,4:1.075,7:1.15}[level])*(awake?1.10:level===7?1.04:1)))<1e-8);
   }
  });

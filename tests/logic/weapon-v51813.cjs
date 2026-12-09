@@ -20,9 +20,9 @@ module.exports=()=>{
   hit();hit();hit();assert.equal(primary.hp,999645);assert.equal(neighbors.filter(e=>e.hp<1e6).length,4);assert(neighbors.every(e=>e.hp>=999955));assert(!primary.frozenUntil);
   const before=neighbors.map(e=>e.hp);hit();hit();hit();assert.deepEqual(neighbors.map(e=>e.hp),before);assert.equal(g.effects.filter(e=>e.kind==='frostBurst').length,1);
  });
- check('frost can pierce four enemies, bubble children stay capped at three and cannot split again',()=>{
+ check('frost can pierce four enemies, bubble children stay capped at six and cannot split again',()=>{
   {const {game,g,enemy}=setup('frost');enemy(3);game.fireWeapon('frost');assert(g.shots.every(s=>s.chains===3));}
-  {const {game,g,p,enemy}=setup('bubble');for(let i=0;i<8;i++)enemy(4+i*.1,1);game.explodeBubble({x:p.x,y:p.y,damage:100,dead:false});assert.equal(g.pendingShots.length,3);assert(g.pendingShots.every(s=>s.small));const child=g.pendingShots[0];g.pendingShots=[];game.explodeBubble(child);assert.equal(g.pendingShots.length,0);}
+  {const {game,g,p,enemy}=setup('bubble');for(let i=0;i<8;i++)enemy(4+i*.1,1);game.explodeBubble({x:p.x,y:p.y,damage:100,dead:false});assert.equal(g.pendingShots.length,6);assert(g.pendingShots.every(s=>s.small));const child=g.pendingShots[0];g.pendingShots=[];game.explodeBubble(child);assert.equal(g.pendingShots.length,0);}
  });
  check('seed codex damage includes the same installation bonus as its real trap',()=>{
   const {game,g,p,enemy}=setup('seed');enemy(2);game.fireWeapon('seed');assert(g.traps.length);assert.equal(Number(game.weaponNumbers('seed')[0].v),Math.round(g.traps[0].damage*100)/100);

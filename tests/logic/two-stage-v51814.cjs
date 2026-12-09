@@ -27,7 +27,7 @@ module.exports=()=>{
  });
  check('stage-one and stage-two projectiles, HUD and reduced-motion art remain distinct and finite',()=>{
   for(const still of [false,true]){const {game,g,w,p,element,vectorCalls,drawCalls}=setup('star',true,still),e=game.spawn('armor',{x:p.x+3,y:p.y});e.hp=1e6;w.lv=7;game.syncBloomWeapons();game.fireWeapon('star');const first=g.shots[0];assert.equal(g.shots.length,3);assert.equal(first.chains,1);assert.equal(first.r,.33);first.trail=[{x:p.x,y:p.y}];vectorCalls.length=0;game.drawProjectile(first);assert(vectorCalls.some(c=>c.fill==='#f3ffe3'));game.updateHUD();assert(element('weapon-slots').innerHTML.includes('data-stage="1"'));assert(element('weapon-slots').innerHTML.includes('✧ 개화'));
-   w.awakened='star-piercing';g.shots=[];game.fireWeapon('star');assert.equal(g.shots.length,4);assert(g.shots.every(s=>s.chains===2&&s.r===.36));game.updateHUD();assert(element('weapon-slots').innerHTML.includes('data-stage="2"'));assert(element('pause-loadout').innerHTML.includes('✦ 각성'));for(const s of g.shots)game.drawProjectile(s);assert(drawCalls.every(c=>c.args.every(Number.isFinite)));
+   w.awakened='star-piercing';g.shots=[];game.fireWeapon('star');assert.equal(g.shots.length,4);assert(g.shots.every(s=>s.piercesAll&&s.chains===0&&s.r===.36));game.updateHUD();assert(element('weapon-slots').innerHTML.includes('data-stage="2"'));assert(element('pause-loadout').innerHTML.includes('✦ 각성'));for(const s of g.shots)game.drawProjectile(s);assert(drawCalls.every(c=>c.args.every(Number.isFinite)));
   }
  });
  check('old ranking records keep their original meaning and new explicit stages persist',()=>{

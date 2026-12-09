@@ -1,6 +1,6 @@
 (function(root){'use strict';
  const entries=[
- ['star','star-piercing','lucky','별의 개수가 늘어나고 관통 효과가 생깁니다.'],
+ ['star','star-piercing','lucky','네 개의 별이 피해 감소 없이 경로 위의 모든 적을 관통합니다.'],
  ['cannon','cannon-bounce','lucky','공이 다른 적에게 한 번 더 튀어 폭발합니다.'],
  ['orbit','orbit-bloom','jelly','회전 별이 적을 맞히면 별꽃 폭발이 일어납니다.'],
  ['moon','moon-return','coin','원반이 날아간 길을 되돌아오며 적을 관통합니다.'],

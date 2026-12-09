@@ -15,6 +15,7 @@ const TEST_EXPORTS = `
 // Animation timing is browser-tested; wallet transactions run without fake pending timers.
 NEMO_CAPSULE.dispense=async()=>NEMO_CAPSULE.ready();NEMO_CAPSULE.reveal=async()=>{};
 globalThis.__logicGame = {
+  vortexSatellites,drawWeaponFields,
   openDrawCapsule,setDrawMode,openLuckyDraw,drawQuote,drawModel,TAILSPELL_EQUIPMENT_BOX,
   setEnhanceRandom:fn=>{gearEnhancementRandom=fn;},updateSchool,buySchool,finishGearForge,gearSurging,gearProcRank,
   TAILSPELL_EQUIPMENT,TAILSPELL_EQUIPMENT_VIEW,openEquipment,closeEquipment,changeEquipment,renderEquipment,updateEquipment,equipmentHit,healPlayer,healingMultiplier,gearValue,hasGear,

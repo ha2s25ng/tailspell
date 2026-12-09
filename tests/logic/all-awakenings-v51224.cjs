@@ -33,8 +33,8 @@ module.exports=()=>{
  check('projectile awakenings attach bounded extra mechanics to actual fired shots',()=>{
   for(const id of ['star','cannon','moon','book','feather']){
    const {game,g,p,w,enemy}=setup(id,true);const a=enemy(3),b=enemy(5,1);game.fireWeapon(id);assert(g.shots.length,id);
-   if(id==='star'){assert.equal(g.shots.length,4);assert(g.shots.every(s=>s.chains===2));}
-   if(id==='cannon')assert(g.shots.every(s=>s.bounces===2));
+   if(id==='star'){assert.equal(g.shots.length,4);assert(g.shots.every(s=>s.piercesAll&&s.chains===0));}
+   if(id==='cannon')assert(g.shots.every(s=>s.bounces===3));
    if(id==='moon')assert(g.shots.every(s=>s.returnAllowed));
    if(id==='book')assert(g.shots.every(s=>s.chains===3));
    if(id==='feather'){
@@ -58,39 +58,39 @@ module.exports=()=>{
   const {game,g,p,enemy}=setup('bloom',true);enemy(1);p.hp=50;game.fireWeapon('bloom');const z=g.zones[0];assert(z.petal);p.x=z.x;p.y=z.y;game.updateZones(.01);assert.equal(p.hp,54.5);assert.equal(z.petal,false);
   g.zones.push({...z,id:g.n++,remain:2,petal:true});game.updateZones(.01);assert.equal(p.hp,54.5);
  });
- check('bell bloom clears one bullet; second stage shares a three-bullet budget across both pulses and never knocks bosses',()=>{
+ check('bell bloom clears one bullet; second stage expands with a three-bullet budget and never knocks bosses',()=>{
   const {game,g,p,w,enemy,awaken}=setup('bell');const cooldown=game.cooldown('bell'),radius=game.weaponReach('bell');
   const mob=enemy(1),boss=enemy(1,1,true);g.enemyShots=[1,1.5,2,8].map((x,i)=>({id:i,x:p.x+x,y:p.y,r:.1,dead:false}));
   game.ringBell(p,w,game.W.bell);assert.equal(g.enemyShots.filter(b=>b.dead).length,1);assert(mob.pushTime>0);assert.equal(boss.pushTime,undefined);
-  g.enemyShots.forEach(b=>b.dead=false);awaken();assert(Math.abs(game.cooldown('bell')-cooldown*1.04/1.10)<1e-8);assert.equal(game.weaponReach('bell'),radius);game.ringBell(p,w,game.W.bell);
+  g.enemyShots.forEach(b=>b.dead=false);awaken();assert(Math.abs(game.cooldown('bell')-cooldown*1.04/1.10)<1e-8);assert(Math.abs(game.weaponReach('bell')-radius*1.35)<1e-8);game.ringBell(p,w,game.W.bell);
   assert.equal(g.enemyShots.filter(b=>b.dead).length,2);g.worldClock+=.29;game.updateScheduledEvents(.29);assert.equal(g.enemyShots.filter(b=>b.dead).length,3);assert(!g.enemyShots[3].dead);assert.equal(boss.pushTime,undefined);
  });
  check('split bubbles are staged, armed, exclude parent victims, share hits and never split recursively',()=>{
   const {game,g,p,enemy}=setup('bubble',true);const parentVictim=enemy(0),a=enemy(4),b=enemy(5,1);
-  const parent={x:p.x,y:p.y,damage:100,dead:false};game.explodeBubble(parent);assert(parent.dead);assert.equal(g.shots.length,0);assert.equal(g.pendingShots.length,2);
+  const parent={x:p.x,y:p.y,damage:100,dead:false};game.explodeBubble(parent);assert(parent.dead);assert.equal(g.shots.length,0);assert.equal(g.pendingShots.length,6);
   const children=g.pendingShots.slice();assert(children.every(s=>s.small&&s.armed===.12&&s.hit.has(parentVictim.id)&&s.target!==parentVictim.id));assert.equal(children[0].sharedHits,children[1].sharedHits);
-  game.updateShots(.001,false);assert.equal(g.pendingShots.length,0);assert.equal(g.shots.length,2);const hp=parentVictim.hp;
+  game.updateShots(.001,false);assert.equal(g.pendingShots.length,0);assert.equal(g.shots.length,6);const hp=parentVictim.hp;
   game.updateShots(.01,false);assert.equal(parentVictim.hp,hp);
   children[0].x=children[1].x=a.x;children[0].y=children[1].y=a.y;
   game.explodeBubble(children[0]);assert(a.hp<1e6);const afterFirst=a.hp;game.explodeBubble(children[1]);assert.equal(a.hp,afterFirst);assert.equal(g.pendingShots.length,0);
   assert(children[0].sharedHits.has(parentVictim.id));
  });
- check('flower trail needs walking, keeps at most three live patches, and overlapping patches do not stack',()=>{
+ check('flower trail needs walking, keeps at most six live patches, and overlapping patches do not stack',()=>{
   const {game,g,p,enemy}=setup('seed',true);assert.equal(game.fireWeapon('seed'),false);game.updateFlowerTrail(.5);assert.equal(g.zones.length,0);p.moving=true;
-  for(let i=0;i<10;i++){p.x+=1;g.worldClock+=.5;game.updateFlowerTrail(.5);game.updateZones(.01);assert(g.zones.filter(z=>z.kind==='flowerTrail'&&z.remain>0).length<=3);}
+  for(let i=0;i<10;i++){p.x+=1;g.worldClock+=.5;game.updateFlowerTrail(.5);game.updateZones(.01);assert(g.zones.filter(z=>z.kind==='flowerTrail'&&z.remain>0).length<=6);}
   p.moving=false;g.zones=[];const e=enemy(0);const patch={kind:'flowerTrail',weapon:'seed',x:p.x,y:p.y,r:1,remain:2,next:0,damage:100};g.zones=[{...patch,id:1},{...patch,id:2},{...patch,id:3}];g.worldClock+=1;game.updateZones(.01);assert.equal(e.hp,999900);
  });
- check('frost freezes ordinary enemies after three hits, with immunity, but never freezes bosses',()=>{
+ check('first-bloom frost freezes ordinary enemies after three hits, with immunity, but never freezes bosses',()=>{
   for(const boss of [false,true]){
-   const {game,g,p,enemy}=setup('frost',true),e=enemy(1,0,boss);
+   const {game,g,p,enemy}=setup('frost',false),e=enemy(1,0,boss);
    const hit=()=>{g.shots=[{kind:'frost',weapon:'frost',x:e.x,y:e.y,vx:0,vy:0,r:.2,life:1,damage:1,chains:0,hit:new Set(),trail:[],dead:false}];game.updateShots(.001,false);};
    hit();hit();assert(!e.frozenUntil);hit();
    if(boss){assert(!e.frozenUntil);assert(game.statusReady(e)>0);assert(e.slowAmount<=.2);}
    else {assert(Math.abs(e.frozenUntil-g.worldClock-.45)<1e-9);assert.equal(game.statusReady(e),0);const original=e.frozenUntil;hit();hit();hit();assert.equal(e.frozenUntil,original);}
   }
  });
- check('awakened vortex expands cyclically without gaining a permanent full-size radius',()=>{
-  const {game,g,p,enemy}=setup('vortex',true);const base=game.weaponReach('vortex');const e=enemy(base*1.25);e.r=.01;
+ check('first-bloom vortex expands cyclically without gaining a permanent full-size radius',()=>{
+  const {game,g,p,enemy}=setup('vortex',false);const base=game.weaponReach('vortex');const e=enemy(base*1.20);e.r=.01;
   g.worldClock=0;game.updateVortex(.01);assert.equal(e.hp,1e6);g.worldClock=.75;g.weapons.vortex.vortexTick=0;game.updateVortex(.01);assert(e.hp<1e6);
  });
  const failures=results.filter(r=>!r.pass);return {passed:results.length-failures.length,total:results.length,failures,detail:'15 recipes; level/passive gates; saved discovery; all mechanics; bell defense caps; staged bubbles; flower overlap; boss freeze immunity'};

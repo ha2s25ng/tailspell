@@ -20,12 +20,14 @@ module.exports=()=>{
   const ratio=(game.weaponPower('cannon',game.W.cannon.coef,w)/1.4)/(newStar/.85);
   assert(ratio>.95&&ratio<1.10);
  });
- check('awakened star physically hits three different enemies, then stops',()=>{
+ check('awakened star physically pierces every enemy without losing power',()=>{
   const {game,g,p,enemy}=fixture('star');const foes=[2,3,4,5].map(x=>enemy(x));
-  game.fireWeapon('star');g.shots=[g.shots[0]];
+  game.fireWeapon('star');const shot=g.shots[0];g.shots=[shot];
+  // Full piercing follows the projectile's real path, instead of chaining toward the next target.
+  foes.forEach((e,i)=>{e.x=shot.x+shot.vx/shot.speed*(1+i*1.5);e.y=shot.y+shot.vy/shot.speed*(1+i*1.5);});
   for(let i=0;i<80;i++)game.updateShots(1/120,false);
-  assert(foes.slice(0,3).every(e=>e.hp<1e6));assert.equal(foes[3].hp,1e6);
-  assert(1e6-foes[0].hp>1e6-foes[1].hp);assert(1e6-foes[1].hp>1e6-foes[2].hp);
+  assert(foes.every(e=>e.hp<1e6));assert(foes.every(e=>e.hp===foes[0].hp));
+  for(let i=0;i<80;i++)game.updateShots(1/120,false);assert.equal(g.shots.length,0);
  });
  check('seed awakening retains existing traps, continues placing traps, and adds bounded nonstacking trail',()=>{
   const {game,g,p,enemy}=fixture('seed',false);enemy(1);assert(game.fireWeapon('seed'));const trap=g.traps[0];
@@ -33,10 +35,10 @@ module.exports=()=>{
   assert(g.traps.includes(trap));p.moving=true;p.x+=2;assert(game.fireWeapon('seed'));game.updateFlowerTrail(.5);
   assert(g.traps.length>=2);assert(g.zones.some(z=>z.kind==='flowerTrail'));assert.equal(game.weaponNumbers('seed')[2].v,'4개');
  });
- check('cloud awakening adds a delayed single-target echo without instant double hits',()=>{
+ check('cloud awakening uses three visibly staggered lightning strikes',()=>{
   const {game,g,enemy}=fixture('cloud'),boss=enemy(4,0,true);g.boss=boss;game.fireWeapon('cloud');
-  const initial=boss.hp;assert(initial<1e6);game.updateScheduledEvents(.20);assert.equal(boss.hp,initial);
-  game.updateScheduledEvents(.09);assert(boss.hp<initial);const echo=g.effects.find(e=>e.aftershock);assert(echo?.awakened);
+  const initial=boss.hp;assert(initial<1e6);game.updateScheduledEvents(.17);assert.equal(boss.hp,initial);
+  game.updateScheduledEvents(.02);assert(boss.hp<initial);const second=boss.hp;game.updateScheduledEvents(.18);assert(boss.hp<second);assert.equal(g.effects.filter(e=>e.kind==='thunder').length,3);
  });
  check('frost shatter works on bosses but neither freezes nor repeatedly triggers inside its cooldown',()=>{
   const {game,g,enemy}=fixture('frost'),boss=enemy(1,0,true);
@@ -68,5 +70,5 @@ module.exports=()=>{
    for(const call of drawCalls)assert(call.args.every(Number.isFinite),id);assert(vectorCalls.length>0,id);
   }
  });
- const failures=results.filter(r=>r.error);return {passed:results.length-failures.length,total:results.length,failures,detail:'starter parity, physical three-target piercing, retained traps, delayed lightning, boss-safe shatter, real return pass, capped midgame visitors and finite reduced-motion renders'};
+ const failures=results.filter(r=>r.error);return {passed:results.length-failures.length,total:results.length,failures,detail:'starter parity, physical full-power piercing, retained traps, staggered lightning, boss-safe shatter, real return pass, capped midgame visitors and finite reduced-motion renders'};
 };
