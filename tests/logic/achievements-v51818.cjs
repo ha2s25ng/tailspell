@@ -55,7 +55,7 @@ module.exports=async()=>{
   assert.equal(game.saved.achievements.kills,123);assert.equal(game.saved.achievements.survival,190);assert(game.saved.achievements.blooms.includes('star'));
   game.checkpointAchievements();assert.equal(game.saved.achievements.kills,123);
   const boss=game.spawn('boss',{x:g.player.x+5,y:g.player.y},game.DATA.boss);g.boss=boss;game.kill(boss,false);game.checkpointAchievements();assert.equal(game.saved.achievements.bosses,1);
-  game.openAchievements();assert.equal(game.screen,'achievements');assert.equal(hidden.hud,true);assert.equal(hidden.menu,true);assert.equal(hidden.achievements,false);assert.equal(element('achievements-ready').hidden,false);assert(element('achievement-list').innerHTML.includes('첫 개화'));
+  game.openAchievements('challenge');assert.equal(game.screen,'achievements');assert.equal(hidden.hud,true);assert.equal(hidden.menu,true);assert.equal(hidden.achievements,false);assert.equal(element('achievements-ready').hidden,false);assert(element('achievement-list').innerHTML.includes('첫 개화'));
   game.closeAchievements();assert.equal(game.screen,'menu');assert.equal(hidden.achievements,true);assert.equal(hidden.menu,false);
  });
  await check('actual claims are atomic, repeat clicks are ignored and storage failures leave rewards claimable',async()=>{

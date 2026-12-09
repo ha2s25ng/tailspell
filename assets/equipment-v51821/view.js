@@ -34,7 +34,7 @@
     body=icon(selected,'gear-large')+body+stats(E.numbers(selected),E)+(selected.grade==='S'?special(selected):'')+extras(E,selected);
     actions='<button type="button" class="btn primary gear-action" data-gear-equip="'+selected.uid+'">'+(selected.equipped?'장착 해제':'이 장비 장착하기')+'</button><div class="gear-action-pair"><button type="button" class="btn gear-action" data-gear-tab="enhance">강화</button><button type="button" class="btn gear-action" data-gear-tab="merge">합성</button></div>';
    }
-   detail='<aside class="gear-detail" id="gear-detail" data-grade="'+selected.grade+'"><div class="gear-detail-scroll">'+body+'</div><footer class="gear-detail-actions">'+actions+'</footer></aside>';
+   detail='<aside class="gear-detail" id="gear-detail" data-grade="'+selected.grade+'"><button type="button" class="btn gear-mobile-back" data-gear-list>← 장비 목록</button><div class="gear-detail-scroll">'+body+'</div><footer class="gear-detail-actions">'+actions+'</footer></aside>';
   }
   return nav+'<div class="gear-bag-layout"><div>'+grid+pager+'</div>'+detail+'</div>';
  }
