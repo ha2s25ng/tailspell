@@ -30,6 +30,14 @@ module.exports=()=>{
    w.awakened='star-piercing';g.shots=[];game.fireWeapon('star');assert.equal(g.shots.length,4);assert(g.shots.every(s=>s.piercesAll&&s.chains===0&&s.r===.36));game.updateHUD();assert(element('weapon-slots').innerHTML.includes('data-stage="2"'));assert(element('pause-loadout').innerHTML.includes('✦ 각성'));for(const s of g.shots)game.drawProjectile(s);assert(drawCalls.every(c=>c.args.every(Number.isFinite)));
   }
  });
+ check('all weapon HUDs have numbered stage badges and accessible names, then clear them next run',()=>{
+  for(const id of Object.keys(createHarness().game.W)){
+   const {game,g,w,recipe,element}=setup(id);game.updateHUD();assert(!element('weapon-slots').innerHTML.includes('weapon-tier-badge'));
+   w.lv=7;game.updateHUD();let html=element('weapon-slots').innerHTML;assert(html.includes('weapon-tier-badge'));assert(html.includes('<b>1</b>'));assert(html.includes('1차 개화'));assert(!html.includes('<b>2</b>'));
+   w.awakened=recipe.id;game.updateHUD();html=element('weapon-slots').innerHTML;assert(html.includes('<b>2</b>'));assert(html.includes('2차 각성'));assert(!html.includes('<b>1</b>'));assert(element('pause-loadout').innerHTML.includes('2차 · ✦ 각성'));
+   game.menu();game.begin();game.updateHUD();assert(!element('weapon-slots').innerHTML.includes('weapon-tier-badge'));
+  }
+ });
  check('old ranking records keep their original meaning and new explicit stages persist',()=>{
   const {game}=setup();const old=game.normalizeRankLoadout({weapons:[{id:'star',level:7}]});assert(!('stage' in old.weapons[0]));const fresh=game.normalizeRankLoadout({weapons:[{id:'star',level:7,stage:1},{id:'bell',level:7,stage:2}]});assert.equal(fresh.weapons[0].stage,1);assert.equal(fresh.weapons[1].stage,2);
  });

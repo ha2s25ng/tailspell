@@ -35,6 +35,7 @@ window.__MOBILE_QA={begin,menu,pause,resume,setScreen,updateHUD,renderCards,make
    g.cards=[NEMO_AWAKENING.next(g,AWAKENING_RECIPES,'ready')];}
   renderCards();setScreen('cards');
  },
+ tiers(){this.loadout();delete g.weapons.star.awakened;delete g.weapons.moon.awakened;g.weapons.moon.lv=2;delete g.weapons.comet.awakened;g.t=0;updateHUD();},
  loadout(){begin();g.debugUsed=true;g.player.invuln=1e9;
   for(const id of ['star','orbit','moon','comet','bell'])g.weapons[id]={lv:7,up:[0,0,0],clock:999,awakened:AWAKENING_RECIPES.find(r=>r.weapon===id).id};
   for(const id of Object.keys(DATA.passives).slice(0,5))g.passives[id]=5;
@@ -94,6 +95,13 @@ MEASURE = """({selector,touch})=>{
  const hud=selector==='#hud'?['.hud-player','#survival-timer','.hud-right','#weapon-slots','#passive-slots'].map(s=>{const e=root.querySelector(s);return e&&visible(e)?{id:s,...rect(e)}:null}).filter(Boolean):[];
  for(let i=0;i<3&&hud.length>=3;i++)for(let j=i+1;j<3;j++){const a=hud[i],b=hud[j];if(Math.min(a.right,b.right)-Math.max(a.x,b.x)>2&&Math.min(a.bottom,b.bottom)-Math.max(a.y,b.y)>2)problems.push('HUD overlap '+a.id+' / '+b.id);}
  if(hud.some(b=>!inside(b,v)))problems.push('HUD element outside viewport');
+ if(selector==='#hud'){
+  const cells=[...root.querySelectorAll('#weapon-slots .slot')];
+  for(const c of cells){const stage=Number(c.dataset.stage),badge=c.querySelector('.weapon-tier-badge');if(stage&&(!badge||badge.textContent!==String(stage)))problems.push('wrong weapon stage badge');if(!stage&&badge)problems.push('ordinary weapon has stage badge');}
+  for(const c of cells){const icon=c.querySelector('.ico');if(icon&&icon.getBoundingClientRect().height<11)problems.push('weapon art squeezed by its stage label');}
+  const first=cells.find(c=>c.dataset.stage==='1'),second=cells.find(c=>c.dataset.stage==='2');
+  if(first&&second&&getComputedStyle(first).backgroundImage===getComputedStyle(second).backgroundImage)problems.push('stages have identical colours');
+ }
  const bodyFonts=[...root.querySelectorAll('.choice-name,.effect-lines,.gear-detail p,.settings-line>span')].filter(visible).map(e=>({text:e.textContent.slice(0,22),font:getComputedStyle(e).fontSize}));
  const cardLayout=[...root.querySelectorAll('.choice-card')].map(c=>({rows:getComputedStyle(c).gridTemplateRows,areas:getComputedStyle(c).gridTemplateAreas,box:rect(c),parts:[...c.children].map(e=>({name:e.className,...rect(e),scroll:e.scrollHeight,area:getComputedStyle(e).gridArea,min:getComputedStyle(e).minHeight,height:getComputedStyle(e).height}))}));
  return {panel,app:rect(document.querySelector('#app')),problems:[...new Set(problems)],smallTargets:small,smallInputs:text,hud,bodyFonts,cardLayout};
@@ -126,7 +134,9 @@ SCREENS = [
  ('cards','#cards .choice-board','q.cards()'),
  ('awakening','#cards .choice-board','q.cards(true)'),
  ('hud','#hud','q.loadout()'),
+ ('hud-tiers','#hud','q.tiers()'),
  ('pause','#pause .pause-board','q.loadout();q.pause()'),
+ ('pause-tiers','#pause .pause-board','q.tiers();q.pause()'),
  ('result','#result .big-board','q.begin();q.g.debugUsed=true;q.finish(false)'),
  ('slot','#slot-reward .slot-reward-panel','q.begin();q.startSlotMachine()'),
  ('patch','#patch-notes-dialog',"document.getElementById('patch-notes-btn').click()"),
@@ -164,7 +174,7 @@ def run():
             page.set_default_timeout(8000)
             errors=[]
             page.on('pageerror',lambda e:errors.append(str(e)))
-            page.goto(url,wait_until='load')
+            page.goto(url,wait_until='load',timeout=30000)
             page.wait_for_function('!!window.__MOBILE_QA')
             page.locator('#nemo-name-input').fill('모바일테스트')
             page.locator('.nemo-name-continue').click()
@@ -181,6 +191,7 @@ def run():
                     if title=='rank-populated':page.locator('.nemo-rank-right').scroll_into_view_if_needed()
                     if name in ('phone','landscape') or data['problems']:
                         page.screenshot(path=str(out/f'{name}-{title}.png'),animations='disabled')
+                    if title=='hud-tiers':page.locator('#weapon-slots').screenshot(path=str(out/f'{name}-weapon-tiers.png'))
                     print(json.dumps({'case':name,'screen':title,'problems':data['problems'],
                         'smallTargets':len(data.get('smallTargets',[])),'smallInputs':data.get('smallInputs',[])},ensure_ascii=False),flush=True)
                 except Exception as e:
