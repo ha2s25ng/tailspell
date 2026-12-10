@@ -24,8 +24,8 @@ module.exports=()=>{
   {const {game,g,enemy}=setup('frost');enemy(3);game.fireWeapon('frost');assert(g.shots.every(s=>s.chains===3));}
   {const {game,g,p,enemy}=setup('bubble');for(let i=0;i<8;i++)enemy(4+i*.1,1);game.explodeBubble({x:p.x,y:p.y,damage:100,dead:false});assert.equal(g.pendingShots.length,6);assert(g.pendingShots.every(s=>s.small));const child=g.pendingShots[0];g.pendingShots=[];game.explodeBubble(child);assert.equal(g.pendingShots.length,0);}
  });
- check('seed codex damage includes the same installation bonus as its real trap',()=>{
-  const {game,g,p,enemy}=setup('seed');enemy(2);game.fireWeapon('seed');assert(g.traps.length);assert.equal(Number(game.weaponNumbers('seed')[0].v),Math.round(g.traps[0].damage*100)/100);
+ check('seed codex damage matches traps before awakening and planted blooms after awakening',()=>{
+  for(const second of [false,true]){const {game,g,enemy}=setup('seed');if(!second)delete g.weapons.seed.awakened;enemy(2);game.fireWeapon('seed');const attack=second?g.zones.find(z=>z.kind==='seedBud'):g.traps[0];assert(attack);assert.equal(Number(game.weaponNumbers('seed')[0].v.replaceAll(',','')),Math.round(attack.damage*100)/100);}
  });
  const failures=results.filter(r=>r.error);return{passed:results.length-failures.length,total:results.length,failures,detail:'14 damage buffs, unchanged frisbee, distinct four-target planes, capped nonrecursive frost/bubbles and actual seed tooltip damage'};
 };

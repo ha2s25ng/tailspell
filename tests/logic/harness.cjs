@@ -15,6 +15,7 @@ const TEST_EXPORTS = `
 // Animation timing is browser-tested; wallet transactions run without fake pending timers.
 NEMO_CAPSULE.dispense=async()=>NEMO_CAPSULE.ready();NEMO_CAPSULE.reveal=async()=>{};
 globalThis.__logicGame = {
+  TAILSPELL_SURVIVAL_ENCOUNTERS,updateForestEncounter,startSurvivalHorde,updateSurvivalHorde,survivalHordePoint,spawnRow,spawnPoint,visible,MD,
   vortexSatellites,drawWeaponFields,
   openDrawCapsule,setDrawMode,openLuckyDraw,drawQuote,drawModel,TAILSPELL_EQUIPMENT_BOX,
   setEnhanceRandom:fn=>{gearEnhancementRandom=fn;},updateSchool,buySchool,finishGearForge,gearSurging,gearProcRank,
@@ -141,6 +142,11 @@ function createHarness(seed = 0x4e454d4f, captureDraws = false, reduceMotion = f
       set src(value) {
         this._src=value;
         imageLoads.push(value);
+        if(value.includes('/survival-v51834/creatures/')){
+          const manifest=JSON.parse(fs.readFileSync(path.join(ROOT,'assets/survival-v51834/manifest.json'),'utf8'));
+          const asset=manifest.files.find(item=>value.split('?')[0].endsWith('/'+item.file));
+          if(asset){this.naturalWidth=this.width=asset.dimensions[0];this.naturalHeight=this.height=asset.dimensions[1];}
+        }
         if(value.includes('/creature-storybook-v597/')){
           const png=fs.readFileSync(path.join(ROOT,value.split('?')[0]));
           this.naturalWidth=this.width=png.readUInt32BE(16);this.naturalHeight=this.height=png.readUInt32BE(20);

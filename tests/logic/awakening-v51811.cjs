@@ -29,11 +29,11 @@ module.exports=()=>{
   assert(foes.every(e=>e.hp<1e6));assert(foes.every(e=>e.hp===foes[0].hp));
   for(let i=0;i<80;i++)game.updateShots(1/120,false);assert.equal(g.shots.length,0);
  });
- check('seed awakening retains existing traps, continues placing traps, and adds bounded nonstacking trail',()=>{
+ check('seed awakening retains existing traps and trail while new casts plant enemy gardens',()=>{
   const {game,g,p,enemy}=fixture('seed',false);enemy(1);assert(game.fireWeapon('seed'));const trap=g.traps[0];
   const recipe=game.AWAKENING_RECIPES.find(r=>r.weapon==='seed');g.passives[recipe.passive]=5;g.cards=[{type:'awakening',id:recipe.id}];game.setScreen('cards');game.selectCard(0);
   assert(g.traps.includes(trap));p.moving=true;p.x+=2;assert(game.fireWeapon('seed'));game.updateFlowerTrail(.5);
-  assert(g.traps.length>=2);assert(g.zones.some(z=>z.kind==='flowerTrail'));assert.equal(game.weaponNumbers('seed')[2].v,'4개');
+  assert(g.traps.includes(trap));assert(g.zones.some(z=>z.kind==='seedBud'));assert(g.zones.some(z=>z.kind==='flowerTrail'));assert.equal(game.weaponNumbers('seed')[2].v,'3개');
  });
  check('cloud awakening uses three visibly staggered lightning strikes',()=>{
   const {game,g,enemy}=fixture('cloud'),boss=enemy(4,0,true);g.boss=boss;game.fireWeapon('cloud');

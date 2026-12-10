@@ -1,0 +1,106 @@
+{
+  "lossless": true,
+  "decodedRGBAIdentical": true,
+  "files": [
+    {
+      "file": "ash-viper.webp",
+      "source": "assets/creature-storybook-v597/ash-viper.png",
+      "dimensions": [
+        887,
+        1774
+      ],
+      "sourceBytes": 1047951,
+      "bytes": 641434
+    },
+    {
+      "file": "clock-scarab.webp",
+      "source": "assets/creature-storybook-v597/clock-scarab.png",
+      "dimensions": [
+        887,
+        1774
+      ],
+      "sourceBytes": 1508813,
+      "bytes": 1029912
+    },
+    {
+      "file": "crystal-crab.webp",
+      "source": "assets/creature-storybook-v597/crystal-crab.png",
+      "dimensions": [
+        887,
+        1774
+      ],
+      "sourceBytes": 1337189,
+      "bytes": 943214
+    },
+    {
+      "file": "ember-beetle.webp",
+      "source": "assets/creature-storybook-v597/ember-beetle.png",
+      "dimensions": [
+        887,
+        1774
+      ],
+      "sourceBytes": 1321200,
+      "bytes": 872588
+    },
+    {
+      "file": "frost-hare.webp",
+      "source": "assets/creature-storybook-v597/frost-hare.png",
+      "dimensions": [
+        887,
+        1774
+      ],
+      "sourceBytes": 1648006,
+      "bytes": 1020714
+    },
+    {
+      "file": "kelp-spirit.webp",
+      "source": "assets/creature-storybook-v597/kelp-spirit.png",
+      "dimensions": [
+        887,
+        1774
+      ],
+      "sourceBytes": 1407760,
+      "bytes": 1009986
+    },
+    {
+      "file": "prism-wisp.webp",
+      "source": "assets/creature-storybook-v597/prism-wisp.png",
+      "dimensions": [
+        887,
+        1774
+      ],
+      "sourceBytes": 1333622,
+      "bytes": 853254
+    },
+    {
+      "file": "snow-moth.webp",
+      "source": "assets/creature-storybook-v597/snow-moth.png",
+      "dimensions": [
+        887,
+        1774
+      ],
+      "sourceBytes": 1348620,
+      "bytes": 834366
+    },
+    {
+      "file": "star-jelly.webp",
+      "source": "assets/creature-storybook-v597/star-jelly.png",
+      "dimensions": [
+        887,
+        1774
+      ],
+      "sourceBytes": 1510898,
+      "bytes": 964230
+    },
+    {
+      "file": "tide-ray.webp",
+      "source": "assets/creature-storybook-v597/tide-ray.png",
+      "dimensions": [
+        887,
+        1774
+      ],
+      "sourceBytes": 1346610,
+      "bytes": 818758
+    }
+  ]
+}

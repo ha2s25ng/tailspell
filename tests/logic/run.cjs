@@ -3,6 +3,7 @@
 // Run from any working directory: node tests/logic/run.cjs
 // Uses only Node's built-in modules and writes no generated files.
 const suites = [
+  ['Survival rosters, safe hordes and planted flower awakening', './survival-garden-v51834.cjs'],
   ['Daily and weekly equipment missions', './missions-v51832.cjs'],
   ['Fifteen distinct second-awakening attacks', './signature-awakenings-v51831.cjs'],
   ['Awakening power and unchanged enemy progression', './awakening-power-v51830.cjs'],
