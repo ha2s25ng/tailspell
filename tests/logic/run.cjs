@@ -3,6 +3,7 @@
 // Run from any working directory: node tests/logic/run.cjs
 // Uses only Node's built-in modules and writes no generated files.
 const suites = [
+  ['Flower hit reliability and visible impact', './seed-impact-v51836.cjs'],
   ['Growth, pursuit roles, recovery and local combat reports', './combat-flow-v51835.cjs'],
   ['Survival rosters, safe hordes and planted flower awakening', './survival-garden-v51834.cjs'],
   ['Daily and weekly equipment missions', './missions-v51832.cjs'],

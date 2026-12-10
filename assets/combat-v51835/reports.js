@@ -18,6 +18,7 @@
    bloomAt:counts(metrics.bloomAt),awakeningAt:counts(metrics.awakeningAt),weaponDamage:counts(metrics.weaponDamage),weaponKills:counts(metrics.weaponKills),
    picks:counts(metrics.cardPicks,64),hitCounts:counts(run.hitReasons),hitDamage:counts(metrics.hitDamage),lastHit:String(metrics.lastHit?.reason||'').slice(0,64),
    xp:{earned:finite(run.earnedXP),collected:finite(run.totalXP),recoveryCollected:finite(metrics.recoveryXP)},
+   seedGarden:counts(metrics.seedGarden,8),
    frames:{count:finite(frames.count),averageMs:frames.count?Math.round(frames.totalMs/frames.count*100)/100:0,slowOver50:finite(frames.slow),maxMs:Math.round(finite(frames.maxMs,250)*100)/100,buckets:(frames.buckets||[0,0,0,0,0]).map(n=>finite(n))},
    recoveries:Math.round(finite(metrics.recoveries)),conductorsDefeated:Math.round(finite(metrics.conductorsDefeated))};
  }

@@ -67,7 +67,7 @@ module.exports=()=>{
  check('awakened flowers plant under three separated enemy groups and bloom simultaneously after a delay',()=>{
   const {game,g,p}=fixture(true);for(const [x,y] of [[2,-2],[4,0],[1,3]]){const e=game.spawn('armor',{x:p.x+x,y:p.y+y});e.hp=e.maxHp=1e6;}
   assert(game.fireWeapon('seed'));assert.equal(g.traps.length,0);assert.equal(g.zones.length,3);const buds=g.zones.slice();assert(buds.every(z=>z.kind==='seedBud'&&z.hit===buds[0].hit));
-  game.updateZones(.69);assert(g.enemies.every(e=>e.hp===1e6));game.updateZones(.02);assert(g.enemies.every(e=>e.hp<1e6));assert.equal(g.effects.filter(e=>e.kind==='flowerBurst').length,3);assert.equal(g.zones.length,0);
+  game.updateZones(.41);assert(g.enemies.every(e=>e.hp===1e6));game.updateZones(.02);assert(g.enemies.every(e=>e.hp<1e6));assert.equal(g.effects.filter(e=>e.kind==='flowerBurst').length,3);assert.equal(g.zones.length,0);
   for(const e of g.enemies)assert.equal(Math.round((1e6-e.hp)*100)/100,numeric(game.weaponNumbers('seed')[0].v));assert.equal(game.weaponNumbers('seed')[2].v,'3개');
  });
  check('overlapping awakened flowers hit each enemy only once per volley and never follow a moving target',()=>{
