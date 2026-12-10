@@ -69,7 +69,7 @@ module.exports = () => {
    }
    const oldMax=116*data.coef*(id==='star'?1.20:id==='bell'?127/83:1.30);
    const beforeBloom=previous/game.NEMO_AWAKENING_STAGES.damageScale(id,weapon);
-   assert(beforeBloom/oldMax>=1.08 && beforeBloom/oldMax<=1.15, id+' bounded base upper-rank increase');
+   assert(beforeBloom/oldMax>=1.18 && beforeBloom/oldMax<=1.25, id+' bounded base upper-rank increase');
    weapon.awakened=game.AWAKENING_RECIPES.find(recipe=>recipe.weapon===id).id;
    const awakenedPower=game.weaponPower(id,data.coef,weapon);assert(awakenedPower>previous*1.20&&awakenedPower<previous*1.50,id+' second-stage power jump');
   }

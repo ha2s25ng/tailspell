@@ -8,16 +8,16 @@ module.exports=()=>{
   const g=game.g;g.weapons={[id]:{lv:1,up:[0,0,0],evo:null,clock:8}};g.passives={};g.blessings={};g.gear={};g.player.attack=100;g.player.hp=g.player.maxHp=100;game.saved.upgrades.tempo=0;g.enemies=[];g.treeDecor=[];g.map={landmarks:[]};
   return {...h,g,w:g.weapons[id]};
  }
- check('levels one through six keep their existing damage and cast cadence for all fifteen weapons',()=>{
+ check('levels one through six grow by uniform meaningful damage and cast increments for all fifteen weapons',()=>{
   for(const id of Object.keys(createHarness().game.W)){const {game,w}=setup(id),coefficient=game.W[id].coef;
-   for(let lv=1;lv<=6;lv++){w.lv=lv;const progress=(lv-1)/6,rankPower=id==='star'?1+.36*progress:id==='bell'?(83+60*progress)/83:1+.42*progress;near(game.weaponPower(id,coefficient,w),100*1.16*coefficient*rankPower);near(game.clockMult(id,w),1+.15*progress);}
+   for(let lv=1;lv<=6;lv++){w.lv=lv;const progress=(lv-1)/6,rankPower=id==='star'?1+.48*progress:id==='bell'?(83+72*progress)/83:1+.54*progress;near(game.weaponPower(id,coefficient,w),100*1.16*coefficient*rankPower);near(game.clockMult(id,w),1+.18*progress);}
   }
  });
  check('both real stages gain persistent power and tempo, including orbit and vortex clocks',()=>{
   const expected={star:[1.16,1.5],cannon:[1.16,1.5],orbit:[1.18,1.55],moon:[1.16,1.5],bubble:[1.16,1.5],bloom:[1.16,1.5],cloud:[1.16,1.5],ribbon:[1.16,1.5],book:[1.16,1.5],comet:[1.18,1.55],frost:[1.2,1.6],vortex:[1.18,1.55],seed:[1.2,1.6],bell:[1.12,1.4],feather:[1.16,1.5]};
-  for(const [id,scales]of Object.entries(expected)){const {game,g,w}=setup(id);w.lv=7;const raw=100*1.16*game.W[id].coef*(id==='star'?1.36:id==='bell'?143/83:1.42);
-   near(game.weaponPower(id,game.W[id].coef,w),raw*scales[0]);near(game.clockMult(id,w),1.15*1.04);
-   w.awakened=game.AWAKENING_RECIPES.find(r=>r.weapon===id).id;near(game.weaponPower(id,game.W[id].coef,w),raw*scales[1]);near(game.clockMult(id,w),1.15*1.10);
+  for(const [id,scales]of Object.entries(expected)){const {game,g,w}=setup(id);w.lv=7;const raw=100*1.16*game.W[id].coef*(id==='star'?1.48:id==='bell'?155/83:1.54);
+   near(game.weaponPower(id,game.W[id].coef,w),raw*(scales[0]+.06));near(game.clockMult(id,w),1.18*1.04);
+   w.awakened=game.AWAKENING_RECIPES.find(r=>r.weapon===id).id;near(game.weaponPower(id,game.W[id].coef,w),raw*(scales[1]+.08));near(game.clockMult(id,w),1.18*1.10);
    const power=game.weaponPower(id,game.W[id].coef,w);g.worldClock=10000;near(game.weaponPower(id,game.W[id].coef,w),power);assert(game.NEMO_AWAKENING_STAGES.damageScale(id,{lv:6})===1);
   }
  });

@@ -15,6 +15,7 @@ const TEST_EXPORTS = `
 // Animation timing is browser-tested; wallet transactions run without fake pending timers.
 NEMO_CAPSULE.dispense=async()=>NEMO_CAPSULE.ready();NEMO_CAPSULE.reveal=async()=>{};
 globalThis.__logicGame = {
+  TAILSPELL_BATTLE_FLOW,TAILSPELL_COMBAT_REPORTS,combatRecovering,startCombatRecovery,updateCombatRecovery,wavePace,updateSwarmSupport,updateSwarmMonster,saveCombatReport,combatHitLabel,sampleRenderPerformance,openSaveTransfer,
   TAILSPELL_SURVIVAL_ENCOUNTERS,updateForestEncounter,startSurvivalHorde,updateSurvivalHorde,survivalHordePoint,spawnRow,spawnPoint,visible,MD,
   vortexSatellites,drawWeaponFields,
   openDrawCapsule,setDrawMode,openLuckyDraw,drawQuote,drawModel,TAILSPELL_EQUIPMENT_BOX,

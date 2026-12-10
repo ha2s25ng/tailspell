@@ -129,6 +129,7 @@ SCREENS = [
  ('daily-rewards','#achievements .achievement-board',"q.dailyReady();q.openAchievements('daily')"),
  ('settings','#settings .settings-board',"document.getElementById('settings-btn').click()"),
  ('settings-import','#settings .settings-board',"document.getElementById('settings-btn').click();q.openSaveTransfer('import')"),
+ ('settings-combat','#settings .settings-board',"document.getElementById('settings-btn').click();q.openSaveTransfer('combat')"),
  ('rank','#leaderboard .nemo-leaderboard-board','q.rankOpen()'),
  ('rank-populated','#leaderboard .nemo-leaderboard-board',"q.rankOpen();document.getElementById('rank-online').innerHTML=['가나다라마바사아자차카타파하니모','ABCDEFGHIJKLMNOP','숲속의니모'].map((nickname,i)=>q.rankRow({nickname,player_id:'qa-'+i,survival_seconds:5999-i,kills:99999,level:99,loadout:{costume:q.COSTUMES[0].id,weapons:['vortex','book','comet','feather','star'].map(id=>({id,level:7,stage:2}))}},i)).join('')"),
  ('cards','#cards .choice-board','q.cards()'),

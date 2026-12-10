@@ -23,10 +23,10 @@
  function stage(weapon){return weapon?.awakened?2:weapon?.lv>=7?1:0;}
  // Persistent power jumps belong to the weapon stage, never the enemy curve.
  const power=Object.freeze(Object.fromEntries(Object.entries({
-  star:[1.16,1.50],cannon:[1.16,1.50],orbit:[1.18,1.55],moon:[1.16,1.50],
-  bubble:[1.16,1.50],bloom:[1.16,1.50],cloud:[1.16,1.50],ribbon:[1.16,1.50],
-  book:[1.16,1.50],comet:[1.18,1.55],frost:[1.20,1.60],vortex:[1.18,1.55],
-  seed:[1.20,1.60],bell:[1.12,1.40],feather:[1.16,1.50]
+  star:[1.22,1.58],cannon:[1.22,1.58],orbit:[1.24,1.63],moon:[1.22,1.58],
+  bubble:[1.22,1.58],bloom:[1.22,1.58],cloud:[1.22,1.58],ribbon:[1.22,1.58],
+  book:[1.22,1.58],comet:[1.24,1.63],frost:[1.26,1.68],vortex:[1.24,1.63],
+  seed:[1.26,1.68],bell:[1.18,1.48],feather:[1.22,1.58]
  }).map(([id,values])=>[id,Object.freeze(values)])));
  function damageScale(id,weapon){return power[id]?.[stage(weapon)-1]??1;}
  function castScale(weapon){return [1,1.04,1.10][stage(weapon)];}
