@@ -7,7 +7,7 @@ module.exports=()=>{
  check('all fourteen non-frisbee weapons gain damage, while the benchmark frisbee stays unchanged',()=>{
   const {game}=createHarness();game.begin();const old={star:.70,cannon:1.18,orbit:.32,bubble:1.03,bloom:.32,cloud:1.75,ribbon:1.02,book:.98,comet:1.48,frost:.74,vortex:.24,feather:.76,seed:1.50,bell:.93};
   for(const [id,coef]of Object.entries(old))assert(game.W[id].coef>coef,id);
-  assert.equal(game.W.moon.coef,1.08);assert.equal(game.W.moon.cd,1.58);assert.equal(game.W.star.cd,.85);assert.equal(game.W.cannon.cd,1.4);
+  assert.equal(game.W.moon.coef,1.08);assert.equal(game.W.moon.cd,1.58);assert.equal(game.W.star.cd,.85);assert.equal(game.W.cannon.cd,1.3);
  });
  check('book chains strike four distinct targets and then stop',()=>{
   const {game,g,enemy}=setup('book');const targets=[2,2.9,3.8,4.7,5.6,6.5].map(x=>enemy(x));game.fireWeapon('book');g.shots=[g.shots[0]];

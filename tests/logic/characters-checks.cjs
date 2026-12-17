@@ -18,7 +18,7 @@ module.exports=function(){
  check('all costumes share IDs and bonuses but resolve to separate Dori art',({game})=>{
   for(const outfit of game.COSTUMES){const dori=game.costumeForCharacter(outfit,'dori');assert.equal(dori.id,outfit.id);assert.equal(dori.hp,outfit.hp);assert.equal(dori.attack,outfit.attack);assert.notEqual(dori.portrait,outfit.portrait);assert.notEqual(dori.atlas,outfit.atlas);
    for(const file of [outfit.atlas,outfit.portrait,dori.atlas,dori.portrait])assert(fs.existsSync(path.resolve(__dirname,'../..',file)),file);
-   for(const atlas of [outfit.atlas,dori.atlas]){const png=fs.readFileSync(path.resolve(__dirname,'../..',atlas));assert.equal(png.readUInt32BE(16),384,atlas);assert.equal(png.readUInt32BE(20),480,atlas);}
+   for(const atlas of [outfit.atlas,dori.atlas]){const data=fs.readFileSync(path.resolve(__dirname,'../..',atlas));if(outfit.shopOnly){assert.match(data.toString(),/<svg[^>]*width="384" height="480"/);assert.match(data.toString(),/data:image\/png;base64,/);}else{assert.equal(data.readUInt32BE(16),384,atlas);assert.equal(data.readUInt32BE(20),480,atlas);}}
    if(outfit.id!=='default')assert(!outfit.name.includes('니모'));
   }
  });
@@ -48,11 +48,24 @@ module.exports=function(){
   assert.equal(Object.keys(metadata).length,30);
   for(const character of ['nemo','dori'])for(const raw of game.COSTUMES){
    const art=game.costumeForCharacter(raw,character),detail=metadata[character+':'+raw.id];
+   if(raw.shopOnly){const svg=fs.readFileSync(path.resolve(__dirname,'../..',art.portrait),'utf8');assert.match(svg,/<svg[^>]*width="768" height="768"/);assert.match(svg,/data:image\/webp;base64,/);continue;}
    assert(detail.nativeBodyHeight>=600);assert(detail.scale<=1);assert(art.thumbnail);assert.notEqual(art.thumbnail,art.portrait);
    for(const [file,size] of [[art.portrait,768],[art.thumbnail,384]]){
     const bytes=fs.readFileSync(path.resolve(__dirname,'../..',file));assert.equal(bytes.toString('ascii',12,16),'VP8X',file);assert.equal(bytes.readUIntLE(24,3)+1,size,file);assert.equal(bytes.readUIntLE(27,3)+1,size,file);
    }
   }
+ });
+ check('premium editions are gold-only and preserved by save migration',({game})=>{
+  const editions=game.COSTUMES.filter(c=>c.shopOnly);assert.equal(editions.length,3);
+  for(const item of editions){assert(item.price>0);assert(!game.drawCostumes().some(c=>c.id===item.id));assert(game.normalizeSave({costumesOwned:[item.id]}).costumesOwned.includes(item.id));}
+ });
+ check('full photo album reward is retroactive, one-time and nonmutating',({game})=>{
+  const ids=game.DRAW_PHOTOS.map(p=>p.id),old=game.normalizeSave({gold:100,photosOwned:ids,equipmentBoxTickets:2});
+  assert(!old.albumRewardClaimed);const next=game.albumReward(old);assert.equal(next.gold,5100);assert.equal(next.equipmentBoxTickets,12);assert(next.albumRewardClaimed);assert.equal(old.gold,100);assert.equal(game.albumReward(game.normalizeSave(next)),null);
+  assert.equal(game.albumReward({...old,photosOwned:ids.slice(1)}),null);
+ });
+ check('Dori side balls use 45 percent of the main projectile',({game})=>{
+  game.saved.gold=2000;game.selectCharacter('dori');game.begin();const g=game.g;g.weapons.cannon.lv=4;game.spawn('green',{x:g.player.x+3,y:g.player.y});assert(game.fireWeapon('cannon'));const shots=g.shots.filter(s=>s.weapon==='cannon');assert.equal(shots.length,3);assert.equal(shots[1].damage,shots[0].damage*.45);assert.equal(shots[2].damage,shots[0].damage*.45);
  });
  check('squeaky ball preserves old cannon saves and renders every costume and direction',({game})=>{
   game.saved.gold=2000;game.selectCharacter('dori');game.begin();

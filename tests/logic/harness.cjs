@@ -31,7 +31,7 @@ globalThis.__logicGame = {
   hasGrowth, makeGrowth, rollRareCard, rollCards, renderCards, selectCard, reroll, chooseEvo, weaponNumbers,
   parseImportedSave, normalizeSave, readSave, spawn,
   nextBossEncounter, bossCast, bossUpdate, updateBossEncounter, kill, collect, awardGold,
-  drawCostumes, COSTUMES, DRAW_PHOTOS, RARE_PICKUP_KINDS, getLevelNeed, rageActive, updateHUD,
+  albumReward, albumComplete, drawCostumes, COSTUMES, DRAW_PHOTOS, RARE_PICKUP_KINDS, getLevelNeed, rageActive, updateHUD,
   selectCharacter, activeCharacter, activeCostume, costumeForCharacter, fireWeapon, impactCannon, updateShots, weaponPower, cooldown, normalizeRankLoadout, NEMO_CHARACTERS,
   schedule, updateScheduledEvents, updateWorldEffects, updateZones, updateTraps, updateFlowerTrail, ringBell, explodeBubble, slow, statusReady, weaponReach, projectileCount,
   updateOrbit, orbitPosition, updateVortex, updateMonster, updateEndlessMonster, castEndlessAttack, updateCampaignMonster, drawBattle,
@@ -144,6 +144,7 @@ function createHarness(seed = 0x4e454d4f, captureDraws = false, reduceMotion = f
       set src(value) {
         this._src=value;
         imageLoads.push(value);
+        if(value.includes('/wardrobe-v51837/')){this.naturalWidth=this.width=value.endsWith('-walk.svg')?384:768;this.naturalHeight=this.height=value.endsWith('-walk.svg')?480:768;}
         if(value.includes('/survival-v51834/creatures/')){
           const manifest=JSON.parse(fs.readFileSync(path.join(ROOT,'assets/survival-v51834/manifest.json'),'utf8'));
           const asset=manifest.files.find(item=>value.split('?')[0].endsWith('/'+item.file));

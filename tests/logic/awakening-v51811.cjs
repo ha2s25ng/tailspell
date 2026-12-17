@@ -14,10 +14,10 @@ module.exports=()=>{
  }
  check('starter strengthening preserves cast cadence and comparable base DPS',()=>{
   const {game}=fixture('star',false),w={lv:1,up:[0,0,0]};
-  assert.equal(game.W.star.cd,.85);assert.equal(game.W.cannon.cd,1.4);
+  assert.equal(game.W.star.cd,.85);assert.equal(game.W.cannon.cd,1.3);
   const oldStar=110*.6,newStar=game.weaponPower('star',game.W.star.coef,w);
   assert(newStar/oldStar>1.33&&newStar/oldStar<1.35);
-  const ratio=(game.weaponPower('cannon',game.W.cannon.coef,w)/1.4)/(newStar/.85);
+  const ratio=(game.weaponPower('cannon',game.W.cannon.coef,w)/game.W.cannon.cd)/(newStar/.85);
   assert(ratio>.95&&ratio<1.10);
  });
  check('awakened star physically pierces every enemy without losing power',()=>{
