@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 import mobile_ui_qa as qa
 
 qa.HOOK += """
-Object.assign(window.__MOBILE_QA,{startSurvivalHorde,updateSurvivalHorde,
+Object.assign(window.__MOBILE_QA,{showDrawBundle,startSurvivalHorde,updateSurvivalHorde,
  edges(){return [SCREEN_W/2,SCREEN_H/2]},tickToast,
  setGold(n){saved.gold=n;persist()}});
 """
@@ -121,8 +121,14 @@ with sync_playwright() as pw:
         if(title.textContent!=='테일스펠'||!title.getAnimations({subtree:true}).length)return false;
         q.stageOpen();const h=el('#stage-chapter-title');
         return h.textContent==='새벽 정원'&&h.getAnimations({subtree:true}).length>=4""")
+    if case=='shimmer':
+        assert js("""q.openLuckyDraw();q.showDrawBundle([{type:'recipe',item:{name:'scroll',art:'',description:'test'}},{type:'photo',item:{name:'photo',art:'',rank:'R'}}]);
+        const shines=e=>e.getAnimations().some(a=>a.animationName==='reward-glint'&&a.effect.getTiming().iterations===1);
+        return shines(el('.draw-bundle-item[data-tier=recipe] strong'))&&!shines(el('.draw-bundle-item[data-tier=photo] strong'))""")
+        page.emulate_media(reduced_motion='reduce')
+        page.wait_for_function("getComputedStyle(document.querySelector('.draw-bundle-item strong')).animationName!=='reward-glint'")
+    assert case in ('raid','pop','toast','shake','swap','tabs','check','tilt','burst','reveal','shimmer'),case
     assert not errors,errors
     print('PASS',case,sys.argv[2:])
     browser.close()
 server.shutdown()
-

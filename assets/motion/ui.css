@@ -22,3 +22,17 @@
 #app .reward-burst{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2000;contain:strict}
 #app .reward-burst>*{position:absolute;top:38%;left:50%;width:18px;height:18px;line-height:18px;font-size:18px;color:#ffcf54;text-shadow:0 1px 2px #743e21}
 #app .reward-burst .petal{width:11px;height:16px;border-radius:80% 10% 80% 20%;background:linear-gradient(135deg,#fff5dc,#fa8091);border:1px solid #c96674}
+/* Only newly revealed S equipment and awakening scrolls get one glint. */
+@supports (background-clip:text){
+ @media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+  #app #draw-reward[data-reveal=true][data-tier=equipment][data-gear-grade=S]>h3,
+  #app #draw-reward[data-tier=recipe]:not([hidden])>h3,
+  #app #draw-reward[data-reveal=true] .draw-bundle-item:is([data-grade=S],[data-tier=recipe])>strong,
+  #app #stage-recipe-dialog[open] .prize-heading h3{
+   background-image:linear-gradient(110deg,#693971 41%,#ba6226 47%,#ffda66 50%,#ba6226 53%,#693971 59%)!important;
+   background-size:300% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;
+   -webkit-text-fill-color:transparent;animation:reward-glint 980ms ease-in-out 180ms 1 both;
+  }
+ }
+}
+@keyframes reward-glint{from{background-position:100% 50%}to{background-position:0% 50%}}
