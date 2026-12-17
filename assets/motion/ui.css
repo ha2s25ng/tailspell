@@ -10,3 +10,6 @@
 #app button:disabled:is([data-character],[data-upgrade],[data-shortfall="true"],[data-gear-enhance]){pointer-events:auto!important}
 #app #codex-categories button{position:relative}
 #codex-categories [aria-pressed=true] .tab-line{position:absolute;bottom:2px;left:14%;width:72%;height:3px;border-radius:4px;background:#42735f;transform-origin:left center;pointer-events:none}
+#app .tick-host{position:relative}
+#app .reward-tick{position:absolute;top:0;right:0;z-index:3;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#347052;border:2px solid #fff6ce;pointer-events:none;transform:translate(12%,-20%)}
+#app .reward-tick svg{width:100%;height:100%}

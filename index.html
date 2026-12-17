@@ -2001,7 +2001,7 @@ async function claimAchievements(id){
   if(!result){renderAchievements();return;}
   saved=result.save;if(!persist()){saved=previous;$('achievement-status').textContent='저장하지 못했어요. 보상은 다시 받을 수 있어요.';renderAchievements();return;}
   $('achievement-status').textContent=result.rewards.length+'개 보상 획득 · '+[result.gold?result.gold.toLocaleString('ko-KR')+' 골드':'',result.tickets?'캡슐 교환권 '+result.tickets+'장':'',result.boxes?'장비 상자 '+result.boxes+'개':''].filter(Boolean).join(' · ');
-  playSound('reward');renderMenu();renderAchievements();$('achievement-claim-all').focus({preventScroll:true});
+  playSound('reward');renderMenu();renderAchievements();successCheck($('achievement-status'));$('achievement-claim-all').focus({preventScroll:true});
  };
  try{if(navigator.locks)await navigator.locks.request(DATA.saveKey+'-draw',purchase);else purchase();}
  catch(_){$('achievement-status').textContent='보상을 받지 못했어요. 다시 시도해 주세요.';}
@@ -2154,6 +2154,16 @@ function updateMusic(){
  while(musicSession.next<now+.14)queueMusicStep(musicSession);
 }
 let needsDraw=true;
+function successCheck(target){
+ if(!target?.ownerDocument||!target.append)return;
+ target.querySelector('.reward-tick')?.remove();
+ const tick=document.createElement('span');
+ tick.className='reward-tick';tick.setAttribute('aria-hidden','true');
+ tick.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7" stroke="white" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>';
+ target.classList.add('tick-host');target.append(tick);
+ if(!reducedMotion.matches)tick.querySelector('path').animate?.([{strokeDasharray:'1',strokeDashoffset:1},{strokeDasharray:'1',strokeDashoffset:0}],{duration:310});
+ setTimeout(()=>{tick.remove();if(!target.querySelector('.reward-tick'))target.classList.remove('tick-host');},1250);
+}
 function purchaseError(button){
  if(!button?.animate||reducedMotion.matches||!opts.shake)return;
  button.animate([0,-4,4,-2,2,0].map(x=>({translate:x+'px 0'})),{duration:240});
@@ -4686,6 +4696,7 @@ function finish(victory){
  saveCombatReport(cleared?'clear':g.player.hp<=0?'defeat':'exit');
  const rate=g.earnedXP?Math.round(100*g.totalXP/g.earnedXP):0;
  $('result-title').textContent=stage?`스테이지 ${stage.id} · ${cleared?'클리어':'도전 종료'}`:'이번 모험의 기록';
+ if(cleared)successCheck($('result-title'));
  $('result-desc').textContent=stage?(cleared&&stage.id===STAGES.length?'모든 지역의 스테이지를 클리어했어요.':stage.name):'숲에서 모은 골드와 생존 기록을 확인하세요.';
  const next=$('next-stage');
  next.classList.toggle('hidden',!cleared||stage.id>=STAGES.length||!!g.debugUsed);
@@ -4800,7 +4811,8 @@ function selectCharacter(id){
   if(saved.gold<choice.price)return false;
   saved.gold-=choice.price;saved.charactersOwned.push(id);
  }
- saved.characterEquipped=id;if(!persist()){saved=previous;renderMenu();return false;}renderMenu();return true;
+ const unlocked=!previous.charactersOwned.includes(id);
+ saved.characterEquipped=id;if(!persist()){saved=previous;renderMenu();return false;}renderMenu();if(unlocked)successCheck($('character-select').querySelector('[aria-pressed=true]'));return true;
 }
 function renderCharacterSelect(){
  $('character-select').innerHTML=NEMO_CHARACTERS.map(c=>{
@@ -5019,7 +5031,8 @@ function shopAction(){
   if(saved.gold<selected.price){$('shop-message').textContent='골드가 '+(selected.price-saved.gold).toLocaleString('ko-KR')+' G 부족해!';return;}
   saved.gold-=selected.price;
   saved.costumesOwned.push(selected.id);
-  persist();shopRender();$('shop-message').textContent='구매 완료! 이제 장착할 수 있어.';
+  if(!persist()){saved.costumesOwned.pop();saved.gold+=selected.price;shopRender();$('shop-message').textContent='저장하지 못했어요. 골드는 유지돼요.';purchaseError($('shop-action'));return;}
+  shopRender();$('shop-message').textContent='구매 완료! 이제 장착할 수 있어.';successCheck($('shop-message'));
   return;
  }
  if(activeCostume().id!==selected.id){
@@ -5045,7 +5058,7 @@ let schoolBusy=false;
 async function buySchool(k){
  if(schoolBusy||screen!=='school'||!DATA.economy.upgrades[k])return;schoolBusy=true;
  const buy=()=>{const before=readSave(),level=before.upgrades[k],item=DATA.economy.upgrades[k],cost=DATA.economy.costs[k][level];saved=before;if(level>=item[2]||!Number.isFinite(cost)||before.gold<cost)return;
- saved={...before,gold:before.gold-cost,upgrades:{...before.upgrades,[k]:level+1}};if(!persist()){saved=before;showToast('저장하지 못했어요. 골드는 유지돼요.');}updateSchool();renderMenu();};
+ saved={...before,gold:before.gold-cost,upgrades:{...before.upgrades,[k]:level+1}};if(!persist()){saved=before;showToast('저장하지 못했어요. 골드는 유지돼요.');}updateSchool();renderMenu();if(saved!==before)successCheck($('school-upgrades').querySelector('[data-upgrade="'+k+'"]'));};
  try{if(navigator.locks)await navigator.locks.request(DATA.saveKey+'-draw',buy);else buy();}finally{schoolBusy=false;}
 }
 function renderMenu(){syncAchievementHistory();achievementMenuBadge();renderStageRecipeRewards();$('menu-gold-value').textContent=`${saved.gold.toLocaleString('ko-KR')} 골드`;$('total-plays').textContent=`모험 ${saved.stats.plays}회`;

@@ -83,6 +83,11 @@ with sync_playwright() as pw:
         assert js("""q.openCodex();el('[data-codex-category=passives]').click();
         const line=el('[data-codex-category=passives] .tab-line');
         return line.getBoundingClientRect().width>0&&line.getAnimations().some(a=>a.effect.getTiming().duration===235)""")
+    if case=='check':
+        assert js("""q.setGold(3000);el('[data-character=dori]').disabled=false;el('[data-character=dori]').click();
+        return q.saved.gold===1000&&!!el('.reward-tick path')?.getAnimations().length""")
+        page.wait_for_function("!document.querySelector('.reward-tick')")
+        assert js("q.begin(1);q.finish(true);return !!el('#result-title .reward-tick')")
     assert not errors,errors
     print('PASS',case,sys.argv[2:])
     browser.close()
