@@ -64,3 +64,11 @@
 #menu #swap-pup span{box-shadow:none!important}
 
 }
+@layer atlas, tailspell;
+@layer atlas {
+
+#app #settings input{accent-color:var(--ts-accent)!important}
+
+#app :is(.album-dialog,.draw-board) :is(nav,[role=tablist]){background:var(--ts-wash)!important;border-color:var(--ts-line)!important}
+
+}
