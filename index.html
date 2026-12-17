@@ -834,6 +834,7 @@
 <link rel="stylesheet" href="./assets/ui-v51840/home.css">
 <link rel="stylesheet" href="./assets/ui-v51840/atlas.css">
 <link rel="stylesheet" href="./assets/ui-v51840/battle.css">
+<link rel="stylesheet" href="./assets/ui-v51840/dialogs.css">
 <link rel="stylesheet" href="./assets/interface-v51839/system.css?v=5.18.39">
 </head><body><main aria-label="테일스펠 · 마법 생존 게임" id="app" data-ui="glass">
 <canvas aria-label="니모가 별 마법으로 몬스터와 싸우는 숲 필드" height="900" id="canvas" width="1600"></canvas><div id="glaze"></div><div id="vignette"></div>
@@ -860,7 +861,7 @@
   </div>
  </div>
 </div>
-<dialog id="stage-recipe-dialog" aria-labelledby="stage-recipe-title"><header><div><small>스테이지 달성 보상</small><h2 id="stage-recipe-title">새로운 각성의 단서</h2></div><button class="btn" type="button" id="stage-recipe-close" autofocus>닫기</button></header><div id="stage-recipe-rewards"></div><p class="stage-recipe-footnote">발견한 조합은 마법 도감과 무기 선택 카드에서 확인할 수 있어요.</p></dialog>
+<dialog id="stage-recipe-dialog" aria-labelledby="stage-recipe-title"><header><div><small>스테이지 달성 보상</small><h2 id="stage-recipe-title">새로운 각성의 단서</h2></div><button aria-label="닫기" type="button" id="stage-recipe-close" autofocus>×</button></header><div id="stage-recipe-rewards"></div><p class="stage-recipe-footnote">발견한 조합은 마법 도감과 무기 선택 카드에서 확인할 수 있어요.</p></dialog>
 <div class="overlay menu-overlay" id="menu">
   <div class="menu-board">
 
@@ -956,7 +957,7 @@
   <footer><button class="btn" id="album-prev" type="button" aria-label="이전 페이지">← 이전</button><span id="album-page-count" role="status"></span><button class="btn" id="album-next" type="button" aria-label="다음 페이지">다음 →</button></footer></div>
  </div>
  <div class="photo-lightbox" id="photo-lightbox" role="dialog" aria-modal="true" aria-labelledby="photo-title" hidden>
-  <div class="photocard-view"><header><div><h3 id="photo-title"></h3><span id="photo-rank"></span></div><button class="btn" id="photo-close" type="button">닫기</button></header>
+  <div class="photocard-view"><header class="atlas-bar"><div><h3 id="photo-title"></h3><span id="photo-rank"></span></div><button class="atlas-x" aria-label="닫기" id="photo-close" type="button">×</button></header>
   <div class="photocard-stage" id="photo-scroll"><div class="photocard-detail" id="photocard-detail">
    <section class="photocard-face photocard-front" id="photocard-front"><img id="photo-full" alt=""><strong id="photo-caption"></strong></section>
    <section class="photocard-face photocard-back" id="photocard-back" aria-hidden="true" inert><span class="card-brand" id="photo-brand">NEMO MEMORIES</span><img id="photo-character-art" src="./assets/wardrobe-portraits-v5122/nemo-default.webp" alt=""><h4 id="photo-back-title"></h4><span id="photo-back-rank"></span><span id="photo-date" class="photo-date"></span><span id="photo-number"></span><span class="card-memory" id="photo-memory">니모와 함께한 작은 순간</span></section>
