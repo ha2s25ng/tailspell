@@ -302,7 +302,17 @@ def run():
 
                 def missions():
                     page.evaluate("()=>{const q=window.__MOBILE_QA;q.dailyReady();q.openAchievements('daily');}")
+                    page.locator('[data-achievement-claim="daily-play"]').tap()
+                    receipt=page.locator('#mission-receipt')
+                    receipt.wait_for()
+                    assert '150 골드' in receipt.inner_text() and '오늘의 첫 산책' in receipt.inner_text()
+                    receipt.locator('button').tap()
                     page.locator('#achievement-claim-all').tap()
+                    receipt.wait_for()
+                    assert '850 골드' in receipt.inner_text() and '장비 상자 1개' in receipt.inner_text()
+                    assert receipt.locator('li').count()==4
+                    page.screenshot(path=str(out/f'{name}-receipt.png'))
+                    receipt.locator('button').tap()
                     page.wait_for_function('window.__MOBILE_QA.saved.equipmentBoxTickets===1')
                     assert page.locator('#achievement-title').inner_text()=='도전 과제'
                     page.locator('[data-mission-period="weekly"]').tap()

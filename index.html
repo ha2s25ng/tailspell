@@ -836,6 +836,7 @@
 <link rel="stylesheet" href="./assets/ui-v51840/battle.css?v=5.18.41">
 <link rel="stylesheet" href="./assets/ui-v51840/dialogs.css?v=5.18.41">
 <link rel="stylesheet" href="./assets/ui-v51840/gear.css">
+<link rel="stylesheet" href="./assets/ui-v51840/rewards.css">
 <link rel="stylesheet" href="./assets/interface-v51839/system.css?v=5.18.41">
 </head><body><main aria-label="테일스펠 · 마법 생존 게임" id="app" data-ui="glass">
 <canvas aria-label="니모가 별 마법으로 몬스터와 싸우는 숲 필드" height="900" id="canvas" width="1600"></canvas><div id="glaze"></div><div id="vignette"></div>
@@ -862,7 +863,13 @@
   </div>
  </div>
 </div>
-<dialog id="stage-recipe-dialog" aria-labelledby="stage-recipe-title"><header><div><small>스테이지 달성 보상</small><h2 id="stage-recipe-title">새로운 각성의 단서</h2></div><button aria-label="닫기" type="button" id="stage-recipe-close" autofocus>×</button></header><div id="stage-recipe-rewards"></div><p class="stage-recipe-footnote">발견한 조합은 마법 도감과 무기 선택 카드에서 확인할 수 있어요.</p></dialog>
+<dialog id="mission-receipt" aria-labelledby="receipt-title">
+ <h2 id="receipt-title">보상 획득</h2>
+ <div id="receipt-total"></div>
+ <ul id="receipt-lines"></ul>
+ <form method="dialog"><button autofocus class="primary" type="submit">확인</button></form>
+</dialog>
+<dialog id="stage-recipe-dialog"  aria-labelledby="stage-recipe-title"><header><div><small>스테이지 달성 보상</small><h2 id="stage-recipe-title">새로운 각성의 단서</h2></div><button aria-label="닫기" type="button" id="stage-recipe-close" autofocus>×</button></header><div id="stage-recipe-rewards"></div><p class="stage-recipe-footnote">발견한 조합은 마법 도감과 무기 선택 카드에서 확인할 수 있어요.</p></dialog>
 <div class="overlay menu-overlay" id="menu">
   <div class="menu-board">
 
@@ -2017,6 +2024,29 @@ function achievementHint(){return achievementPeriod!=='challenge'?'스테이지�
 function openAchievements(period='daily'){syncAchievementHistory();achievementPeriod=['daily','weekly','challenge'].includes(period)?period:'daily';achievementFilter='all';renderAchievements();$('achievement-list').scrollTop=0;$('achievement-filters').scrollLeft=0;$('achievement-status').textContent=achievementHint();setScreen('achievements');refreshMissionClock();}
 function refreshMissionClock(){clearTimeout(missionViewTimer);missionViewTimer=setTimeout(()=>{if(screen==='achievements'){renderAchievements();refreshMissionClock();}},Math.max(250,Math.min(60000,TAILSPELL_MISSIONS.nextReset()-Date.now()+50)));}
 function closeAchievements(){clearTimeout(missionViewTimer);setScreen('menu');renderMenu();$('achievements-btn').focus({preventScroll:true});}
+function showMissionReceipt(result){
+ const dialog=$('mission-receipt');
+ if(!dialog?.showModal)return;
+ const types=[['gold','골드','pastel-ui-v5619/coin.webp'],['boxes','장비 상자','equipment-v51821/chest.png'],['tickets','캡슐 교환권','capsule-v5916/capsule.webp']];
+ const amount=(key,n)=>key==='gold'?n.toLocaleString('ko-KR')+' 골드':key==='boxes'?'장비 상자 '+n+'개':'캡슐 교환권 '+n+'장';
+ const total=$('receipt-total'),lines=$('receipt-lines');
+ total.replaceChildren();lines.replaceChildren();
+ for(const [key,label,asset] of types){
+  if(!result[key])continue;
+  const tile=document.createElement('strong'),img=new Image();
+  img.src='./assets/'+asset;img.alt='';
+  tile.append(img,amount(key,result[key]));total.append(tile);
+ }
+ for(const reward of result.rewards){
+  const line=document.createElement('li'),name=document.createElement('span'),value=document.createElement('b');
+  name.textContent=reward.name;
+  value.textContent=types.filter(([key])=>reward[key]).map(([key])=>amount(key,reward[key])).join(' · ');
+  line.append(name,value);lines.append(line);
+ }
+ dialog.onkeydown=e=>e.stopPropagation();
+ dialog.onkeyup=e=>e.stopPropagation();
+ dialog.showModal();
+}
 async function claimAchievements(id){
  if(achievementClaimBusy||screen!=='achievements')return;achievementClaimBusy=true;
  const purchase=()=>{
@@ -2026,7 +2056,7 @@ async function claimAchievements(id){
   if(!result){renderAchievements();return;}
   saved=result.save;if(!persist()){saved=previous;$('achievement-status').textContent='저장하지 못했어요. 보상은 다시 받을 수 있어요.';renderAchievements();return;}
   $('achievement-status').textContent=result.rewards.length+'개 보상 획득 · '+[result.gold?result.gold.toLocaleString('ko-KR')+' 골드':'',result.tickets?'캡슐 교환권 '+result.tickets+'장':'',result.boxes?'장비 상자 '+result.boxes+'개':''].filter(Boolean).join(' · ');
-  playSound('reward');renderMenu();renderAchievements();successCheck($('achievement-status'));$('achievement-claim-all').focus({preventScroll:true});
+  playSound('reward');renderMenu();renderAchievements();successCheck($('achievement-status'));$('achievement-claim-all').focus({preventScroll:true});showMissionReceipt(result);
  };
  try{if(navigator.locks)await navigator.locks.request(DATA.saveKey+'-draw',purchase);else purchase();}
  catch(_){$('achievement-status').textContent='보상을 받지 못했어요. 다시 시도해 주세요.';}
