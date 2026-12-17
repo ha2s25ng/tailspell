@@ -1768,7 +1768,13 @@ function choiceDetail(c){
  return {label,effect:friendlyEffect(c.desc||c.name),copy};
 }
 let codexReturn='menu',currentCodex='star',codexCategory='weapons';
-function setCodexCategory(category){if(!['weapons','passives','evolutions'].includes(category))return;codexCategory=category;currentCodex=category==='passives'?passiveKeys[0]:category==='evolutions'?'star:0':'star';renderCodex();}
+function setCodexCategory(category){if(!['weapons','passives','evolutions'].includes(category))return;const previous=$('codex-categories').querySelector('[aria-pressed="true"] .tab-line')?.getBoundingClientRect?.();
+ codexCategory=category;currentCodex=category==='passives'?passiveKeys[0]:category==='evolutions'?'star:0':'star';renderCodex();
+ const line=$('codex-categories').querySelector('[aria-pressed="true"] .tab-line');
+ if(!line?.animate||!previous?.width||reducedMotion.matches)return;
+ const next=line.getBoundingClientRect();if(!next.width)return;
+ line.animate([{transform:'translate('+(previous.left-next.left)+'px,'+(previous.top-next.top)+'px) scaleX('+previous.width/next.width+')'},{transform:'none'}],{duration:235,easing:'cubic-bezier(.18,.8,.22,1)'});
+}
 function recordEvolution(id,index){const key=id+':'+index;if(!W[id]||![0,1].includes(index))return;saved.evolutionDiscoveries??=[];if(!saved.evolutionDiscoveries.includes(key)){saved.evolutionDiscoveries.push(key);persist();}}
 function openCodex(){codexReturn=(screen==='pause'||screen==='playing'||screen==='intro')?'pause':'menu';renderCodex();setScreen('codex');}
 function closeCodex(){
@@ -1780,7 +1786,7 @@ function selectCodexEntry(id){currentCodex=id;renderCodex();}
 function renderCodex(){
  const awakenings=knownAwakeningRecipes(),recipes=AWAKENING_RECIPES;
  const categories=[['weapons','공격 마법'],['passives','패시브'],['evolutions','각성 조합 · '+recipes.filter(recipe=>awakenings.has(recipe.id)).length+'/'+recipes.length]];
- $('codex-categories').innerHTML=categories.map(([id,name])=>`<button type="button" class="btn" data-codex-category="${id}" aria-pressed="${codexCategory===id}">${name}</button>`).join('');
+ $('codex-categories').innerHTML=categories.map(([id,name])=>`<button type="button" class="btn" data-codex-category="${id}" aria-pressed="${codexCategory===id}">${name}<span class="tab-line" aria-hidden="true"></span></button>`).join('');
  const ids=codexCategory==='passives'?passiveKeys:codexCategory==='evolutions'?recipes.map(recipe=>recipe.id):weaponKeys;
  if(!ids.includes(currentCodex))currentCodex=ids[0];
  const recipeFor=id=>recipes.find(recipe=>recipe.id===id);

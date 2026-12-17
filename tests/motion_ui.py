@@ -79,6 +79,10 @@ with sync_playwright() as pw:
         assert js("""q.begin();q.pause();const img=el('#pause-btn img');
         if(!img.src.includes('resume-icon')||!el('#resume img').getAnimations().length)throw Error(img.src+q.screen);
         el('#resume').click();if(q.screen!=='playing'||!img.src.includes('pause.webp')||!img.getAnimations().length)throw Error(img.src+q.screen);return true""")
+    if case=='tabs':
+        assert js("""q.openCodex();el('[data-codex-category=passives]').click();
+        const line=el('[data-codex-category=passives] .tab-line');
+        return line.getBoundingClientRect().width>0&&line.getAnimations().some(a=>a.effect.getTiming().duration===235)""")
     assert not errors,errors
     print('PASS',case,sys.argv[2:])
     browser.close()

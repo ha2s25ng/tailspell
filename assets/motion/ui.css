@@ -8,3 +8,5 @@
 #raid-warning [data-side="3"]{top:50%;right:1%;transform:translateY(-50%) rotate(90deg)}
 #app :is(#gold-hud,#kills-hud){display:inline-block;transform-origin:center}
 #app button:disabled:is([data-character],[data-upgrade],[data-shortfall="true"],[data-gear-enhance]){pointer-events:auto!important}
+#app #codex-categories button{position:relative}
+#codex-categories [aria-pressed=true] .tab-line{position:absolute;bottom:2px;left:14%;width:72%;height:3px;border-radius:4px;background:#42735f;transform-origin:left center;pointer-events:none}
