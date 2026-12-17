@@ -2162,6 +2162,15 @@ document.addEventListener('pointerdown',event=>{
     (b.hasAttribute('data-gear-enhance')&&b.nextElementSibling?.textContent.includes('골드 부족')))purchaseError(b);
 },true);
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+function swapPauseIcon(paused){
+ const icon=$('pause-btn').querySelector('img');
+ if(!icon)return;
+ icon.src=paused?'./assets/interface-art-v5620/resume-icon.webp':'./assets/pastel-ui-v5619/pause.webp';
+ $('pause-btn').setAttribute('aria-label',paused?'일시 정지 중':'일시 정지');
+ if(reducedMotion.matches)return;
+ const target=paused?$('resume').querySelector('img'):icon;
+ target?.animate?.([{opacity:0,transform:'scale(.58) rotate(-32deg)'},{opacity:1,transform:'scale(1) rotate(0)'}],{duration:195,easing:'ease-out'});
+}
 function setScreen(s){
  if(s!=='playing'||screen!=='playing'){keys.clear();clearTouch();}
  const previous=screen;
@@ -2178,6 +2187,7 @@ function setScreen(s){
  if(focusTarget)$(focusTarget).focus({preventScroll:true});
  resizePlayfield();
  if(s!==previous)setPauseExit(false);
+ if(s!==previous&&(s==='pause'||previous==='pause'))swapPauseIcon(s==='pause');
  if(s==='settings'&&previous!==s)closeSaveTransfer(false);
  if(s==='playing'&&previous==='pause'&&!touchDisplay.matches)$('pause-btn').focus({preventScroll:true});
 }

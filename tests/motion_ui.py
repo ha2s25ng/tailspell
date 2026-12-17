@@ -5,8 +5,8 @@ import mobile_ui_qa as qa
 
 qa.HOOK += """
 Object.assign(window.__MOBILE_QA,{startSurvivalHorde,updateSurvivalHorde,
- get edges(){return [SCREEN_W/2,SCREEN_H/2]},tickToast,get toastTime(){return toastTimer},
- get state(){return screen},setGold(n){saved.gold=n;persist()}});
+ edges(){return [SCREEN_W/2,SCREEN_H/2]},tickToast,
+ setGold(n){saved.gold=n;persist()}});
 """
 server=qa.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(qa.Server,directory=str(qa.ROOT)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -19,7 +19,7 @@ with sync_playwright() as pw:
     def route(r):
         if not r.request.url.startswith((url,'data:')):
             return r.abort()
-        if r.request.resource_type in ('image','media') and 'paw.webp' not in r.request.url:
+        if r.request.resource_type in ('image','media') and not r.request.url.endswith(('paw.webp','pause.webp','resume-icon.webp')):
             return r.fulfill(status=204)
         r.continue_()
     page.route('**/*',route)
@@ -33,7 +33,7 @@ with sync_playwright() as pw:
     case=sys.argv[1]
     if case=='raid':
         assert js("""q.begin();const g=q.g;g.map={landmarks:[]};g.treeDecor=[];
-        const [w,h]=q.edges,seen=new Set();
+        const [w,h]=q.edges(),seen=new Set();
         for(let i=0;i<100;i++){
           g.enemies=[];g.survivalHorde=null;g.t=700;
           g.camera={x:i<50?80:w,y:i<50?80:h};Object.assign(g.player,g.camera);
@@ -75,6 +75,10 @@ with sync_playwright() as pw:
         assert b.evaluate('b=>b.getAnimations().some(a=>a.effect.getTiming().duration===240)')
         page.mouse.up()
         assert js("return q.saved.gold===0")
+    if case=='swap':
+        assert js("""q.begin();q.pause();const img=el('#pause-btn img');
+        if(!img.src.includes('resume-icon')||!el('#resume img').getAnimations().length)throw Error(img.src+q.screen);
+        el('#resume').click();if(q.screen!=='playing'||!img.src.includes('pause.webp')||!img.getAnimations().length)throw Error(img.src+q.screen);return true""")
     assert not errors,errors
     print('PASS',case,sys.argv[2:])
     browser.close()
