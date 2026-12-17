@@ -3355,10 +3355,15 @@ function encounterTime(run){
  // Keep campaign wave pressure steady once the final duel is scheduled.
  return run.stage?Math.min(run.t,run.stage.bossAt)*1.24:run.t;
 }
+// Survival only. Rejoin the original spore wave at 150 s, before the first boss.
+// [from, until, interval, base pack, live cap, relative roster weights]
 const SURVIVAL_SPAWNS=[
- [0,24,1.39,3,64,{green:77,blue:16,bramble:7}],
- [24,48,1.37,3,64,{green:68,blue:20,bramble:12}],
- ...DATA.spawns.slice(2)
+ [0,30,1.60,2,20,{green:100}],
+ [30,60,1.44,2,36,{green:85,blue:15}],
+ [60,90,1.40,3,50,{green:62,blue:22,bramble:10,moth:6}],
+ [90,120,1.35,3,60,{green:44,blue:23,bramble:11,moth:8,fat:9}],
+ [120,150,1.30,4,66,{green:44,blue:23,bramble:11,moth:8,fat:9}],
+ ...DATA.spawns.filter(row=>row[0]>=150)
 ];
 function spawnRow(){
  const time=encounterTime(g);
