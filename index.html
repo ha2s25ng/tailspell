@@ -2168,7 +2168,28 @@ function setScreen(s){
  if(s==='settings'&&previous!==s)closeSaveTransfer(false);
  if(s==='playing'&&previous==='pause'&&!touchDisplay.matches)$('pause-btn').focus({preventScroll:true});
 }
-let toastTimer=0;function showToast(t,duration=2.5){$('toast').textContent=t;$('toast').classList.remove('hidden');toastTimer=duration;}
+let toastTimer=0,toastMotion=null;
+function animateToast(out){
+ const el=$('toast');
+ toastMotion?.cancel();
+ toastMotion=null;
+ if(reducedMotion.matches||!el.animate)return;
+ // Individual translate preserves the centering transform of the glass panel.
+ const frames=[{opacity:0,translate:'0 7px'},{opacity:1,translate:'0 0'}];
+ toastMotion=el.animate(out?frames.reverse():frames,{duration:out?150:180,easing:'ease-out',fill:out?'forwards':'none'});
+}
+function showToast(t,duration=2.5){
+ const el=$('toast');
+ el.textContent=t;el.classList.remove('hidden');toastTimer=duration;
+ animateToast(false);
+}
+function tickToast(delta){
+ if(toastTimer<=0)return;
+ const previous=toastTimer;
+ toastTimer=Math.max(0,toastTimer-delta);
+ if(!toastTimer){$('toast').classList.add('hidden');toastMotion?.cancel();toastMotion=null;}
+ else if(previous>.17&&toastTimer<=.17)animateToast(true);
+}
 // [minute, normal HP, normal contact damage, movement speed, pack factor, stage]
 const FOREST_DIFFICULTY=[
  [0,1,1,1,1,'새싹 숲'],[1.5,1.25,1.13,1.025,1.07,'꽃길'],
@@ -6364,7 +6385,7 @@ function frame(time){if(!last)last=time;const frameTime=time-last,delta=clamp(fr
   needsDraw=false;draw();
  }
  updateMusic();
- if(toastTimer>0){toastTimer-=delta;if(toastTimer<=0)$('toast').classList.add('hidden');}
+ tickToast(delta);
  requestAnimationFrame(frame);}
 
 // --------- Shared leaderboard: REST / Supabase publishable key only ---------

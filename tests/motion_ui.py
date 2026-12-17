@@ -5,7 +5,7 @@ import mobile_ui_qa as qa
 
 qa.HOOK += """
 Object.assign(window.__MOBILE_QA,{startSurvivalHorde,updateSurvivalHorde,
- get edges(){return [SCREEN_W/2,SCREEN_H/2]},get toastTime(){return toastTimer},
+ get edges(){return [SCREEN_W/2,SCREEN_H/2]},tickToast,get toastTime(){return toastTimer},
  get state(){return screen},setGold(n){saved.gold=n;persist()}});
 """
 server=qa.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(qa.Server,directory=str(qa.ROOT)))
@@ -59,6 +59,12 @@ with sync_playwright() as pw:
         page.wait_for_timeout(280)
         page.wait_for_function("!document.querySelector('#gold-hud').getAnimations().length")
         assert js("q.g.gold++;q.updateHUD();return !el('#gold-hud').getAnimations().length")
+    if case=='toast':
+        assert js("""q.begin();const t=el('#toast');q.showToast('A',1);
+        if(!t.getAnimations().length)return false;
+        q.tickToast(.85);if(!t.getAnimations().some(a=>a.effect.getTiming().fill==='forwards'))return false;
+        q.showToast('B',2);q.tickToast(.2);if(t.textContent!=='B'||t.classList.contains('hidden'))return false;
+        q.tickToast(2);return t.classList.contains('hidden')""")
     assert not errors,errors
     print('PASS',case,sys.argv[2:])
     browser.close()
