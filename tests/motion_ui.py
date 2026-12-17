@@ -109,6 +109,13 @@ with sync_playwright() as pw:
             assert card.evaluate("c=>getComputedStyle(c).transform.startsWith('matrix3d')")
             card.click()
         assert js("return q.screen==='playing'")
+    if case=='burst':
+        assert js("""q.begin(1);q.finish(true);const b=el('.reward-burst');
+        return b?.children.length>0&&b.querySelector('img')&&b.querySelector('.petal')&&b.textContent.includes('★')&&b.getAnimations({subtree:true}).length===b.children.length""")
+        page.wait_for_function("!document.querySelector('.reward-burst')")
+        assert js("q.begin(1);q.finish(true);return !el('.reward-burst')")
+        page.emulate_media(reduced_motion='reduce')
+        assert js("q.begin(2);q.finish(true);return !el('.reward-burst')")
     assert not errors,errors
     print('PASS',case,sys.argv[2:])
     browser.close()

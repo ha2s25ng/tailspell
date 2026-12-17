@@ -2154,6 +2154,31 @@ function updateMusic(){
  while(musicSession.next<now+.14)queueMusicStep(musicSession);
 }
 let needsDraw=true;
+function rewardBurst(){
+ if(!opts.particles||reducedMotion.matches||!$('app').animate)return;
+ $('app').querySelector('.reward-burst')?.remove();
+ const layer=document.createElement('div');
+ layer.className='reward-burst';layer.setAttribute('aria-hidden','true');
+ const count=touchDisplay.matches?15:24;
+ // A deterministic fan keeps cosmetic randomness out of combat.
+ for(let i=0;i<count;i++){
+  const piece=document.createElement(i%3===1?'img':'span');
+  if(i%3===1)piece.src='./assets/lobby-icons-v5618/paw.webp';
+  else if(i%3===0)piece.textContent='★';
+  else piece.className='petal';
+  layer.append(piece);
+ }
+ $('app').append(layer);
+ Array.from(layer.children).forEach((piece,i)=>{
+  const angle=(i*7%count)/count*Math.PI*2;
+  const x=Math.cos(angle)*(25+i%5*4),y=Math.sin(angle)*24;
+  const point=(k,fall)=>'translate('+x*k+'vmin,'+(y*k+fall)+'vmin) rotate('+Math.round(k*(i%2?280:-240))+'deg)';
+  piece.animate([{opacity:0,transform:point(0,0)},{opacity:1,transform:point(.55,-4),offset:.22},
+   {opacity:1,transform:point(.9,2),offset:.62},{opacity:0,transform:point(1,22)}],
+   {duration:790+i%5*40,easing:'ease-out',fill:'forwards'});
+ });
+ setTimeout(()=>layer.remove(),1000);
+}
 function successCheck(target){
  if(!target?.ownerDocument||!target.append)return;
  target.querySelector('.reward-tick')?.remove();
@@ -2190,6 +2215,7 @@ function setScreen(s){
  if(s!=='playing'||screen!=='playing'){keys.clear();clearTouch();}
  const previous=screen;
  if(previous==='slot-reward'&&s!=='slot-reward')slotMachineView?.cancel();
+ if(s!==previous)$('app').querySelector('.reward-burst')?.remove?.();
  screen=s;needsDraw=true;$('app').dataset.screen=s;
  if(s==='menu'||s==='result'){toastTimer=0;$('toast').classList.add('hidden');}for(const id of ['menu','stages','achievements','equipment','nickname-setup','costume-shop','school','lucky-draw','slot-reward','cards','evolution','pause','result','settings','codex','leaderboard'])$(id).classList.toggle('hidden',id!==s);
  $('hud').classList.toggle('hidden',!g || s==='menu'||s==='stages'||s==='achievements'||s==='equipment'||s==='costume-shop'||s==='school'||s==='lucky-draw'||s==='settings'||s==='codex'||s==='leaderboard');$('touch-pad').classList.toggle('hidden',s!=='playing');
@@ -4697,6 +4723,7 @@ function finish(victory){
  const rate=g.earnedXP?Math.round(100*g.totalXP/g.earnedXP):0;
  $('result-title').textContent=stage?`스테이지 ${stage.id} · ${cleared?'클리어':'도전 종료'}`:'이번 모험의 기록';
  if(cleared)successCheck($('result-title'));
+ if(cleared&&g.stageResult?.first)rewardBurst();
  $('result-desc').textContent=stage?(cleared&&stage.id===STAGES.length?'모든 지역의 스테이지를 클리어했어요.':stage.name):'숲에서 모은 골드와 생존 기록을 확인하세요.';
  const next=$('next-stage');
  next.classList.toggle('hidden',!cleared||stage.id>=STAGES.length||!!g.debugUsed);
@@ -4812,7 +4839,9 @@ function selectCharacter(id){
   saved.gold-=choice.price;saved.charactersOwned.push(id);
  }
  const unlocked=!previous.charactersOwned.includes(id);
- saved.characterEquipped=id;if(!persist()){saved=previous;renderMenu();return false;}renderMenu();if(unlocked)successCheck($('character-select').querySelector('[aria-pressed=true]'));return true;
+ saved.characterEquipped=id;if(!persist()){saved=previous;renderMenu();return false;}renderMenu();if(unlocked)successCheck($('character-select').querySelector('[aria-pressed=true]'));
+ if(unlocked)rewardBurst();
+ return true;
 }
 function renderCharacterSelect(){
  $('character-select').innerHTML=NEMO_CHARACTERS.map(c=>{

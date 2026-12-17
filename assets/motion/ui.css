@@ -19,3 +19,6 @@
 @media(pointer:coarse){
  #app[data-ui="glass"] #cards #card-options .choice-cta{min-height:44px;touch-action:manipulation}
 }
+#app .reward-burst{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2000;contain:strict}
+#app .reward-burst>*{position:absolute;top:38%;left:50%;width:18px;height:18px;line-height:18px;font-size:18px;color:#ffcf54;text-shadow:0 1px 2px #743e21}
+#app .reward-burst .petal{width:11px;height:16px;border-radius:80% 10% 80% 20%;background:linear-gradient(135deg,#fff5dc,#fa8091);border:1px solid #c96674}
