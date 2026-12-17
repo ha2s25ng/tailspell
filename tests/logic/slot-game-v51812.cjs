@@ -47,7 +47,7 @@ module.exports=()=>{
  check('item has real battle art and namespaced SVG cannot collide with existing UI',()=>{
   const h=setup(),{game,g,p,drawCalls}=h;g.loot=[{kind:'slotMachine',x:p.x+1,y:p.y,r:.44,ttl:45,phase:0}];game.drawBattle();assert(drawCalls.some(c=>c.src===game.ASSET_DATA.pickupSlotMachine));
   const html=fs.readFileSync(path.join(__dirname,'../../index.html'),'utf8'),ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);
-  assert(fs.readFileSync(path.join(__dirname,"../../game/engine.js"),"utf8").includes("'lucky-draw','slot-reward','cards'"));assert(!html.includes('data-force="jackpot"'));assert(!html.includes('TAILSPELL_SLOT_CATALOG'));
+  assert(fs.readFileSync(path.join(__dirname,"../../game/runtime.js"),"utf8").includes("'lucky-draw','slot-reward','cards'"));assert(!html.includes('data-force="jackpot"'));assert(!html.includes('TAILSPELL_SLOT_CATALOG'));
  });
  const failures=results.filter(r=>r.error);return {passed:results.length-failures.length,total:results.length,failures,detail:'real kill/drop/collection, automatic spin freeze, three sequential real upgrades, one-pick flow, heal/gold accounting, full-rank fallback, lifecycle cancellation and namespaced battle art'};
 };

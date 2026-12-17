@@ -49,8 +49,8 @@ class Server(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         route = self.path.split('?', 1)[0]
-        if route == '/game/engine.js':
-            text = (ROOT / 'game/engine.js').read_text(encoding='utf-8')
+        if route == '/game/runtime.js':
+            text = (ROOT / 'game/runtime.js').read_text(encoding='utf-8')
             marker = "window.__NEMO_SAFE_UPDATE__=()=>screen==='menu';"
             assert text.count(marker) == 1
             body = text.replace(marker, HOOK + marker).encode('utf-8')

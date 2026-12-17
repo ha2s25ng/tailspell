@@ -29,8 +29,8 @@ class TestServer(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?", 1)[0]
-        if path == "/game/engine.js":
-            data = (ROOT / "game/engine.js").read_text()
+        if path == "/game/runtime.js":
+            data = (ROOT / "game/runtime.js").read_text()
             marker = "window.__NEMO_SAFE_UPDATE__=()=>screen==='menu';"
             assert data.count(marker) == 1, "Test hook insertion point changed"
             data = data.replace(marker, HOOK + marker).encode()
