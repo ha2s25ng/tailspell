@@ -120,3 +120,23 @@
 #menu #pup-name{white-space:pre!important}
 
 }
+@layer atlas, tailspell;
+@layer atlas {
+
+#menu .tailspell-brand{width:max-content!important;min-width:0!important;max-width:none!important;padding:0!important;text-align:center!important;justify-content:center!important}
+
+#menu .tailspell-brand h1{padding:0!important;margin:0!important;width:max-content!important;max-width:none!important;text-align:center!important}
+
+#menu #total-plays{box-shadow:none!important}
+
+#menu #swap-pup{background:radial-gradient(ellipse 39% 4% at center calc(100% - 47px),#492b1880,transparent)!important}
+
+@media(min-height:660px){#menu #hero{height:min(61vw,37vh,420px)!important;width:min(61vw,37vh,420px)!important}
+#menu #character-select{bottom:max(30%,225px)!important}
+}
+@media(min-height:660px) and (max-width:600px){#menu #character-select{bottom:max(33%,238px)!important}
+}
+@media(max-width:360px){#menu #menu-profile-name{max-width:20vw!important}
+#menu #nemo-name-change{padding:0 8px!important}
+}
+}
