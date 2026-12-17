@@ -65,6 +65,16 @@ with sync_playwright() as pw:
         q.tickToast(.85);if(!t.getAnimations().some(a=>a.effect.getTiming().fill==='forwards'))return false;
         q.showToast('B',2);q.tickToast(.2);if(t.textContent!=='B'||t.classList.contains('hidden'))return false;
         q.tickToast(2);return t.classList.contains('hidden')""")
+    if case=='shake':
+        js("q.setGold(0);q.setScreen('school');q.updateSchool()")
+        b=page.locator('[data-upgrade]').first
+        assert b.is_disabled()
+        box=b.bounding_box()
+        page.mouse.move(box['x']+15,box['y']+15)
+        page.mouse.down()
+        assert b.evaluate('b=>b.getAnimations().some(a=>a.effect.getTiming().duration===240)')
+        page.mouse.up()
+        assert js("return q.saved.gold===0")
     assert not errors,errors
     print('PASS',case,sys.argv[2:])
     browser.close()
