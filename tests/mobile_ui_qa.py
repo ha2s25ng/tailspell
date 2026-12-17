@@ -213,7 +213,9 @@ def run():
 
                 def choose_card(index):
                     page.evaluate('window.__MOBILE_QA.cards()')
-                    page.locator('.choice-card').nth(index).tap()
+                    page.locator('.choice-card .choice-name').nth(index).tap()
+                    assert page.evaluate("window.__MOBILE_QA.screen==='cards'")
+                    page.locator('.choice-card .choice-cta').nth(index).tap()
                     page.wait_for_function("window.__MOBILE_QA.screen==='playing'")
                     if index==1:assert page.evaluate('window.__MOBILE_QA.g.passives.lucky')==1
                     page.evaluate('window.__MOBILE_QA.pause()')
@@ -221,7 +223,7 @@ def run():
 
                 def awakening():
                     page.evaluate('window.__MOBILE_QA.cards(true)')
-                    page.locator('.choice-card').first.tap()
+                    page.locator('.choice-card .choice-cta').first.tap()
                     assert page.evaluate('window.__MOBILE_QA.g.weapons.star.awakened')=='star-piercing'
                     page.evaluate('window.__MOBILE_QA.pause()')
                 action('awakening-touch',awakening)
@@ -328,7 +330,7 @@ def run():
                         detail=page.evaluate("()=>({inner:[innerWidth,innerHeight],client:[document.documentElement.clientWidth,document.documentElement.clientHeight],visual:[visualViewport.width,visualViewport.height,visualViewport.scale],visibleHeight:document.documentElement.style.getPropertyValue('--nemo-visible-height'),app:document.getElementById('app').getBoundingClientRect().toJSON(),board:document.querySelector('.choice-board').getBoundingClientRect().toJSON(),body:getComputedStyle(document.body).height})")
                         raise AssertionError(json.dumps(detail))
                     page.set_viewport_size({'width':width,'height':height})
-                    page.locator('.choice-card').nth(1).tap()
+                    page.locator('.choice-card .choice-cta').nth(1).tap()
                     assert page.evaluate('window.__MOBILE_QA.screen')=='playing'
                     page.evaluate('window.__MOBILE_QA.pause()')
                 action('rotation-preserves-choices',rotate)

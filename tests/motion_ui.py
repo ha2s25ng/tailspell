@@ -88,6 +88,27 @@ with sync_playwright() as pw:
         return q.saved.gold===1000&&!!el('.reward-tick path')?.getAnimations().length""")
         page.wait_for_function("!document.querySelector('.reward-tick')")
         assert js("q.begin(1);q.finish(true);return !!el('#result-title .reward-tick')")
+    if case=='tilt':
+        js("q.cards()")
+        card=page.locator('.choice-card').first
+        if phone:
+            card.locator('.choice-name').tap()
+            assert js("return q.screen==='cards'")
+            if 'webkit' not in sys.argv:
+                box=card.locator('.choice-name').bounding_box()
+                cdp=page.context.new_cdp_session(page)
+                cdp.send('Input.dispatchTouchEvent',dict(type='touchStart',touchPoints=[dict(x=box['x']+4,y=box['y']+6)]))
+                page.wait_for_function("getComputedStyle(document.querySelector('.choice-card')).transform.startsWith('matrix3d')")
+                assert card.evaluate("c=>getComputedStyle(c).transform.startsWith('matrix3d')")
+                cdp.send('Input.dispatchTouchEvent',dict(type='touchEnd',touchPoints=[]))
+                assert js("return q.screen==='cards'")
+            card.locator('.choice-cta').tap()
+        else:
+            card.hover(position=dict(x=25,y=25))
+            page.wait_for_function("getComputedStyle(document.querySelector('.choice-card')).transform.startsWith('matrix3d')")
+            assert card.evaluate("c=>getComputedStyle(c).transform.startsWith('matrix3d')")
+            card.click()
+        assert js("return q.screen==='playing'")
     assert not errors,errors
     print('PASS',case,sys.argv[2:])
     browser.close()

@@ -6935,7 +6935,60 @@ $('pause-menu').onclick=()=>setPauseExit(true);
 $('pause-exit-cancel').onclick=()=>{setPauseExit(false);$('pause-menu').focus({preventScroll:true});};
 $('pause-exit-apply').onclick=menu;
 $('reroll').onclick=reroll;
-$('card-options').addEventListener('click',e=>{let b=e.target.closest('[data-pick]');if(b)selectCard(Number(b.dataset.pick));});
+// A touch on the illustration is a preview. Only an intentional CTA tap commits it.
+{
+ const list=$('card-options');
+ let gesture=null,tilted=null;
+ function resetTilt(){
+  tilted?.style.removeProperty('--choice-tilt');
+  tilted=null;
+ }
+ function tilt(card,e){
+  if(reducedMotion.matches)return;
+  if(tilted!==card){resetTilt();tilted=card;}
+  const r=card.getBoundingClientRect();
+  const x=clamp((e.clientX-r.left)/r.width-.5,-.5,.5);
+  const y=clamp((e.clientY-r.top)/r.height-.5,-.5,.5);
+  card.style.setProperty('--choice-tilt','perspective(740px) rotateX('+(-8*y)+'deg) rotateY('+(8*x)+'deg)');
+ }
+ function overAction(card,e){
+  const r=card.querySelector('.choice-cta').getBoundingClientRect();
+  return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
+ }
+ list.addEventListener('pointerdown',e=>{
+  const card=e.target.closest('[data-pick]');
+  if(!card||!e.isPrimary){gesture=null;resetTilt();return;}
+  const touch=e.pointerType!=='mouse';
+  gesture={card,id:e.pointerId,touch,valid:!touch||overAction(card,e),x:e.clientX,y:e.clientY};
+  if(touch&&!gesture.valid)tilt(card,e);
+ });
+ list.addEventListener('pointermove',e=>{
+  if(!e.isPrimary)return;
+  if(e.pointerType==='mouse'){
+   const card=e.target.closest('[data-pick]');
+   if(card)tilt(card,e);else resetTilt();
+  }else if(gesture?.id===e.pointerId){
+   if(Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)>10)gesture.valid=false;
+   if(!gesture.valid)tilt(gesture.card,e);
+  }
+ });
+ list.addEventListener('pointerleave',resetTilt);
+ list.addEventListener('pointercancel',()=>{gesture=null;resetTilt();});
+ list.addEventListener('pointerup',e=>{
+  if(gesture?.id===e.pointerId&&gesture.touch){
+   gesture.valid=gesture.valid&&overAction(gesture.card,e);
+   resetTilt();
+  }
+ });
+ list.addEventListener('click',e=>{
+  const card=e.target.closest('[data-pick]'),press=gesture;
+  gesture=null;resetTilt();
+  if(!card)return;
+  if(e.detail!==0&&(press?.touch||e.pointerType==='touch'||(!press&&touchDisplay.matches))&&
+     (!press?.valid||press.card!==card))return;
+  selectCard(Number(card.dataset.pick));
+ });
+}
 $('evo-options').addEventListener('click',e=>{let b=e.target.closest('[data-evo]');if(b)chooseEvo(Number(b.dataset.evo));});
 $('school-upgrades').addEventListener('click',e=>{let b=e.target.closest('[data-upgrade]');if(b)buySchool(b.dataset.upgrade);});
 for(const [id,key] of [['setting-particles','particles'],['setting-numbers','numbers'],['setting-shake','shake'],['setting-auto-pause','autoPause']])$(id).addEventListener('change',e=>{opts[key]=e.target.checked;needsDraw=true;saveSettings();});
