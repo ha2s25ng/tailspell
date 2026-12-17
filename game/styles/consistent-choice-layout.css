@@ -1,0 +1,15 @@
+
+#app #cards #card-options { align-items:stretch;grid-auto-rows:1fr; }
+#app #cards .choice-card { display:grid!important;grid-template-rows:96px minmax(90px,1fr) 44px 38px;gap:8px;align-content:stretch;height:100%;min-height:290px;padding:8px 12px 12px; }
+#app #cards .choice-identity { order:0;min-height:0;height:96px;margin:0;padding:4px 0;align-content:center; }
+#app #cards .choice-name { font-size:clamp(16px,2.6vmin,23px);line-height:1.25;word-break:keep-all;overflow-wrap:break-word; }
+#app #cards .choice-effect { order:1;box-sizing:border-box;min-height:90px;margin:0;align-content:start; }
+#app #cards .choice-meta { order:2;min-height:24px;margin:0;padding-top:4px; }
+#app #cards .choice-cta { order:3;box-sizing:border-box;height:38px;min-height:38px;margin:0;align-self:end; }
+#app #cards .rare-card-sparks { position:absolute; }
+.codex-categories { display:flex;gap:8px;flex-wrap:wrap; }
+.codex-categories [aria-pressed="true"] { background:#e2ead5!important;box-shadow:inset 0 0 0 2px #8f9e78; }
+#app #codex .codex-tabs { max-height:32vh;overflow-y:auto;flex-shrink:0; }
+.codex-undiscovered { text-align:center;padding:25px 15px;color:#67725b; }
+.codex-undiscovered>strong { display:block;font-size:60px; }
+@media(max-height:520px) and (orientation:landscape){#app #cards .choice-card {grid-template-rows:70px minmax(65px,1fr) 34px 30px;min-height:215px;gap:5px;padding:4px 8px 8px;}#app #cards .choice-identity{height:70px;}#app #cards .choice-effect{min-height:65px;font-size:13px;}#app #cards .choice-cta{height:30px;min-height:30px;}#app #cards .choice-meta{min-height:20px;}}

@@ -1,0 +1,26 @@
+
+#lucky-draw .draw-board{width:min(870px,96%);max-height:94%;overflow:auto;padding:clamp(12px,2.4vw,28px)}
+.draw-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.draw-heading h2{font-size:clamp(20px,2.8vw,33px)}
+.draw-heading small{display:block;margin-top:3px;font-size:13px}
+.draw-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.draw-reward{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:270px;padding:14px;background:#fff6e5;border:2px solid #c6ac80;border-radius:20px;text-align:center}
+.draw-reward[data-tier="costume"]{background:linear-gradient(140deg,#f0e1fb,#fff1cb);border-color:#a67aaf}
+.draw-reward-art{height:clamp(120px,22vh,230px);max-width:100%;object-fit:contain;border-radius:10px}
+.draw-reward h3{font-size:clamp(17px,2vw,24px)}
+.draw-reward p{font-size:13px;line-height:1.5}
+.draw-controls{display:flex;align-items:center;flex-direction:column;gap:8px;margin-top:12px}
+.draw-controls .btn{width:100%}
+.draw-controls p{min-height:1.4em;font-size:12px}
+.draw-collection h3{margin:0 0 8px}
+.draw-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.draw-photo{display:grid;align-content:start;gap:4px;padding:5px;border:1px solid #c5b3c7;background:#fff9ee;border-radius:9px;min-width:0;font:inherit;font-size:11px;color:inherit}
+.draw-photo img,.draw-photo span:first-child{width:100%;aspect-ratio:1;object-fit:contain;display:grid;place-items:center;border-radius:5px;background:#f0e6ee}
+.draw-photo[disabled]{opacity:1;filter:none;cursor:default}
+.draw-rates{margin-top:14px;font-size:12px;line-height:1.6}
+.draw-rates summary{cursor:pointer;font-weight:800}
+.draw-rates ul{padding-left:18px;margin:6px 0}
+.draw-costumes-link{width:100%;margin-top:12px}
+#app .menu-board .buttons #draw-btn{grid-column:1/-1;min-height:38px!important;height:38px!important}
+@media(max-width:600px){.draw-layout{grid-template-columns:1fr}.draw-reward{min-height:200px}.draw-reward-art{height:150px}.draw-photo-grid{max-width:330px;margin:auto}}
+@media(prefers-reduced-motion:no-preference){.draw-reward[data-reveal="true"] .draw-reward-art{animation:draw-reveal .5s ease-out}@keyframes draw-reveal{from{opacity:.2;transform:translateY(9px) scale(.84)}to{opacity:1;transform:none}}}

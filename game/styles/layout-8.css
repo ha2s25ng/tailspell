@@ -1,0 +1,208 @@
+
+/* Keep name, level, and health in two readable rows at compact widths. */
+#app #hud .hud-player :is(.player-name,.hud-health) {
+  gap: 4px;
+  white-space: nowrap;
+  line-height: 1.2;
+  text-shadow: none !important;
+}
+#app #hud .hud-player :is(#level,#hp) {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+  text-shadow: none !important;
+}
+#app #hud .hud-player .stats { min-width: 0; gap: 3px; }
+
+#app #pause .pause-emblem .pause-bars { border-inline: 3px solid #fff5df; }
+@media (max-width: 720px) {
+  #app #hud #weapon-slots .slot:not(.slot-empty) {
+    display: flex !important;
+    flex-direction: column;
+    gap: 2px;
+  }
+  #app #hud #weapon-slots .slot-info {
+    width: 100%;
+    padding: 0;
+    text-align: center;
+  }
+}
+#app #hud .survival-status .survival-left {
+  --gear-tile: clamp(38px,5.15vw,54px);
+  gap: 7px;
+}
+#app #hud .survival-status .hud-player:has(#portrait) {
+  width: min(100%,clamp(160px,20vw,218px)) !important;
+  gap: 8px;
+  padding: 6px 12px 6px 8px;
+}
+#app #hud .survival-status .woodland-portrait { width: clamp(35px,4.6vw,52px); }
+#app #hud .survival-status .hud-player #hp { font-size: clamp(16px,1.75vw,22px); }
+#app #hud .survival-status .hud-player .track { height: 9px !important; min-height: 9px; }
+#app #hud .survival-status #weapon-slots { gap: 6px !important; flex-wrap: wrap; }
+#app #hud .survival-status #weapon-slots .slot:not(.slot-empty) {
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+  width: var(--gear-tile) !important;
+  height: var(--gear-tile) !important;
+  gap: 0;
+  padding: 4px 5px 4px !important;
+}
+#app #hud .survival-status .survival-left #weapon-slots .slot .ico {
+  display: grid; place-items: center; min-width: 0; min-height: 0;
+  width: 100% !important; height: 0 !important; flex: 1 1 0;
+  aspect-ratio: auto;
+}
+#app #hud .survival-status .survival-left #weapon-slots .slot .ico img {
+  width: 100% !important; height: 100% !important;
+  max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain;
+}
+#app #hud .survival-status #weapon-slots .slot small {
+  position: static; align-self: flex-end; flex: 0 0 auto;
+  padding: 0 2px; line-height: 1.05; font-size: clamp(9px,1.05vw,12px);
+}
+@media (max-width:650px) and (orientation:portrait) {
+  #app:is([data-screen="playing"],[data-screen="intro"],[data-screen="pause"],[data-screen="cards"],[data-screen="evolution"]) {
+    --field-top: 164px;
+    height: min(100dvh,calc(56.25vw + 278px));
+  }
+  #app #hud .survival-status .survival-left { --gear-tile: clamp(32px,11vw,47px); gap: 5px 6px; }
+  #app #hud .survival-status .hud-player:has(#portrait) {
+    width: clamp(116px,35vw,164px) !important;
+    gap: 5px; padding: 5px 7px 5px 5px;
+  }
+  #app #hud .survival-status .woodland-portrait { width: clamp(30px,9.8vw,42px); }
+  #app #hud .survival-status .hud-player #hp { font-size: clamp(13px,3.9vw,17px); }
+  #app #hud .survival-status .hud-player .track { height: 7px !important; min-height: 7px; }
+  #app #hud .survival-status #weapon-slots { gap: 4px !important; }
+  #app #hud .survival-status #weapon-slots .slot:not(.slot-empty) { padding: 3px 4px !important; }
+  #app #hud .survival-status #weapon-slots .slot small { font-size: clamp(8px,2.65vw,11px); }
+}
+
+
+#app #leaderboard .rank-loadout { display:flex; flex-wrap:wrap; gap:4px; align-items:center; margin-top:4px; }
+#app #leaderboard .rank-loadout img { display:block; width:20px; height:20px; object-fit:contain; border-radius:4px; background:#fff8e9; }
+#app #leaderboard .rank-loadout .rank-outfit { width:23px; height:23px; background:#e2ead5; }
+@media(max-width:480px) { #app #leaderboard .rank-loadout img { width:16px; height:16px; } #app #leaderboard .rank-loadout .rank-outfit { width:19px; height:19px; } }
+
+#app #hud .survival-left #buffs[data-rage="true"] { color:#fff1d8 !important; background:#8a354b !important; border-color:#e8a491 !important; }
+
+#app #codex .codex-tabs { grid-template-columns:repeat(8,minmax(0,1fr)) !important; }
+#app #codex :is(.codex-tab,.codex-emblem) .new-magic-icon { display:block; object-fit:contain; object-position:center; }
+#app #codex .codex-summary { align-items:flex-start; }
+#app #codex .codex-emblem {
+ position:relative; display:block; flex:0 0 112px; box-sizing:border-box;
+ width:112px !important; min-width:112px !important; max-width:112px !important;
+ height:112px !important; overflow:hidden; contain:layout paint;
+}
+#app #codex .codex-emblem .new-magic-icon {
+ position:absolute; inset:0; margin:auto; width:88px !important; height:88px !important;
+ max-width:calc(100% - 16px) !important; max-height:calc(100% - 16px) !important;
+}
+#app #codex .codex-intro { min-width:0; }
+#app #codex .codex-heading { flex-wrap:wrap; gap:6px 12px; }
+@media(max-width:840px) {
+ #app #codex .codex-emblem {
+  flex-basis:72px; width:72px !important; min-width:72px !important; max-width:72px !important; height:72px !important;
+ }
+ #app #codex .codex-emblem .new-magic-icon { width:54px !important; height:54px !important; }
+ #app #codex .codex-summary { gap:12px; }
+}
+#app #hud .survival-status #weapon-slots .slot small {
+ align-self:center; text-align:center; color:#313e32 !important; background:transparent !important;
+ border:0 !important; box-shadow:none !important; text-shadow:none !important;
+}
+#app #hud .survival-status .survival-left #weapon-slots .slot .ico { justify-items:center; }
+#app #hud .survival-status .hud-right .survival-kills { gap:4px; }
+#app #hud .survival-status .hud-right .survival-kills img { width:clamp(20px,2.12vw,27px) !important; height:clamp(20px,2.12vw,27px) !important; }
+#app #hud #kills-hud { font-variant-numeric:tabular-nums; }
+@media(max-width:880px) { #app #codex .codex-tabs { grid-template-columns:repeat(5,minmax(0,1fr)) !important; } }
+@media(max-width:500px) { #app #codex .codex-tabs { grid-template-columns:repeat(4,minmax(0,1fr)) !important; } }
+
+#app #leaderboard .nemo-rank-layout {
+ grid-template-columns:minmax(190px, .72fr) minmax(0, 2fr);
+ gap:16px;
+}
+#app #leaderboard .nemo-rank-right { container:rankings / inline-size; }
+#app #leaderboard :is(.nemo-rank-table-head,.nemo-rank-row) {
+ grid-template-columns:minmax(0, 1.12fr) minmax(76px, .67fr) minmax(0, 1.65fr);
+ column-gap:12px;
+ padding-inline:12px;
+}
+#app #leaderboard .nemo-rank-table-head {
+ color:#45624e; background:#e7eddd; font-size:11px; border-radius:10px;
+}
+#app #leaderboard .nemo-rank-list {
+ display:grid; gap:6px; margin-top:6px; padding-right:3px; scrollbar-gutter:stable;
+}
+#app #leaderboard .nemo-rank-row {
+ padding-block:8px; min-height:62px; background:#fcf9ee; border:1px solid #dedfc9;
+ border-radius:10px; color:#304437;
+}
+#app #leaderboard .nemo-rank-row.is-mine {
+ background:#edf1e3; border-color:#b9c6aa;
+}
+#app #leaderboard .rank-player {
+ min-width:0; display:flex; align-items:center; gap:7px;
+}
+#app #leaderboard .rank-place {
+ display:grid; place-items:center; flex:none; min-width:27px; height:24px;
+ padding:0 4px; border-radius:7px; background:#e8ebdc; color:#4a6250;
+ font:inherit; font-weight:800; font-variant-numeric:tabular-nums;
+}
+#app #leaderboard .rank-place[data-podium="1"] { background:#f5e1ad; color:#674719; }
+#app #leaderboard .rank-place[data-podium="2"] { background:#e7e9e5; color:#495654; }
+#app #leaderboard .rank-place[data-podium="3"] { background:#f0ddca; color:#784e36; }
+#app #leaderboard .rank-player .rank-loadout { flex:none; margin:0; }
+#app #leaderboard .rank-player .rank-outfit {
+ width:32px; height:32px; border-radius:50%; padding:2px;
+ border:1px solid #ced7be; background:#f2f2df;
+}
+#app #leaderboard .rank-identity { min-width:0; }
+#app #leaderboard .rank-name {
+ display:block; font-size:13px; line-height:1.25;
+ word-break:keep-all; overflow-wrap:anywhere;
+}
+#app #leaderboard .rank-mine-label { margin-top:3px; color:#4c6950; }
+#app #leaderboard .rank-time {
+ display:block; font-size:15px; line-height:1.12; font-variant-numeric:tabular-nums;
+}
+#app #leaderboard .rank-stats { margin-top:4px; color:#5c6c58; }
+#app #leaderboard .rank-spells {
+ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px;
+ margin:0;
+}
+#app #leaderboard .rank-spell {
+ display:flex; align-items:center; gap:4px; min-width:0; padding:2px 4px;
+ color:#304437;
+ font-size:11px; line-height:1.22; word-break:keep-all; overflow-wrap:anywhere;
+}
+#app #leaderboard .rank-spell img {
+ flex:none; width:18px; height:18px; background:transparent;
+}
+#app #leaderboard .rank-missing { color:#697260; }
+#app #leaderboard .rank-more { margin:8px 0 0; }
+#app #leaderboard .rank-more[hidden] { display:none !important; }
+@media(max-width:770px) {
+ #app #leaderboard .nemo-rank-layout { grid-template-columns:minmax(0,1fr); gap:10px; }
+}
+@container rankings (max-width:445px) {
+ #app #leaderboard :is(.nemo-rank-table-head,.nemo-rank-row) {
+  grid-template-columns:minmax(0,1fr) auto; gap:7px; padding-inline:8px;
+ }
+ #app #leaderboard .nemo-rank-table-head span:last-child { display:none; }
+ #app #leaderboard .rank-record { text-align:right; }
+ #app #leaderboard .rank-gear { grid-column:1 / -1; }
+ #app #leaderboard .rank-gear:has(> .rank-missing) { display:none; }
+ #app #leaderboard .rank-player .rank-outfit { width:26px; height:26px; }
+}
+
+@media (max-width:430px) and (orientation:portrait) {
+}
+
+
+#stages .stage-card .stage-landmark-preview {
+ display:block; width:100%; height:clamp(36px,7.6vh,68px); margin:4px auto;
+ object-fit:contain; filter:drop-shadow(0 2px 2px #55644439); pointer-events:none;
+}

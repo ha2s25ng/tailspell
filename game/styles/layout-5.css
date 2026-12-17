@@ -1,0 +1,19 @@
+
+.nemo-shop-entry{background:linear-gradient(135deg,#ffefb1,#fbd9e7)!important;border-color:#a2719f!important}
+.nemo-shop-board{width:min(1150px,96%);height:min(780px,93%);overflow:auto;border:5px solid #79518b;border-radius:27px;background:linear-gradient(145deg,#fffbec,#f8eaf8);padding:17px 21px;box-shadow:0 11px #69487899,0 19px 40px #51395844;color:#634777}
+.nemo-shop-header{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:2px dashed #e3c6db;padding-bottom:12px}
+.nemo-shop-header h2{font-size:clamp(20px,3vw,38px);margin:3px 0}.nemo-shop-header p{font-size:clamp(10px,1vw,15px)}
+.nemo-shop-header>div:last-child{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+#shop-wallet{display:inline-block;background:#fff0c2;padding:9px 12px;border-radius:18px;font-size:clamp(12px,1.2vw,18px);white-space:nowrap}
+.nemo-shop-content{display:grid;grid-template-columns:minmax(190px,30%) 1fr;gap:18px;padding-top:14px;align-items:start}
+.nemo-shop-feature{min-width:0;text-align:center;border:3px solid #d9afd8;background:#fffbf5;border-radius:20px;padding:10px 13px}
+#shop-feature-art{display:block;width:min(100%,250px);aspect-ratio:1;margin:auto;object-fit:contain}
+.nemo-shop-feature h3{font-size:clamp(16px,1.8vw,24px)}.nemo-shop-feature p{font-size:clamp(10px,1.04vw,14px);margin:8px 0;line-height:1.4}
+#shop-action{display:block;width:100%;font-size:clamp(12px,1.2vw,16px)}
+.nemo-shop-feature .shop-hint{font-size:11px;color:#96789c}
+.nemo-shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-width:0}
+.nemo-shop-item{position:relative;min-width:0;border:3px solid #d6b4dc;background:#fff9f1;border-radius:17px;padding:6px 6px 10px;display:flex;align-items:center;flex-direction:column;gap:3px;color:#684778;cursor:pointer;transition:transform .13s,border-color .13s}
+.nemo-shop-item:hover{transform:translateY(-2px)}.nemo-shop-item.selected{border-color:#a66dc8;background:#f8edff}.nemo-shop-item.equipped{box-shadow:inset 0 0 0 2px #f1ca78}
+.nemo-shop-item img{width:min(100%,120px);height:clamp(75px,10vw,135px);object-fit:contain}
+.nemo-shop-item strong{font-size:clamp(10px,1.15vw,15px)}.nemo-shop-item small{font-size:clamp(10px,.9vw,13px);color:#976b9c}
+@media(max-width:770px){.nemo-shop-board{padding:8px}.nemo-shop-content{grid-template-columns:35% 1fr;gap:7px}.nemo-shop-feature{padding:7px}.nemo-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.nemo-shop-header{gap:5px}.nemo-shop-header>div:last-child{gap:3px}#shop-feature-art{width:100%}.nemo-shop-item{padding:4px;border-width:2px}.nemo-shop-item img{height:65px}.nemo-shop-header h2{font-size:17px}.nemo-shop-header p{font-size:9px}.nemo-shop-feature p{font-size:9px}}

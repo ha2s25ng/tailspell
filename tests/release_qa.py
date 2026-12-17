@@ -29,13 +29,13 @@ class TestServer(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?", 1)[0]
-        if path in ("/", "/index.html"):
-            data = (ROOT / "index.html").read_text()
+        if path == "/game/engine.js":
+            data = (ROOT / "game/engine.js").read_text()
             marker = "window.__NEMO_SAFE_UPDATE__=()=>screen==='menu';"
             assert data.count(marker) == 1, "Test hook insertion point changed"
             data = data.replace(marker, HOOK + marker).encode()
             self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Type", "application/javascript; charset=utf-8")
             self.end_headers()
             self.wfile.write(data)
         elif path == "/ranking-config.json":

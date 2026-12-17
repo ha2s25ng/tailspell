@@ -1,0 +1,28 @@
+
+#app #hud .survival-status .hud-player:has(#portrait) {
+  background: transparent url("../../assets/woodland-ui-v5614/capsule.webp") center / 100% 100% no-repeat !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#app #hud .survival-status #survival-timer { padding: 9px 13px 8px; min-width: clamp(78px,11vw,145px); }
+#app #hud .survival-status #survival-timer .clock { font-size: clamp(19px,2.55vw,31px) !important; }
+#app #hud .survival-status #survival-timer .timer-content { display: grid; place-items: center; padding: 0; }
+#app #hud .survival-status .hud-player:has(#portrait) { width: min(100%,185px) !important; }
+#app #hud .survival-status .hud-player .stats { min-width: 0; flex: 1; }
+#app #hud .survival-status .hud-player .hud-health { gap: 4px; }
+#app #hud .survival-status .hud-player .woodland-heart { width: 16px; height: 16px; flex: none; }
+#app #hud .survival-status .hud-player #hp { font: 800 18px/1.16 "Noto Sans KR", system-ui, sans-serif; letter-spacing: -.025em; font-variant-numeric: tabular-nums; white-space: nowrap; color: #3b2930 !important; }
+#app #hud .survival-status .hud-player .track { height: 8px !important; min-height: 8px; margin-top: 3px; overflow: hidden; background: #e8ccc3 !important; box-shadow: inset 0 1px #c4948b !important; }
+#app #hud .survival-status .hud-player .track > i { background: linear-gradient(90deg,#b65368,#d08086) !important; }
+#app #hud .survival-status .hud-player[data-health="low"] #hp { color: #922e42 !important; }
+#app #hud .survival-status .hud-player[data-health="low"] .track > i { background: #a4334c !important; }
+#app #hud .survival-status .hud-player[data-healing="true"] .track > i { background: #83b569 !important; box-shadow: inset 0 1px #d7f0b4; }
+@media (max-width: 590px) {
+  #app #hud .survival-status .hud-player:has(#portrait) { width: min(100%,138px) !important; }
+  #app #hud .survival-status .hud-player #hp { font-size: clamp(12px,3.5vw,15px); }
+  #app #hud .survival-status .hud-player .woodland-heart { width: 13px; height: 13px; }
+  #app #hud .survival-status .hud-player .track { height: 7px !important; min-height: 7px; }
+}
+@media (max-width: 480px) {
+  #app #hud .survival-status #survival-timer { padding: 7px 8px 6px; }
+}

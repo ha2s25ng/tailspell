@@ -1,0 +1,77 @@
+
+#app #cards .choice-card[data-kind="rare"]{
+ --ink:#fff5e8;
+ --wash:#6b4785;
+ --edge:#bb97ce;
+ position:relative;
+ isolation:isolate;
+ color:var(--ink);
+ border:1px solid #d7aad9 !important;
+ border-radius:15px !important;
+ background:radial-gradient(ellipse at 12% 3%,#875a9e 0%,transparent 45%),
+            linear-gradient(155deg,#684378,#513463 59%,#3d2a56) !important;
+ box-shadow:0 3px #402a57,inset 0 0 0 2px #f3cd9b28,0 0 0 3px #b685c32e,0 8px 18px #50326838 !important;
+}
+#app #cards .choice-card[data-kind="rare"]::before{
+ content:"";
+ position:absolute;
+ z-index:-1;
+ inset:0;
+ pointer-events:none;
+ background:linear-gradient(116deg,transparent 26%,#fff3d124 46%,#f3d4ff3b 51%,transparent 71%);
+ transform:translateX(-120%);
+}
+#app #cards .choice-card[data-kind="rare"] .choice-identity{
+ background:transparent;
+ color:#fff5e8;
+ border-bottom:1px solid #efcbad54;
+}
+#app #cards .choice-card[data-kind="rare"] .choice-name{color:#fff5e8}
+#app #cards .choice-card[data-kind="rare"] .choice-type{
+ display:inline-flex;align-items:center;gap:5px;width:max-content;
+ padding:2px 7px;margin-bottom:4px;border:1px solid #f1cc83;border-radius:999px;
+ background:#ffecb4;color:#4c3059;
+}
+#app #cards .choice-card[data-kind="rare"] .choice-type::before{
+ content:"";width:7px;height:7px;background:currentColor;
+ clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+}
+#app #cards .choice-card[data-kind="rare"] .choice-effect{
+ background:#2f193d80;
+ border-color:#dfb6ec80;
+ color:#fff5eb;
+}
+#app #cards .choice-card[data-kind="rare"] .choice-effect small{color:#f8d9aa}
+#app #cards .choice-card[data-kind="rare"] .choice-copy{color:#f9ecfb}
+#app #cards .choice-card[data-kind="rare"] .choice-meta{color:#ebd6f7;border-color:#efdafa54}
+#app #cards .choice-card[data-kind="rare"] .choice-cta{
+ background:linear-gradient(180deg,#8655a1,#674180) !important;
+ border-color:#c198d7 !important;
+ color:#fff8ea !important;
+}
+#app #cards .choice-card[data-kind="rare"] .choice-cta kbd{
+ background:#503364 !important;
+ color:#fff8ea;
+ border-color:#bb97ce;
+}
+#app #cards .choice-card[data-kind="rare"] .choice-icon{
+ background:radial-gradient(circle,#f0c88e88 5%,#d8a4ee44 45%,transparent 70%);
+}
+#app #cards .choice-card[data-kind="rare"] .rare-card-sparks{
+ position:absolute;z-index:1;inset:3px;pointer-events:none;overflow:hidden;border-radius:inherit;
+}
+#app #cards .choice-card[data-kind="rare"] .rare-card-sparks::before,
+#app #cards .choice-card[data-kind="rare"] .rare-card-sparks::after{
+ content:"";position:absolute;width:15px;height:15px;background:#ffe4a6;
+ clip-path:polygon(50% 0,60% 39%,100% 50%,60% 61%,50% 100%,40% 61%,0 50%,40% 39%);
+}
+#app #cards .choice-card[data-kind="rare"] .rare-card-sparks::before{top:6px;right:5px}
+#app #cards .choice-card[data-kind="rare"] .rare-card-sparks::after{bottom:5px;left:3px;width:10px;height:10px}
+@media(prefers-reduced-motion:no-preference){
+ #app #cards .choice-card[data-kind="rare"]::before{animation:rare-sheen 4.8s ease-in-out infinite}
+ #app #cards .choice-card[data-kind="rare"] .rare-card-sparks::before{animation:rare-starlight 3.4s ease-in-out infinite}
+ #app #cards .choice-card[data-kind="rare"] .rare-card-sparks::after{animation:rare-starlight 3.4s 1.2s ease-in-out infinite}
+ #app #cards .choice-card[data-kind="rare"][data-reveal="true"]::before{animation-delay:-.25s}
+ @keyframes rare-sheen{0%{transform:translateX(-120%)}30%,100%{transform:translateX(120%)}}
+ @keyframes rare-starlight{0%,100%{opacity:.65;transform:scale(.8)}38%{opacity:1;transform:scale(1.2)}}
+}

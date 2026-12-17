@@ -59,7 +59,7 @@ module.exports=()=>{
   for(let i=0;i<3;i++){const t=get('loot-slot-track-'+i).attrs.transform;assert(t.endsWith('541)'));}view.cancel();tick(9999999);assert.equal(confirmed,1);
  });
  check('non-button keyboard input and held keys cannot dismiss the slot window',()=>{
-  const html=fs.readFileSync(path.join(__dirname,'../../index.html'),'utf8'),body=html.match(/\$\('slot-reward'\)\.addEventListener\('keydown',event=>\{([\s\S]*?)\n\}\);/)[1],handler=vm.runInNewContext('event=>{'+body+'}');
+  const html=fs.readFileSync(path.join(__dirname,'../../game/engine.js'),'utf8'),body=html.match(/\$\('slot-reward'\)\.addEventListener\('keydown',event=>\{([\s\S]*?)\n\}\);/)[1],handler=vm.runInNewContext('event=>{'+body+'}');
   for(const code of ['KeyW','Digit1','Escape','Enter','Space']){let prevented=false,stopped=false;handler({code,repeat:false,target:{closest:()=>null},preventDefault(){prevented=true;},stopPropagation(){stopped=true;}});assert(prevented&&stopped,code);}
   let prevented=false;handler({code:'Enter',repeat:true,target:{closest:()=>({})},preventDefault(){prevented=true;},stopPropagation(){}});assert(prevented);
  });

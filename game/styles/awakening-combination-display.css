@@ -1,0 +1,11 @@
+
+#app .awakening-combination{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-width:0;line-height:1.2;}
+#app .recipe-ingredient{display:flex;align-items:center;gap:5px;min-width:0;}
+#app .recipe-ingredient>span{display:grid;gap:2px;min-width:0;}
+#app .recipe-ingredient b{font-size:12px;white-space:nowrap;}
+#app .recipe-ingredient small{display:block;font-size:10px;opacity:.85;}
+#app .awakening-combination img.new-magic-icon{width:25px!important;height:25px!important;max-height:25px!important;object-fit:contain;flex-shrink:0;filter:none;}
+#app .recipe-plus{font-size:19px;color:#e8c677;}
+#app #cards .choice-meta{display:flex;align-items:center;}
+#app #codex .awakening-combination{max-width:420px;margin:16px auto;padding:12px;border:1px solid #cfbc97;border-radius:15px;background:#f8efdf;}
+@media(max-height:520px) and (orientation:landscape){#app .recipe-ingredient b{font-size:10px;}#app .recipe-ingredient small{font-size:9px;}#app .awakening-combination img.new-magic-icon{width:20px!important;height:20px!important;max-height:20px!important;}}

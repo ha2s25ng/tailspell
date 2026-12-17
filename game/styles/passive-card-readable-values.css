@@ -1,0 +1,6 @@
+
+#app #cards .choice-effect strong.passive-effect { display:grid !important; gap:5px; min-width:0; }
+#app #cards .passive-effect-label { display:flex; flex-wrap:wrap; align-items:center; gap:4px 7px; font-size:clamp(12px,1.7vmin,15px); line-height:1.4; word-break:keep-all; }
+#app #cards .passive-effect-condition { font-size:.82em; font-weight:600; white-space:nowrap; }
+#app #cards .passive-effect-values { display:flex; flex-wrap:nowrap; align-items:center; gap:.40em; white-space:nowrap; font-size:clamp(14px,2.2vmin,19px); line-height:1.25; font-variant-numeric:tabular-nums; }
+#app #cards .passive-effect-values>span { white-space:nowrap; }

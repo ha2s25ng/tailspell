@@ -1,0 +1,12 @@
+
+#app #cards .choice-card[data-kind="awakening"]{--wash:#443052;--ink:#fff0cc;--edge:#e2bb6d;background:linear-gradient(145deg,#443052,#241d38)!important;border:3px solid #dcb56b!important;border-radius:28px!important;overflow:hidden;background-clip:padding-box;box-shadow:0 0 0 2px #6f4c85,inset 0 0 18px #d2a6eb22!important;position:relative;}
+#app #cards .choice-card[data-kind="awakening"] .choice-identity{background:transparent;color:#fff2da;border-color:#cfad73;}
+#app #cards .choice-card[data-kind="awakening"] .choice-type{color:#f4d58e;font-weight:900;}
+#app #cards .choice-card[data-kind="awakening"] .choice-type::before{content:'✦ ';}
+#app #cards .choice-card[data-kind="awakening"] .choice-name{color:#fff4df;}
+#app #cards .choice-card[data-kind="awakening"] .choice-effect{color:#fff4df;background:#5b4166;border-color:#b591c3;}
+#app #cards .choice-card[data-kind="awakening"] .choice-meta{color:#e9d6f0;}
+#app #cards .choice-card[data-kind="awakening"] .choice-cta{color:#513e29!important;background:linear-gradient(#ffedbf,#dfbb73)!important;border-color:#efcf8a!important;}
+#app #cards .choice-card[data-kind="awakening"]::after{content:'✧';position:absolute;right:12px;top:12px;color:#ffe9a8;font-size:23px;pointer-events:none;animation:awakening-glimmer 2s ease-in-out infinite;}
+@keyframes awakening-glimmer{50%{opacity:.45;transform:scale(.75);}}
+@media(prefers-reduced-motion:reduce){#app #cards .choice-card[data-kind="awakening"]::after{animation:none;}}

@@ -1,0 +1,24 @@
+
+#app #hud .survival-clock {
+ display:grid;
+ justify-items:center;
+}
+#app #hud .survival-status .survival-clock #survival-timer .timer-content {
+ inset:29% 13% 17%;
+}
+#app #hud .survival-status .survival-clock #survival-timer #time {
+ line-height:1;
+ letter-spacing:0;
+ font-variant-numeric:tabular-nums;
+}
+#evo-options .evo-variant-name { display:block; margin-bottom:4px; }
+@media (max-width:650px) and (orientation:portrait) {
+ #app #hud .survival-clock { grid-area:timer; justify-self:start; }
+ #app #hud .survival-status .survival-clock #survival-timer { grid-area:auto; justify-self:center; }
+}
+
+#app .rank-prize-summary { margin:8px 0; color:#415c48; font-size:11px; }
+#app .rank-podium { display:flex; flex-wrap:wrap; gap:5px 8px; margin:6px 0; color:#415c48; font-size:11px; }
+#app .rank-podium span { display:inline-flex; gap:4px; align-items:center; padding:2px 8px 2px 3px; background:#eeeedf; border:1px solid #d5d8bc; border-radius:8px; }
+#app .rank-podium img { width:23px; height:23px; object-fit:contain; }
+#app .nemo-shop-item[data-costume^="victory-"] { border-color:#997a4d; }

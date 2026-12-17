@@ -1,0 +1,9 @@
+
+  .nemo-name-board{width:min(470px,82%);padding:25px 28px}
+  .nemo-name-board label{display:block;margin:16px auto 8px;font-size:15px;text-align:left;max-width:330px}
+  .nemo-name-board input{display:block;width:100%;max-width:330px;margin:auto;padding:12px 14px;border:3px solid #a681b7;border-radius:15px;background:#fffdfa;color:#694880;font:inherit;font-size:17px;outline-offset:3px}
+  .nemo-name-board input:focus-visible{outline:3px solid #f5ce79}
+  .nemo-name-board .nemo-name-continue{display:block;margin:17px auto 0;max-width:330px;width:100%}
+  .nemo-name-error{min-height:21px;margin-top:9px!important;color:#ad4870;font-size:12px}
+  .nemo-name-help{margin-top:10px!important;font-size:11px;color:#94739a}
+  #nemo-name-change{font-size:clamp(11px,1vw,15px);padding:7px 12px;min-height:34px}
