@@ -155,7 +155,7 @@
 #app #lucky-draw[data-draw-mode="equipment"] .capsule-machine{width:min(350px,94%);aspect-ratio:1;height:auto}
 #app #lucky-draw[data-draw-mode="equipment"] .machine-art{width:100%;height:100%;object-fit:contain}
 #app #lucky-draw[data-draw-mode="equipment"] :is(.machine-crank,.machine-coin){display:none!important}
-#app #lucky-draw[data-draw-mode="equipment"] .capsule-open{width:82%;height:82%;max-width:none;left:9%;top:2%;bottom:auto;transform:none;background:url('./chest.png') center/contain no-repeat;box-shadow:none;border:0;animation:gear-chest-ready 1.4s ease-in-out infinite alternate}
+#app #lucky-draw[data-draw-mode="equipment"] .capsule-open{width:82%;height:82%;max-width:none;left:9%;top:2%;bottom:auto;transform:none;background:url('./chest.webp') center/contain no-repeat;box-shadow:none;border:0;animation:gear-chest-ready 1.4s ease-in-out infinite alternate}
 #app #lucky-draw[data-draw-mode="equipment"] .capsule-open>span{display:none}
 #app #lucky-draw[data-draw-mode="equipment"] .capsule-stage:is([data-phase="ready"],[data-phase="drop"],[data-phase="opening"]) .capsule-machine{opacity:0}
 #app #lucky-draw[data-draw-mode="equipment"] .capsule-stage[data-phase="opening"] .capsule-open{animation:gear-chest-open .65s forwards}

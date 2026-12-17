@@ -15,7 +15,7 @@
  }
  function stillReels(){lastSymbols.forEach((symbol,i)=>paintReel(i,motion.frame([symbol],1)));}
  function cancelTimers(){clearTimeout(pickupTimer);clearTimeout(rewardTimer);clearTimeout(healTimer);}
- function pickupLabel(){return '<img src="./assets/slot-machine-v1/machine.png" alt="" width="40" height="40"><span class="pickup-label">아이템 획득 테스트<small>먹는 순간 자동으로 돌아가요</small></span>';}
+ function pickupLabel(){return '<img src="./assets/slot-machine-v1/machine.webp" alt="" width="40" height="40"><span class="pickup-label">아이템 획득 테스트<small>먹는 순간 자동으로 돌아가요</small></span>';}
  function autoChoose(result){
   if(!result.choices)return;const current=epoch,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   rewardTimer=setTimeout(()=>{if(current===epoch&&model.state.pending)showChoices();},reduced?180:result.id==='jackpot'?1500:700);

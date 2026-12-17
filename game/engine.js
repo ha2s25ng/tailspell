@@ -122,7 +122,7 @@ const fmt=t=>`${String(Math.floor(t/60)).padStart(2,'0')}:${String(Math.floor(t%
 Object.assign(ASSET_DATA,{
  fx_star:'./assets/v550/fx_star.webp',
  fx_ice:'./assets/v550/fx_ice.webp',
- pickupSlotMachine:'./assets/slot-machine-v51814/pickup.png',
+ pickupSlotMachine:'./assets/slot-machine-v51814/pickup.webp',
  fx_coin:'./assets/v550/fx_coin.webp',
  fx_magnet:'./assets/v550/fx_magnet.webp',
  fx_potion:'./assets/v550/fx_potion.webp',
@@ -160,12 +160,12 @@ const ENEMY_ART={
  'thorn-guardian':[4.30,3.62],'moonwing-queen':[5.0,3.42],'storm-owl':[4.48,3.83],
 };
 for(const kind of Object.keys(ENEMY_ART)){
- ASSET_DATA['enemy_'+kind]=NEW_FOREST_ENEMIES.has(kind)?'./assets/forest-enemies-v5641/'+kind+'.png':'./assets/monsters-v553/'+kind+'.webp';
+ ASSET_DATA['enemy_'+kind]=NEW_FOREST_ENEMIES.has(kind)?'./assets/forest-enemies-v5641/'+kind+'.webp':'./assets/monsters-v553/'+kind+'.webp';
 }
 ASSET_DATA['enemy_root-boar']='./assets/campaign-v570/boar-idle.webp';
 ASSET_DATA['enemy_root-boar_gait']='./assets/campaign-v570/boar-walk.webp';
 for(const kind of Object.keys(ENDLESS_ENEMIES))ASSET_DATA['enemy_'+kind]='./assets/endless-v588/'+kind+'.webp';
-for(const boss of LATE_BOSSES)ASSET_DATA['enemy_'+boss.art]='./assets/forest-bosses-v5642/'+boss.art+'.png';
+for(const boss of LATE_BOSSES)ASSET_DATA['enemy_'+boss.art]='./assets/forest-bosses-v5642/'+boss.art+'.webp';
 ASSET_DATA['enemy_endless-thorn-guardian_gait']='./assets/thorn-guardian-v589/walk.webp';
 const ENEMY_DIRECTION_FRAME=144;
 const ENEMY_DIRECTION_KINDS=[...Object.keys(ENEMY_ART),'endless-thorn-guardian'];
@@ -179,7 +179,7 @@ const ENEMY_STRIDE_LENGTH={green:.86,blue:.96,petal:.84,armor:.95,bramble:.93,th
  'thorn-guardian':1.60,webcap:1.03,shardling:.82,moonbloom:1.05};
 const JELLY_GAITS=new Set(['green','blue','petal','armor','boss']);
 const FLYING_ENEMIES=new Set(['moth','firefly','moonwing-queen','storm-owl']);
-for(const kind of NEW_FOREST_ENEMIES)ASSET_DATA['enemy_'+kind+'_gait']=kind==='bramble'?SPELL_ART+'bramble-gait.webp':'./assets/forest-motion-v5643/'+kind+'.png';
+for(const kind of NEW_FOREST_ENEMIES)ASSET_DATA['enemy_'+kind+'_gait']=kind==='bramble'?SPELL_ART+'bramble-gait.webp':'./assets/forest-motion-v5643/'+kind+'.webp';
 const ENEMY_MOTION_KINDS=new Set(['armor','blue','fat','firefly','flower','green','horn','petal','spark','spore']);
 for(const kind of ENEMY_MOTION_KINDS){
  for(const frame of ['move-1','move-2','attack','hit']){
@@ -191,24 +191,24 @@ ASSET_DATA.ui_magic='./assets/polish-v554/magic-wand.webp';
 Object.assign(ASSET_DATA,{"ui_magic":"./assets/interface-art-v5620/magic.webp","ui_quick":"./assets/interface-art-v5620/quick.webp","ui_lucky":"./assets/interface-art-v5620/lucky.webp","ui_big":"./assets/interface-art-v5620/big.webp","ui_cloak":"./assets/interface-art-v5620/cloak.webp","ui_shoes":"./assets/interface-art-v5620/shoes.webp","ui_magnet":"./assets/interface-art-v5620/magnet.webp"});
 const FOREST_ART='./assets/storybook-forest-v5633/';
 Object.assign(ASSET_DATA,{
- windmill:FOREST_ART+'windmill.png',
- tree_pink:FOREST_ART+'flower-tree.png',
- tree_green:FOREST_ART+'oak.png',
- pond:FOREST_ART+'pond-full.png',
- rock:FOREST_ART+'rock.png',
- bush:FOREST_ART+'berry-bush.png',
- mushroom:FOREST_ART+'mushrooms.png',
- flowers:FOREST_ART+'flowers.png',
+ windmill:FOREST_ART+'windmill.webp',
+ tree_pink:FOREST_ART+'flower-tree.webp',
+ tree_green:FOREST_ART+'oak.webp',
+ pond:FOREST_ART+'pond-full.webp',
+ rock:FOREST_ART+'rock.webp',
+ bush:FOREST_ART+'berry-bush.webp',
+ mushroom:FOREST_ART+'mushrooms.webp',
+ flowers:FOREST_ART+'flowers.webp',
  groundFull:FOREST_ART+'meadow.jpg'
 });
-ASSET_DATA.cloudFamiliar='./assets/forest-enemies-v5641/cloud-familiar.png';
+ASSET_DATA.cloudFamiliar='./assets/forest-enemies-v5641/cloud-familiar.webp';
 ASSET_DATA.pickupBroom='./assets/forest-pickups-v591/magic-broom.webp';
-ASSET_DATA.pickupCrystal='./assets/forest-pickups-v5637/xp-crystal.png';
-ASSET_DATA.pickupBone='./assets/forest-pickups-v5637/health-bone.png';
-ASSET_DATA.ui_gold='./assets/nemo-wardrobe-v5631/gold-pouch.png';
-ASSET_DATA.ui_heal='./assets/nemo-wardrobe-v5631/sweet-snack.png';
+ASSET_DATA.pickupCrystal='./assets/forest-pickups-v5637/xp-crystal.webp';
+ASSET_DATA.pickupBone='./assets/forest-pickups-v5637/health-bone.webp';
+ASSET_DATA.ui_gold='./assets/nemo-wardrobe-v5631/gold-pouch.webp';
+ASSET_DATA.ui_heal='./assets/nemo-wardrobe-v5631/sweet-snack.webp';
 for(const [i,map] of [...CAMPAIGN_MAPS,SURVIVAL_MAP].entries())ASSET_DATA[map.key]=map.art??'./assets/campaign-v573/landmark-'+(i+1)+'.webp?v=5.9.0';
-for(const id of ['windstep','leafguard','emberheart','honeypouch'])ASSET_DATA['ui_'+id]='./assets/passives-v580/'+id+'.png';
+for(const id of ['windstep','leafguard','emberheart','honeypouch'])ASSET_DATA['ui_'+id]='./assets/passives-v580/'+id+'.webp';
 Object.assign(ASSET_DATA,NEMO_WORLD_RENEWAL.assetPaths,NEMO_STORYBOOK_WORLD.assetPaths);
 for(const [kind,art] of Object.entries(NEMO_WORLD_RENEWAL_ART.enemies)){
  ASSET_DATA['renewalEnemy_'+kind]=art.assetPath;
@@ -290,21 +290,21 @@ const COSTUMES=[
  ["legend","전설의 멍법사",4600,"비취빛 예복과 잎사귀 관을 두른 전설 속 숲의 마법사.",16,12]
 ].map(([id,name,price,desc,hp,attack])=>({
  id,name,price,desc,hp,attack,
- atlas:id==='default'?'./assets/nemo-basic-v5111/walk.png':COSTUME_ART+id+'/walk.png',
- portrait:id==='default'?'./assets/wardrobe-portraits-v5122/nemo-default.webp':COSTUME_ART+id+'/portrait.png'
+ atlas:id==='default'?'./assets/nemo-basic-v5111/walk.webp':COSTUME_ART+id+'/walk.webp',
+ portrait:id==='default'?'./assets/wardrobe-portraits-v5122/nemo-default.webp':COSTUME_ART+id+'/portrait.webp'
 }));
 for(const [id,name,hp,attack,desc] of [
  ['patisserie','딸기 파티시에 니모',32,16,'딸기 베레모와 앞치마를 입은 숲속 파티시에.'],
- ['captain','별바다 선장 니모',22,20,'별바다를 여행하는 작은 선장.']])COSTUMES.push({id,name,price:0,drawOnly:true,hp,attack,desc:desc+' 행운의 뽑기 전용.',atlas:'./assets/adventure-v5100/'+id+'-walk.png',portrait:'./assets/adventure-v5100/'+id+'-portrait.webp'});
+ ['captain','별바다 선장 니모',22,20,'별바다를 여행하는 작은 선장.']])COSTUMES.push({id,name,price:0,drawOnly:true,hp,attack,desc:desc+' 행운의 뽑기 전용.',atlas:'./assets/adventure-v5100/'+id+'-walk.webp',portrait:'./assets/adventure-v5100/'+id+'-portrait.webp'});
 COSTUMES.push({id:'dreamstar',name:'꿈별 수호자 니모',price:0,drawOnly:true,hp:28,attack:18,
  desc:'달빛 관과 오로라 날개로 꿈을 지키는 니모. 행운의 뽑기에서만 만날 수 있어요.',
- atlas:'./assets/capsule-v5916/dreamstar-walk-v5919.png',portrait:'./assets/adventure-v5100/dreamstar-portrait.webp'});
+ atlas:'./assets/capsule-v5916/dreamstar-walk-v5919.webp',portrait:'./assets/adventure-v5100/dreamstar-portrait.webp'});
 const VICTORY_COSTUMES=[
  {id:'victory-gold',name:'승리의 니모 · 황금',hp:24,attack:15,place:1},
  {id:'victory-silver',name:'승리의 니모 · 백은',hp:22,attack:14,place:2},
  {id:'victory-bronze',name:'승리의 니모 · 청동',hp:21,attack:13,place:3}
-].map(outfit=>({...outfit,portrait:'./assets/victory-v584/'+outfit.id+'.png',
- atlas:'./assets/victory-v584/'+outfit.id+'-walk.png',
+].map(outfit=>({...outfit,portrait:'./assets/victory-v584/'+outfit.id+'.webp',
+ atlas:'./assets/victory-v584/'+outfit.id+'-walk.webp',
  desc:'지난 주 무한 생존 순위 보상. 이번 주에 입을 수 있어요.'}));
 COSTUMES.push(...VICTORY_COSTUMES);
 for(const outfit of COSTUMES){

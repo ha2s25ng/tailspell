@@ -5,7 +5,7 @@
   "portrait": "portrait.webp",
   "portraitLarge": "portrait-large.webp",
   "walk": {
-    "file": "walk-8.png",
+    "file": "walk-8.webp",
     "frameSize": 96,
     "columns": 8,
     "rows": [
@@ -19,7 +19,7 @@
     "mirrorLeft": true
   },
   "compatibilityWalk": {
-    "file": "walk.png",
+    "file": "walk.webp",
     "columns": 4,
     "rows": 5,
     "frameSize": 96

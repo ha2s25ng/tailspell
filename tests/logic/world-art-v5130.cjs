@@ -128,7 +128,7 @@ module.exports=function worldArtChecks(){
      assert.ok(Math.abs(args[5]+args[7]*234/256)<1e-10,kind+' foot anchor');
     }
     for(const call of drawCalls)assert.ok(call.args.every(Number.isFinite),'finite in-game image coordinates');
-    assert.equal(drawCalls.some(call=>/enemy-directions-v5813|creature-storybook-v597\/boss\.png/.test(call.src||'')),false,'renewed creatures must win before legacy atlas branches');
+    assert.equal(drawCalls.some(call=>/enemy-directions-v5813|creature-storybook-v597\/boss\.webp/.test(call.src||'')),false,'renewed creatures must win before legacy atlas branches');
    }
   }
  });

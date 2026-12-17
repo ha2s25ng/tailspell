@@ -2,8 +2,8 @@
   "tool": "built-in image_gen.imagegen",
   "transparent_background": true,
   "references": [
-    "../nemo-wardrobe-v5631/legend/portrait.png",
-    "../nemo-wardrobe-v5631/legend/walk.png"
+    "../nemo-wardrobe-v5631/legend/portrait.webp",
+    "../nemo-wardrobe-v5631/legend/walk.webp"
   ],
   "prompts": {
     "portrait": "Use case: precise-object-edit. Image 1 is the EDIT TARGET. Keep this EXACT same chibi Chihuahua face, body, head size, big simple brown eyes, large upright ears, white forehead blaze, short muzzle, smiling expression, big fluffy white tail, tiny paws, three-quarter-right pose, and thick smooth warm-brown outline. Match the original flat/simple soft pastel game icon painting EXACTLY; no realistic fur strands or detailed anatomy. Change CLOTHING ONLY: replace green leaf outfit and leaf circlet with Dreamstar Guardian costume: simple ivory cape with pastel lavender lining, small gold star clasp, pearl blue tunic, two SMALL rounded translucent lavender winglets behind shoulders, tiny crescent moon circlet. Keep accessories clean and simple, same visual density as original. Same transparent background, no text, no border, no ground shadow, no additional characters. Character occupies same bounds and scale as original.",

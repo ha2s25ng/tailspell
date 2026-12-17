@@ -6,7 +6,7 @@
 #app #achievements .achievement-card:has([data-achievement-claim$="-all"]){background:linear-gradient(145deg,#fff9ddbd,#f2e6f0a6);border-color:#d4bc86}
 #app #achievements .achievement-card footer{flex-wrap:wrap;gap:8px}
 #app #achievements .achievement-card footer button{min-height:44px}
-#app #achievements .achievement-reward img[src$="chest.png"]{width:29px;height:27px;object-fit:contain}
+#app #achievements .achievement-reward img[src$="chest.webp"]{width:29px;height:27px;object-fit:contain}
 @media(any-pointer:coarse) and (max-width:650px) and (orientation:portrait){
  #app[data-ui="glass"]:is(#app) #achievements .achievement-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
  #app[data-ui="glass"]:is(#app) #achievements .achievement-filters button{min-width:0;font-size:12px;padding:6px 3px;white-space:normal;line-height:1.3}

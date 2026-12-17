@@ -68,7 +68,7 @@ module.exports=()=>{
   for(const c of catalog){assert(fs.existsSync(path.join(root,c.icon)));assert(!/%|\+\d|→/.test(c.description),c.id+' detailed stats');}
   const source=fs.readFileSync(path.join(root,'assets/slot-machine-v1/slot.js'),'utf8');assert(!/localStorage|sessionStorage|fetch\(|rankUpload/.test(source));
   const production=fs.readFileSync(path.join(root,'index.html'),'utf8');assert(production.includes('slot-machine-v51815/model.js'));assert(!production.includes('slot-machine-v1/slot.js'));assert(!production.includes('TAILSPELL_SLOT_CATALOG'));
-  const art=path.join(root,'assets/slot-machine-v1/machine.png');assert(fs.statSync(art).size>100000);
+  const art=path.join(root,'assets/slot-machine-v1/machine.webp');assert(fs.statSync(art).size>100000);
  });
  const failures=results.filter(r=>r.error);return {passed:results.length-failures.length,total:results.length,failures,detail:'100000 random draws, sequential skill picks, reward locks, heal/gold fallback, cancellation, caps and isolated real-game labels'};
 };
