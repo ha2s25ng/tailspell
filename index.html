@@ -831,6 +831,7 @@
 </style><link rel="stylesheet" href="./assets/recipes-v5131/recipes.css"><link rel="stylesheet" href="./assets/regions-v5150/regions.css?v=5.18.39"><link rel="stylesheet" href="./assets/regions-v5150/card-spacing-v5151.css"><link rel="stylesheet" href="./assets/regions-v5150/card-design-v5153.css?v=5.18.39"><link rel="stylesheet" href="./assets/stage-v51226/recipe-rewards.css?v=5.18.39"><meta name="description" content="강아지들의 마법 생존 모험, 테일스펠. 무기와 패시브를 조합하고 새로운 각성을 발견하세요."><meta name="application-name" content="테일스펠"><meta property="og:type" content="website"><meta property="og:title" content="테일스펠 · Tailspell"><meta property="og:description" content="강아지들의 마법 생존 모험. 무기와 패시브를 조합하고 새로운 각성을 발견하세요."><meta property="og:url" content="https://ha2s25ng.github.io/tailspell/"><meta property="og:image" content="https://ha2s25ng.github.io/tailspell/assets/tailspell-v5171/icon-512.png"><meta name="twitter:card" content="summary"><link rel="canonical" href="https://ha2s25ng.github.io/tailspell/"><link rel="stylesheet" href="./assets/tailspell-v5171/brand.css?v=5.18.39"><link rel="stylesheet" href="./assets/glass-v5184/glass.css?v=5.18.39">
 <link rel="stylesheet" href="./assets/stage-v5186/stages.css?v=5.18.39"><link rel="stylesheet" href="./assets/awakening-v51814/cards.css?v=5.18.39"><link rel="stylesheet" href="./assets/slot-machine-v51815/rewards.css?v=5.18.39"><link rel="stylesheet" href="./assets/equipment-v51828/draw-room.css?v=5.18.39"><link rel="stylesheet" href="./assets/mobile-v51832/ui.css?v=5.18.39"><link rel="stylesheet" href="./assets/awakening-v51833/tiers.css?v=5.18.39">
 <link rel="stylesheet" href="./assets/motion/ui.css?v=5.18.39">
+<link rel="stylesheet" href="./assets/ui-v51840/home.css">
 <link rel="stylesheet" href="./assets/interface-v51839/system.css?v=5.18.39">
 </head><body><main aria-label="테일스펠 · 마법 생존 게임" id="app" data-ui="glass">
 <canvas aria-label="니모가 별 마법으로 몬스터와 싸우는 숲 필드" height="900" id="canvas" width="1600"></canvas><div id="glaze"></div><div id="vignette"></div>
@@ -860,39 +861,20 @@
 <dialog id="stage-recipe-dialog" aria-labelledby="stage-recipe-title"><header><div><small>스테이지 달성 보상</small><h2 id="stage-recipe-title">새로운 각성의 단서</h2></div><button class="btn" type="button" id="stage-recipe-close" autofocus>닫기</button></header><div id="stage-recipe-rewards"></div><p class="stage-recipe-footnote">발견한 조합은 마법 도감과 무기 선택 카드에서 확인할 수 있어요.</p></dialog>
 <div class="overlay menu-overlay" id="menu">
   <div class="menu-board">
-    <div class="menu-main">
-      <p class="menu-kicker">마법으로 살아남는 모험</p>
-      <div class="tailspell-brand"><img src="./assets/tailspell-v5171/icon-192.png" alt="" class="tailspell-mark"><h1 class="folio-title">테일스펠</h1></div>
-      <div class="menu-meta">
-        <p class="menu-money" id="menu-gold"><img src="./assets/pastel-ui-v5619/coin.webp" alt=""><span id="menu-gold-value">0 골드</span></p>
-        <span id="total-plays"></span>
-        <button class="btn" type="button" id="nemo-name-change"><span id="menu-profile-name">닉네임</span><span class="profile-edit">변경</span></button>
-      </div>
-      <section class="character-select" id="character-select" aria-label="모험 캐릭터 선택"></section>
-      <button class="btn stage-recipe-claim" id="stage-recipe-menu" type="button" hidden></button>
-      <div class="buttons">
-        <button class="btn primary" id="start"><img class="menu-button-icon" src="./assets/lobby-icons-v5618/paw.webp" alt="">스테이지 모험</button>
-        <button class="btn" id="survival-start">무한 생존</button>
-        <button class="btn" id="school-btn"><img class="menu-button-icon" src="./assets/equipment-v51821/art/walk.png" alt="">장비 · 강화</button>
 
-        <button class="btn nemo-shop-entry" id="shop-btn"><img class="menu-button-icon" src="./assets/lobby-icons-v5618/bag.webp" alt="">코스튬 상점</button>
-        <button class="btn" id="codex-btn"><img class="menu-button-icon" src="./assets/lobby-icons-v5618/book.webp" alt="">마법 도감</button>
-        <button class="btn menu-collect" id="draw-btn" type="button"><img class="menu-button-icon" src="./assets/capsule-v5916/capsule.webp" alt="">행운의 뽑기</button>
-        <button class="btn menu-collect" id="album-btn" type="button"><img class="menu-button-icon" src="./assets/wardrobe-portraits-v5122/nemo-default.webp" alt="">포토카드</button>
-        <button class="btn" id="patch-notes-btn" type="button"><img class="menu-button-icon" src="./assets/glass-v5181/patch-notes.png" alt="">패치노트</button>
-        <button class="btn" id="settings-btn"><img class="menu-button-icon" src="./assets/lobby-icons-v5618/settings.webp" alt="">설정</button>
-        <button class="btn nemo-leaderboard-menu" id="leaderboard-btn"><img class="menu-button-icon" src="./assets/lobby-icons-v5618/crown.webp" alt="">숲의 랭킹</button>
-        <button class="btn" id="achievements-btn"><img class="menu-button-icon" src="./assets/achievements-v51818/medal.svg" alt="">도전 과제<span id="achievements-ready" hidden aria-hidden="true"></span></button>
-      </div>
-      <p class="menu-controls menu-controls-keyboard"><span><kbd>WASD</kbd> 이동</span><span>마법 자동 시전</span><span><kbd>Esc</kbd> 일시 정지</span></p>
-      <p class="menu-controls menu-controls-touch">전투 화면을 끌어 이동 / 마법은 자동 시전</p>
+    <div class="skybar">
+     <button id="nemo-name-change"><b id="menu-profile-name"></b> ✎<small id="total-plays"></small></button>
+     <div id="menu-gold"><img src="./assets/pastel-ui-v5619/coin.webp" alt=""><span id="menu-gold-value"></span></div>
+     <button class="trail" id="settings-btn"><img class="trail-icon" src="./assets/lobby-icons-v5618/settings.webp" alt="">설정</button>
     </div>
-    <div class="menu-art" aria-hidden="true">
-      <div class="menu-art-mat"></div>
-      <img id="hero" alt="">
-      <img class="menu-monster menu-slime" src="./assets/world-v51226-art/green.webp" alt="">
-      <img class="menu-monster menu-mushroom" src="./assets/world-v51226-art/fat.webp" alt="">
-    </div>
+    <div class="tailspell-brand"><h1 class="folio-title">테일스펠</h1></div>
+    <button id="stage-recipe-menu" hidden></button><aside class="quests"><button class="trail" id="achievements-btn"><img class="trail-icon" src="./assets/achievements-v51818/medal.svg" alt="">도전과제<span id="achievements-ready" hidden aria-hidden="true"></span></button><button class="trail nemo-leaderboard-menu" id="leaderboard-btn"><img class="trail-icon" src="./assets/lobby-icons-v5618/crown.webp" alt="">랭킹</button><button class="trail" id="patch-notes-btn" type="button"><img class="trail-icon" src="./assets/glass-v5181/patch-notes.png" alt="">패치노트</button></aside>
+    <section id="character-select">
+     <button id="swap-pup"><img id="hero" alt=""><span id="pup-name"></span></button>
+     <div id="unlock-pup" hidden></div>
+    </section>
+    <div class="depart"><button class="trail primary" id="start"><img class="trail-icon" src="./assets/lobby-icons-v5618/paw.webp" alt="">스테이지 모험</button><button class="trail" id="survival-start">무한 생존</button></div>
+    <nav class="satchel"><button class="trail" id="school-btn"><img class="trail-icon" src="./assets/equipment-v51821/art/walk.png" alt="">장비·강화</button><button class="trail nemo-shop-entry" id="shop-btn"><img class="trail-icon" src="./assets/lobby-icons-v5618/bag.webp" alt="">코스튬</button><button class="trail menu-collect" id="draw-btn" type="button"><img class="trail-icon" src="./assets/capsule-v5916/capsule.webp" alt="">뽑기</button><button class="trail" id="codex-btn"><img class="trail-icon" src="./assets/lobby-icons-v5618/book.webp" alt="">도감</button><button class="trail menu-collect" id="album-btn" type="button"><img class="trail-icon" src="./assets/wardrobe-portraits-v5122/nemo-default.webp" alt="">포토카드</button></nav>
   </div>
 </div>
 <div class="overlay hidden" id="equipment" role="dialog" aria-modal="true" aria-labelledby="gear-title">
@@ -4901,10 +4883,21 @@ function selectCharacter(id){
  return true;
 }
 function renderCharacterSelect(){
- $('character-select').innerHTML=NEMO_CHARACTERS.map(c=>{
-  const owned=saved.charactersOwned.includes(c.id),selected=c.id===saved.characterEquipped;
-  return '<button type="button" class="character-choice" data-character="'+c.id+'" aria-pressed="'+selected+'" '+(!owned&&saved.gold<c.price?'disabled':'')+'><img src="'+(c.thumbnail||c.portrait)+'" alt=""><strong>'+c.name+'</strong><small>'+(selected?'선택 중':owned?'선택하기':c.price.toLocaleString('ko-KR')+' G 해금')+'</small></button>';
- }).join('');
+ const current=activeCharacter(),next=NEMO_CHARACTERS.find(c=>c.id!==current.id);
+ const swap=$('swap-pup'),panel=$('unlock-pup');
+ if(!swap.ownerDocument)return;
+ panel.hidden=true;
+ $('pup-name').textContent=current.name+'  ⇄';
+ swap.setAttribute('aria-label',current.name+' 선택 중, '+next.name+'로 전환');
+ swap.setAttribute('aria-pressed','true');
+ if(saved.charactersOwned.includes(next.id)){
+  swap.dataset.character=next.id;swap.onclick=null;panel.replaceChildren();
+ }else{
+  delete swap.dataset.character;
+  panel.innerHTML=`<img src="${next.thumbnail||next.portrait}" alt=""><b>${next.name}</b><button data-character="${next.id}" ${saved.gold<next.price?'disabled':''}>${next.price.toLocaleString('ko-KR')} 골드 해금</button><button aria-label="닫기">×</button>`;
+  swap.onclick=()=>{panel.hidden=!panel.hidden};
+  panel.lastElementChild.onclick=()=>{panel.hidden=true};
+ }
 }
 function activeCostume(){
  const reward=victoryOutfit();
