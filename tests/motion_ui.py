@@ -1,0 +1,52 @@
+"""Run a named UI check against the real game on loopback with an isolated save."""
+import functools, sys, threading
+from playwright.sync_api import sync_playwright
+import mobile_ui_qa as qa
+
+qa.HOOK += """
+Object.assign(window.__MOBILE_QA,{startSurvivalHorde,updateSurvivalHorde,
+ get edges(){return [SCREEN_W/2,SCREEN_H/2]},get toastTime(){return toastTimer},
+ get state(){return screen},setGold(n){saved.gold=n;persist()}});
+"""
+server=qa.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(qa.Server,directory=str(qa.ROOT)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+with sync_playwright() as pw:
+    browser=pw.webkit.launch() if 'webkit' in sys.argv else pw.chromium.launch(executable_path=r'C:\Program Files\Google\Chrome\Application\chrome.exe')
+    phone='phone' in sys.argv
+    page=browser.new_page(viewport=dict(width=390,height=844) if phone else dict(width=1280,height=720),has_touch=phone,is_mobile=phone)
+    page.set_default_timeout(5000)
+    url='http://127.0.0.1:%s/'%server.server_port
+    page.route('**/*',lambda r:r.continue_() if r.request.url.startswith((url,'data:')) else r.abort())
+    errors=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    page.goto(url,wait_until='domcontentloaded',timeout=30000)
+    page.locator('#nemo-name-input').fill('motion')
+    page.locator('.nemo-name-continue').click()
+    def js(body):
+        return page.evaluate('()=>{const q=window.__MOBILE_QA, el=s=>document.querySelector(s);'+body+'}')
+    case=sys.argv[1]
+    if case=='raid':
+        assert js("""q.begin();const g=q.g;g.map={landmarks:[]};g.treeDecor=[];
+        const [w,h]=q.edges,seen=new Set();
+        for(let i=0;i<100;i++){
+          g.enemies=[];g.survivalHorde=null;g.t=700;
+          g.camera={x:i<50?80:w,y:i<50?80:h};Object.assign(g.player,g.camera);
+          q.startSurvivalHorde(i%3?'flank':'stampede');
+          const e=g.survivalHorde,tip=el('#toast').textContent;
+          const labels=['위','아래','왼쪽','오른쪽'];
+          const pair=e.sides.length===2;
+          for(const s of e.sides){
+            seen.add(pair?(s<2?'vertical':'horizontal'):s);
+            if(!tip.includes(pair?(s<2?'위아래':'좌우'):labels[s]))throw Error(tip);
+            if(!el('#raid-warning [data-side="'+s+'"]'))throw Error('missing marker');
+            g.t=e.nextAt;const n=g.enemies.length;q.updateSurvivalHorde();
+            const spawned=g.enemies.slice(n);
+            if(!spawned.length||!spawned.every(m=>[m.y<g.camera.y-h,m.y>g.camera.y+h,m.x<g.camera.x-w,m.x>g.camera.x+w][s]))throw Error('wrong edge '+s);
+          }
+          g.boss={};q.updateSurvivalHorde();g.boss=null;
+          if(el('#raid-warning').children.length)throw Error('stale');
+        }return seen.size===6""")
+    assert not errors,errors
+    print('PASS',case,sys.argv[2:])
+    browser.close()
+server.shutdown()

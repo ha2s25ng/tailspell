@@ -1,0 +1,8 @@
+#raid-warning{position:absolute;inset:0;pointer-events:none;z-index:9}
+#app:not([data-screen="playing"]) #raid-warning{display:none}
+#raid-warning img{position:absolute;box-sizing:border-box;width:clamp(25px,3vw,36px);height:auto;padding:3px;background:#fff3ce;border:2px solid #934635;border-radius:50%}
+#raid-warning [data-side="0"]{top:var(--raid-top,1%);left:var(--raid-x,50%);transform:translateX(-50%)}
+@media(any-pointer:coarse){#app[data-screen="playing"]:has(#raid-warning [data-side="0"]) #toast{margin-top:32px!important}}
+#raid-warning [data-side="1"]{bottom:1%;left:50%;transform:translateX(-50%) rotate(180deg)}
+#raid-warning [data-side="2"]{top:50%;left:1%;transform:translateY(-50%) rotate(-90deg)}
+#raid-warning [data-side="3"]{top:50%;right:1%;transform:translateY(-50%) rotate(90deg)}

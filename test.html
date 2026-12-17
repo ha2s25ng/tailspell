@@ -831,9 +831,11 @@
 #stages .storybook-stage-prop{display:block;width:90px;height:90px;max-height:none;margin:-8px auto;background-size:400% 200%;background-position:33.3333% 100%;background-repeat:no-repeat}
 </style><link rel="stylesheet" href="./assets/recipes-v5131/recipes.css"><link rel="stylesheet" href="./assets/regions-v5150/regions.css?v=5.18.36"><link rel="stylesheet" href="./assets/regions-v5150/card-spacing-v5151.css"><link rel="stylesheet" href="./assets/regions-v5150/card-design-v5153.css?v=5.18.36"><link rel="stylesheet" href="./assets/stage-v51226/recipe-rewards.css?v=5.18.36"><meta name="description" content="강아지들의 마법 생존 모험, 테일스펠. 무기와 패시브를 조합하고 새로운 각성을 발견하세요."><meta name="application-name" content="테일스펠"><meta property="og:type" content="website"><meta property="og:title" content="테일스펠 · Tailspell"><meta property="og:description" content="강아지들의 마법 생존 모험. 무기와 패시브를 조합하고 새로운 각성을 발견하세요."><meta property="og:url" content="https://ha2s25ng.github.io/tailspell/"><meta property="og:image" content="https://ha2s25ng.github.io/tailspell/assets/tailspell-v5171/icon-512.png"><meta name="twitter:card" content="summary"><link rel="canonical" href="https://ha2s25ng.github.io/tailspell/"><link rel="stylesheet" href="./assets/tailspell-v5171/brand.css?v=5.18.36"><link rel="stylesheet" href="./assets/glass-v5184/glass.css?v=5.18.36">
 <link rel="stylesheet" href="./assets/stage-v5186/stages.css?v=5.18.36"><link rel="stylesheet" href="./assets/awakening-v51814/cards.css?v=5.18.36"><link rel="stylesheet" href="./assets/slot-machine-v51815/rewards.css?v=5.18.36"><link rel="stylesheet" href="./assets/equipment-v51828/draw-room.css?v=5.18.36"><link rel="stylesheet" href="./assets/mobile-v51832/ui.css?v=5.18.36"><link rel="stylesheet" href="./assets/awakening-v51833/tiers.css?v=5.18.36">
+<link rel="stylesheet" href="./assets/motion/ui.css">
 </head><body><main aria-label="테일스펠 · 마법 생존 게임" id="app" data-ui="glass">
 <canvas aria-label="니모가 별 마법으로 몬스터와 싸우는 숲 필드" height="900" id="canvas" width="1600"></canvas><div id="glaze"></div><div id="vignette"></div>
 <div class="hidden" id="hud">
+ <div id="raid-warning" aria-hidden="true"></div>
  <div class="hud-top">
   <div class="survival-xp" role="group" aria-label="경험치와 레벨">
    <div class="xp-shell" id="xp-progress" role="progressbar" aria-label="경험치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="xp-fill" id="xp-fill"></div></div>
@@ -2314,6 +2316,7 @@ function runGold(){
 function renderDifficulty(){} // The old 3-choice selector was removed.
 function chooseDifficulty(){return;} // Compatibility shim for older test hooks.
 function begin(stageId=0){
+ raidWarning([]);
  const stage=typeof stageId==='number'&&stageId>0?STAGES[stageId-1]:null;
  if(stageId>0&&(!stage||stageId>saved.stagesCleared+1))return;
  syncAchievementHistory();
@@ -3147,6 +3150,23 @@ function survivalHordePoint(side,offset,r){
  }
  return null;
 }
+function alignRaidWarning(){
+ const mark=$('raid-warning');
+ if(!mark.children?.length)return;
+ const origin=mark.getBoundingClientRect().top;
+ const xp=$('xp-progress').getBoundingClientRect().bottom;
+ const field=canvas.getBoundingClientRect().top;
+ mark.style.setProperty('--raid-top',Math.max(xp-origin+4,field-origin+3)+'px');
+ mark.style.setProperty('--raid-x',field>xp?'50%':'35%');
+}
+function raidWarning(sides,kind){
+ const mark=$('raid-warning');
+ mark.innerHTML=sides.map(side=>`<img data-side="${side}" src="./assets/lobby-icons-v5618/paw.webp" alt="">`).join('');
+ if(!sides.length)return;
+ alignRaidWarning();
+ const direction=sides.length===2?(sides[0]<2?'위아래':'좌우'):['위','아래','왼쪽','오른쪽'][sides[0]];
+ return direction+'에서 '+(kind==='stampede'?'빠른 무리':'무리')+'가 다가와요!';
+}
 function startSurvivalHorde(kind){
  if(g.stage||g.boss||g.survivalHorde||combatRecovering())return false;
  const c=g.camera,hw=SCREEN_W/2,hh=SCREEN_H/2;
@@ -3157,11 +3177,13 @@ function startSurvivalHorde(kind){
  const plan=TAILSPELL_SURVIVAL_ENCOUNTERS.horde(g.t,kind);
  g.pendingHordeRecovery=null;g.recoveryUntil=0;
  g.survivalHorde={...plan,sides,wave:0,nextAt:g.t+plan.warning,ids:new Set()};
- showToast(plan.name,2.8);return true;
+ const warning=raidWarning(sides,kind);
+ g.survivalHorde.name=warning;
+ showToast(warning,2.8);return true;
 }
 function updateSurvivalHorde(){
  const event=g.survivalHorde;if(!event)return;
- if(g.boss||g.t<g.bossRestUntil){g.survivalHorde=null;g.nextForestEvent=Math.max(g.nextForestEvent,g.t+20);return;}
+ if(g.boss||g.t<g.bossRestUntil){raidWarning([]);if($('toast').textContent===event.name){toastTimer=0;$('toast').classList.add('hidden');}g.survivalHorde=null;g.nextForestEvent=Math.max(g.nextForestEvent,g.t+20);return;}
  if(g.t<event.nextAt)return;
  const alive=g.enemies.filter(isEscort).length;
  const cap=Math.min(190,spawnRow()[4]+event.perWave*2);
@@ -3174,7 +3196,7 @@ function updateSurvivalHorde(){
   const enemy=spawn(kind,at);if(enemy){enemy.speed*=event.speed;enemy.survivalHorde=true;event.ids.add(enemy.id);added++;}
  }
  event.wave++;event.nextAt=g.t+event.spacing;
- if(event.wave>=event.waves){g.pendingHordeRecovery={ids:event.ids,total:event.ids.size,deadline:g.t+18};g.survivalHorde=null;g.nextForestEvent=g.t+range(58,81);}
+ if(event.wave>=event.waves){raidWarning([]);g.pendingHordeRecovery={ids:event.ids,total:event.ids.size,deadline:g.t+18};g.survivalHorde=null;g.nextForestEvent=g.t+range(58,81);}
 }
 function updateForestEncounter(){
  updateSurvivalRoster();updateSurvivalHorde();
@@ -6214,6 +6236,7 @@ function sampleRenderPerformance(time,frameTime){
  resizePlayfield();
 }
 function resizePlayfield(){
+ if(screen==='playing')alignRaidWarning();
  const mobile=touchDisplay.matches;
  const expanded=(compactTouchField.matches&&fieldScreens.has(screen))||canvas.parentElement.dataset.immersive==='true';
  const width=expanded?canvas.clientWidth:desktopWidth;
