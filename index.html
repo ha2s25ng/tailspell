@@ -832,6 +832,7 @@
 <link rel="stylesheet" href="./assets/stage-v5186/stages.css?v=5.18.39"><link rel="stylesheet" href="./assets/awakening-v51814/cards.css?v=5.18.39"><link rel="stylesheet" href="./assets/slot-machine-v51815/rewards.css?v=5.18.39"><link rel="stylesheet" href="./assets/equipment-v51828/draw-room.css?v=5.18.39"><link rel="stylesheet" href="./assets/mobile-v51832/ui.css?v=5.18.39"><link rel="stylesheet" href="./assets/awakening-v51833/tiers.css?v=5.18.39">
 <link rel="stylesheet" href="./assets/motion/ui.css?v=5.18.39">
 <link rel="stylesheet" href="./assets/ui-v51840/home.css">
+<link rel="stylesheet" href="./assets/ui-v51840/atlas.css">
 <link rel="stylesheet" href="./assets/interface-v51839/system.css?v=5.18.39">
 </head><body><main aria-label="테일스펠 · 마법 생존 게임" id="app" data-ui="glass">
 <canvas aria-label="니모가 별 마법으로 몬스터와 싸우는 숲 필드" height="900" id="canvas" width="1600"></canvas><div id="glaze"></div><div id="vignette"></div>
@@ -879,7 +880,7 @@
 </div>
 <div class="overlay hidden" id="equipment" role="dialog" aria-modal="true" aria-labelledby="gear-title">
  <div class="big-board equipment-board">
-  <header><img src="./assets/equipment-v51821/art/walk.png" alt=""><div><h2 id="gear-title">장비실</h2><p id="gear-wallet"></p></div><button class="btn" id="gear-school" type="button">모험 강화</button><button class="btn" id="gear-back" type="button">돌아가기</button></header>
+  <header class="atlas-bar"><h2 id="gear-title">장비실</h2><span class="purse" id="gear-wallet"></span><button class="atlas-x" aria-label="닫기" type="button" id="gear-back">×</button></header><div class="gear-access"><span id="gear-count"></span><button class="btn" id="gear-school" type="button">모험 강화</button></div>
   <nav class="gear-tabs" id="gear-tabs" aria-label="장비 관리"><button type="button" class="btn" data-gear-tab="loadout" aria-pressed="true">장착</button><button type="button" class="btn" data-gear-tab="inventory" aria-pressed="false">인벤토리</button><button type="button" class="btn" data-gear-tab="enhance" aria-pressed="false">강화</button><button type="button" class="btn" data-gear-tab="merge" aria-pressed="false">합성</button></nav>
   <div id="gear-content"></div><p id="gear-status" role="status" aria-live="polite"></p>
   <div id="gear-forge" class="gear-forge hidden" role="dialog" aria-modal="true" aria-label="장비 제작 결과"><div id="gear-forge-content"></div></div>
@@ -887,7 +888,7 @@
 </div>
 <div class="overlay hidden" id="achievements" role="dialog" aria-modal="true" aria-labelledby="achievement-title">
  <div class="big-board achievement-board">
-  <header class="achievement-header"><img src="./assets/achievements-v51818/medal.svg" alt=""><div><h2 id="achievement-title">도전 과제</h2><p>발자국이 쌓일 때마다, 작은 선물 하나.</p></div><button type="button" class="btn" id="achievements-back">숲 입구</button></header>
+  <header class="atlas-bar"><h2 id="achievement-title">도전 과제</h2><button class="atlas-x" aria-label="닫기" type="button" id="achievements-back">×</button></header>
   <nav class="mission-periods" id="mission-periods" aria-label="도전 과제 기간"></nav><p id="mission-reset" class="mission-reset"></p>
   <div class="achievement-overview"><div><strong id="achievement-summary"></strong><span id="achievement-received"></span></div><button type="button" class="btn primary" id="achievement-claim-all">한 번에 받기</button></div>
   <nav id="achievement-filters" class="achievement-filters" aria-label="도전 과제 분류"></nav>
@@ -897,7 +898,7 @@
 </div>
 <div class="overlay hidden" id="stages" role="dialog" aria-modal="true" aria-labelledby="stages-title">
   <div class="big-board stage-board">
-    <header class="stage-header"><div><p class="folio">모험 지도</p><h2 id="stages-title">스테이지 모험</h2></div><button class="btn" id="stages-back">숲 입구</button></header>
+    <header class="atlas-bar"><h2 id="stages-title">스테이지 모험</h2><button class="atlas-x" aria-label="닫기" type="button" id="stages-back">×</button></header>
     <p id="stage-progress"></p>
     <nav id="stage-chapters" class="stage-chapters" aria-label="모험 지역"></nav>
     <h3 id="stage-chapter-title"></h3>
@@ -920,9 +921,7 @@
 </div>
 <div class="overlay hidden" id="costume-shop" role="dialog" aria-modal="true" aria-labelledby="shop-title">
   <div class="nemo-shop-board">
-    <header class="nemo-shop-header"><div><p class="folio">의상 보관함</p><h2 id="shop-title" tabindex="-1">코스튬 상점</h2><label class="costume-character-switch" for="shop-character">착용 미리보기 <select id="shop-character"><option value="nemo">니모</option><option value="dori">도리</option></select></label><p>장착한 코스튬의 체력·공격력 보너스가 모험에 적용돼요.</p></div>
-      <div><strong id="shop-wallet">🪙 0 G</strong><button class="btn" id="shop-back">✕ 돌아가기</button></div>
-    </header>
+    <header class="atlas-bar"><h2 id="shop-title" tabindex="-1">코스튬 상점</h2><span class="purse" id="shop-wallet"></span><button class="atlas-x" aria-label="닫기" type="button" id="shop-back">×</button></header><label class="costume-character-switch" for="shop-character">착용 미리보기 <select id="shop-character"><option value="nemo">니모</option><option value="dori">도리</option></select></label><p>장착한 코스튬의 체력·공격력 보너스가 모험에 적용돼요.</p>
     <div class="nemo-shop-content">
       <section class="nemo-shop-feature"><div class="shop-art" data-art-state="loading"><img id="shop-feature-art" alt="선택한 코스튬 미리보기" src="./assets/wardrobe-portraits-v5122/nemo-default.webp"><span class="shop-art-status" aria-hidden="true"></span></div><h3 id="shop-feature-name">기본 니모</h3><p id="shop-feature-desc"></p><p class="shop-feature-bonus" id="shop-feature-bonus"></p><button class="btn primary" id="shop-action"></button><p class="shop-hint" id="shop-message">옷을 선택해 미리 입어 보세요.</p></section>
       <section class="nemo-shop-grid" id="shop-items"></section>
@@ -931,7 +930,7 @@
 </div>
 <div class="overlay hidden" id="lucky-draw" role="dialog" aria-modal="true" aria-labelledby="draw-title">
  <section class="big-board draw-board">
-  <header class="draw-heading"><div><h2 id="draw-title" tabindex="-1">행운의 캡슐 뽑기</h2><small id="draw-wallet"></small></div><button class="btn" id="draw-back" type="button">숲 입구</button></header>
+  <header class="atlas-bar"><h2 id="draw-title" tabindex="-1">캡슐 뽑기</h2><span class="purse" id="draw-wallet"></span><button class="atlas-x" aria-label="닫기" type="button" id="draw-back">×</button></header><p id="ticket-count"></p>
   <nav class="draw-mode-tabs" aria-label="뽑기 종류"><button type="button" id="draw-mode-collection" aria-pressed="true"><img src="./assets/capsule-v5916/capsule.webp" alt="">수집 캡슐</button><button type="button" id="draw-mode-equipment" aria-pressed="false"><img src="./assets/equipment-v51821/chest.png" alt="">장비 상자</button></nav>
   <div class="draw-layout">
    <div class="draw-main"><div class="capsule-stage" id="capsule-stage" data-phase="idle">
@@ -949,7 +948,7 @@
  <details class="draw-rates"><summary>보상과 획득 확률</summary><p id="draw-rate-summary">새 포토카드 85% · 코스튬 5% · 각성 조합법 10%</p><p>현재 미보유 선물의 실제 획득 확률은 아래 목록에서 확인할 수 있어요.</p><p>사진은 미보유 카드만 나와요. 사진 등급은 R 65 : SR 28 : SSR 7의 비율이며, 모두 모은 등급은 제외하고 남은 등급끼리 확률을 나눠요.</p><p>이미 보유한 선물은 추첨에서 제외해요. 수집을 완료한 종류의 확률은 남은 종류끼리 다시 나눠요.</p><ul id="draw-rates"></ul></details>
  </section>
  <div class="album-overlay" id="draw-album" role="dialog" aria-modal="true" aria-labelledby="album-title" hidden>
-  <div class="album-dialog"><header><div class="album-heading"><div class="album-mascots" aria-hidden="true"><img src="./assets/wardrobe-portraits-v5122/nemo-default.webp" alt=""><img src="./assets/wardrobe-portraits-v5122/dori-default.webp" alt=""></div><div><small>함께 모은 작은 순간</small><h2 id="album-title">포토카드</h2></div></div><button class="btn" id="album-close" type="button">닫기</button></header>
+  <div class="album-dialog"><header class="atlas-bar"><h2 id="album-title">포토카드</h2><button class="atlas-x" aria-label="닫기" type="button" id="album-close">×</button></header>
   <div class="album-toolbar"><span id="album-owned-count"></span><div class="album-filters"><div id="album-character" class="album-character-tabs" role="group" aria-label="포토카드 캐릭터"><button type="button" data-album-character="nemo" aria-pressed="true">니모</button><button type="button" data-album-character="dori" aria-pressed="false">도리</button></div><label for="album-sort">정렬 <select id="album-sort"><option value="owned">보유순</option><option value="rank">등급순</option><option value="date">최근 획득순</option></select></label></div></div>
   <div id="album-completion" style="display:flex;flex:none;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:8px 12px;border:1px solid #c6a1d8;border-radius:12px"><span id="album-completion-text" role="status"></span><button class="btn" id="album-completion-claim" type="button">보상 받기</button></div>
   <div class="photocard-grid" id="album-pages" aria-label="포토카드 목록"></div>
@@ -963,7 +962,7 @@
   </div></div><footer><button class="btn" id="photo-flip" type="button" aria-pressed="false">뒷면 보기</button><button class="btn" id="photo-zoom" type="button">크게 보기</button></footer></div>
  </div>
 </div>
-<div class="overlay hidden" id="school" role="dialog" aria-modal="true" aria-labelledby="school-title"><div class="big-board"><p class="folio">영구 강화</p><h2 id="school-title" tabindex="-1">모험 강화</h2><div class="menu-money" id="school-gold"></div><p class="subtitle">골드로 강화한 능력은 다음 모험부터 계속 적용돼요.</p><div class="school-grid" id="school-upgrades"></div><button class="btn primary" id="school-back">← 돌아가기</button></div></div>
+<div class="overlay hidden" id="school" role="dialog" aria-modal="true" aria-labelledby="school-title"><div class="big-board"><header class="atlas-bar"><h2 id="school-title" tabindex="-1">모험 강화</h2><span class="purse" id="school-gold"></span><button class="atlas-x" aria-label="닫기" type="button" id="school-back">×</button></header><p class="subtitle">골드로 강화한 능력은 다음 모험부터 계속 적용돼요.</p><div class="school-grid" id="school-upgrades"></div></div></div>
 <div class="overlay hidden" id="cards" role="dialog" aria-modal="true" aria-labelledby="cards-title">
  <div class="choice-board">
   <header class="choice-heading"><h2 id="cards-title" tabindex="-1">레벨 업</h2><p id="choice-description">이번 모험에 더할 마법을 고르세요.</p></header>
@@ -1016,10 +1015,10 @@
 </div>
 <div class="overlay hidden" id="result" role="dialog" aria-modal="true" aria-labelledby="result-title"><div class="big-board"><p class="folio">모험 일지</p><h2 id="result-title">모험 결과</h2><p class="subtitle" id="result-desc"></p><div class="result-summary"><div><small>생존 시간</small><strong id="result-time">00:00</strong></div><div class="reward"><small>획득 골드</small><strong id="result-money">+0 G</strong></div></div><section id="weapon-report" aria-labelledby="weapon-report-title"></section><div class="result-grid" id="result-grid"></div><button class="btn stage-recipe-claim" id="stage-recipe-result" type="button" hidden></button><div class="stack-btns" style="max-width:390px;margin:auto"><button class="btn primary hidden" id="next-stage">다음 스테이지</button><button class="btn primary" id="retry">다시 도전</button><button class="btn" id="result-menu">숲 입구로</button><button class="btn nemo-rank-result" id="result-rank-btn">내 기록과 랭킹</button></div></div></div>
 <div class="overlay hidden" id="codex" role="dialog" aria-modal="true" aria-labelledby="codex-title"><div class="codex-board">
-<div class="codex-head"><div><p class="folio">마법 기록</p><h2 id="codex-title">마법 도감</h2><p>마법과 패시브를 살펴보고, 직접 발견한 진화를 모아 보세요.</p></div><button class="btn codex-close" id="codex-back">✕ 닫기</button></div>
+<header class="atlas-bar"><h2 id="codex-title">마법 도감</h2><button class="atlas-x" aria-label="닫기" type="button" id="codex-back">×</button></header>
 <div class="codex-categories" id="codex-categories"></div><div class="codex-tabs" id="codex-tabs"></div><div class="codex-details" id="codex-details"></div>
 </div></div><div class="overlay hidden" id="leaderboard" role="dialog" aria-modal="true" aria-labelledby="leaderboard-title"><div class="nemo-leaderboard-board">
-  <div class="nemo-rank-top"><div><p class="folio">모험 기록</p><h2 id="leaderboard-title" tabindex="-1">숲의 명예의 전당</h2><p>무한 생존 · 주간 랭킹 · 매주 일요일 22:00 초기화 (한국시간)</p></div><button type="button" id="leaderboard-close" class="btn">✕ 돌아가기</button></div>
+  <header class="atlas-bar"><h2 id="leaderboard-title" tabindex="-1">숲의 명예의 전당</h2><button class="atlas-x" aria-label="닫기" type="button" id="leaderboard-close">×</button></header><p>무한 생존 · 주간 랭킹 · 매주 일요일 22:00 초기화 (한국시간)</p>
   <div class="nemo-rank-layout"><section class="nemo-rank-left"><label for="rank-nickname">🐾 내 닉네임 (최대 16자)</label><input id="rank-nickname" maxlength="16" placeholder="예: 별빛 니모" autocomplete="nickname"/>
   <div class="nemo-rank-local" id="rank-local"></div>
   <div class="nemo-rank-setup"><h3>🌐 온라인 랭킹 연결</h3><p>공유 랭킹을 사용하려면 Supabase 프로젝트 URL과 공개용 publishable 키를 등록해 주세요.</p>
@@ -1039,7 +1038,7 @@
 </div></div>
 <div class="overlay hidden" id="settings" role="dialog" aria-modal="true" aria-labelledby="settings-title">
  <section class="small-board settings-board">
-  <header class="settings-heading"><img src="./assets/lobby-icons-v5618/settings.webp" alt=""><h2 id="settings-title" tabindex="-1">설정</h2></header>
+  <header class="atlas-bar"><h2 id="settings-title" tabindex="-1">설정</h2><button class="atlas-x" aria-label="닫기" type="button" id="settings-back">×</button></header>
   <section class="settings-group" aria-labelledby="settings-effects">
    <h3 id="settings-effects">화면 효과</h3>
    <button class="btn" id="settings-fullscreen" type="button" hidden>전체 화면</button>
@@ -1075,7 +1074,7 @@
     </div>
    </div>
   </section>
-  <button type="button" class="btn primary" id="settings-back">← 돌아가기</button>
+  
  </section>
 </div>
 <div class="toast hidden" id="toast" role="status"></div><div aria-hidden="true" class="touch-pad hidden" id="touch-pad"><div class="touch-knob" id="touch-knob"></div></div>
@@ -1871,7 +1870,7 @@ let gearEnhancementRandom=()=>Math.random();
 let gearState={tab:'loadout',slot:'all',grade:'all',selected:null,page:0,mobileDetail:false,bagScroll:0},gearReturn='menu',gearBusy=false,gearForge=null,schoolReturn='menu';
 function renderEquipment(){
  const root=$('gear-content'),scroll=root.scrollTop,outfit=activeCostume();
- $('gear-wallet').textContent='보유 '+saved.gold.toLocaleString('ko-KR')+' 골드 · 장비 '+TAILSPELL_EQUIPMENT.instances(saved).length+'개';
+ $('gear-wallet').textContent=saved.gold.toLocaleString('ko-KR');$('gear-count').textContent='보유 장비 '+TAILSPELL_EQUIPMENT.instances(saved).length+'개';
  root.innerHTML=TAILSPELL_EQUIPMENT_VIEW.render(TAILSPELL_EQUIPMENT,saved,gearState,{art:outfit.portrait,name:activeCharacter().name});root.dataset.mobileDetail=String(!!gearState.mobileDetail);root.scrollTop=scroll;
  for(const button of $('gear-tabs').querySelectorAll('[data-gear-tab]'))button.setAttribute('aria-pressed',String(button.dataset.gearTab===gearState.tab));
 }
@@ -4878,7 +4877,7 @@ function selectCharacter(id){
   saved.gold-=choice.price;saved.charactersOwned.push(id);
  }
  const unlocked=!previous.charactersOwned.includes(id);
- saved.characterEquipped=id;if(!persist()){saved=previous;renderMenu();return false;}renderMenu();if(unlocked)successCheck($('character-select').querySelector('[aria-pressed=true]'));
+ saved.characterEquipped=id;if(!persist()){saved=previous;renderMenu();return false;}renderMenu();if(unlocked)successCheck($('swap-pup'));
  if(unlocked)rewardBurst();
  return true;
 }
@@ -4889,7 +4888,7 @@ function renderCharacterSelect(){
  panel.hidden=true;
  $('pup-name').textContent=current.name+'  ⇄';
  swap.setAttribute('aria-label',current.name+' 선택 중, '+next.name+'로 전환');
- swap.setAttribute('aria-pressed','true');
+ 
  if(saved.charactersOwned.includes(next.id)){
   swap.dataset.character=next.id;swap.onclick=null;panel.replaceChildren();
  }else{
@@ -4928,7 +4927,7 @@ function drawQuote(save,count,remaining){return drawMode==='equipment'?TAILSPELL
 function updateDrawWallet(){
  const remaining=drawModel().remainingCount(saved,DRAW_PHOTOS,drawCostumes(),drawRecipes()),complete=remaining===0;
  const single=drawQuote(saved,1,remaining),bulk=drawQuote(saved,10,remaining);
- $('draw-wallet').textContent=`보유 ${saved.gold.toLocaleString('ko-KR')} 골드`+(drawMode==='collection'?` · 캡슐 교환권 ${saved.capsuleTickets}장`:` · 보유 장비 상자 ${saved.equipmentBoxTickets}개`);
+ $('draw-wallet').textContent=saved.gold.toLocaleString('ko-KR');$('ticket-count').textContent=(drawMode==='collection'?`캡슐 교환권 ${saved.capsuleTickets}장`:`보유 장비 상자 ${saved.equipmentBoxTickets}개`);
  $('draw-buy').dataset.shortfall=String(!drawBusy&&!complete&&!single.canAfford);
  $('draw-buy-ten').dataset.shortfall=String(!drawBusy&&!complete&&!bulk.canAfford);
  $('draw-buy').disabled=drawBusy||complete||!single.canAfford;
@@ -5000,7 +4999,7 @@ function renderDrawRates(){
 }
 function setDrawMode(mode='collection'){
  if(drawBusy)return;drawMode=mode==='equipment'?'equipment':'collection';const gear=drawMode==='equipment';$('lucky-draw').dataset.drawMode=drawMode;
- $('draw-title').textContent=gear?'장비 상자':'행운의 캡슐 뽑기';
+ $('draw-title').textContent=gear?'장비 상자':'캡슐 뽑기';
  $('draw-mode-collection').setAttribute('aria-pressed',String(!gear));$('draw-mode-equipment').setAttribute('aria-pressed',String(gear));
  $('gear-box-guide').hidden=!gear;$('capsule-machine-art').src=gear?'./assets/equipment-v51821/chest.png':'./assets/capsule-v5912/machine.webp';$('capsule-machine-art').alt=gear?'발바닥 잠금장치가 달린 모험 장비 상자':'니모와 꽃으로 장식한 파스텔 캡슐 뽑기 기계';
  NEMO_CAPSULE.reset();$('capsule-hint').textContent=gear?'C·B·A를 모아 나만의 장비를 키워 보세요.':'작은 캡슐 속, 우리들의 선물';
@@ -5102,7 +5101,7 @@ window.addEventListener('storage',event=>{
 function shopOpen(){shopPreviewCharacter=activeCharacter().id;$('shop-character').value=shopPreviewCharacter;shopSelected=activeCostume().id;setScreen('costume-shop');shopRender();void refreshVictoryPodium();}
 function shopRender(){
  const selected=costumeForCharacter(costumeOf(shopSelected),shopPreviewCharacter),owned=costumeOwned(selected.id),equipped=activeCostume().id;
- $('shop-wallet').textContent='🪙 '+saved.gold.toLocaleString('ko-KR')+' G';
+ $('shop-wallet').textContent=saved.gold.toLocaleString('ko-KR');
  const art=$('shop-feature-art');
  if(art.getAttribute('src')!==selected.portrait){
   art.parentElement.dataset.artState='loading';
@@ -5154,7 +5153,7 @@ const SCHOOL_ICONS={
  reroll:'./assets/interface-art-v5620/reroll.webp',
  tempo:ASSET_DATA.ui_quick,guard:ASSET_DATA.ui_cloak
 };
-function updateSchool(){$('school-gold').textContent=`🪙 보유 골드: ${saved.gold.toLocaleString('ko-KR')}`;
+function updateSchool(){$('school-gold').textContent=saved.gold.toLocaleString('ko-KR');
  $('school-upgrades').innerHTML=Object.entries(DATA.economy.upgrades).map(([key,a])=>{let lv=saved.upgrades[key],cost=DATA.economy.costs[key][lv],max=a[2];
   const shortfall=lv<max?Math.max(0,cost-saved.gold):0;
   return `<div class="school-row"><div><img class="school-icon" src="${SCHOOL_ICONS[key]}" alt=""><strong>${a[0]}</strong><div class="school-desc">${a[1]}</div><div class="school-level">Lv.${lv} / ${max}</div></div><div class="school-price"><button class="btn ${!shortfall&&lv<max?'primary':''}" data-upgrade="${key}" ${lv>=max||shortfall?'disabled':''}>${lv>=max?'최대 강화':`🪙 ${cost}`}</button>${shortfall?`<small>${shortfall.toLocaleString('ko-KR')} G 부족</small>`:''}</div></div>`;}).join('');}

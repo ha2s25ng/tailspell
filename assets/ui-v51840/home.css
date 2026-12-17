@@ -107,3 +107,16 @@
 @media(max-height:525px) and (orientation:landscape){#menu #stage-recipe-menu{left:42%!important;top:24%!important;width:38%!important}
 }
 }
+@layer atlas, tailspell;
+@layer atlas {
+#menu #unlock-pup[hidden],#menu #stage-recipe-menu[hidden],#menu #achievements-ready[hidden]{display:none!important}
+
+#menu #unlock-pup{max-width:93vw!important}
+
+#menu #character-select:has(#unlock-pup:not([hidden])){z-index:6!important}
+
+#menu #unlock-pup button{font-size:14px!important}
+
+#menu #pup-name{white-space:pre!important}
+
+}

@@ -1,0 +1,66 @@
+@layer atlas, tailspell;
+@layer atlas {
+
+:root{--ts-surface:#f0edf8!important;--ts-ink:#302c50!important;--ts-card:#fff9ee!important;--ts-accent:#514687!important;--ts-danger:#af3653!important;--ts-line:#302c502b!important;--ts-wash:#ece8f7!important;--ts-quiet:#655e78!important;--ts-curve:24px!important;--ts-inner:16px!important;--honey:#ffbf58!important}
+
+#app .overlay:not(#menu,.hidden){background:#221e3c77!important}
+
+#app :is(.big-board,.achievement-board,.stage-board,.settings-board,.album-dialog,.draw-board,.nemo-shop-board,.nemo-leaderboard-board,.codex-board),#patch-notes-dialog{background:var(--ts-surface)!important;border:2px solid #fff!important;box-shadow:0 5px 0 #a39ac1,0 16px 42px #221e3c55!important;color:var(--ts-ink)!important;padding:var(--ts-edge)!important;border-radius:24px!important;backdrop-filter:none!important}
+
+#app header.atlas-bar,#patch-notes-dialog header{display:flex!important;flex-direction:row!important;justify-content:space-between!important;align-items:center!important;flex-wrap:nowrap!important;margin:0 0 12px!important;width:100%!important;gap:8px!important;min-height:56px!important;position:static!important;background:none!important;padding:0 0 10px!important;border:0!important;border-bottom:1px solid var(--ts-line)!important;border-radius:0!important;box-sizing:border-box!important;flex-shrink:0!important;grid-column:1/-1!important}
+
+.atlas-bar h2,#patch-notes-title{font-size:var(--ts-title)!important;text-align:left!important;margin:0!important;line-height:1.18!important;letter-spacing:-.04em!important;color:var(--ts-ink)!important;flex:1!important}
+
+#app .atlas-bar .atlas-x,#patch-notes-dialog header button{flex:none!important;display:grid!important;place-items:center!important;background:var(--ts-card)!important;border:1px solid var(--ts-line)!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:0!important;font:700 26px/1 system-ui!important;color:var(--ts-ink)!important;box-shadow:0 2px 0 var(--ts-line)!important;border-radius:16px!important}
+
+#patch-notes-dialog header button{font-size:0!important}
+
+#patch-notes-dialog header button:after{content:"×"!important;font-size:26px!important}
+
+#patch-notes-dialog header img{display:none!important}
+
+#app .atlas-bar .purse{background:#302c50 url(../pastel-ui-v5619/coin.webp) no-repeat 8px center/20px!important;color:#ffdc8f!important;padding:7px 10px 7px 32px!important;margin:0!important;border-radius:24px!important;white-space:nowrap!important;font-size:14px!important;line-height:20px!important;min-height:0!important;width:auto!important;flex:none!important}
+
+#app .gear-access{display:flex!important;justify-content:space-between!important;align-items:center!important;margin-bottom:10px!important}
+
+#app #ticket-count{text-align:right!important;font-size:var(--ts-small)!important;color:var(--ts-quiet)!important;margin:0!important;grid-column:1/-1!important}
+
+#app .overlay :is(.stage-card,.school-row,.choice-card,.achievement-card,.gear-item,.gear-slot,.shop-card,.codex-tab,.draw-bundle-item,.settings-line,.collection-card,.nemo-rank-row,.achievement-row),#patch-notes-content article{border:1px solid var(--ts-line)!important;box-shadow:0 3px 0 var(--ts-line)!important;border-radius:16px!important}
+
+#patch-notes-content article{margin:4px 0 12px!important;padding:16px!important;background:var(--ts-card)!important}
+
+#patch-notes-content{padding:0 4px 10px!important}
+
+#patch-notes-content h3{color:var(--ts-accent)!important;margin-bottom:8px!important}
+
+#patch-notes-content p{font-size:var(--ts-body)!important;line-height:1.65!important}
+
+#app .overlay :is(.btn.primary,.choice-cta){background:var(--honey)!important;color:var(--ts-ink)!important;border:1px solid #302c502b!important;box-shadow:0 3px #bc783a!important;border-radius:16px!important}
+
+#app .overlay :is(.btn.primary,.choice-cta) :is(span,strong,small){color:var(--ts-ink)!important}
+
+#app :is(.gear-empty,.nemo-rank-empty,.album-empty,.collection-empty,.empty-state,.gear-placeholder){padding:24px 12px!important;display:block!important;text-align:center!important;border:2px dashed var(--ts-line)!important;border-radius:16px!important;background:var(--ts-card)!important;color:var(--ts-quiet)!important}
+
+:is(.gear-empty,.nemo-rank-empty,.album-empty,.collection-empty,.empty-state,.gear-placeholder):before{display:block!important;content:""!important;height:38px!important;background:url(../lobby-icons-v5618/paw.webp) center/36px no-repeat!important;margin-bottom:8px!important}
+
+@media(max-width:360px){.atlas-bar h2{font-size:18px!important}
+}
+}
+@layer atlas, tailspell;
+@layer atlas {
+
+#app #album-pages{display:grid!important;grid-auto-rows:max-content!important;grid-template-rows:none!important;overflow-y:auto!important;align-content:start!important;gap:12px!important;min-height:0!important}
+
+#app #album-pages .collection-card{height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;gap:6px!important}
+
+#app .collection-card>*{flex-shrink:0!important}
+
+#app .gear-empty:has(img):before{display:none!important}
+
+#app :is(.draw-mode-tabs,.album-tabs,.codex-tabs,.gear-filters,.album-characters){background:var(--ts-wash)!important;border-color:var(--ts-line)!important}
+
+#app .atlas-bar .atlas-x:focus-visible{outline:3px solid var(--ts-accent)!important}
+
+#menu #swap-pup span{box-shadow:none!important}
+
+}
