@@ -32,3 +32,9 @@
 #hud .hud-right{max-width:220px!important}
 }
 }
+@layer atlas, tailspell;
+@layer atlas {
+
+#app #hud #level{background:transparent!important;color:#fff9ee!important;box-shadow:none!important}
+
+}
