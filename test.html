@@ -2212,6 +2212,18 @@ function swapPauseIcon(paused){
  const target=paused?$('resume').querySelector('img'):icon;
  target?.animate?.([{opacity:0,transform:'scale(.58) rotate(-32deg)'},{opacity:1,transform:'scale(1) rotate(0)'}],{duration:195,easing:'ease-out'});
 }
+function revealHeading(el){
+ if(!el?.animate||reducedMotion.matches)return;
+ const text=el.textContent;
+ el.textContent='';
+ Array.from(text).forEach((letter,i)=>{
+  if(letter===' '){el.append(' ');return;}
+  const glyph=document.createElement('span');
+  glyph.textContent=letter;glyph.style.display='inline-block';el.append(glyph);
+  glyph.animate([{opacity:0,transform:'translateY(.24em)'},{opacity:1,transform:'translateY(0)'}],
+   {duration:220,delay:Math.min(i,12)*26,fill:'backwards',easing:'ease-out'});
+ });
+}
 function setScreen(s){
  if(s!=='playing'||screen!=='playing'){keys.clear();clearTouch();}
  const previous=screen;
@@ -2228,6 +2240,8 @@ function setScreen(s){
  }[s];
  if(focusTarget)$(focusTarget).focus({preventScroll:true});
  resizePlayfield();
+ if(s==='menu'&&(previous!=='menu'||nicknameConfirmed()))revealHeading(document.querySelector('.tailspell-brand h1'));
+ if(s==='stages'&&previous!==s)revealHeading($('stage-chapter-title'));
  if(s!==previous)setPauseExit(false);
  if(s!==previous&&(s==='pause'||previous==='pause'))swapPauseIcon(s==='pause');
  if(s==='settings'&&previous!==s)closeSaveTransfer(false);
@@ -2435,7 +2449,7 @@ function begin(stageId=0){
  g.deco=campaignDecor(g.map,stage?.id??0);g.treeDecor=g.deco.trees;g.camera=calcCamera();setScreen('playing');
  const touchControls=touchDisplay.matches;
  if(saved.stats.plays===1)showToast(touchControls?'전투 화면을 누른 채 끌어 이동하세요. 마법은 자동으로 시전돼요.':'WASD 또는 방향키로 이동하세요. 마법은 자동으로 시전돼요.',4.5);
- else if(stage)showToast(`스테이지 ${stage.id} · ${stage.name}`,2.6);
+ else if(stage){showToast(`스테이지 ${stage.id} · ${stage.name}`,2.6);revealHeading($('toast'));}
  else{toastTimer=0;$('toast').classList.add('hidden');}
  updateHUD();
 }
@@ -6879,7 +6893,7 @@ $('stage-chapters').addEventListener('click',event=>{
  const button=event.target.closest('[data-chapter]');
  if(!button||Number(button.dataset.chapter)===campaignChapter)return;
  campaignChapter=Number(button.dataset.chapter);
- renderStageChapter();
+ renderStageChapter();revealHeading($('stage-chapter-title'));
  $('stage-chapters').querySelector('[aria-pressed="true"]').focus({preventScroll:true});
 });
 $('stage-options').addEventListener('click',event=>{

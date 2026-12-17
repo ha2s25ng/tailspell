@@ -116,6 +116,11 @@ with sync_playwright() as pw:
         assert js("q.begin(1);q.finish(true);return !el('.reward-burst')")
         page.emulate_media(reduced_motion='reduce')
         assert js("q.begin(2);q.finish(true);return !el('.reward-burst')")
+    if case=='reveal':
+        assert js("""q.setScreen('settings');q.setScreen('menu');const title=el('.tailspell-brand h1');
+        if(title.textContent!=='테일스펠'||!title.getAnimations({subtree:true}).length)return false;
+        q.stageOpen();const h=el('#stage-chapter-title');
+        return h.textContent==='새벽 정원'&&h.getAnimations({subtree:true}).length>=4""")
     assert not errors,errors
     print('PASS',case,sys.argv[2:])
     browser.close()
