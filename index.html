@@ -2423,9 +2423,9 @@ function renderStageRecipeRewards(){
  const milestones=NEMO_CAMPAIGN_PROGRESS.recipeMilestones.map(stage=>{
   const state=saved.stageRecipeRewardsClaimed.includes(stage)?'claimed':pending.includes(stage)?'ready':'locked';
   const status=state==='claimed'?'발견 완료':state==='ready'?'받을 수 있어요':'클리어하면 공개';
-  return '<li class="recipe-milestone" data-state="'+state+'"><span class="milestone-number">'+stage+'<small>스테이지</small></span><img src="./assets/recipes-v5131/recipe-scroll.png" alt=""><div><strong>랜덤 조합법</strong><span class="milestone-state">'+(state==='claimed'?'✓ ':'')+status+'</span></div></li>';
+  return '<li class="recipe-milestone" data-state="'+state+'"><img src="./assets/recipes-v5131/recipe-scroll.png" alt=""><div><strong>스테이지 '+stage+'</strong><span class="milestone-state">'+(state==='claimed'?'✓ ':'')+status+'</span></div></li>';
  }).join('');
- $('stage-recipe-banner').innerHTML='<div class="recipe-vault-art"><img src="./assets/stage-v5168/recipe-vault.webp" alt="각성 조합법이 담긴 마법 보물함"></div><div class="recipe-vault-content"><header><div><span class="recipe-eyebrow">모험에서 발견하는 특별한 선물</span><h3>각성의 단서</h3></div>'+(pending.length?'<button class="btn stage-recipe-claim" type="button" data-claim-stage-recipes>보상 '+pending.length+'개 받기</button>':'<span class="recipe-vault-note">미발견 조합법을 하나씩</span>')+'</header><ol class="recipe-milestones">'+milestones+'</ol></div>';
+ $('stage-recipe-banner').innerHTML='<div class="recipe-vault-art"><img src="./assets/stage-v5168/recipe-vault.webp" alt="각성 조합법이 담긴 마법 보물함"></div><div class="recipe-vault-content"><header><div><span class="recipe-eyebrow">스테이지 달성 보상</span><h3>각성 조합법</h3></div>'+(pending.length?'<button class="btn stage-recipe-claim" type="button" data-claim-stage-recipes>보상 '+pending.length+'개 받기</button>':'<span class="recipe-vault-note">미발견 조합법 랜덤 1개씩</span>')+'</header><ol class="recipe-milestones">'+milestones+'</ol></div>';
 
 }
 let stageRecipeClaimBusy=false;
