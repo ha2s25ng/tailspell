@@ -1,0 +1,187 @@
+/* Important declarations in this layer override the older per-release skins.
+   Keep item art, rarity badges, and combat sprites independent of the shell. */
+@layer tailspell {
+ :root{
+  --ts-surface:#eaf1e8; --ts-card:#fffdf6; --ts-accent:#205844; --ts-danger:#a03939;
+  --ts-line:color-mix(in srgb,var(--ts-accent) 30%,transparent);
+  --ts-wash:color-mix(in srgb,var(--ts-accent) 8%,var(--ts-card));
+  --ts-ink:var(--ts-accent);
+  --ts-quiet:color-mix(in srgb,var(--ts-ink) 84%,var(--ts-surface));
+  --ts-title:clamp(22px,2.25vw,30px);--ts-body:16px;--ts-small:13px;
+  --ts-edge:24px;--ts-gap:12px;--ts-tight:8px;--ts-curve:20px;--ts-inner:12px;
+ }
+ @media(max-width:760px),(max-height:520px){
+  :root{--ts-edge:16px;--ts-gap:8px;--ts-title:22px;--ts-body:15px;--ts-small:12px}
+ }
+ @media(max-width:360px),(max-height:440px){
+  :root{--ts-edge:12px;--ts-body:14px;--ts-title:20px}
+ }
+ :where(.overlay,dialog,.album-dialog,.photo-lightbox) :where(h1,h2,h3,h4,p,span,div,button,strong,small,label,summary,li,em,b,kbd,dd,dt,td,th,a){
+  font-size:var(--ts-body)!important;color:inherit!important;text-shadow:none!important;
+  overflow-wrap:anywhere;word-break:keep-all
+ }
+ :where(.overlay,dialog) :is(h1,h2,.folio-title,#result-time,#result-money){
+  font-size:var(--ts-title)!important;line-height:1.24!important;letter-spacing:-.035em!important;font-weight:800!important;
+  -webkit-text-stroke:0!important;margin-block:0!important
+ }
+ :where(.overlay,dialog) :is(small,kbd,.subtitle,.folio,.menu-kicker,.menu-meta,.choice-type,.choice-meta,.choice-effect>small,
+ .stage-card-status,.stage-best,.stage-reward,.stage-challenge,.school-level,.school-desc,.gear-hint,.nemo-rank-foot,
+ .gear-stats,.gear-filters button,.codex-tab,.codex-tab span,.gear-tabs button,.stage-chapter,.gear-item small,
+ .menu-controls-touch,.menu-controls,.achievement-filters button,.pause-loadout li,.result-stat,.nemo-rank-weapons,.album-caption),
+ .menu-meta :where(button,span,p),.choice-type span,.stage-chapter span,.stage-chapter small,.result-stat :where(small,span){
+  font-size:var(--ts-small)!important;line-height:1.4!important
+ }
+ :where(.overlay,dialog) :is(small,.subtitle,.folio,.menu-kicker,.school-desc,.gear-hint,.choice-meta,.stage-best,.nemo-rank-foot){color:var(--ts-quiet)!important}
+ :where(.overlay,dialog) :is(h3,h4,strong,.choice-name,.stage-card strong,.result-stat strong){font-weight:750!important}
+ :where(.overlay,dialog) :is(header,h1,h2,h3,p,.choice-name,button){min-width:0}
+ :is(.menu-board,.big-board,.small-board,.equipment-board,.achievement-board,.choice-board,.nemo-shop-board,.nemo-leaderboard-board,
+ .codex-board,.album-dialog,.pause-board,.stage-board,.settings-board,.draw-board,.nemo-name-board,.photo-lightbox>div,dialog){
+  color:var(--ts-ink)!important;background:color-mix(in srgb,var(--ts-surface) 94%,transparent)!important;
+  border:1px solid var(--ts-card)!important;border-radius:var(--ts-curve)!important;
+  box-shadow:0 12px 36px var(--ts-line)!important;padding:var(--ts-edge)!important;
+  gap:var(--ts-gap)!important;scrollbar-color:var(--ts-line) transparent;scrollbar-width:thin;
+ }
+ :is(.overlay,dialog) :is(.buttons,.menu-meta,.character-select,.stack-btns,.pause-actions,.pause-loadout,.stage-grid,.stage-chapters,.gear-tabs,
+ .gear-inventory,.achievement-filters,.codex-tabs,.codex-categories,.result-grid,.result-summary,.choice-footer,.shop-grid,.album-grid,
+ .draw-bundle-grid,.school-grid,.settings-line,.gear-filters,.draw-actions,.choice-board header){gap:var(--ts-gap)!important}
+ :is(.overlay,dialog) :is(.stage-card,.stage-recipe-banner,.stage-route-summary,.gear-item,.gear-detail,.gear-slot,.gear-box-guide,.achievement-card,
+ .character-choice,.school-row,.result-stat,.result-summary>div,.pause-loadout li,.codex-tab,.codex-summary,.codex-stat,.stage-recipe-prize,
+ .shop-card,.choice-card,.choice-effect,.draw-bundle-item,.draw-reward,.nemo-rank-row,.settings-line,.shop-preview,.gear-wallet,.achievement-row,
+ .menu-meta>*,.choice-known-recipe,.draw-exclusive,.draw-exclusive-card,.photocard,.collection-card,.menu-hero){
+  color:var(--ts-ink)!important;border:1px solid var(--ts-line)!important;border-radius:var(--ts-inner)!important;
+  background:var(--ts-card)!important;box-shadow:none!important;border-image:none!important;
+ }
+ :is(.stage-card,.school-row,.result-stat,.result-summary>div,.gear-item,.choice-card,.achievement-card,.stage-recipe-prize,.draw-bundle-item){
+  padding:var(--ts-gap)!important
+ }
+  .overlay :where(button:not(.choice-card,.stage-card,.gear-item,.character-choice,.collection-card,.codex-tab,.shop-card,.gear-slot,.machine-open)),
+ dialog button,.choice-cta{
+  background:transparent!important;color:var(--ts-ink)!important;border:1px solid var(--ts-line)!important;
+  border-image:none!important;box-shadow:none!important;border-radius:var(--ts-inner)!important;text-shadow:none!important;
+ }
+ .overlay :is(button.btn.primary,button[aria-pressed=true],button[aria-selected=true],.choice-cta,.codex-tab.on,.stage-chapter[aria-pressed=true]),
+ dialog button.primary,#app .overlay button.btn.primary{
+  background:var(--ts-accent)!important;color:var(--ts-card)!important;border-color:var(--ts-accent)!important
+ }
+ :is(.overlay,dialog) button:focus-visible{outline:2px solid var(--ts-accent)!important;outline-offset:2px}
+ .overlay :is(.btn.primary,[aria-pressed=true],[aria-selected=true],.choice-cta) :is(span,small,strong,kbd){color:inherit!important;background:transparent!important}
+ .overlay :is(.character-choice[aria-pressed=true],.codex-tab.on,button.stage-card[data-status=next],.choice-card[data-tier=awakening],.choice-card[data-tier=bloom]){
+  background:var(--ts-wash)!important;color:var(--ts-ink)!important;border:2px solid var(--ts-accent)!important
+ }
+ .overlay .btn{padding:var(--ts-tight) var(--ts-gap)!important;line-height:1.35!important;white-space:normal!important}
+ .overlay :is(.stage-header,.draw-heading,.nemo-shop-header,.achievement-header,header){gap:var(--ts-gap)!important}
+ #app .overlay :is(.choice-card,.btn)::before{box-shadow:none!important;border-color:transparent!important}
+ #app .choice-card .choice-effect{background:transparent!important;border:0!important}
+ #app :is(.choice-type,.choice-known-recipe,.choice-icon,.choice-meta,.choice-cta kbd,.effect-lines){background:transparent!important;color:inherit!important;border-color:var(--ts-line)!important}
+ #app :is(.pause-actions,.stack-btns,.result-summary,.result-grid){margin-block:var(--ts-gap)!important}
+ #app :is(#pause-exit-apply,#nemo-name-error,.gear-error,.school-price small,.error){color:var(--ts-danger)!important;border-color:var(--ts-danger)!important}
+ #app :is(.hero-frame,.menu-portrait,.portrait-frame){background:var(--ts-wash)!important;border:1px solid var(--ts-line)!important;border-radius:var(--ts-curve)!important}
+ #app #menu .buttons button{height:auto!important;min-height:44px!important;gap:var(--ts-tight)!important}
+ #app #menu .buttons :is(#start,#survival-start){min-height:52px!important;font-weight:800!important}
+ #app :is(.stage-card,.character-choice,.choice-card,.school-row,.gear-item,.codex-tab){height:auto!important}
+ #app #codex-categories .tab-line{background:var(--ts-card)!important}
+ #app .overlay :is(input:not([type=checkbox],[type=range]),textarea,select){border:1px solid var(--ts-line)!important;border-radius:var(--ts-inner)!important;color:var(--ts-ink)!important;background:var(--ts-card)!important;font-size:16px!important}
+ #app :is(input,progress){accent-color:var(--ts-accent)}
+ @media(hover:hover){
+  .overlay button:enabled:hover{border-color:var(--ts-accent)!important}
+ }
+ /* The HUD stays in its existing safe-area strip. Keep the timer and numbers on separate lines. */
+ #hud :is(.hud-player,.survival-xp,.hud-right,.timer,.slot:not(.slot-empty),.passive-slot,.pause-btn,.buff-line:not(:empty)){
+  background:var(--ts-card)!important;border:1px solid var(--ts-line)!important;border-radius:var(--ts-inner)!important;
+  color:var(--ts-ink)!important;box-shadow:none!important
+ }
+ #hud :is(.money,.survival-kills,.xp-shell,.track,.timer-content){border:0!important;background:transparent!important;box-shadow:none!important}
+ #hud :is(.track,.xp-shell){background:var(--ts-wash)!important}
+ #hud #xp-fill{background:var(--ts-accent)!important}
+ #hud #hp-fill{background:var(--ts-danger)!important}
+ #hud :is(#hp,#level,#time,#gold-hud,#kills-hud,#boss-deadline){color:var(--ts-ink)!important;text-shadow:none!important;font-size:var(--ts-body)!important;white-space:nowrap!important;font-variant-numeric:tabular-nums}
+ #hud #time{font-size:var(--ts-title)!important;line-height:1!important}
+ #hud :is(#level,#boss-deadline){font-size:var(--ts-small)!important}
+ #hud #boss-deadline{color:var(--ts-danger)!important;line-height:1.1!important}
+ #hud .timer-content{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important}
+ #hud .timer{padding:4px!important;min-height:44px!important}
+ #hud .pause-btn{background:transparent!important}
+ #hud .survival-xp{padding-block:2px!important}
+ #app #toast{border-radius:var(--ts-inner)!important;background:var(--ts-accent)!important;color:var(--ts-card)!important;font-size:var(--ts-body)!important}
+ @media(max-width:760px),(max-height:520px){
+  #hud :is(#hp,#gold-hud,#kills-hud,#boss-deadline){font-size:var(--ts-small)!important}
+  #hud #time{font-size:var(--ts-body)!important}
+  #hud .survival-clock .timer{min-width:0!important;padding:2px!important}
+  #hud :is(.hud-health,.hud-right,.survival-kills,.money){gap:2px!important}
+  #app .overlay button.btn{padding:6px 8px!important}
+  #app .overlay :is(.choice-card,.stage-card,.gear-item,.school-row){overflow-wrap:anywhere!important;min-width:0!important}
+ }
+ @media(max-width:520px){
+  #app .overlay :is(.menu-meta,.stage-header,.choice-footer,.draw-heading,.nemo-shop-header){flex-wrap:wrap!important}
+  #app #menu .buttons button{padding-inline:4px!important;gap:4px!important}
+  #app .menu-meta>*{padding:4px 8px!important}
+  #app :is(.gear-tabs,.achievement-filters,.codex-categories){gap:4px!important}
+  #app .gear-tabs button.btn{padding-inline:2px!important;font-size:var(--ts-small)!important}
+ }
+
+ #hud #weapon-slots .slot[data-stage="1"]{background:linear-gradient(var(--ts-card),var(--ts-wash))!important;border-color:var(--ts-accent)!important}
+ #hud #weapon-slots .slot[data-stage="2"]{background:linear-gradient(var(--ts-accent),var(--ts-ink))!important;border-color:var(--ts-card)!important}
+ #hud #weapon-slots [data-stage="2"] small{color:var(--ts-card)!important}
+ #hud #weapon-slots [data-stage="1"] small{color:var(--ts-accent)!important}
+ #hud #weapon-slots .weapon-tier-badge{color:var(--ts-card)!important;background:var(--ts-accent)!important;border-color:var(--ts-card)!important}
+ #hud #weapon-slots [data-stage="2"] .weapon-tier-badge{background:var(--ts-card)!important;color:var(--ts-accent)!important;border-color:var(--ts-accent)!important}
+ #hud .hud-right{padding-block:0!important}
+ #hud #pause-btn{border:0!important;box-shadow:none!important}
+ #hud .survival-xp{margin:0!important}
+ #app :is(.choice-card .choice-name,.choice-card .choice-type,.choice-card .effect-lines,.choice-card .choice-meta,.choice-card .choice-known-recipe){color:var(--ts-accent)!important}
+ #app .gear-item[aria-pressed=true] .gear-icon{color:var(--ts-ink)!important}
+ #app .choice-card .choice-name{font-size:var(--ts-body)!important}
+ #app :is(.stage-seal,.stage-reward,.stage-challenge,.recipe-milestone,.codex-note,.codex-up,.codex-behavior,.codex-columns>*,.codex-emblem,.nemo-rank-setup,.nemo-rank-local,.nemo-rank-table-head,
+ .shop-feature-bonus,.draw-pity,.gear-growth-info,.gear-box-grades>div,.stage-recipe-prize,.gear-reward-stats,.gear-hint,.pause-gear,.settings-group){
+  color:var(--ts-ink)!important;background:var(--ts-wash)!important;box-shadow:none!important;
+  border-color:var(--ts-line)!important;border-radius:var(--ts-inner)!important
+ }
+ #app :is(.recipe-milestone,.stage-route-summary,.codex-summary,.gear-hint){padding:var(--ts-tight)!important}
+ #app .chapter-bonus-lead :is(strong,span),#app .recipe-milestone :is(strong,span),#app .stage-card :is(.stage-seal,.stage-best,.stage-boss-name,small),#app .settings-group h3{font-size:var(--ts-small)!important}
+ #app .settings-group{background:transparent!important;padding:0!important;margin-block:var(--ts-gap)!important}
+ #app .settings-group h3{margin:0 0 var(--ts-tight)!important}
+ #app .settings-line{padding:8px 12px!important}
+ #app .settings-line input[type=range]{width:min(40%,160px)!important;flex:none}
+ #app :is(.result-summary>div,.result-stat,.school-row){border-color:var(--ts-line)!important}
+ #app :is(.stage-route-summary,.stage-chapter,.codex-head,.stage-seal,.menu-meta,.choice-meta,.gear-tabs,.nemo-rank-top,.pause-heading,.stage-header){border-color:var(--ts-line)!important}
+ #app .gear-item[aria-pressed=true]{background:var(--ts-wash)!important;color:var(--ts-ink)!important;border-color:var(--ts-accent)!important}
+ #app .menu-board .menu-meta{align-items:center!important;gap:var(--ts-tight)!important}
+ #app #menu .menu-meta>*{display:inline-flex!important;align-items:center!important;min-height:36px!important}
+ #app .menu-board #nemo-name-change{min-height:44px!important}
+ #app #menu .menu-meta #menu-profile-name{white-space:normal!important;overflow-wrap:anywhere!important}
+ #app .menu-board .buttons{align-items:stretch!important}
+ #app .menu-board .menu-kicker{color:var(--ts-quiet)!important}
+ #app .overlay button:disabled{opacity:.72!important}
+ @media(max-width:520px){
+  #app .menu-board .buttons{gap:var(--ts-tight)!important}
+  #app #menu .menu-meta{margin-block:var(--ts-tight)!important}
+  #app .codex-summary{gap:var(--ts-tight)!important}
+  #app .recipe-milestone{padding:4px!important}
+  #app :is(.stage-chapter,.stage-chapter span,.chapter-bonus-prizes span,.stage-best small){font-size:var(--ts-small)!important;white-space:normal!important}
+ }
+ @media(prefers-reduced-motion:reduce){
+  #app .overlay button,dialog button{transition:none!important}
+ }
+}
+@layer tailspell {
+ #app{border-color:var(--ts-line)!important}
+ #app :is(#achievements-ready,.weapon-tier-badge,.passive-slot small,.reward-tick){color:var(--ts-card)!important;background:var(--ts-accent)!important;border-color:var(--ts-card)!important}
+ #app :is(.woodland-portrait,.rank-spell img,.rank-outfit img,.shop-art,.menu-meta>*,.collection-card,.stage-preview,.nemo-shop-feature,.gear-box-guide,.achievement-board header){border-color:var(--ts-line)!important}
+ #app :is(#draw-wallet,.rank-podium,.nemo-rank-right,.nemo-rank-left,.nemo-rank-status,.nemo-rank-row.is-mine,.shop-feature-bonus,.nemo-shop-feature,.menu-board kbd,.slot-reward-copy,.slot-reward-panel){
+  background:var(--ts-surface)!important;color:var(--ts-ink)!important;border-color:var(--ts-line)!important;border-radius:var(--ts-inner)!important
+ }
+ #app .rank-spell :is(span,small),#app .rank-spell,#app .rank-stats,#app .menu-board kbd{font-size:var(--ts-small)!important}
+ #app :is(.nemo-rank-warning,.gear-warning,.danger){color:var(--ts-danger)!important}
+ #app .overlay :is(.menu-money,.character-choice,.shop-feature-bonus,.stage-route-summary,.codex-details,.menu-board .buttons){gap:var(--ts-tight)!important}
+ #app .overlay .menu-board .buttons{gap:var(--ts-gap)!important}
+ #app .overlay :is(.rank-player,.rank-gear,.rank-record,.rank-identity){min-width:0!important}
+ #app .overlay :is(.rank-name,.rank-spell,.rank-stats){overflow-wrap:anywhere!important;white-space:normal!important}
+ @media(min-width:1025px) and (min-height:521px){
+  #app #hud :is(.timer,.hud-player,.hud-right){box-sizing:border-box!important;height:56px!important;min-height:56px!important;max-height:56px!important;align-self:start!important}
+  #app #hud .timer{width:128px!important}
+  #app #hud .hud-player{padding-block:4px!important}
+  #app #hud .survival-xp{height:20px!important}
+  #app #hud .woodland-portrait{width:42px!important;height:42px!important}
+  #app #hud .hud-top{top:8px!important;left:12px!important;right:12px!important;width:auto!important}
+ }
+}

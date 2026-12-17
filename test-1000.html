@@ -832,6 +832,7 @@
 </style><link rel="stylesheet" href="./assets/recipes-v5131/recipes.css"><link rel="stylesheet" href="./assets/regions-v5150/regions.css?v=5.18.38"><link rel="stylesheet" href="./assets/regions-v5150/card-spacing-v5151.css"><link rel="stylesheet" href="./assets/regions-v5150/card-design-v5153.css?v=5.18.38"><link rel="stylesheet" href="./assets/stage-v51226/recipe-rewards.css?v=5.18.38"><meta name="description" content="강아지들의 마법 생존 모험, 테일스펠. 무기와 패시브를 조합하고 새로운 각성을 발견하세요."><meta name="application-name" content="테일스펠"><meta property="og:type" content="website"><meta property="og:title" content="테일스펠 · Tailspell"><meta property="og:description" content="강아지들의 마법 생존 모험. 무기와 패시브를 조합하고 새로운 각성을 발견하세요."><meta property="og:url" content="https://ha2s25ng.github.io/tailspell/"><meta property="og:image" content="https://ha2s25ng.github.io/tailspell/assets/tailspell-v5171/icon-512.png"><meta name="twitter:card" content="summary"><link rel="canonical" href="https://ha2s25ng.github.io/tailspell/"><link rel="stylesheet" href="./assets/tailspell-v5171/brand.css?v=5.18.38"><link rel="stylesheet" href="./assets/glass-v5184/glass.css?v=5.18.38">
 <link rel="stylesheet" href="./assets/stage-v5186/stages.css?v=5.18.38"><link rel="stylesheet" href="./assets/awakening-v51814/cards.css?v=5.18.38"><link rel="stylesheet" href="./assets/slot-machine-v51815/rewards.css?v=5.18.38"><link rel="stylesheet" href="./assets/equipment-v51828/draw-room.css?v=5.18.38"><link rel="stylesheet" href="./assets/mobile-v51832/ui.css?v=5.18.38"><link rel="stylesheet" href="./assets/awakening-v51833/tiers.css?v=5.18.38">
 <link rel="stylesheet" href="./assets/motion/ui.css?v=5.18.38">
+<link rel="stylesheet" href="./assets/interface-v51839/system.css">
 </head><body><main aria-label="테일스펠 · 마법 생존 게임" id="app" data-ui="glass">
 <canvas aria-label="니모가 별 마법으로 몬스터와 싸우는 숲 필드" height="900" id="canvas" width="1600"></canvas><div id="glaze"></div><div id="vignette"></div>
 <div class="hidden" id="hud">
@@ -4801,7 +4802,7 @@ function updateHUD(){
  const p=g.player,rush=g.rushUntil>g.t||forestFrenzied(),hpRatio=p.hp/p.maxHp,need=getLevelNeed();
  hudText('time',fmt(g.t));
  const clock=$('boss-deadline');clock.hidden=!g.boss;
- if(g.boss)clock.textContent=g.boss.enraged?'보스 격앙':'격앙까지 '+fmt(Math.max(0,75-(g.t-(g.boss.spawnedAt??g.t))));
+ if(g.boss)clock.textContent=g.boss.enraged?'보스 격앙':'격앙 '+fmt(Math.max(0,75-(g.t-(g.boss.spawnedAt??g.t))));
  const status=$('pickup-status'),active=[];
  if(rageActive())active.push('광견병 '+Math.ceil(p.rageUntil-g.worldClock)+'초');
  if((p.wardUntil||0)>g.worldClock)active.push('무적 '+Math.ceil(p.wardUntil-g.worldClock)+'초');
