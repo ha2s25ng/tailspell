@@ -16,7 +16,13 @@ with sync_playwright() as pw:
     page=browser.new_page(viewport=dict(width=390,height=844) if phone else dict(width=1280,height=720),has_touch=phone,is_mobile=phone)
     page.set_default_timeout(5000)
     url='http://127.0.0.1:%s/'%server.server_port
-    page.route('**/*',lambda r:r.continue_() if r.request.url.startswith((url,'data:')) else r.abort())
+    def route(r):
+        if not r.request.url.startswith((url,'data:')):
+            return r.abort()
+        if r.request.resource_type in ('image','media') and 'paw.webp' not in r.request.url:
+            return r.fulfill(status=204)
+        r.continue_()
+    page.route('**/*',route)
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(url,wait_until='domcontentloaded',timeout=30000)
@@ -46,7 +52,15 @@ with sync_playwright() as pw:
           g.boss={};q.updateSurvivalHorde();g.boss=null;
           if(el('#raid-warning').children.length)throw Error('stale');
         }return seen.size===6""")
+    if case=='pop':
+        assert js("""q.begin();q.g.gold+=5;q.g.totalKills++;q.updateHUD();q.g.totalKills++;q.updateHUD();
+        return ['#gold-hud','#kills-hud'].every(id=>el(id).getAnimations().length===1)&&el('#kills-hud').textContent==='2'""")
+        page.emulate_media(reduced_motion='reduce')
+        page.wait_for_timeout(280)
+        page.wait_for_function("!document.querySelector('#gold-hud').getAnimations().length")
+        assert js("q.g.gold++;q.updateHUD();return !el('#gold-hud').getAnimations().length")
     assert not errors,errors
     print('PASS',case,sys.argv[2:])
     browser.close()
 server.shutdown()
+

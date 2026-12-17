@@ -6,3 +6,4 @@
 #raid-warning [data-side="1"]{bottom:1%;left:50%;transform:translateX(-50%) rotate(180deg)}
 #raid-warning [data-side="2"]{top:50%;left:1%;transform:translateY(-50%) rotate(-90deg)}
 #raid-warning [data-side="3"]{top:50%;right:1%;transform:translateY(-50%) rotate(90deg)}
+#app :is(#gold-hud,#kills-hud){display:inline-block;transform-origin:center}
