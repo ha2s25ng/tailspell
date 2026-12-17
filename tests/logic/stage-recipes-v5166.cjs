@@ -30,7 +30,7 @@ module.exports=async()=>{
   game.renderStageRecipeRewards();assert.equal(element('stage-recipe-menu').hidden,false);
   const [a,b]=await Promise.all([game.claimStageRecipeRewards(),game.claimStageRecipeRewards()]);assert(a);assert.equal(b,false);
   assert.equal(game.saved.stageRecipeRewardsClaimed.length,2);assert.equal(game.readSave().recipeDiscoveries.length,2);assert.equal(game.saved.gold,800);assert.equal(element('stage-recipe-menu').hidden,true);
-  const html=element('stage-recipe-rewards').innerHTML;assert(html.includes('awakening-combination'));assert(html.includes('recipe-scroll.png'));assert(!html.includes('undefined'));assert(html.includes('스테이지 10 달성'));assert(html.includes('스테이지 20 달성'));
+  const html=element('stage-recipe-rewards').innerHTML;assert(html.includes('awakening-combination'));assert(html.includes('recipe-scroll.webp'));assert(!html.includes('undefined'));assert(html.includes('스테이지 10 달성'));assert(html.includes('스테이지 20 달성'));
   assert.equal(await game.claimStageRecipeRewards(),false);
  });
  await check('failed storage leaves both the rewards and their claim flags available',async()=>{

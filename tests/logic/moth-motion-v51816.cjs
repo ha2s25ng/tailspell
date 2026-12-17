@@ -5,11 +5,11 @@ module.exports=()=>{
  const rows=[],check=(name,fn)=>{try{fn();rows.push({name});}catch(e){rows.push({name,error:e.stack});}};
  function setup(still=false){const h=createHarness(51816,true,still),{game}=h;game.begin();const g=game.g,p=g.player;g.map={landmarks:[]};g.treeDecor=[];g.enemies=[];g.bossEncounters=4;const [kind,t,def]=game.nextBossEncounter();g.t=g.worldClock=t;const b=game.spawn(kind,{x:p.x+4,y:p.y},def);g.boss=b;b.spawnedAt=t;b.specialClock=10;b.phase=0;g.spawnClock=-1e6;g.nextForestEvent=1e6;g.milestones={first:true,second:true,mastery:true};return {...h,g,p,b};}
  check('all 32 directional wing poses use body pivots with the audited source headings',()=>{
-  const png=fs.readFileSync(path.join(__dirname,'../../assets/creature-storybook-v597/moonwing-queen.png')),w=png.readUInt32BE(16),h=png.readUInt32BE(20);assert.equal(w,887);assert.equal(h,1774);const tile=w/4;
+  const png=fs.readFileSync(path.join(__dirname,'../../assets/creature-storybook-v597/moonwing-queen.webp')),w=1+(png.readUInt32LE(21)&16383),h=1+((png.readUInt32LE(21)>>>14)&16383);assert.equal(w,887);assert.equal(h,1774);const tile=w/4;
   const {game,g,b,drawCalls,vectorCalls}=setup();
   for(const [row,direction] of flight.directions.entries())for(let cell=0;cell<4;cell++){
    b.mothDirection=direction;g.worldClock=(cell+.1)/(2.1*4);drawCalls.length=0;vectorCalls.length=0;game.drawEnemy(b);
-   const call=drawCalls.find(c=>c.src.endsWith('creature-storybook-v597/moonwing-queen.png'));assert(call);const [sx,sy,sw,sh,dx,dy,dw,dh]=call.args;
+   const call=drawCalls.find(c=>c.src.endsWith('creature-storybook-v597/moonwing-queen.webp'));assert(call);const [sx,sy,sw,sh,dx,dy,dw,dh]=call.args;
    const pose=flight.pose(b,g.worldClock,direction),at=vectorCalls.find(c=>c.kind==='translate');
    near(sx,cell*tile);near(sy,pose.row*tile);near(sw,tile);near(sh,tile);assert(sx+sw<=w&&sy+sh<=h);near(dw,dh);
    near(at.args[0],b.x);near(at.args[1],b.y+pose.bob);near(dx+pose.pivotX*dw,0);near(dy+pose.pivotY*dh,0);
@@ -28,7 +28,7 @@ module.exports=()=>{
  check('warning, firing and charge poses preserve body size instead of crouching or pumping it',()=>{
   const {game,g,b,drawCalls,vectorCalls}=setup();b.mothDirection='down';
   for(const type of [null,'survival-warn','survival-fire','dash-warn','dash-run'])for(const t of [0,.06,.13,.24,.38]){
-   b.action=type?{type,aim:Math.PI/2}:null;g.worldClock=t;drawCalls.length=0;vectorCalls.length=0;game.drawEnemy(b);const c=drawCalls.find(c=>c.src.endsWith('creature-storybook-v597/moonwing-queen.png'));near(c.args[6],6.7);near(c.args[7],6.7);assert(!vectorCalls.some(c=>c.kind==='scale'&&Math.abs(c.args[1]-1)>.001));
+   b.action=type?{type,aim:Math.PI/2}:null;g.worldClock=t;drawCalls.length=0;vectorCalls.length=0;game.drawEnemy(b);const c=drawCalls.find(c=>c.src.endsWith('creature-storybook-v597/moonwing-queen.webp'));near(c.args[6],6.7);near(c.args[7],6.7);assert(!vectorCalls.some(c=>c.kind==='scale'&&Math.abs(c.args[1]-1)>.001));
   }
  });
  check('direction reversal turns through adjacent rows at both 30 and 120 Hz',()=>{

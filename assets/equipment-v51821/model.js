@@ -14,7 +14,7 @@
   ['leaf','숲빛 목줄','collar',{attack:[.02,.05,.12,.20],speed:[0,.02,.05,.10],boss:[0,0,.05,.10]},'finisher','체력이 30% 이하인 일반 적에게 주는 피해가 20% 증가합니다.'],
   ['tag','발바닥 인식표','tag',{xp:[.03,.06,.12,.20],gold:[0,.05,.15,.30],magnet:[0,0,.50,1]},'bossGold','보스 처치 골드가 50% 증가합니다.']
  ];
- const entries=rows.map(([id,name,slot,stats,effect,description])=>Object.freeze({id,name,slot,stats:Object.freeze(Object.fromEntries(Object.entries(stats).map(([k,v])=>[k,Object.freeze(v)]))),effect,description,art:'./assets/equipment-v51821/art/'+id+'.png'}));
+ const entries=rows.map(([id,name,slot,stats,effect,description])=>Object.freeze({id,name,slot,stats:Object.freeze(Object.fromEntries(Object.entries(stats).map(([k,v])=>[k,Object.freeze(v)]))),effect,description,art:'./assets/equipment-v51821/art/'+id+'.webp'}));
 
  const labels={attack:'공격력',crit:'치명타 확률',critDamage:'치명타 피해',boss:'보스 피해',hp:'최대 체력',guard:'받는 피해 감소',bulletGuard:'탄환 피해 감소',healing:'회복량',immunity:'피격 후 무적시간',tempo:'공격속도',area:'공격 범위',speed:'이동속도',xp:'경험치 획득',gold:'전투 골드',magnet:'보석 획득 반경'};
  const caps={attack:1,crit:.40,critDamage:1.5,boss:1.2,hp:400,guard:.35,bulletGuard:.30,healing:1.5,immunity:.75,tempo:.60,area:.90,speed:.30,xp:.60,gold:1,magnet:3};

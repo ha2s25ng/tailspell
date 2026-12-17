@@ -18,7 +18,7 @@ module.exports=function(){
  check('all costumes share IDs and bonuses but resolve to separate Dori art',({game})=>{
   for(const outfit of game.COSTUMES){const dori=game.costumeForCharacter(outfit,'dori');assert.equal(dori.id,outfit.id);assert.equal(dori.hp,outfit.hp);assert.equal(dori.attack,outfit.attack);assert.notEqual(dori.portrait,outfit.portrait);assert.notEqual(dori.atlas,outfit.atlas);
    for(const file of [outfit.atlas,outfit.portrait,dori.atlas,dori.portrait])assert(fs.existsSync(path.resolve(__dirname,'../..',file)),file);
-   for(const atlas of [outfit.atlas,dori.atlas]){const data=fs.readFileSync(path.resolve(__dirname,'../..',atlas));if(outfit.shopOnly){assert.match(data.toString(),/<svg[^>]*width="384" height="480"/);assert.match(data.toString(),/data:image\/png;base64,/);}else{assert.equal(data.readUInt32BE(16),384,atlas);assert.equal(data.readUInt32BE(20),480,atlas);}}
+   for(const atlas of [outfit.atlas,dori.atlas]){const data=fs.readFileSync(path.resolve(__dirname,'../..',atlas));if(outfit.shopOnly){assert.match(data.toString(),/<svg[^>]*width="384" height="480"/);assert.match(data.toString(),/data:image\/png;base64,/);}else{assert.equal(1+(data.readUInt32LE(21)&16383),384,atlas);assert.equal(1+((data.readUInt32LE(21)>>>14)&16383),480,atlas);}}
    if(outfit.id!=='default')assert(!outfit.name.includes('니모'));
   }
  });

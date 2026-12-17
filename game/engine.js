@@ -179,14 +179,14 @@ const ENEMY_STRIDE_LENGTH={green:.86,blue:.96,petal:.84,armor:.95,bramble:.93,th
  'thorn-guardian':1.60,webcap:1.03,shardling:.82,moonbloom:1.05};
 const JELLY_GAITS=new Set(['green','blue','petal','armor','boss']);
 const FLYING_ENEMIES=new Set(['moth','firefly','moonwing-queen','storm-owl']);
-for(const kind of NEW_FOREST_ENEMIES)ASSET_DATA['enemy_'+kind+'_gait']=kind==='bramble'?SPELL_ART+'bramble-gait.png':'./assets/forest-motion-v5643/'+kind+'.png';
+for(const kind of NEW_FOREST_ENEMIES)ASSET_DATA['enemy_'+kind+'_gait']=kind==='bramble'?SPELL_ART+'bramble-gait.webp':'./assets/forest-motion-v5643/'+kind+'.png';
 const ENEMY_MOTION_KINDS=new Set(['armor','blue','fat','firefly','flower','green','horn','petal','spark','spore']);
 for(const kind of ENEMY_MOTION_KINDS){
  for(const frame of ['move-1','move-2','attack','hit']){
   ASSET_DATA['enemy_'+kind+'_'+frame]='./assets/monster-motion-v555/'+kind+'-'+frame+'.webp';
  }
 }
-for(const id of weaponKeys)ASSET_DATA['ui_'+id]=SPELL_ART+id+'.png';
+for(const id of weaponKeys)ASSET_DATA['ui_'+id]=SPELL_ART+id+'.webp';
 ASSET_DATA.ui_magic='./assets/polish-v554/magic-wand.webp';
 Object.assign(ASSET_DATA,{"ui_magic":"./assets/interface-art-v5620/magic.webp","ui_quick":"./assets/interface-art-v5620/quick.webp","ui_lucky":"./assets/interface-art-v5620/lucky.webp","ui_big":"./assets/interface-art-v5620/big.webp","ui_cloak":"./assets/interface-art-v5620/cloak.webp","ui_shoes":"./assets/interface-art-v5620/shoes.webp","ui_magnet":"./assets/interface-art-v5620/magnet.webp"});
 const FOREST_ART='./assets/storybook-forest-v5633/';
@@ -207,7 +207,7 @@ ASSET_DATA.pickupCrystal='./assets/forest-pickups-v5637/xp-crystal.png';
 ASSET_DATA.pickupBone='./assets/forest-pickups-v5637/health-bone.png';
 ASSET_DATA.ui_gold='./assets/nemo-wardrobe-v5631/gold-pouch.png';
 ASSET_DATA.ui_heal='./assets/nemo-wardrobe-v5631/sweet-snack.png';
-for(const [i,map] of [...CAMPAIGN_MAPS,SURVIVAL_MAP].entries())ASSET_DATA[map.key]=map.art??'./assets/campaign-v573/landmark-'+(i+1)+'.png?v=5.9.0';
+for(const [i,map] of [...CAMPAIGN_MAPS,SURVIVAL_MAP].entries())ASSET_DATA[map.key]=map.art??'./assets/campaign-v573/landmark-'+(i+1)+'.webp?v=5.9.0';
 for(const id of ['windstep','leafguard','emberheart','honeypouch'])ASSET_DATA['ui_'+id]='./assets/passives-v580/'+id+'.png';
 Object.assign(ASSET_DATA,NEMO_WORLD_RENEWAL.assetPaths,NEMO_STORYBOOK_WORLD.assetPaths);
 for(const [kind,art] of Object.entries(NEMO_WORLD_RENEWAL_ART.enemies)){
@@ -259,7 +259,7 @@ for(const [id,art] of Object.entries(CAMPAIGN_CREATURE_ART)){
  if(art.flying)FLYING_ENEMIES.add(id);
 }
 function loadCampaignCreature(id){
- return loadSprite('campaign-creature-'+id,TAILSPELL_SURVIVAL_ENCOUNTERS.artSources[id]||'./assets/creature-storybook-v597/'+id+'.png');
+ return loadSprite('campaign-creature-'+id,TAILSPELL_SURVIVAL_ENCOUNTERS.artSources[id]||'./assets/creature-storybook-v597/'+id+'.webp');
 }
 function loadCampaignMap(map){
  if(!map.layeredWorld)loadSprite(map.key,ASSET_DATA[map.key]);
@@ -313,7 +313,7 @@ for(const outfit of COSTUMES){
  outfit.name=outfit.name.replace(/\s*니모/g,'')+' 코스튬';
 }
 // Every preview and battle sprite uses the same registered body rig.
-for(const outfit of COSTUMES){outfit.portrait='./assets/wardrobe-portraits-v5122/nemo-'+outfit.id+'.webp';outfit.thumbnail='./assets/wardrobe-portraits-v5122/nemo-'+outfit.id+'-thumb.webp';outfit.atlas='./assets/wardrobe-rig-v5121/nemo-'+outfit.id+'-walk.png';}
+for(const outfit of COSTUMES){outfit.portrait='./assets/wardrobe-portraits-v5122/nemo-'+outfit.id+'.webp';outfit.thumbnail='./assets/wardrobe-portraits-v5122/nemo-'+outfit.id+'-thumb.webp';outfit.atlas='./assets/wardrobe-rig-v5121/nemo-'+outfit.id+'-walk.webp';}
 // Premium dye editions retain the original character rig and separate ownership.
 for(const [id,name,price,hp,attack,desc] of [
  ['jade-forest','비취 숲속 탐험가',5800,15,10,'숲속 탐험가의 특별 염색 에디션.'],
@@ -859,7 +859,7 @@ function closeAchievements(){clearTimeout(missionViewTimer);setScreen('menu');re
 function showMissionReceipt(result){
  const dialog=$('mission-receipt');
  if(!dialog?.showModal)return;
- const types=[['gold','골드','pastel-ui-v5619/coin.webp'],['boxes','장비 상자','equipment-v51821/chest.png'],['tickets','캡슐 교환권','capsule-v5916/capsule.webp']];
+ const types=[['gold','골드','pastel-ui-v5619/coin.webp'],['boxes','장비 상자','equipment-v51821/chest.webp'],['tickets','캡슐 교환권','capsule-v5916/capsule.webp']];
  const amount=(key,n)=>key==='gold'?n.toLocaleString('ko-KR')+' 골드':key==='boxes'?'장비 상자 '+n+'개':'캡슐 교환권 '+n+'장';
  const total=$('receipt-total'),lines=$('receipt-lines');
  total.replaceChildren();lines.replaceChildren();
@@ -1255,7 +1255,7 @@ function renderStageRecipeRewards(){
  const milestones=NEMO_CAMPAIGN_PROGRESS.recipeMilestones.map(stage=>{
   const state=saved.stageRecipeRewardsClaimed.includes(stage)?'claimed':pending.includes(stage)?'ready':'locked';
   const status=state==='claimed'?'발견 완료':state==='ready'?'받을 수 있어요':'클리어하면 공개';
-  return '<li class="recipe-milestone" data-state="'+state+'"><img src="./assets/recipes-v5131/recipe-scroll.png" alt=""><div><strong>스테이지 '+stage+'</strong><span class="milestone-state">'+(state==='claimed'?'✓ ':'')+status+'</span></div></li>';
+  return '<li class="recipe-milestone" data-state="'+state+'"><img src="./assets/recipes-v5131/recipe-scroll.webp" alt=""><div><strong>스테이지 '+stage+'</strong><span class="milestone-state">'+(state==='claimed'?'✓ ':'')+status+'</span></div></li>';
  }).join('');
  $('stage-recipe-banner').innerHTML='<div class="recipe-vault-art"><img src="./assets/stage-v5168/recipe-vault.webp" alt="각성 조합법이 담긴 마법 보물함"></div><div class="recipe-vault-content"><header><div><span class="recipe-eyebrow">스테이지 달성 보상</span><h3>각성 조합법</h3></div>'+(pending.length?'<button class="btn stage-recipe-claim" type="button" data-claim-stage-recipes>보상 '+pending.length+'개 받기</button>':'<span class="recipe-vault-note">미발견 조합법 랜덤 1개씩</span>')+'</header><ol class="recipe-milestones">'+milestones+'</ol></div>';
 
@@ -3810,7 +3810,7 @@ function renderDrawExclusives(){
   return '<figure><img loading="lazy" src="'+(item.thumbnail||item.portrait)+'" alt="'+item.name+' · '+(drawPreviewCharacter==='dori'?'도리':'니모')+'"><figcaption><strong>'+item.name+'</strong><p>체력 +'+item.hp+'<br>공격력 +'+item.attack+'</p><span>획득 확률 '+chance+'</span></figcaption></figure>';
  }).join('');
 }
-function drawRecipes(){return AWAKENING_RECIPES.map(recipe=>({...recipe,name:W[recipe.weapon].name+' 각성 조합법',art:'./assets/recipes-v5131/recipe-scroll.png',description:W[recipe.weapon].name+' Lv.7 + '+DATA.passives[recipe.passive][0]+' Lv.5'}));}
+function drawRecipes(){return AWAKENING_RECIPES.map(recipe=>({...recipe,name:W[recipe.weapon].name+' 각성 조합법',art:'./assets/recipes-v5131/recipe-scroll.webp',description:W[recipe.weapon].name+' Lv.7 + '+DATA.passives[recipe.passive][0]+' Lv.5'}));}
 function drawCostumes(){return COSTUMES.filter(item=>(item.price>0||item.drawOnly)&&!item.place&&!item.shopOnly).map(item=>({...item,drawWeight:item.drawOnly?1:.875}));}
 function drawModel(){return drawMode==='equipment'?TAILSPELL_EQUIPMENT_BOX:NEMO_DRAW;}
 function drawQuote(save,count,remaining){return drawMode==='equipment'?TAILSPELL_EQUIPMENT_BOX.quote(save,count):NEMO_CAMPAIGN_PROGRESS.drawQuote(save,count,remaining);}
@@ -3891,7 +3891,7 @@ function setDrawMode(mode='collection'){
  if(drawBusy)return;drawMode=mode==='equipment'?'equipment':'collection';const gear=drawMode==='equipment';$('lucky-draw').dataset.drawMode=drawMode;
  $('draw-title').textContent=gear?'장비 상자':'캡슐 뽑기';
  $('draw-mode-collection').setAttribute('aria-pressed',String(!gear));$('draw-mode-equipment').setAttribute('aria-pressed',String(gear));
- $('gear-box-guide').hidden=!gear;$('capsule-machine-art').src=gear?'./assets/equipment-v51821/chest.png':'./assets/capsule-v5912/machine.webp';$('capsule-machine-art').alt=gear?'발바닥 잠금장치가 달린 모험 장비 상자':'니모와 꽃으로 장식한 파스텔 캡슐 뽑기 기계';
+ $('gear-box-guide').hidden=!gear;$('capsule-machine-art').src=gear?'./assets/equipment-v51821/chest.webp':'./assets/capsule-v5912/machine.webp';$('capsule-machine-art').alt=gear?'발바닥 잠금장치가 달린 모험 장비 상자':'니모와 꽃으로 장식한 파스텔 캡슐 뽑기 기계';
  NEMO_CAPSULE.reset();$('capsule-hint').textContent=gear?'C·B·A를 모아 나만의 장비를 키워 보세요.':'작은 캡슐 속, 우리들의 선물';
  showDrawReward(null);updateDrawWallet();renderDrawRates();
 }

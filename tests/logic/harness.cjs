@@ -152,7 +152,7 @@ function createHarness(seed = 0x4e454d4f, captureDraws = false, reduceMotion = f
         }
         if(value.includes('/creature-storybook-v597/')){
           const png=fs.readFileSync(path.join(ROOT,value.split('?')[0]));
-          this.naturalWidth=this.width=png.readUInt32BE(16);this.naturalHeight=this.height=png.readUInt32BE(20);
+          this.naturalWidth=this.width=1+(png.readUInt32LE(21)&16383);this.naturalHeight=this.height=1+((png.readUInt32LE(21)>>>14)&16383);
         }
         if(value.includes('/forest-v5163/')||value.includes('/stage-v5186/')||value.includes('/scenery-v5188/')){
           const folder=value.includes('/scenery-v5188/')?'scenery-v5188':value.includes('/stage-v5186/')?'stage-v5186':'forest-v5163';

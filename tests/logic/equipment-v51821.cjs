@@ -9,7 +9,7 @@ module.exports=async()=>{
  const results=[],check=async(name,fn)=>{try{await fn();results.push({name});}catch(e){results.push({name,error:e.stack});}};
  await check('ten complete art-backed designs, four slots and monotonically stronger grades',()=>{
   assert.equal(E.entries.length,10);assert.deepEqual(E.slots.map(s=>E.entries.filter(e=>e.slot===s.id).length),[3,3,3,1]);
-  for(const e of E.entries){const bytes=fs.readFileSync(path.join(__dirname,'../..',e.art));assert.equal(bytes.toString('hex',0,8),'89504e470d0a1a0a');assert(bytes.readUInt32BE(16)>=1024);assert([4,6].includes(bytes[25]),'PNG must have alpha');for(const values of Object.values(e.stats)){assert.equal(values.length,4);for(let i=1;i<4;i++)assert(values[i]>=values[i-1]);}}
+  for(const e of E.entries){const bytes=fs.readFileSync(path.join(__dirname,'../..',e.art));assert.equal(bytes.toString('ascii',8,16),'WEBPVP8L');const dimensions=bytes.readUInt32LE(21);assert((dimensions&16383)+1>=1024);assert(dimensions & 0x10000000,'WebP must have alpha');for(const values of Object.values(e.stats)){assert.equal(values.length,4);for(let i=1;i<4;i++)assert(values[i]>=values[i-1]);}}
   assert.equal(E.item('tag:Z'),null);assert.equal(E.item('bad:S'),null);assert.equal(E.item('bone:C:x'),null);
  });
  await check('untrusted saves cannot equip unowned, invalid or wrong-slot gear and normalize idempotently',()=>{

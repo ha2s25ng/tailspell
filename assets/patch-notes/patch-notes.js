@@ -18,7 +18,7 @@
   dialog.id = 'patch-notes-dialog';
   dialog.dataset.ui = document.getElementById('app')?.dataset.ui || 'paper';
   dialog.setAttribute('aria-labelledby', 'patch-notes-title');
-  dialog.innerHTML = '<header><div class="patch-notes-heading"><img src="./assets/glass-v5181/patch-notes.png" alt=""><h2 id="patch-notes-title">패치노트</h2></div><button type="button" autofocus>닫기</button></header><div id="patch-notes-content" aria-live="polite"></div>';
+  dialog.innerHTML = '<header><div class="patch-notes-heading"><img src="./assets/glass-v5181/patch-notes.webp" alt=""><h2 id="patch-notes-title">패치노트</h2></div><button type="button" autofocus>닫기</button></header><div id="patch-notes-content" aria-live="polite"></div>';
   document.body.append(dialog);
   const content = dialog.querySelector('#patch-notes-content');
   dialog.querySelector('button').onclick = () => dialog.close();

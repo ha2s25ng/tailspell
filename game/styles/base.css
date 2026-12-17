@@ -207,7 +207,7 @@
 .timer-note{background:#edd9f4a6!important;color:#79568a!important;padding:2px 8px!important;font-size:clamp(10px,.92vw,15px)!important}
 .money{background:linear-gradient(120deg,#7d5598,#68417f)!important;border:3px solid #fbdef4!important;box-shadow:0 3px #4d3267!important;color:#fff3de!important;display:flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums}
 .money-icon{width:28px;height:28px;object-fit:contain;filter:drop-shadow(0 2px #51366b)}
-.pause-btn{font-size:0!important;background:transparent url("../../assets/interface-embedded/1a1b7d86b2a9039d.png") center/contain no-repeat!important;border:0!important;box-shadow:none!important;width:57px!important;height:57px!important}
+.pause-btn{font-size:0!important;background:transparent url("../../assets/interface-embedded/1a1b7d86b2a9039d.webp") center/contain no-repeat!important;border:0!important;box-shadow:none!important;width:57px!important;height:57px!important}
 .boss-hud{border:4px solid #eed5f4!important;background:linear-gradient(90deg,#785099f4,#6a4689f0)!important;box-shadow:0 4px #59366f!important}
 .boss-hp{height:19px!important;border:3px solid #fff0c5!important;background:#553a73!important}
 .boss-hp>i{background:linear-gradient(90deg,#ef4e8b,#ff83a7,#ffbacd)!important}
@@ -229,9 +229,9 @@
 .card-wrap>.ribbon:before{content:'🐾';position:absolute;left:-39px;top:-3px;font-size:27px;filter:drop-shadow(0 1px white)}
 .card-sub{color:#78558d!important;font-size:15px!important}
 .cards,.evo-cards{gap:14px!important}
-.skill-card{height:440px!important;min-height:440px!important;max-height:440px!important;flex:1!important;border:0!important;border-radius:21px!important;padding:25px 20px 17px!important;background:#fff5e8 url("../../assets/interface-embedded/04f09dac16feb021.png") center / 100% 100% no-repeat!important;box-shadow:0 7px #684482,0 12px 24px #4a356440!important;position:relative!important;overflow:hidden!important;transition:transform .14s,filter .14s!important}
+.skill-card{height:440px!important;min-height:440px!important;max-height:440px!important;flex:1!important;border:0!important;border-radius:21px!important;padding:25px 20px 17px!important;background:#fff5e8 url("../../assets/interface-embedded/04f09dac16feb021.webp") center / 100% 100% no-repeat!important;box-shadow:0 7px #684482,0 12px 24px #4a356440!important;position:relative!important;overflow:hidden!important;transition:transform .14s,filter .14s!important}
 .skill-card:hover{transform:translateY(-6px) scale(1.01)!important;filter:brightness(1.04)!important}
-.skill-card.featured,.skill-card.card-kind-evo,.skill-card.card-kind-blessing{background-image:url("../../assets/interface-embedded/2ccd1bf5c7ea3172.png")!important;box-shadow:0 7px #9b6480,0 12px 24px #61456040!important}
+.skill-card.featured,.skill-card.card-kind-evo,.skill-card.card-kind-blessing{background-image:url("../../assets/interface-embedded/2ccd1bf5c7ea3172.webp")!important;box-shadow:0 7px #9b6480,0 12px 24px #61456040!important}
 .skill-card::before,.skill-card::after{display:none!important}
 .skill-card .card-topping{background:linear-gradient(90deg,#f6d2f5,#fff5e6)!important;border:1px solid #cb9ed0!important;border-radius:14px!important;color:#7b4a93!important;padding:3px 15px!important;font-size:12px!important;position:relative!important}
 .skill-card .card-icon{display:flex!important;align-items:center;justify-content:center;width:108px!important;height:98px!important;min-height:98px;margin:0 auto 2px!important;filter:drop-shadow(0 5px #9d73a24a)!important}

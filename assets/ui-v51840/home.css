@@ -1,7 +1,7 @@
 @layer atlas, tailspell;
 @layer atlas {
 
-#menu{background:linear-gradient(180deg,#23224455,transparent 22%,transparent 60%,#25234399),url(forest.png) center/cover!important;padding:0!important;overflow:auto!important;align-items:center!important;justify-content:center!important}
+#menu{background:linear-gradient(180deg,#23224455,transparent 22%,transparent 60%,#25234399),url(forest.webp) center/cover!important;padding:0!important;overflow:auto!important;align-items:center!important;justify-content:center!important}
 
 #menu .menu-board{display:block!important;position:relative!important;background:none!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;width:min(100%,1250px)!important;height:100%!important;max-height:none!important;padding:0!important;margin:0!important;overflow:visible!important;min-height:460px!important;--night:#302c50!important;--paper:#fff9ee!important;--edge:max(12px,env(safe-area-inset-top))!important;--foot:max(12px,env(safe-area-inset-bottom))!important}
 

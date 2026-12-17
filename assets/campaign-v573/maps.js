@@ -110,8 +110,8 @@ const NEMO_EXPEDITION_MAPS = [
 
 const NEMO_MAPS = [...NEMO_FOREST_MAPS,...NEMO_EXPEDITION_MAPS].map(({region,...map})=>({
  ...NEMO_REGIONS[region],...map,
- texture:NEMO_TERRAIN+region+'-ground.jpg',
+ texture:NEMO_TERRAIN+region+'-ground.webp',
  groundTextureAlpha:.63,
- poolArt:NEMO_TERRAIN+region+'-pool.png',
- dressing:[NEMO_TERRAIN+region+'-debris.png',NEMO_TERRAIN+region+'-sprig.png']
+ poolArt:NEMO_TERRAIN+region+'-pool.webp',
+ dressing:[NEMO_TERRAIN+region+'-debris.webp',NEMO_TERRAIN+region+'-sprig.webp']
 }));
