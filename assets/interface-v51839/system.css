@@ -185,3 +185,38 @@
   #app #hud .hud-top{top:8px!important;left:12px!important;right:12px!important;width:auto!important}
  }
 }
+@layer tailspell {
+ #app #result .big-board{overflow-y:auto!important;max-height:100%!important;scrollbar-width:thin}
+ #app #weapon-report{padding:var(--ts-gap);border-radius:var(--ts-inner);border:1px solid var(--ts-line);background:var(--ts-card);text-align:left;font-variant-numeric:tabular-nums}
+ #app #weapon-report h3{margin:0 0 var(--ts-tight);font-size:var(--ts-body)!important}
+ #app #weapon-report :is(.damage-head,.damage-row){display:grid;grid-template-columns:minmax(0,1fr) minmax(68px,18%) minmax(64px,16%);gap:4px;align-items:center}
+ #app #weapon-report :is(.damage-head span,.damage-row span){font-size:var(--ts-small)!important;color:var(--ts-quiet)!important}
+ #app #weapon-report :is(.damage-head,.damage-row)>:nth-child(n+2){text-align:right}
+ #app #weapon-report .damage-row{margin-top:var(--ts-tight)}
+ #app #weapon-report .damage-row strong{display:flex;align-items:center;gap:var(--ts-tight);line-height:1.25}
+ #app #weapon-report .damage-row strong>:first-child{width:24px!important;height:24px!important;object-fit:contain;flex:none}
+ #app #weapon-report .damage-track{grid-column:1/-1;height:6px;overflow:hidden;border-radius:var(--ts-inner);background:var(--ts-wash)}
+ #app #weapon-report .damage-track i{display:block;background:var(--ts-accent);border-radius:inherit;height:100%;transform-origin:left}
+ #weapon-report>small{display:block;margin-top:var(--ts-gap)}
+ @media(prefers-reduced-motion:no-preference){#weapon-report .damage-track i{animation:show-share .32s ease-out}}
+ @keyframes show-share{from{transform:scaleX(0);opacity:.4}}
+ @media(max-width:420px){
+  #app #weapon-report .damage-row strong{font-size:var(--ts-small)!important;gap:4px}
+  #app #weapon-report :is(.damage-head,.damage-row){grid-template-columns:minmax(0,1fr) 65px 55px}
+  #app #weapon-report .damage-row strong>:first-child{width:18px!important;height:18px!important}
+ }
+}
+@layer tailspell{
+ #app #result .result-summary{max-width:none!important;width:100%!important}
+ #app #result #weapon-report h3{margin-bottom:var(--ts-tight)!important}
+ #app #result #result-grid .result-stat:last-child:nth-child(odd){grid-column:1/-1}
+ @media(min-width:950px) and (min-height:560px){
+  #app #result .big-board{display:grid!important;grid-template-columns:1.2fr 1fr;align-content:start;align-items:start}
+  #app #result .big-board>*{grid-column:1/-1;margin-block:0!important}
+  #app #result #weapon-report{grid-column:1;align-self:stretch}
+  #app #result #result-grid{grid-column:2;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:var(--ts-tight)!important}
+  #app #result #result-grid .result-stat{padding:var(--ts-tight)!important}
+  #app #result .stack-btns{max-width:none!important;width:100%!important;display:flex!important;flex-flow:row wrap!important;justify-content:center}
+  #app #result .stack-btns button{flex:1!important;width:auto!important}
+ }
+}

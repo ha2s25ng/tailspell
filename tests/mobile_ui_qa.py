@@ -138,6 +138,7 @@ SCREENS = [
  ('hud-tiers','#hud','q.tiers()'),
  ('pause','#pause .pause-board','q.loadout();q.pause()'),
  ('pause-tiers','#pause .pause-board','q.tiers();q.pause()'),
+ ('result-full','#result .big-board',"q.begin();q.g.debugUsed=true;q.g.t=512;q.g.totalDamage=200000;q.g.totalKills=1256;q.g.player.level=28;q.g.gold=750;q.g.metrics.weaponDamage={star:68000,seed:56000,vortex:40000,book:24000,bell:12000};q.g.metrics.weaponKills={star:530,seed:300,vortex:210,book:150,bell:66};q.finish(false)"),
  ('result','#result .big-board','q.begin();q.g.debugUsed=true;q.finish(false)'),
  ('slot','#slot-reward .slot-reward-panel','q.begin();q.startSlotMachine()'),
  ('patch','#patch-notes-dialog',"document.getElementById('patch-notes-btn').click()"),

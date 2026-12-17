@@ -1033,7 +1033,7 @@
   </div>
  </section>
 </div>
-<div class="overlay hidden" id="result" role="dialog" aria-modal="true" aria-labelledby="result-title"><div class="big-board"><p class="folio">모험 일지</p><h2 id="result-title">모험 결과</h2><p class="subtitle" id="result-desc"></p><div class="result-summary"><div><small>생존 시간</small><strong id="result-time">00:00</strong></div><div class="reward"><small>획득 골드</small><strong id="result-money">+0 G</strong></div></div><div class="result-grid" id="result-grid"></div><button class="btn stage-recipe-claim" id="stage-recipe-result" type="button" hidden></button><div class="stack-btns" style="max-width:390px;margin:auto"><button class="btn primary hidden" id="next-stage">다음 스테이지</button><button class="btn primary" id="retry">다시 도전</button><button class="btn" id="result-menu">숲 입구로</button><button class="btn nemo-rank-result" id="result-rank-btn">내 기록과 랭킹</button></div></div></div>
+<div class="overlay hidden" id="result" role="dialog" aria-modal="true" aria-labelledby="result-title"><div class="big-board"><p class="folio">모험 일지</p><h2 id="result-title">모험 결과</h2><p class="subtitle" id="result-desc"></p><div class="result-summary"><div><small>생존 시간</small><strong id="result-time">00:00</strong></div><div class="reward"><small>획득 골드</small><strong id="result-money">+0 G</strong></div></div><section id="weapon-report" aria-labelledby="weapon-report-title"></section><div class="result-grid" id="result-grid"></div><button class="btn stage-recipe-claim" id="stage-recipe-result" type="button" hidden></button><div class="stack-btns" style="max-width:390px;margin:auto"><button class="btn primary hidden" id="next-stage">다음 스테이지</button><button class="btn primary" id="retry">다시 도전</button><button class="btn" id="result-menu">숲 입구로</button><button class="btn nemo-rank-result" id="result-rank-btn">내 기록과 랭킹</button></div></div></div>
 <div class="overlay hidden" id="codex" role="dialog" aria-modal="true" aria-labelledby="codex-title"><div class="codex-board">
 <div class="codex-head"><div><p class="folio">마법 기록</p><h2 id="codex-title">마법 도감</h2><p>마법과 패시브를 살펴보고, 직접 발견한 진화를 모아 보세요.</p></div><button class="btn codex-close" id="codex-back">✕ 닫기</button></div>
 <div class="codex-categories" id="codex-categories"></div><div class="codex-tabs" id="codex-tabs"></div><div class="codex-details" id="codex-details"></div>
@@ -4743,6 +4743,30 @@ function update(dt){
  }
  maybeCards();updateHUD();
 }
+function renderWeaponReport(run){
+ const {weaponDamage,weaponKills}=run.metrics;
+ const ids=new Set([...Object.keys(run.weapons),...Object.keys(weaponDamage),...Object.keys(weaponKills)]);
+ const rows=Array.from(ids,id=>({id,damage:weaponDamage[id]||0,kills:weaponKills[id]||0})).sort((a,b)=>b.damage-a.damage);
+ const total=rows.reduce((sum,row)=>sum+row.damage,0);
+ const extra=run.totalKills-rows.reduce((sum,row)=>sum+row.kills,0);
+ // Allocate the remaining tenths to the largest remainders so displayed shares sum to 100%.
+ for(const row of rows){
+  row.exact=total?1000*row.damage/total:0;
+  row.tenths=Math.floor(row.exact);
+ }
+ const missing=total?1000-rows.reduce((sum,row)=>sum+row.tenths,0):0;
+ for(const row of [...rows].sort((a,b)=>(b.exact-b.tenths)-(a.exact-a.tenths)).slice(0,missing))row.tenths++;
+ $('weapon-report').innerHTML='<h3 id="weapon-report-title">무기별 기여도</h3>'+
+  '<div class="damage-head"><span>무기</span><span>처치</span><span>피해 비중</span></div>'+
+  rows.map(({id,damage,kills,tenths})=>{
+   const weapon=W[id],share=tenths/10;
+   return `<div class="damage-row">
+    <strong>${weapon?skillIcon(id,weapon.icon):''}${weapon?.name??'기타 피해'}</strong>
+    <span>${kills.toLocaleString('ko-KR')}마리</span><b>${share}%</b>
+    <div class="damage-track" aria-hidden="true"><i style="width:${total?100*damage/total:0}%"></i></div>
+   </div>`;
+  }).join('')+(extra>0?'<small>무기 외 처치 '+extra.toLocaleString('ko-KR')+'마리</small>':'');
+}
 function finish(victory){
  if(!g||g.done)return;
  g.done=true;
@@ -4762,14 +4786,15 @@ function finish(victory){
  next.classList.toggle('hidden',!cleared||stage.id>=STAGES.length||!!g.debugUsed);
  $('result-rank-btn').classList.toggle('hidden',!!stage);
  $('result-menu').textContent=stage?'스테이지 지도':'숲 입구로';
+ $('result').querySelector('.big-board').scrollTop=0;
  $('result-time').textContent=fmt(g.t);
  $('result-money').textContent=`+${g.gold.toLocaleString('ko-KR')} G`;
- const best=Object.entries(g.metrics.weaponDamage).sort((a,b)=>b[1]-a[1])[0];
+ renderWeaponReport(g);
  const a=[[stage?'탐험 지역':'최종 위험도',stage?.chapter??difficulty().label],['레벨','Lv.'+g.player.level],
  ['처치 수',g.totalKills.toLocaleString('ko-KR')+'마리'],['총 피해',Math.round(g.totalDamage).toLocaleString('ko-KR')],
  ['보석 회수율',rate+'%'],['피격',g.hitCount+'회'],['첫 개화',Object.keys(g.metrics.bloomAt||{}).length?fmt(Math.min(...Object.values(g.metrics.bloomAt))):'없음'],
  ['첫 각성',Object.keys(g.metrics.awakeningAt||{}).length?fmt(Math.min(...Object.values(g.metrics.awakeningAt))):'없음'],
- ['최고 피해 무기',best?W[best[0]].name:'스타 샷'],['전투 골드',(g.combatGold||0)+' G']];
+ ['전투 골드',(g.combatGold||0)+' G']];
  if(g.metrics.lastHit)a.push([g.player.hp<=0?'마지막 피해':'최근 피격',g.metrics.lastHit.reason]);
  if(g.stageResult&&cleared){
   const r=g.stageResult;
