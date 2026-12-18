@@ -1355,11 +1355,11 @@ function updateHUD(){
  const loadout=weapons.map(([id,w])=>`${id}:${w.lv}:${w.evo}:${w.awakened||''}:${Object.values(w.mastery??{}).join(',')}`).join('|');
  if(loadout!==shownLoadout){
   shownLoadout=loadout;
-  $('weapon-slots').innerHTML=weapons.map(([id,w])=>`<div class="slot" role="img" data-awakened="${!!w.awakened}" data-stage="${weaponStage(w)}" aria-label="${W[id].name} · Lv.${w.lv}${weaponStage(w)?' · '+weaponStage(w)+'차 '+weaponStageName(w):''}" title="${W[id].name} · Lv.${w.lv}${weaponStage(w)?' · '+weaponStage(w)+'차 '+weaponStageName(w):''}"><span class="ico" aria-hidden="true">${skillIcon(id,W[id].icon)}</span>${weaponStage(w)?'<span class="weapon-tier-badge" aria-hidden="true"><b>'+weaponStage(w)+'</b></span>':''}<small aria-hidden="true">${weaponStage(w)?'<span class="tier-copy-full">'+(weaponStage(w)===2?'✦ 각성':'✧ 개화')+'</span><span class="tier-copy-short">'+weaponStage(w)+'차</span>':'Lv.'+w.lv}</small></div>`).join('');
+  $('weapon-slots').innerHTML=weapons.map(([id,w])=>`<div class="slot" role="img" data-awakened="${!!w.awakened}" data-stage="${weaponStage(w)}" aria-label="${W[id].name} · Lv.${w.lv}${weaponStage(w)?' · '+weaponStage(w)+'차 '+weaponStageName(w):''}" title="${W[id].name} · Lv.${w.lv}${weaponStage(w)?' · '+weaponStage(w)+'차 '+weaponStageName(w):''}"><span class="ico" aria-hidden="true">${skillIcon(id,W[id].icon)}</span>${weaponStage(w)?'<span class="weapon-tier-badge" aria-hidden="true"><b>'+weaponStage(w)+'</b></span>':''}<small aria-hidden="true">${weaponStage(w)?'<span class="tier-copy-full">'+(weaponStage(w)===2?'각성':'개화')+'</span><span class="tier-copy-short">'+weaponStage(w)+'차</span>':'Lv.'+w.lv}</small></div>`).join('');
   $('pause-loadout').innerHTML=weapons.map(([id,w])=>{
    const ranks=Object.values(w.mastery??{}).reduce((total,rank)=>total+rank,0);
    const level=`Lv.${w.lv}${w.awakened?'✦':''}`;
-   return `<li data-awakened="${!!w.awakened}" data-stage="${weaponStage(w)}">${skillIcon(id,W[id].icon)}<span>${W[id].name}</span><small>Lv.${w.lv}${weaponStage(w)?'<span class="pause-awakened-label">'+weaponStage(w)+'차 · '+(weaponStage(w)===2?'✦ 각성':'✧ 개화')+'</span>':''}${ranks?` +${ranks}`:''}</small></li>`;
+   return `<li data-awakened="${!!w.awakened}" data-stage="${weaponStage(w)}">${skillIcon(id,W[id].icon)}<span>${W[id].name}</span><small>Lv.${w.lv}${weaponStage(w)?'<span class="pause-awakened-label">'+weaponStage(w)+'차 · '+(weaponStage(w)===2?'각성':'개화')+'</span>':''}${ranks?` +${ranks}`:''}</small></li>`;
   }).join('');
  }
  const passives=ownedPassives();

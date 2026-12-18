@@ -133,3 +133,10 @@
 #app .draw-bundle-item small{font-size:12px!important;line-height:1.45!important}
 #app #gear-forge .forge-compare div{flex-wrap:wrap}
 }
+
+@layer polish {
+#app #weapon-slots .weapon-tier-badge{top:-3px!important;right:-3px!important;width:12px!important;height:12px!important;min-width:12px!important;min-height:12px!important;font-size:9px!important}
+#app #weapon-slots .slot:not([data-stage="0"]) .ico{translate:-3px 0}
+#app #weapon-slots .slot:not([data-stage="0"]) .tier-copy-short{display:none!important}
+#app #weapon-slots .slot:not([data-stage="0"]) .tier-copy-full{display:inline!important;font-size:10px!important}
+}
