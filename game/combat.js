@@ -566,7 +566,7 @@ function renderCards(revealRare=false){
  const options=$('card-options');
  options.innerHTML=g.cards.map((c,i)=>{
   const {label,effect,copy}=choiceDetail(c);
-  const title=c.firstBloom?W[c.id].name+' · 개화':['growth','break','evo','mastery'].includes(c.type)?W[c.id].name:c.name;
+  const title=c.type==='passive'?DATA.passives[c.id][0]:c.type==='new'?W[c.id].name:c.firstBloom?W[c.id].name+' · 개화':['growth','break','evo','mastery'].includes(c.type)?W[c.id].name:c.name;
   const effectLabel=c.firstBloom?'개화 · 위력과 속도 강화':c.type==='awakening'?'각성 · 위력과 속도 강화':c.type==='growth'?c.name:label;
   const passive=c.type==='passive';
   const category=passive?'passive':['new','growth','awakening','rare','break','evo','mastery'].includes(c.type)?'attack':c.type==='blessing'?'blessing':'reward';
