@@ -152,3 +152,11 @@
 @layer polish {
 @media(max-width:520px){#app #weapon-slots .slot:not([data-stage="0"]) .tier-copy-full{display:inline-block!important;letter-spacing:-.4px!important;scale:.9 1}}
 }
+
+@layer polish {
+@media(max-width:520px){
+#app #weapon-slots .slot:not([data-stage="0"]) .tier-copy-full{display:none!important}
+#app #weapon-slots .slot:not([data-stage="0"]) .tier-copy-short{display:inline!important}
+#app #weapon-slots .weapon-tier-badge{top:0!important;right:-2px!important}
+}
+}
