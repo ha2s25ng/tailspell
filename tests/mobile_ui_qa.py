@@ -178,6 +178,7 @@ def run():
             page.on('pageerror',lambda e:errors.append(str(e)))
             page.goto(url,wait_until='load',timeout=30000)
             page.wait_for_function('!!window.__MOBILE_QA')
+            page.locator('#nemo-name-change').click()
             page.locator('#nemo-name-input').fill('모바일테스트')
             page.locator('.nemo-name-continue').click()
             page.evaluate('window.__MOBILE_QA.seed()')

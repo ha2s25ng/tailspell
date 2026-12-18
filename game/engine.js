@@ -2143,6 +2143,7 @@ let nicknameSetupReturn='menu';
 function nicknameConfirmed(){try{return localStorage.getItem(NEMO_NAME_CONFIRMED_KEY)==='1' && !!rankSanitizeName(rankCfg.nickname) && !rankNameBlocked(rankCfg.nickname);}catch(_){return !!rankSanitizeName(rankCfg.nickname) && !rankNameBlocked(rankCfg.nickname) && window.__nemoNameAccepted===true;}}
 function showNicknameSetup(returnTo='menu'){
   nicknameSetupReturn=returnTo;
+  $('name-save').textContent=returnTo==='survival'?'저장하고 무한 생존 시작':'이름 저장';
   const current=rankSanitizeName(rankCfg.nickname);
   $('nemo-name-input').value=/^멍법사-[0-9a-f]{6}$/i.test(current)?'':current;
   $('nemo-name-error').textContent='';
@@ -2162,8 +2163,7 @@ function confirmNickname(event){
   }catch(_){}
   $('rank-nickname').value=name;
   renderMenu();
-  setScreen(nicknameSetupReturn);
-  if(nicknameSetupReturn==='menu')renderMenu();
+  if(nicknameSetupReturn==='survival')begin();else setScreen(nicknameSetupReturn);
   if(rankConfigured()){
     const pending=rankRuns.find(r=>!r.uploaded&&!r.debug_used);
     if(pending)void rankUpload(pending,false);
@@ -2178,7 +2178,7 @@ function rankWire(){
   }
  });
  $('nemo-name-form').addEventListener('submit',confirmNickname);
- const cancelName=()=>{setScreen(nicknameSetupReturn);if(nicknameSetupReturn==='menu')$('nemo-name-change').focus({preventScroll:true});};
+ const cancelName=()=>{if(nicknameSetupReturn==='survival'){setScreen('menu');$('survival-start').focus();return;}setScreen(nicknameSetupReturn);if(nicknameSetupReturn==='menu')$('nemo-name-change').focus({preventScroll:true});};
  $('name-close').onclick=cancelName;$('name-cancel').onclick=cancelName;
  window.addEventListener('keydown',event=>{if(screen==='nickname-setup'&&event.key==='Escape'&&!event.isComposing){event.preventDefault();event.stopPropagation();cancelName();}});
  $('nemo-name-change').onclick=()=>showNicknameSetup('menu');
@@ -2295,7 +2295,7 @@ $('codex-btn').onclick=openCodex;$('pause-codex').onclick=openCodex;$('codex-bac
 $('codex-categories').addEventListener('click',e=>{const b=e.target.closest('[data-codex-category]');if(b)setCodexCategory(b.dataset.codexCategory);});
 $('codex-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-codex]');if(!b)return;selectCodexEntry(b.dataset.codex);$('codex-tabs').querySelector('[aria-pressed="true"]').focus({preventScroll:true});});
 $('start').onclick=stageOpen;
-$('survival-start').onclick=()=>{if(!nicknameConfirmed())showNicknameSetup('menu');else begin();};$('retry').onclick=()=>begin(g?.stage?.id??0);
+$('survival-start').onclick=()=>{if(!nicknameConfirmed())showNicknameSetup('survival');else begin();};$('retry').onclick=()=>begin(g?.stage?.id??0);
 $('result-menu').onclick=menu;
 $('result-stage-map').onclick=stageOpen;
 $('next-stage').onclick=()=>{if(g?.stage&&g.done&&!$('next-stage').classList.contains('hidden'))begin(g.stage.id+1);};
@@ -2568,5 +2568,5 @@ $('stage-recipe-result').onclick=claimStageRecipeRewards;
 $('stage-recipe-banner').onclick=event=>{if(event.target.closest('[data-claim-stage-recipes]'))void claimStageRecipeRewards();};
 $('stage-recipe-close').onclick=()=>$('stage-recipe-dialog').close();
 $('stage-recipe-dialog').addEventListener('keydown',event=>event.stopPropagation());
-rankWire();renderMenu();syncFullscreen();setScreen('menu');if(!nicknameConfirmed())showNicknameSetup('menu');void rankAutoInit();requestAnimationFrame(frame);
+rankWire();renderMenu();syncFullscreen();setScreen('menu');void rankAutoInit();requestAnimationFrame(frame);
 })();
