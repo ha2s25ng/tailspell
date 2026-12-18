@@ -3949,7 +3949,7 @@ function updateDrawWallet(){
  $('draw-pity-fill').style.width=(equipmentPity.dryCount/pityLimit*100)+'%';
 }
 function renderDrawCollection(){
- $('draw-photo-count').textContent=`${saved.photosOwned.length}/${DRAW_PHOTOS.length}`;
+ $('draw-photo-count').textContent=`수집 ${DRAW_PHOTOS.filter(p=>saved.photosOwned.includes(p.id)).length}/${DRAW_PHOTOS.length}종`;
  // Photos are requested only for the current album spread.
  $('draw-photos').replaceChildren();
 }
