@@ -1334,7 +1334,11 @@ function begin(stageId=0){
  saved.stats.plays++;persist();
  g.deco=campaignDecor(g.map,stage?.id??0);g.treeDecor=g.deco.trees;g.camera=calcCamera();setScreen('playing');
  const touchControls=touchDisplay.matches;
- if(saved.stats.plays===1)showToast(touchControls?'전투 화면을 누른 채 끌어 이동하세요. 마법은 자동으로 시전돼요.':'WASD 또는 방향키로 이동하세요. 마법은 자동으로 시전돼요.',4.5);
+ if(saved.stats.plays===1){
+  $('toast').classList.add('move-coach');
+  showToast(touchControls?'전투 화면을 누른 채 끌어 이동하세요. 마법은 자동으로 시전돼요.':'WASD 또는 방향키로 이동하세요. 마법은 자동으로 시전돼요.',4.5);
+  setTimeout(()=>$('toast').classList.remove('move-coach'),4500);
+ }
  else if(stage){showToast(`스테이지 ${stage.id} · ${stage.name}`,2.6);revealHeading($('toast'));}
  else{toastTimer=0;$('toast').classList.add('hidden');}
  updateHUD();

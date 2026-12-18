@@ -18,3 +18,6 @@
 #app #nemo-name-form{position:relative}#app #name-close{position:absolute;inset-block-start:.6rem;inset-inline-end:.6rem;min-width:44px;min-height:44px}
 #app #nickname-setup {background:rgba(37,27,21,.55)!important}
 #app #cards .card-comparison{display:flex;flex-wrap:wrap;gap:.1em .75em;font-size:.8em;line-height:1.4;font-variant-numeric:tabular-nums}#app #cards .card-comparison span{white-space:normal}#app #cards .choice-recipe-slot:empty{display:none!important}#app #cards .choice-effect{min-height:0!important;height:auto!important}
+
+#app #toast.move-coach{background:#fff5dd!important;color:#452e20!important;max-width:85%;white-space:normal!important;pointer-events:none;border:2px solid #b98843!important}
+#toast.move-coach:before{content:'이동 연습 · ';font-weight:800}
