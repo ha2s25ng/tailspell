@@ -5631,17 +5631,22 @@ function rankLocalText(){let good=rankRuns.filter(r=>!r.debug_used&&!r.winner),b
  return '<strong>나의 최고 기록</strong><p>'+(best?`${'🌲 무한 생존'} ${rankFormatTime(best.survival_seconds)} · Lv.${best.level} · 처치 ${best.kills}마리${rankLoadoutHTML(best.loadout)}`:'아직 기록이 없어요. 모험을 플레이해 보세요!')+ '</p>';}
 function rankDrawLocal(){$('rank-local').innerHTML=rankLocalText();}
 function rankOpen(){rankingReturn=['result','menu','pause'].includes(screen)?screen:'menu';
- $('rank-nickname').value=rankCfg.nickname||'';$('rank-url').value=rankCfg.url||'';$('rank-key').value=rankCfg.key||'';
+ $('rank-nickname').value=rankCfg.nickname||'';
  rankDrawLocal();syncRankRetry();setScreen('leaderboard');rankShowWeek(rankWeek());showVictoryPodium();void refreshVictoryPodium();
- if(rankConfigured())void rankFetch();else{rankStatus('미연결 — URL과 publishable 키를 넣으면 공통 랭킹을 사용할 수 있어요.');rankEmpty('온라인 랭킹에 연결하는 중이에요. 잠시 후 새로고침할 수 있어요.');}}
+ if(rankConfigured())void rankFetch();else rankOffline();
+}
+function rankOffline(){
+ rankStatus('랭킹에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.');
+ $('rank-refresh').textContent='다시 시도';
+ $('rank-more').hidden=true;
+ rankEmpty('연결이 끊겨도 내 기록은 기기에 남아 있어요.');
+}
 function rankClose(){clearTimeout(rankWeekTimer);rankRequestId++;setScreen(rankingReturn);if(rankingReturn==='menu')renderMenu();}
 function rankEmpty(s){$('rank-online').innerHTML=`<p class="nemo-rank-empty">${rankEsc(s)}</p>`;}
 function rankPersist(){const name=rankSanitizeName($('rank-nickname').value);
- const url=String($('rank-url').value||'').trim().replace(/\/$/,'');const key=String($('rank-key').value||'').trim();
+ const {url,key}=rankCfg;
  if(!name){rankStatus('닉네임을 1~16자로 입력해 주세요.');return false;}
  if(rankNameBlocked(name)){rankStatus(RANK_NAME_BLOCKED_MESSAGE);return false;}
- if(url||key){if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)||!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)){
- rankStatus('프로젝트 URL과 sb_publishable_... 공개용 키를 확인해 주세요. 비밀 키는 금지예요.');return false;}}
  rankCfg={url,key,nickname:name};try{localStorage.setItem(RANK_CFG_KEY,JSON.stringify(rankCfg));}catch(_){}syncRankRetry();return true;
 }
 const RANK_PAGE_SIZE=30;
@@ -5736,8 +5741,7 @@ async function rankFetch(append=false){
  const requestId=++rankRequestId,offset=append?rankLoaded:0;
  if(!rankConfigured()){
   more.hidden=true;more.disabled=false;
-  rankStatus('현재 공통 온라인 랭킹이 연결되어 있지 않아요.');
-  rankEmpty('온라인 랭킹에 아직 연결되지 않았어요. 잠시 후 다시 시도해 주세요.');
+  rankOffline();
   return;
  }
  if(!append)more.hidden=true;
@@ -5762,20 +5766,19 @@ async function rankFetch(append=false){
   else rankEmpty('이번 주 첫 기록을 남겨 보세요!');
   rankLoaded=offset+page.length;
   more.hidden=items.length<=RANK_PAGE_SIZE;
-  rankStatus(`서버 연결 성공 · 시도 ${rankLoaded}건 표시`);
+  $('rank-refresh').textContent='↻ 새로고침';rankStatus(`이번 주 기록 ${rankLoaded}개를 불러왔어요.`);
  }catch(e){
   if(requestId!==rankRequestId)return;
-  rankStatus('랭킹 조회 실패: '+(e.message||e));
-  if(!append)rankEmpty('온라인 기록을 불러오지 못했어요. 잠시 후 새로고침해 주세요.');
+  if(!append)rankOffline();else rankStatus('기록을 더 불러오지 못했어요. 기록 더 보기를 다시 눌러 주세요.');
  }finally{
   if(requestId===rankRequestId)more.disabled=false;
  }
 }
-async function rankUpload(run,notify=true){if(!rankConfigured()){if(notify)rankStatus('연결 정보부터 저장해 주세요.');return false;}
+async function rankUpload(run,notify=true){if(!rankConfigured()){if(notify)rankStatus('랭킹에 연결한 뒤 다시 시도해 주세요.');return false;}
  if(!rankSanitizeName(rankCfg.nickname)){if(notify)rankStatus('먼저 닉네임을 저장해 주세요.');return false;}
  if(rankNameBlocked(rankCfg.nickname)){if(notify)rankStatus(RANK_NAME_BLOCKED_MESSAGE);return false;}
- if(run.debug_used){if(notify)rankStatus('디버그 단축키를 사용한 판은 온라인 랭킹에 등록할 수 없어요.');return false;}
- if(run.uploaded){if(notify)rankStatus('이미 온라인에 등록한 기록이야.');return true;}
+ if(run.debug_used){if(notify)rankStatus('테스트 모험은 온라인 랭킹에 등록할 수 없어요.');return false;}
+ if(run.uploaded){if(notify)rankStatus('이미 등록한 기록이에요.');return true;}
  if(rankUploads.has(run.run_id))return false;
  rankUploads.add(run.run_id);
  syncRankRetry();
@@ -5846,8 +5849,23 @@ function rankWire(){
  window.addEventListener('keydown',event=>{if(screen==='nickname-setup'&&event.key==='Escape'&&!event.isComposing){event.preventDefault();event.stopPropagation();cancelName();}});
  $('nemo-name-change').onclick=()=>showNicknameSetup('menu');
  $('leaderboard-btn').onclick=rankOpen;$('result-rank-btn').onclick=rankOpen;$('leaderboard-close').onclick=rankClose;
- $('rank-save').onclick=()=>{if(rankPersist()){rankStatus(rankConfigured()?'설정 저장 완료 · 연결 확인 중...':'닉네임 저장 완료 · 온라인 연결은 아직 안 됐어.');if(rankConfigured())void rankFetch();}};
- $('rank-refresh').onclick=()=>{if(rankPersist())void rankFetch();};
+    $('rank-nickname').addEventListener('change',()=>{
+      const name=rankSanitizeName($('rank-nickname').value)||rankCfg.nickname;
+      if(rankNameBlocked(name)){$('rank-nickname').value=rankCfg.nickname;rankStatus(RANK_NAME_BLOCKED_MESSAGE);return;}
+      rankCfg.nickname=name;
+      $('rank-nickname').value=name;
+      try{localStorage.setItem(RANK_CFG_KEY,JSON.stringify(rankCfg));}catch(_){}
+      if(screen==='leaderboard')rankStatus('닉네임 저장됨 · 다음 기록부터 적용돼요.');
+    });
+ $('rank-refresh').onclick=async()=>{
+  if(rankConfigured()){await rankFetch();return;}
+  const refresh=$('rank-refresh');refresh.disabled=true;
+  rankStatus('다시 연결하는 중이에요.');
+  try{await rankAutoInit();}finally{
+   refresh.disabled=false;
+   if(screen==='leaderboard'&&!rankConfigured())rankOffline();
+  }
+ };
  $('rank-more').onclick=()=>{void rankFetch(true);};
  $('rank-submit').onclick=()=>{if(!rankPersist())return;const r=pendingRankRun();if(!r){rankStatus('업로드할 새 기록이 없어요.');return;}void rankUpload(r,true);};
 }
@@ -5869,19 +5887,7 @@ async function rankAutoInit(){
     };
     try{localStorage.setItem(RANK_CFG_KEY,JSON.stringify(rankCfg));}catch(_){}
     $('rank-nickname').value=rankCfg.nickname;
-    $('rank-url').value=url;
-    $('rank-key').value=key;
-    const setup=document.querySelector('.nemo-rank-setup');
-    if(setup)setup.classList.add('hidden');
     syncRankRetry();
-    $('rank-nickname').addEventListener('change',()=>{
-      const name=rankSanitizeName($('rank-nickname').value)||rankCfg.nickname;
-      if(rankNameBlocked(name)){$('rank-nickname').value=rankCfg.nickname;rankStatus(RANK_NAME_BLOCKED_MESSAGE);return;}
-      rankCfg.nickname=name;
-      $('rank-nickname').value=name;
-      try{localStorage.setItem(RANK_CFG_KEY,JSON.stringify(rankCfg));}catch(_){}
-      if(screen==='leaderboard')rankStatus('닉네임 저장됨 · 다음 기록부터 적용돼요.');
-    });
     if(screen==='leaderboard')void rankFetch();
     void refreshVictoryPodium();
     const pending=rankRuns.find(r=>!r.uploaded&&!r.debug_used);

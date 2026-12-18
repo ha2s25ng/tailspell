@@ -426,3 +426,7 @@
  #app #equipment .gear-inventory .gear-item{height:max(80px,100cqh)!important}
 }
 }
+
+@layer polish {
+#app #leaderboard #rank-refresh{display:inline-flex!important;min-width:85px!important;min-height:44px!important;justify-content:center;align-items:center}
+}
