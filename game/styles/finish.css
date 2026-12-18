@@ -67,3 +67,7 @@
 #app .draw-bundle-item{height:auto!important;overflow-wrap:anywhere;min-width:0!important}
 #app .more-below{pointer-events:none!important;bottom:calc(6px + env(safe-area-inset-bottom))!important}
 }
+
+@layer polish {
+.forge-compare{margin:10px auto;max-width:300px}.forge-compare div{display:flex;justify-content:space-between;gap:8px}#app .draw-bundle-item small{white-space:normal!important;height:auto!important;overflow:visible!important}
+}

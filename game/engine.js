@@ -1499,7 +1499,7 @@ function showDrawReward(reward){
 function showDrawBundle(rewards){
  const panel=$('draw-reward');panel.hidden=false;panel.dataset.tier='bundle';panel.dataset.reveal='true';
  panel.innerHTML='<h3>'+rewards.length+'개의 선물</h3><div class="draw-bundle-grid">'+rewards.map(reward=>{
-  if(reward.type==='equipment'){const item=reward.item;return '<article class="draw-bundle-item" data-tier="equipment" data-grade="'+item.grade+'">'+TAILSPELL_EQUIPMENT_VIEW.icon(item)+'<strong>'+item.name+'</strong><small>'+item.grade+'등급 · 장비 1개 획득</small></article>';}
+  if(reward.type==='equipment'){const item=reward.item;return '<article class="draw-bundle-item" data-tier="equipment" data-grade="'+item.grade+'">'+TAILSPELL_EQUIPMENT_VIEW.icon(item)+'<strong>'+item.name+'</strong><small>'+item.grade+'등급</small>'+TAILSPELL_EQUIPMENT.describe(item).map(s=>'<small>'+s.label+' '+s.text+'</small>').join('')+(item.grade==='S'?'<small>'+item.description+'</small>':'')+'</article>';}
   const item=reward.type==='costume'?costumeForCharacter(reward.item,drawPreviewCharacter):reward.item;
   const image=reward.type==='costume'?(item.thumbnail||item.portrait):(item.thumb||item.art);
   const caption=reward.type==='recipe'?item.description:reward.type==='gold'?reward.amount+' 골드':reward.duplicate?reward.refund+' 골드 환급':reward.type==='costume'?'새 코스튬':item.rank+' · 새 포토카드';
