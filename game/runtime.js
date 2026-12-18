@@ -3937,7 +3937,7 @@ function drawCostumes(){return COSTUMES.filter(item=>(item.price>0||item.drawOnl
 function drawModel(){return drawMode==='equipment'?TAILSPELL_EQUIPMENT_BOX:NEMO_DRAW;}
 function drawQuote(save,count,remaining){return drawMode==='equipment'?TAILSPELL_EQUIPMENT_BOX.quote(save,count):NEMO_CAMPAIGN_PROGRESS.drawQuote(save,count,remaining);}
 function updateDrawWallet(){
- if(drawBusy&&drawPending)return;
+ if(drawBusy&&(drawPending||$('capsule-stage').dataset.phase==='opening'))return;
  const remaining=drawModel().remainingCount(saved,DRAW_PHOTOS,drawCostumes(),drawRecipes()),complete=remaining===0;
  const single=drawQuote(saved,1,remaining),bulk=drawQuote(saved,10,remaining);
  $('draw-wallet').textContent=saved.gold.toLocaleString('ko-KR');$('ticket-count').textContent=(drawMode==='collection'?`캡슐 교환권 ${saved.capsuleTickets}장`:`보유 장비 상자 ${saved.equipmentBoxTickets}개`);
@@ -3960,6 +3960,7 @@ function updateDrawWallet(){
  $('draw-pity-count').textContent=equipmentPity.dryCount+' / '+pityLimit+' · '+(pityLimit-equipmentPity.dryCount)+'개 남음';
  $('draw-pity-track').setAttribute('aria-valuemax',String(pityLimit));$('draw-pity-track').setAttribute('aria-valuenow',String(equipmentPity.dryCount));
  $('draw-pity-fill').style.width=(equipmentPity.dryCount/pityLimit*100)+'%';
+ $('draw-pity-track').setAttribute('aria-valuetext',$('draw-pity-count').textContent);
 }
 function renderDrawCollection(){
  $('draw-photo-count').textContent=`수집 ${DRAW_PHOTOS.filter(p=>saved.photosOwned.includes(p.id)).length}/${DRAW_PHOTOS.length}종`;
@@ -4103,6 +4104,7 @@ async function openDrawCapsule(){
  delete $('capsule-stage').dataset.gearGrade;
  $('capsule-hint').textContent='';
  showDrawReward(reward);playSound('reward');
+ saved=readSave();
  drawBusy=false;renderDrawRates();renderDrawCollection();updateDrawWallet();
  $('draw-reward').scrollIntoView({block:'start',behavior:reducedMotion.matches?'instant':'smooth'});
  $('draw-buy').focus({preventScroll:true});

@@ -299,3 +299,7 @@
 #gear-protection button{width:46%;min-height:44px}
 #gear-protection button[value=merge]{background:#943b28!important;color:white!important}
 }
+
+@layer polish {
+#app #draw-pity-fill{display:block!important;min-width:0!important;transition:none!important}
+}
