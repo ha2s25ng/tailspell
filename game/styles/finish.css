@@ -430,3 +430,9 @@
 @layer polish {
 #app #leaderboard #rank-refresh{display:inline-flex!important;min-width:85px!important;min-height:44px!important;justify-content:center;align-items:center}
 }
+
+@layer polish {
+#app #costume-shop #shop-items,#app #achievements #achievement-list{box-sizing:border-box!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain;scroll-padding-block:4px 16px!important;padding-bottom:16px!important;scroll-snap-type:y proximity;grid-auto-rows:max-content!important}
+#app #costume-shop #shop-items>*,#app #achievement-list>.achievement-card{scroll-snap-align:start;flex-shrink:0!important}
+#app #costume-shop #shop-items>:last-child,#app #achievements #achievement-list>:last-child{scroll-snap-align:end;margin-bottom:4px!important}
+}
