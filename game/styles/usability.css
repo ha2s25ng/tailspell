@@ -5,3 +5,5 @@
 #menu .trail-icon:not(.art-loaded),#menu #hero:not(.art-loaded),#menu #menu-gold img:not(.art-loaded),#app .new-magic-icon:not(.art-loaded),#app .school-icon:not(.art-loaded){opacity:1;background:linear-gradient(100deg,#ccc 25%,#eee 45%,#ccc 65%);background-size:220% 100%;border-radius:12px;animation:skeleton-light 1.25s linear infinite;color:transparent}
 @keyframes skeleton-light{to{background-position:-220% 0}}
 @media(prefers-reduced-motion:reduce){#app img:not(.art-loaded){animation:none!important}}
+#app #hud #pause-btn{min-inline-size:44px!important;min-block-size:44px!important}
+.controls-guide{line-height:1.5;overflow-wrap:anywhere}
