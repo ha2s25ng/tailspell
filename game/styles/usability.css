@@ -140,3 +140,8 @@
 #nickname-setup:not(.hidden) form,#pause:not(.hidden) .pause-board,dialog[open]{animation:panel-in .22s ease-out}
 }
 @keyframes panel-in{0%{opacity:0;scale:.97}72%{opacity:1;scale:1.012}100%{scale:1}}
+
+@media(prefers-reduced-motion:no-preference){
+#lucky-draw:not(.hidden) #draw-buy:enabled{animation:draw-pulse 1.65s ease-out 2}
+}
+@keyframes draw-pulse{50%{scale:1.025}}
