@@ -90,3 +90,8 @@
 #app .achievement-progress progress::-webkit-progress-value,#app #xp-fill{background:#b96d22!important;border-radius:10px}
 #app #xp-progress{background:#fff1d4!important;border:1px solid #83532a!important}
 }
+
+#save-apply{touch-action:none;user-select:none}
+#app #save-apply.holding{outline:3px solid #a4542b;outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){#save-apply.holding{animation:hold-feedback .9s ease-out forwards}}
+@keyframes hold-feedback{from{opacity:.58}to{opacity:1}}

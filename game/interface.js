@@ -27,3 +27,40 @@ for(const range of document.querySelectorAll('#settings input[type=range]')){
  document.getElementById('settings-btn').addEventListener('click',update);
  update();
 }
+
+// Require a sustained press and release before the existing import handler runs.
+{
+ const apply=document.getElementById('save-apply');
+ let start=null;
+ const cancel=()=>{start=null;apply.classList.remove('holding');};
+ function beginHold(){
+  if(start!==null)return;
+  start=performance.now();
+  apply.classList.add('holding');
+ }
+ let approved=false;
+ function release(){
+  const ready=start!==null&&performance.now()-start>=900;
+  cancel();
+  if(!ready||apply.hidden||!apply.getClientRects().length)return;
+  approved=true;
+  try{apply.click();}finally{approved=false;}
+ }
+ apply.addEventListener('click',event=>{
+  if(!approved){event.preventDefault();event.stopImmediatePropagation();}
+ },true);
+ apply.addEventListener('pointerdown',event=>{
+  if(event.isPrimary&&event.button===0)beginHold();
+ });
+ apply.addEventListener('pointerup',event=>{
+  if(event.isPrimary&&event.button===0)release();
+ });
+ apply.addEventListener('keydown',event=>{
+  if(['Enter',' '].includes(event.key)){event.preventDefault();if(!event.repeat)beginHold();}
+ });
+ apply.addEventListener('keyup',event=>{
+  if(['Enter',' '].includes(event.key)){event.preventDefault();release();}
+ });
+ for(const type of ['blur','pointerleave','pointercancel'])apply.addEventListener(type,cancel);
+ window.addEventListener('blur',cancel);
+}
