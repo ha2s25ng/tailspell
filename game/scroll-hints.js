@@ -1,5 +1,5 @@
 (() => {
-  const roots = document.querySelectorAll('#equipment,#codex,#draw-album,#achievements,#stages');
+  const roots = document.querySelectorAll('#equipment,#codex,#draw-album,#achievements,#stages,#leaderboard,#costume-shop,#lucky-draw');
   for (const root of roots) {
     const hint = document.createElement('span');
     hint.className = 'more-below';
@@ -9,7 +9,7 @@
     let frame = 0;
     function refresh() {
       frame = 0;
-      const containers = root.querySelectorAll('.big-board,.codex-board,.album-dialog,#gear-content,.gear-bag-layout>div,.gear-detail-scroll,#codex-tabs,#achievement-list,#album-pages,#codex-details,#stage-options');
+      const containers = root.querySelectorAll('.big-board,.codex-board,.album-dialog,#gear-content,.gear-bag-layout>div,.gear-detail-scroll,#codex-tabs,#achievement-list,#album-pages,#codex-details,#stage-options,.draw-board,.nemo-shop-board,.nemo-shop-grid,.nemo-leaderboard-board,.gear-forge-board,#draw-reward');
       hint.hidden = ![root,...containers].some(el => el.clientHeight && /auto|scroll/.test(getComputedStyle(el).overflowY) && el.scrollHeight - el.clientHeight - el.scrollTop > 6);
     }
     function schedule() {

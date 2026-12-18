@@ -59,3 +59,11 @@
 }
 @keyframes tab-focus{from{opacity:.65;translate:0 2px}to{opacity:1;translate:0 0}}
 }
+
+@layer polish {
+#app :is(.gear-detail-scroll,.gear-bag-layout>div,.gear-forge-board,.draw-board,.nemo-shop-grid,.nemo-leaderboard-board,#stage-options,#achievement-list){min-height:0!important;overflow-y:auto!important;scroll-padding-bottom:44px;padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
+#app .gear-forge-board{max-height:90dvh!important}
+#app .draw-bundle-grid{height:auto!important;max-height:none!important;grid-auto-rows:auto!important}
+#app .draw-bundle-item{height:auto!important;overflow-wrap:anywhere;min-width:0!important}
+#app .more-below{pointer-events:none!important;bottom:calc(6px + env(safe-area-inset-bottom))!important}
+}
