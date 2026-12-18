@@ -525,3 +525,29 @@
 #app #cards .choice-card .choice-effect{flex:none!important}
 @media(min-width:651px){#app #cards .choice-card[data-kind]{height:auto!important;align-self:stretch!important}}
 }
+
+@layer polish {
+#app #codex .codex-board{height:min(820px,var(--room))!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;gap:7px!important;padding:10px!important}
+#app #codex #codex-tabs{flex:none!important;display:flex!important;flex-wrap:nowrap!important;height:90px!important;max-height:90px!important;min-height:0!important;overflow-x:auto!important;overflow-y:hidden!important;gap:6px!important;margin:0!important;padding:2px!important;scrollbar-width:thin}
+#app #codex #codex-tabs .codex-tab{flex:0 0 88px!important;height:76px!important;min-height:0!important;padding:3px!important;white-space:normal!important;font-size:13px!important;line-height:1.1!important}
+#app #codex #codex-tabs .codex-tab img{max-height:34px!important;width:auto!important}
+#app #codex #codex-details{flex:1!important;align-content:start!important;margin:0!important}
+#app #codex #codex-details .codex-body>[hidden]{display:none!important}
+#app #codex .codex-views{display:flex;gap:4px;margin-bottom:6px}
+#app #codex .codex-views button{flex:1;min-height:44px;border:1px solid #cdb492;background:#fff6dd;color:#55382a;font:700 13px system-ui;border-radius:12px;padding:2px}
+#app #codex .codex-views button[aria-pressed=true]{background:#54457e;color:#fff}
+#app #codex #codex-details .codex-body .codex-up{font:13px/1.2 system-ui!important}
+#app #codex #codex-details .codex-body .codex-up span{font-size:13px!important}
+@media(max-width:650px){
+ #app #codex #codex-details .codex-summary{display:block!important}
+ #app #codex #codex-details .codex-emblem{float:left!important;margin:0 8px 3px 0!important}
+ #app #codex #codex-details .codex-intro{display:block!important}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #app #codex .codex-board{display:grid!important;grid-template-columns:32% minmax(0,1fr)!important;grid-template-rows:auto 1fr!important}
+ #app #codex .atlas-bar{grid-area:1/1/2/2}
+ #app #codex #codex-categories{grid-area:1/2/2/3}
+ #app #codex #codex-tabs{display:grid!important;grid-template-columns:1fr 1fr!important;max-height:none!important;height:auto!important;overflow-y:auto!important}
+ #app #codex #codex-details .codex-up{padding:1px!important}
+}
+}

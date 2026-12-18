@@ -645,7 +645,25 @@ function renderCodex(){
  }
  const panel=$('codex-details');
  panel.innerHTML='<div class="codex-body">'+content+'</div>';panel.scrollTop=0;
- fitInfoPanel(panel);
+ if(panel.ownerDocument){
+  const body=panel.firstElementChild,columns=body.querySelector('.codex-columns');
+  if(columns){
+   const nav=document.createElement('nav');
+   nav.className='codex-views';nav.setAttribute('aria-label','마법 상세 보기');
+   const [levels,awakenings]=columns.children;
+   body.append(levels,awakenings);columns.remove();
+   const parts=[[body.querySelector('.codex-summary')],[levels],[body.querySelector('.bloom-codex'),awakenings]];
+   const select=index=>{
+    parts.forEach((nodes,i)=>nodes.forEach(node=>node.hidden=i!==index));
+    Array.from(nav.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+   };
+   ['설명','레벨별 수치','개화·각성'].forEach((text,i)=>{
+    const b=document.createElement('button');b.type='button';b.textContent=text;
+    b.onclick=()=>select(i);nav.append(b);
+   });
+   panel.prepend(nav);select(0);
+  }
+ }
 }
 
 // The registry must exist before readSave validates stored recipe IDs.
