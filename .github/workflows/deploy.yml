@@ -43,6 +43,7 @@ jobs:
             git push origin HEAD:main
           fi
       - run: node scripts/build-runtime.cjs --check
+      - run: node scripts/build-preview.cjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
