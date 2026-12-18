@@ -258,3 +258,10 @@
 #app #result .stack-btns button.primary:not(.hidden){background:#356649!important;color:white!important;border-color:#23442d!important}
 #app #result #retry:not(.primary){background:#fff2d6!important;color:#563b2d!important}
 }
+
+@layer polish {
+#app #stages .stage-preview{position:relative!important;display:block!important;isolation:isolate}
+#app #stages .stage-marker{position:absolute;left:5px;bottom:4px;z-index:5;background:#513326e8;color:white;font:700 14px system-ui;padding:2px 7px;border-radius:10px}
+#app #stages .stage-card[data-status=locked] .stage-preview{filter:saturate(.38)}
+#app #stages .stage-card[data-status=next] .stage-preview{outline:3px solid #38784b}
+}

@@ -1278,7 +1278,7 @@ function renderStageChapter(){
   const goal=`신속: 보스 세 마리를 각각 ${stage.bossEnrageSeconds}초 안에 격파 · 도전: ${stage.challenge.label}`;
   return `<button class="stage-card" type="button" data-stage="${stage.id}" data-theme="${stage.theme}" data-status="${cleared?'cleared':locked?'locked':'next'}" ${locked?'disabled':''} aria-label="스테이지 ${stage.id} ${stage.name}. ${status}. ${goal}">
    <small class="stage-card-status">스테이지 ${stage.id} · ${status}</small><strong>${stage.name}</strong>
-   ${stageSceneryPreview(map)}
+   ${stageSceneryPreview(map).replace('</span></span>', '</span><b class="stage-marker">'+(locked?'🔒 ':'')+stage.id+'</b></span>')}
    <span class="stage-boss-name">${stage.title}</span>
    <span class="stage-medals">${[[1,'완주'],[2,'신속'],[4,'도전']].map(([bit,label])=>`<span class="stage-seal" data-earned="${!!(medals&bit)}">${medals&bit?'✦':'◇'} ${label}</span>`).join('')}</span>
    <span class="stage-challenge">${stage.challenge.label}<small>${stage.tactic}</small></span>
