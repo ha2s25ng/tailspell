@@ -7,3 +7,11 @@
 @media(prefers-reduced-motion:reduce){#app img:not(.art-loaded){animation:none!important}}
 #app #hud #pause-btn{min-inline-size:44px!important;min-block-size:44px!important}
 .controls-guide{line-height:1.5;overflow-wrap:anywhere}
+/* Keep one painted chest throughout the reveal; the button is its hit target. */
+#app #lucky-draw[data-draw-mode="equipment"] #capsule-stage .capsule-machine{opacity:1!important;visibility:visible}
+#app #lucky-draw[data-draw-mode="equipment"] #capsule-stage #capsule-open{background:transparent!important;animation:none!important;box-shadow:none!important}
+#app #lucky-draw[data-draw-mode="equipment"] #capsule-stage[data-phase="drop"] .machine-art{animation:chest-arrive .42s ease-out both}
+#app #lucky-draw[data-draw-mode="equipment"] #capsule-stage[data-phase="opening"] .machine-art{animation:chest-unseal .6s ease-out both}
+@keyframes chest-arrive{from{transform:translateY(-12%) scale(.93)}to{transform:none}}
+@keyframes chest-unseal{0%,100%{transform:none}35%{transform:rotate(-5deg) scale(1.04)}70%{transform:rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){#app #lucky-draw #capsule-stage .machine-art{animation:none!important}}
