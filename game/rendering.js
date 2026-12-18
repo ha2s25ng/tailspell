@@ -1110,24 +1110,15 @@ function drawBattle(){
   if(parts)for(const part of parts)actors.push({y:part.y,scenePart:part});
   else actors.push({y:prop.y,prop});
  }
- // Use feet and trunk bases as the drawing order.
- actors.sort((a,b)=>a.y-b.y);
+ // Paint scenery first, then depth-sort characters within their own layer.
+ actors.sort((a,b)=>Number(!!(a.enemy||a.player))-Number(!!(b.enemy||b.player))||a.y-b.y);
  for(const actor of actors){
   if(actor.scenePart)NEMO_FOREST_SCENE.drawPart(ctx,sprites[actor.scenePart.frame.sheet],actor.scenePart);
   else if(actor.prop)drawWorldProp(actor.prop,g.player);
   else if(actor.enemy)drawEnemy(actor.enemy);
   else drawPlayer(actor.player);
  }
- if(g.map.layeredWorld&&props.some(prop=>{
-  const parts=NEMO_FOREST_SCENE.partitions(prop);if(!parts)return false;
-  const local=(g.player.x-prop.x)/(prop.flip||1)+prop.w/2;
-  const part=parts.find(part=>local>=part.left/part.frame.rect[2]*prop.w&&local<=part.right/part.frame.rect[2]*prop.w);
-  const foot=g.player.y+NEMO_Y+NEMO_FOOT_Y;
-  return part&&foot<part.y&&foot>prop.y-prop.h;
- })){
-  // Reveal Nemo alone through an upright object, never the whole structure.
-  ctx.save();drawPlayer(g.player,.55);ctx.restore();
- }
+
  drawForestFrenzy();
  if(timeIsSealed()){
   ctx.fillStyle='#b7dcf133';
