@@ -253,3 +253,8 @@
 #app #toast:not(.hidden){position:fixed!important;top:calc(env(safe-area-inset-top) + 12px)!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;pointer-events:none!important;max-width:min(90vw,440px)!important;text-align:center;z-index:1500!important}
 #app:has(#hud:not(.hidden)) #toast:not(.hidden){top:auto!important;bottom:24dvh!important}
 }
+
+@layer polish {
+#app #result .stack-btns button.primary:not(.hidden){background:#356649!important;color:white!important;border-color:#23442d!important}
+#app #result #retry:not(.primary){background:#fff2d6!important;color:#563b2d!important}
+}

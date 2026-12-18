@@ -3716,7 +3716,8 @@ function finish(victory){
  if(!stage&&!g.debugUsed)saveRunRecord(false);
  const cleared=!!(stage&&victory);
  playSound(cleared?'clear':'end');
- g.gold=runGold()+(stage&&!g.debugUsed?stageReward(cleared):0);
+ const pickupGold=g.gold,adventureGold=runGold();
+ g.gold=adventureGold+(stage&&!g.debugUsed?stageReward(cleared):0);
  saved.gold+=g.gold;checkpointAchievements();persist();setScreen('result');renderStageRecipeRewards();
  saveCombatReport(cleared?'clear':g.player.hp<=0?'defeat':'exit');
  const rate=g.earnedXP?Math.round(100*g.totalXP/g.earnedXP):0;
@@ -3729,6 +3730,9 @@ function finish(victory){
  $('result-rank-btn').classList.toggle('hidden',!!stage);
  $('result-stage-map').hidden=!stage;
  $('result').querySelector('.big-board').scrollTop=0;
+ const records=$('result').querySelector('.result-records');
+ if(records)records.scrollTop=0;
+ $('retry').classList.toggle('primary',next.classList.contains('hidden'));
  $('result-time').textContent=fmt(g.t);
  const money=$('result-money'),amount=g.gold;
  money.textContent=`+${amount.toLocaleString('ko-KR')} G`;
@@ -3748,6 +3752,7 @@ function finish(victory){
  ['보석 회수율',rate+'%'],['피격',g.hitCount+'회'],['첫 개화',Object.keys(g.metrics.bloomAt||{}).length?fmt(Math.min(...Object.values(g.metrics.bloomAt))):'없음'],
  ['첫 각성',Object.keys(g.metrics.awakeningAt||{}).length?fmt(Math.min(...Object.values(g.metrics.awakeningAt))):'없음']];
  if(g.metrics.lastHit)a.push([g.player.hp<=0?'마지막 피해':'최근 피격',g.metrics.lastHit.reason]);
+ a.unshift(['수집 골드',pickupGold.toLocaleString('ko-KR')+' G'],['생존 보상',(adventureGold-pickupGold).toLocaleString('ko-KR')+' G']);
  if(g.stageResult&&cleared){
   const r=g.stageResult;
   a.push(['이번 훈장',[1,2,4].map((bit,index)=>(r.medals&bit?'✦ ':'◇ ')+['완주','신속','도전'][index]).join(' · ')],['완주 보상',r.clearGold+' G']);
