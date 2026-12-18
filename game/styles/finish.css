@@ -404,3 +404,11 @@
  #app #stages #stage-options .stage-card>:is(strong,.stage-card-status){font-size:13px!important}
 }
 }
+
+@layer polish {
+#app #equipment .gear-bag-layout>div:first-child{display:flex;flex-direction:column;overflow:hidden!important}
+#app #equipment #gear-content .gear-inventory{padding:3px 3px 16px!important;scroll-padding-bottom:16px;overscroll-behavior:contain}
+#app #equipment #gear-content .gear-filters>div{display:grid!important;grid-template-columns:1.35fr repeat(4,1fr)!important;gap:3px!important}
+#app #equipment #gear-content .gear-filters button{padding-inline:1px!important;font-size:13px!important;white-space:normal!important;word-break:keep-all}
+#app #equipment [data-gear-grade=all]::after{content:none!important}
+}

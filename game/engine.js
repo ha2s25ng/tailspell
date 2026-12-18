@@ -702,7 +702,7 @@ function readSave(){
 }
 function persist(){try{localStorage.setItem(DATA.saveKey,JSON.stringify(saved));return true;}catch(e){showToast('저장 공간을 사용할 수 없어 진행 상황이 유지되지 않을 수 있어.');return false;}}
 let gearEnhancementRandom=()=>Math.random();
-let gearState={tab:'loadout',slot:'all',grade:'all',selected:null,page:0,mobileDetail:false,bagScroll:0},gearReturn='menu',gearBusy=false,gearForge=null,schoolReturn='menu';
+let gearState={tab:'loadout',slot:'all',grade:'all',selected:null,mobileDetail:false,bagScroll:0},gearReturn='menu',gearBusy=false,gearForge=null,schoolReturn='menu';
 let gearDetailObserver;
 // Scale read-only content only. Controls keep their normal touch targets.
 const infoObservers=new WeakMap();
@@ -788,7 +788,7 @@ function renderEquipment(){
 function openEquipment(tab='loadout'){
  if(drawBusy||gearBusy||!['menu','lucky-draw','school','equipment','result'].includes(screen))return;
  if(screen!=='equipment'&&screen!=='school')gearReturn=screen==='lucky-draw'?'lucky-draw':'menu';
- saved=readSave();gearState={tab:['loadout','inventory','merge','enhance'].includes(tab)?tab:'loadout',slot:'all',grade:'all',selected:null,page:0,mobileDetail:false,bagScroll:0};
+ saved=readSave();gearState={tab:['loadout','inventory','merge','enhance'].includes(tab)?tab:'loadout',slot:'all',grade:'all',selected:null,mobileDetail:false,bagScroll:0};
  renderEquipment();$('gear-content').scrollTop=0;$('gear-status').textContent='';setScreen('equipment');
 }
 function closeEquipment(){if(gearBusy)return;if(gearReturn==='lucky-draw'){setScreen('lucky-draw');updateDrawWallet();renderDrawRates();}else{menu();$('school-btn').focus({preventScroll:true});}}
@@ -841,7 +841,7 @@ async function changeEquipment(kind,ref){
   saved=kind==='equip'?result:result.save;
   if(!persist()){saved=previous;$('gear-status').textContent='저장하지 못했어요. 골드와 장비 재료는 유지돼요.';renderEquipment();return;}
   if(kind!=='equip'){
-   gearState.selected=result.item?.uid||null;gearState.grade='all';gearState.page=0;
+   gearState.selected=result.item?.uid||null;gearState.grade='all';
    const filtered=E.instances(saved).filter(e=>gearState.slot==='all'||e.slot===gearState.slot);gearState.page=Math.max(0,Math.floor(filtered.findIndex(e=>e.uid===result.item?.uid)/30));
    $('gear-status').textContent=kind==='merge'?result.item.grade+'등급 '+result.item.name+' 합성 완료 · 새 장비 선택됨':result.success?result.item.name+' +'+result.item.enhance+' 강화 성공!':result.outcome==='destroyed'?'강화 실패 · '+result.from.name+' 파괴':result.outcome==='downgrade'?'강화 실패 · +'+result.from.enhance+' → +'+result.item.enhance:'강화 실패 · 단계 유지';
    gearForge={kind,result};$('gear-forge-content').innerHTML=TAILSPELL_EQUIPMENT_VIEW.forge(E,result,kind);$('gear-forge').classList.remove('hidden');
@@ -2417,10 +2417,9 @@ function gearClick(event){
  const b=event.target.closest('button');if(!b||b.disabled||gearBusy)return;const d=b.dataset;
  if(b.hasAttribute('data-gear-list')){gearState.mobileDetail=false;renderEquipment();const bag=$('gear-content').querySelector('.gear-inventory');if(bag)bag.scrollTop=gearState.bagScroll||0;$('gear-content').querySelector('[data-gear-select="'+gearState.selected+'"]')?.focus({preventScroll:true});return;}
  if(d.gearTab){gearState.tab=d.gearTab;gearState.mobileDetail=!!b.closest('.gear-detail')&&d.gearTab!=='loadout';renderEquipment();$('gear-content').scrollTop=0;return;}
- if(d.gearSlot){gearState.page=0;gearState.selected=null;gearState.slot=d.gearSlot;gearState.tab='inventory';gearState.grade='all';renderEquipment();$('gear-content').scrollTop=0;return;}
- if(d.gearSlotFilter){gearState.page=0;gearState.selected=null;gearState.slot=d.gearSlotFilter;renderEquipment();$('gear-content').scrollTop=0;return;}
- if(d.gearGrade){gearState.page=0;gearState.selected=null;gearState.grade=d.gearGrade;renderEquipment();$('gear-content').scrollTop=0;return;}
- if(d.gearPage!==undefined){gearState.selected=null;gearState.bagScroll=0;gearState.page=Number(d.gearPage);renderEquipment();$('gear-content').scrollTop=0;return;}
+ if(d.gearSlot){gearState.selected=null;gearState.slot=d.gearSlot;gearState.tab='inventory';gearState.grade='all';renderEquipment();$('gear-content').scrollTop=0;return;}
+ if(d.gearSlotFilter){gearState.selected=null;gearState.slot=d.gearSlotFilter;renderEquipment();$('gear-content').scrollTop=0;return;}
+ if(d.gearGrade){gearState.selected=null;gearState.grade=d.gearGrade;renderEquipment();$('gear-content').scrollTop=0;return;}
  if(d.gearEnhance){void changeEquipment('enhance',d.gearEnhance);return;}
  if(d.gearSelect){gearState.selected=d.gearSelect;gearState.bagScroll=$('gear-content').querySelector('.gear-inventory')?.scrollTop||0;gearState.mobileDetail=true;renderEquipment();if(matchMedia('(any-pointer:coarse) and (max-width:650px) and (orientation:portrait)').matches){$('gear-content').scrollTop=0;$('gear-detail')?.querySelector('[data-gear-list]')?.focus({preventScroll:true});}else $('gear-detail')?.scrollIntoView({block:'nearest',behavior:reducedMotion.matches?'auto':'smooth'});return;}
  if(d.gearEquip){void changeEquipment('equip',d.gearEquip);return;}
