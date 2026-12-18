@@ -149,13 +149,13 @@
      <button class="trail" id="settings-btn"><img class="trail-icon" src="./assets/lobby-icons-v5618/settings.webp" alt="">설정</button>
     </div>
     <div class="tailspell-brand"><h1 class="folio-title">테일스펠</h1></div>
-    <button id="stage-recipe-menu" hidden></button><aside class="quests"><button class="trail" id="achievements-btn"><img class="trail-icon" src="./assets/achievements-v51818/medal.svg" alt="">도전과제<span id="achievements-ready" hidden aria-hidden="true"></span></button><button class="trail nemo-leaderboard-menu" id="leaderboard-btn"><img class="trail-icon" src="./assets/lobby-icons-v5618/crown.webp" alt="">랭킹</button><button class="trail" id="patch-notes-btn" type="button"><img class="trail-icon" src="./assets/glass-v5181/patch-notes.webp" alt="">패치노트</button></aside>
+    <button id="stage-recipe-menu" hidden></button><aside class="quests"><button class="trail" id="achievements-btn"><img class="trail-icon" src="./assets/achievements-v51818/medal.svg" alt="">도전과제<span id="achievements-ready" hidden aria-hidden="true"></span></button><button class="trail nemo-leaderboard-menu" id="leaderboard-btn"><img class="trail-icon" src="./assets/lobby-icons-v5618/crown.webp" alt="">숲의 랭킹</button><button class="trail" id="patch-notes-btn" type="button"><img class="trail-icon" src="./assets/glass-v5181/patch-notes.webp" alt="">패치노트</button></aside>
     <section id="character-select">
      <button id="swap-pup"><img id="hero" alt=""><span id="pup-name"></span></button>
      <div id="unlock-pup" hidden></div>
     </section>
     <div class="depart"><button class="trail primary" id="start"><img class="trail-icon" src="./assets/lobby-icons-v5618/paw.webp" alt="">스테이지 모험</button><button class="trail" id="survival-start">무한 생존</button></div>
-    <nav class="satchel"><button class="trail" id="school-btn"><img class="trail-icon" src="./assets/equipment-v51821/art/walk.webp" alt="">장비·강화</button><button class="trail nemo-shop-entry" id="shop-btn"><img class="trail-icon" src="./assets/lobby-icons-v5618/bag.webp" alt="">코스튬</button><button class="trail menu-collect" id="draw-btn" type="button"><img class="trail-icon" src="./assets/capsule-v5916/capsule.webp" alt="">뽑기</button><button class="trail" id="codex-btn"><img class="trail-icon" src="./assets/lobby-icons-v5618/book.webp" alt="">도감</button><button class="trail menu-collect" id="album-btn" type="button"><img class="trail-icon" src="./assets/wardrobe-portraits-v5122/nemo-default.webp" alt="">포토카드</button></nav>
+    <nav class="satchel"><button class="trail" id="school-btn"><img class="trail-icon" src="./assets/equipment-v51821/art/walk.webp" alt="">장비실</button><button class="trail nemo-shop-entry" id="shop-btn"><img class="trail-icon" src="./assets/lobby-icons-v5618/bag.webp" alt="">코스튬</button><button class="trail menu-collect" id="draw-btn" type="button"><img class="trail-icon" src="./assets/capsule-v5916/capsule.webp" alt="">캡슐 뽑기</button><button class="trail" id="codex-btn"><img class="trail-icon" src="./assets/lobby-icons-v5618/book.webp" alt="">도감</button><button class="trail menu-collect" id="album-btn" type="button"><img class="trail-icon" src="./assets/wardrobe-portraits-v5122/nemo-default.webp" alt="">포토카드</button></nav>
   </div>
 </div>
 <div class="overlay hidden" id="equipment" role="dialog" aria-modal="true" aria-labelledby="gear-title">
@@ -168,11 +168,11 @@
 </div>
 <div class="overlay hidden" id="achievements" role="dialog" aria-modal="true" aria-labelledby="achievement-title">
  <div class="big-board achievement-board">
-  <header class="atlas-bar"><h2 id="achievement-title">도전 과제</h2><button class="atlas-x" aria-label="닫기" type="button" id="achievements-back">×</button></header>
-  <nav class="mission-periods" id="mission-periods" aria-label="도전 과제 기간"></nav><p id="mission-reset" class="mission-reset"></p>
+  <header class="atlas-bar"><h2 id="achievement-title">도전과제</h2><button class="atlas-x" aria-label="닫기" type="button" id="achievements-back">×</button></header>
+  <nav class="mission-periods" id="mission-periods" aria-label="도전과제 기간"></nav><p id="mission-reset" class="mission-reset"></p>
   <div class="achievement-overview"><div><strong id="achievement-summary"></strong><span id="achievement-received"></span></div><button type="button" class="btn primary" id="achievement-claim-all">한 번에 받기</button></div>
-  <nav id="achievement-filters" class="achievement-filters" aria-label="도전 과제 분류"></nav>
-  <div id="achievement-list" class="achievement-list" aria-label="도전 과제 목록"></div>
+  <nav id="achievement-filters" class="achievement-filters" aria-label="도전과제 분류"></nav>
+  <div id="achievement-list" class="achievement-list" aria-label="도전과제 목록"></div>
   <p id="achievement-status" role="status" aria-live="polite">모든 보상은 최초 달성 시 한 번만 받을 수 있어요.</p>
  </div>
 </div>
@@ -220,7 +220,7 @@
     </div>
     <div class="draw-controls"><div class="draw-buy-options"><button class="btn primary draw-buy" id="draw-buy" type="button">1개 뽑기 · 100 골드</button><button class="btn primary draw-buy" id="draw-buy-ten" type="button">10개 뽑기 · 900 골드</button></div><div class="draw-pity" id="draw-pity" hidden><div><span>A등급 이상 보장</span><strong id="draw-pity-count"></strong></div><div id="draw-pity-track" role="progressbar" aria-label="A등급 이상 보장 진행" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0"><i id="draw-pity-fill"></i></div></div><p id="draw-status" role="status"></p></div>
    </div>
-   <section class="draw-collection"><section class="draw-reward" id="draw-reward" aria-live="polite" aria-atomic="true" hidden></section><section id="gear-box-guide" class="gear-box-guide" hidden><small>장난감 · 하네스 · 목줄 · 인식표</small><h3>모험에 함께할 장비</h3><div id="gear-box-grades" class="gear-box-grades"></div><div class="gear-growth-info"><div><b>합성</b><span>같은 장비 3개로 한 단계 높은 등급</span></div><div><b>강화</b><span>중복 장비와 골드로 추가 효과 해금</span></div></div></section><div class="draw-exclusive draw-exclusive-gallery"><small>행운의 뽑기 전용</small><label class="costume-character-switch" for="draw-character">착용 미리보기 <select id="draw-character"><option value="nemo">니모</option><option value="dori">도리</option></select></label><div class="exclusive-costumes" id="draw-exclusive-items"></div><p>사진과 함께 세 가지 특별한 의상을 만나 보세요.</p></div><div class="draw-links"><button type="button" id="draw-album-open" class="album-entry"><img class="album-entry-art" src="./assets/adventure-v5100/dreamstar-portrait.webp" alt=""><strong>포토카드</strong><span id="draw-photo-count"></span><small>카드에 담긴 추억을 모아 보세요</small></button><div class="draw-photo-grid" id="draw-photos" hidden></div>
+   <section class="draw-collection"><section class="draw-reward" id="draw-reward" aria-live="polite" aria-atomic="true" hidden></section><section id="gear-box-guide" class="gear-box-guide" hidden><small>장난감 · 하네스 · 목줄 · 인식표</small><h3>모험에 함께할 장비</h3><div id="gear-box-grades" class="gear-box-grades"></div><div class="gear-growth-info"><div><b>합성</b><span>같은 장비 3개로 한 단계 높은 등급</span></div><div><b>강화</b><span>중복 장비와 골드로 추가 효과 해금</span></div></div></section><div class="draw-exclusive draw-exclusive-gallery"><small>캡슐 뽑기 전용</small><label class="costume-character-switch" for="draw-character">착용 미리보기 <select id="draw-character"><option value="nemo">니모</option><option value="dori">도리</option></select></label><div class="exclusive-costumes" id="draw-exclusive-items"></div><p>사진과 함께 세 가지 특별한 의상을 만나 보세요.</p></div><div class="draw-links"><button type="button" id="draw-album-open" class="album-entry"><img class="album-entry-art" src="./assets/adventure-v5100/dreamstar-portrait.webp" alt=""><strong>포토카드</strong><span id="draw-photo-count"></span><small>카드에 담긴 추억을 모아 보세요</small></button><div class="draw-photo-grid" id="draw-photos" hidden></div>
     <button class="btn draw-costumes-link" id="draw-costumes" type="button"><img src="./assets/lobby-icons-v5618/bag.webp" alt=""><span>코스튬</span></button><button class="btn draw-costumes-link" id="draw-equipment" type="button"><img src="./assets/equipment-v51821/art/walk.webp" alt=""><span>장비실</span></button></div>
 
    </section>
@@ -298,7 +298,7 @@
 <header class="atlas-bar"><h2 id="codex-title">마법 도감</h2><button class="atlas-x" aria-label="닫기" type="button" id="codex-back">×</button></header>
 <div class="codex-categories" id="codex-categories"></div><div class="codex-tabs" id="codex-tabs"></div><div class="codex-details" id="codex-details"></div>
 </div></div><div class="overlay hidden" id="leaderboard" role="dialog" aria-modal="true" aria-labelledby="leaderboard-title"><div class="nemo-leaderboard-board">
-  <header class="atlas-bar"><h2 id="leaderboard-title" tabindex="-1">숲의 명예의 전당</h2><button class="atlas-x" aria-label="닫기" type="button" id="leaderboard-close">×</button></header><p>무한 생존 · 주간 랭킹 · 매주 일요일 22:00 초기화 (한국시간)</p>
+  <header class="atlas-bar"><h2 id="leaderboard-title" tabindex="-1">숲의 랭킹</h2><button class="atlas-x" aria-label="닫기" type="button" id="leaderboard-close">×</button></header><p>무한 생존 · 주간 랭킹 · 매주 일요일 22:00 초기화 (한국시간)</p>
   <div class="nemo-rank-layout"><section class="nemo-rank-left"><label for="rank-nickname">🐾 내 닉네임 (최대 16자)</label><input id="rank-nickname" maxlength="16" placeholder="예: 별빛 니모" autocomplete="nickname"/>
   <div class="nemo-rank-local" id="rank-local"></div>
   <div class="nemo-rank-setup"><h3>🌐 온라인 랭킹 연결</h3><p>공유 랭킹을 사용하려면 Supabase 프로젝트 URL과 공개용 publishable 키를 등록해 주세요.</p>

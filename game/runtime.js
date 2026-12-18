@@ -295,9 +295,9 @@ const COSTUMES=[
 }));
 for(const [id,name,hp,attack,desc] of [
  ['patisserie','딸기 파티시에 니모',32,16,'딸기 베레모와 앞치마를 입은 숲속 파티시에.'],
- ['captain','별바다 선장 니모',22,20,'별바다를 여행하는 작은 선장.']])COSTUMES.push({id,name,price:0,drawOnly:true,hp,attack,desc:desc+' 행운의 뽑기 전용.',atlas:'./assets/adventure-v5100/'+id+'-walk.webp',portrait:'./assets/adventure-v5100/'+id+'-portrait.webp'});
+ ['captain','별바다 선장 니모',22,20,'별바다를 여행하는 작은 선장.']])COSTUMES.push({id,name,price:0,drawOnly:true,hp,attack,desc:desc+' 캡슐 뽑기 전용.',atlas:'./assets/adventure-v5100/'+id+'-walk.webp',portrait:'./assets/adventure-v5100/'+id+'-portrait.webp'});
 COSTUMES.push({id:'dreamstar',name:'꿈별 수호자 니모',price:0,drawOnly:true,hp:28,attack:18,
- desc:'달빛 관과 오로라 날개로 꿈을 지키는 니모. 행운의 뽑기에서만 만날 수 있어요.',
+ desc:'달빛 관과 오로라 날개로 꿈을 지키는 니모. 캡슐 뽑기에서만 만날 수 있어요.',
  atlas:'./assets/capsule-v5916/dreamstar-walk-v5919.webp',portrait:'./assets/adventure-v5100/dreamstar-portrait.webp'});
 const VICTORY_COSTUMES=[
  {id:'victory-gold',name:'승리의 니모 · 황금',hp:24,attack:15,place:1},
@@ -837,7 +837,7 @@ function checkpointAchievements(){
 }
 function achievementMenuBadge(){
  const ready=TAILSPELL_ACHIEVEMENTS.list(saved).filter(a=>a.status==='ready').length+TAILSPELL_MISSIONS.ready(saved),badge=$('achievements-ready');
- badge.hidden=!ready;badge.textContent=String(ready);$('achievements-btn').setAttribute('aria-label','도전 과제'+(ready?' · 받을 보상 '+ready+'개':''));
+ badge.hidden=!ready;badge.textContent=String(ready);$('achievements-btn').setAttribute('aria-label','도전과제'+(ready?' · 받을 보상 '+ready+'개':''));
 }
 function renderAchievements(){
  const list=$('achievement-list'),filters=$('achievement-filters'),top=list.scrollTop,left=filters.scrollLeft;
@@ -845,14 +845,14 @@ function renderAchievements(){
  $('mission-periods').innerHTML=[['daily','일일 미션'],['weekly','주간 미션'],['challenge','누적 도전']].map(([id,name])=>'<button type="button" data-mission-period="'+id+'" aria-pressed="'+(id===achievementPeriod)+'">'+name+'</button>').join('');
  $('achievement-filters').hidden=recurring;
  const end=recurring?TAILSPELL_MISSIONS.periods()[achievementPeriod].end:0,remaining=Math.max(0,Math.ceil((end-Date.now())/60000));
- $('mission-reset').textContent=recurring?(achievementPeriod==='daily'?'매일 00:00 초기화':'매주 일요일 22:00 초기화')+' · 한국시간 · '+Math.floor(remaining/60)+'시간 '+remaining%60+'분 남음':'기존 30개 도전 과제 · 최초 달성 보상과 진행 기록이 유지돼요.';
+ $('mission-reset').textContent=recurring?(achievementPeriod==='daily'?'매일 00:00 초기화':'매주 일요일 22:00 초기화')+' · 한국시간 · '+Math.floor(remaining/60)+'시간 '+remaining%60+'분 남음':'기존 30개 도전과제 · 최초 달성 보상과 진행 기록이 유지돼요.';
  $('achievement-summary').textContent='달성 '+view.complete+' / '+rows.length;
  $('achievement-received').textContent='보상 받음 '+view.claimed+'개 · 받을 보상 '+view.ready+'개';
  $('achievement-filters').innerHTML=view.nav;$('achievement-list').innerHTML=view.cards;
  list.scrollTop=top;filters.scrollLeft=left;
  $('achievement-claim-all').disabled=!view.ready||achievementClaimBusy;achievementMenuBadge();
 }
-function achievementHint(){return achievementPeriod!=='challenge'?'스테이지·생존모드 모두 진행돼요. 받은 장비 상자는 행운의 뽑기에서 열 수 있어요.':TAILSPELL_ACHIEVEMENTS.list(saved).some(a=>a.adjustment)?'보상이 상향됐어요. 이미 받은 과제도 차액을 받을 수 있어요.':'누적 도전 보상은 최초 달성 시 한 번만 받을 수 있어요.';}
+function achievementHint(){return achievementPeriod!=='challenge'?'스테이지·생존모드 모두 진행돼요. 받은 장비 상자는 캡슐 뽑기에서 열 수 있어요.':TAILSPELL_ACHIEVEMENTS.list(saved).some(a=>a.adjustment)?'보상이 상향됐어요. 이미 받은 과제도 차액을 받을 수 있어요.':'누적 도전 보상은 최초 달성 시 한 번만 받을 수 있어요.';}
 function openAchievements(period='daily'){syncAchievementHistory();achievementPeriod=['daily','weekly','challenge'].includes(period)?period:'daily';achievementFilter='all';renderAchievements();$('achievement-list').scrollTop=0;$('achievement-filters').scrollLeft=0;$('achievement-status').textContent=achievementHint();setScreen('achievements');refreshMissionClock();}
 function refreshMissionClock(){clearTimeout(missionViewTimer);missionViewTimer=setTimeout(()=>{if(screen==='achievements'){renderAchievements();refreshMissionClock();}},Math.max(250,Math.min(60000,TAILSPELL_MISSIONS.nextReset()-Date.now()+50)));}
 function closeAchievements(){clearTimeout(missionViewTimer);setScreen('menu');renderMenu();$('achievements-btn').focus({preventScroll:true});}
@@ -4011,9 +4011,9 @@ function shopRender(){
  const shortfall=owned||selected.place||selected.drawOnly?0:Math.max(0,selected.price-saved.gold);
  $('shop-action').dataset.shortfall=String(shortfall>0&&!selected.place&&!selected.drawOnly);
  $('shop-action').disabled=shortfall>0||selected.id===equipped||!!selected.place&&!owned||!!selected.drawOnly&&!owned;
- $('shop-action').textContent=selected.id===equipped?'장착 중':owned?'이 코스튬 장착하기':selected.drawOnly?'행운의 뽑기 전용':selected.place?'주간 '+selected.place+'위 보상':'🪙 '+selected.price.toLocaleString('ko-KR')+' G 구매하기';
+ $('shop-action').textContent=selected.id===equipped?'장착 중':owned?'이 코스튬 장착하기':selected.drawOnly?'캡슐 뽑기 전용':selected.place?'주간 '+selected.place+'위 보상':'🪙 '+selected.price.toLocaleString('ko-KR')+' G 구매하기';
  $('shop-message').dataset.shortfall=String(shortfall>0);
- $('shop-message').textContent=selected.drawOnly&&!owned?'현재 획득 확률은 행운의 뽑기 화면에서 확인할 수 있어요.':selected.place?(owned?`${rankWeekLabel.format(rankWeek().end)} 22:00까지 사용 가능`:'지난 주 유저별 최고 기록 순위에 따라 지급돼요.'):shortfall?`골드 ${shortfall.toLocaleString('ko-KR')} G 부족`:owned?'이미 보유하고 있는 코스튬이야.':'구매하면 영구 보유하고, 장착은 따로 선택할 수 있어.';
+ $('shop-message').textContent=selected.drawOnly&&!owned?'현재 획득 확률은 캡슐 뽑기 화면에서 확인할 수 있어요.':selected.place?(owned?`${rankWeekLabel.format(rankWeek().end)} 22:00까지 사용 가능`:'지난 주 유저별 최고 기록 순위에 따라 지급돼요.'):shortfall?`골드 ${shortfall.toLocaleString('ko-KR')} G 부족`:owned?'이미 보유하고 있는 코스튬이야.':'구매하면 영구 보유하고, 장착은 따로 선택할 수 있어.';
 }
 function updateShopArt(img){
  if(!img?.matches('.shop-art img'))return;

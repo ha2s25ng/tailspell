@@ -314,7 +314,7 @@ def run():
                     page.screenshot(path=str(out/f'{name}-receipt.png'))
                     receipt.locator('button').tap()
                     page.wait_for_function('window.__MOBILE_QA.saved.equipmentBoxTickets===1')
-                    assert page.locator('#achievement-title').inner_text()=='도전 과제'
+                    assert page.locator('#achievement-title').inner_text()=='도전과제'
                     page.locator('[data-mission-period="weekly"]').tap()
                     assert page.locator('#mission-reset').inner_text().find('일요일 22:00')>=0
                     page.locator('[data-mission-period="challenge"]').tap()
