@@ -1,2 +1,4 @@
 #app button:disabled:not(.capsule-open):not(.choice-card) {opacity:1!important;color:#554e55!important;-webkit-text-fill-color:currentColor;filter:none}
 #app .shortfall-badge,#app .school-price small,#app #shop-message[data-shortfall="true"] {display:inline-block;background:#f9ede0;color:#653c2c;border-radius:.5rem;padding:.15em .45em;font-size:.82em;font-weight:700}
+#app .more-below {position:absolute;z-index:4;bottom:max(.45rem,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);pointer-events:none;white-space:nowrap;background:#39334e;color:white;padding:.2rem .7rem;border-radius:1rem;font-size:.77rem}
+#app .more-below[hidden]{display:none}
