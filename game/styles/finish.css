@@ -474,3 +474,13 @@
  #app #album-pages .collection-card .collection-card-back b{font-size:12px!important}
 }
 }
+
+@layer polish {
+#app #codex #codex-details{overflow:hidden!important;min-height:0!important;padding:6px!important;display:block!important}
+#app #codex #codex-details .codex-body{display:grid;gap:6px}
+#app #codex #codex-details :is(.codex-summary,.codex-columns,.bloom-codex,.codex-up,.codex-intro,.codex-note,section){padding:4px!important;gap:4px!important;margin:0!important;min-height:0!important}
+#app #codex #codex-details :is(p,h3,h4){margin:2px 0!important;line-height:1.26!important}
+#app #codex #codex-details .codex-up{display:flex!important;justify-content:space-between;font-size:14px!important;line-height:1.15!important;padding:3px!important}
+#app #codex #codex-details .codex-emblem{width:54px!important;height:54px!important}
+#app #codex #codex-details .codex-summary{grid-template-columns:56px auto!important}
+}
