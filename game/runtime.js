@@ -3933,7 +3933,7 @@ function updateDrawWallet(){
  $('draw-status').textContent=drawBusy?'':complete?'모든 캡슐 선물을 모았어요!':!single.canAfford?`${single.goldCost-saved.gold} 골드가 부족해요.`:drawMode==='equipment'?'':'';
  const equipmentPity=TAILSPELL_EQUIPMENT.normalize(saved.equipment),pityLimit=TAILSPELL_EQUIPMENT.pity;
  $('draw-pity').hidden=drawMode!=='equipment';
- $('draw-pity-count').textContent=(pityLimit-equipmentPity.dryCount)+'개 남음';
+ $('draw-pity-count').textContent=equipmentPity.dryCount+' / '+pityLimit+' · '+(pityLimit-equipmentPity.dryCount)+'개 남음';
  $('draw-pity-track').setAttribute('aria-valuemax',String(pityLimit));$('draw-pity-track').setAttribute('aria-valuenow',String(equipmentPity.dryCount));
  $('draw-pity-fill').style.width=(equipmentPity.dryCount/pityLimit*100)+'%';
 }

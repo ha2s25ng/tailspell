@@ -241,3 +241,10 @@
 #app #capsule-stage[data-phase=idle] :is(.gear-draw-fx,#capsule-open),#app #capsule-open[hidden]{display:none!important}
 #app #draw-reward .reward-new{display:inline-block;padding:2px 6px;background:#984029;color:white;font:700 12px/1.2 system-ui;border-radius:8px}
 }
+
+@layer polish {
+#app #lucky-draw .draw-buy-options{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important}
+#app #lucky-draw .draw-buy-options :is(#draw-buy,#draw-buy-ten){height:auto!important;min-height:64px!important;margin:0!important;align-self:stretch!important;padding-block:6px!important}
+#app #draw-pity>div:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px}
+#app #draw-pity-count{white-space:nowrap}
+}
