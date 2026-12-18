@@ -563,3 +563,7 @@
 #app #draw-album #album-character button{min-width:44px!important;padding:4px!important}
 #app #draw-album #album-pages .collection-card-top{min-height:0!important;height:auto!important;margin:0!important}
 }
+
+@layer polish {
+#app #cards .choice-card[data-kind] .choice-footer{order:99!important;flex:none!important;margin-top:auto!important}
+}
