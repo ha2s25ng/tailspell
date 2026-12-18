@@ -95,3 +95,12 @@
 #app #hud .slot small{font-size:clamp(10px,1.4vw,12px)!important;line-height:1.15!important;white-space:nowrap!important;overflow:visible!important;min-height:12px!important}
 #app #hud .weapon-tier-badge{min-width:13px;min-height:13px;overflow:visible!important}
 }
+
+@layer polish {
+#app .pause-board{max-height:92dvh!important;overflow-y:auto!important;display:block!important;padding-bottom:calc(18px + env(safe-area-inset-bottom))!important}
+#app .pause-loadout li{display:grid!important;grid-template-columns:26px minmax(0,1fr) auto!important;align-items:center!important;gap:5px!important;height:auto!important;min-height:44px}
+#app .pause-loadout li>span{white-space:normal!important;word-break:keep-all}
+#app .pause-loadout small{text-align:right;white-space:nowrap}
+#app .pause-awakened-label{display:block!important}
+@media(max-width:520px){#app .pause-loadout{grid-template-columns:1fr!important}}
+}
