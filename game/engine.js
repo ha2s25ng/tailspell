@@ -1429,6 +1429,9 @@ function updateDrawWallet(){
  const price=quote=>quote.ticketsUsed?`${drawMode==='equipment'?'장비 상자 '+quote.ticketsUsed+'개':'교환권 '+quote.ticketsUsed+'장'}${quote.goldCost?' + '+quote.goldCost.toLocaleString('ko-KR')+' 골드':''}`:quote.goldCost.toLocaleString('ko-KR')+' 골드';
  $('draw-buy').innerHTML=complete?'수집 완료':'<strong>한 번 뽑기</strong><span>'+price(single)+'</span>';
  $('draw-buy-ten').innerHTML=complete?'수집 완료':'<strong>'+(bulk.count>0&&bulk.count<10?'남은 '+bulk.count+'개 뽑기':'10개 뽑기')+'</strong><span>'+price(bulk)+'</span>';
+ for(const [id,quote] of [['draw-buy',single],['draw-buy-ten',bulk]]){
+  if($(id).dataset.shortfall==='true')$(id).innerHTML+='<small class="shortfall-badge">'+(quote.goldCost-saved.gold).toLocaleString('ko-KR')+' 골드 부족</small>';
+ }
  $('draw-back').disabled=drawBusy;$('draw-mode-collection').disabled=drawBusy;$('draw-mode-equipment').disabled=drawBusy;
  $('draw-costumes').disabled=drawBusy;
  $('draw-album-open').disabled=drawBusy;$('draw-equipment').disabled=drawBusy;
@@ -1613,6 +1616,7 @@ function shopRender(){
  $('shop-action').dataset.shortfall=String(shortfall>0&&!selected.place&&!selected.drawOnly);
  $('shop-action').disabled=shortfall>0||selected.id===equipped||!!selected.place&&!owned||!!selected.drawOnly&&!owned;
  $('shop-action').textContent=selected.id===equipped?'장착 중':owned?'이 코스튬 장착하기':selected.drawOnly?'행운의 뽑기 전용':selected.place?'주간 '+selected.place+'위 보상':'🪙 '+selected.price.toLocaleString('ko-KR')+' G 구매하기';
+ $('shop-message').dataset.shortfall=String(shortfall>0);
  $('shop-message').textContent=selected.drawOnly&&!owned?'현재 획득 확률은 행운의 뽑기 화면에서 확인할 수 있어요.':selected.place?(owned?`${rankWeekLabel.format(rankWeek().end)} 22:00까지 사용 가능`:'지난 주 유저별 최고 기록 순위에 따라 지급돼요.'):shortfall?`골드 ${shortfall.toLocaleString('ko-KR')} G 부족`:owned?'이미 보유하고 있는 코스튬이야.':'구매하면 영구 보유하고, 장착은 따로 선택할 수 있어.';
 }
 function updateShopArt(img){

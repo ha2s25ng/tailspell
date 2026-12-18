@@ -1,0 +1,2 @@
+#app button:disabled:not(.capsule-open):not(.choice-card) {opacity:1!important;color:#554e55!important;-webkit-text-fill-color:currentColor;filter:none}
+#app .shortfall-badge,#app .school-price small,#app #shop-message[data-shortfall="true"] {display:inline-block;background:#f9ede0;color:#653c2c;border-radius:.5rem;padding:.15em .45em;font-size:.82em;font-weight:700}
