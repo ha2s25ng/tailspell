@@ -295,7 +295,7 @@ const VICTORY_COSTUMES=[
  {id:'victory-bronze',name:'승리의 니모 · 청동',hp:21,attack:13,place:3}
 ].map(outfit=>({...outfit,portrait:'./assets/victory-v584/'+outfit.id+'.webp',
  atlas:'./assets/victory-v584/'+outfit.id+'-walk.webp',
- desc:'지난 주 무한 생존 순위 보상. 이번 주에 입을 수 있어요.'}));
+ desc:'지난주 무한 생존 순위 보상. 이번 주에 입을 수 있어요.'}));
 COSTUMES.push(...VICTORY_COSTUMES);
 for(const outfit of COSTUMES){
  if(outfit.id==='default')continue;
@@ -1117,7 +1117,7 @@ function swapPauseIcon(paused){
  const icon=$('pause-btn').querySelector('img');
  if(!icon)return;
  icon.src=paused?'./assets/cream-icons/resume.svg':'./assets/cream-icons/pause.svg';
- $('pause-btn').setAttribute('aria-label',paused?'일시 정지 중':'일시 정지');
+ $('pause-btn').setAttribute('aria-label',paused?'일시정지 중':'일시정지');
  if(reducedMotion.matches)return;
  const target=paused?$('resume').querySelector('img'):icon;
  target?.animate?.([{opacity:0,transform:'scale(.58) rotate(-32deg)'},{opacity:1,transform:'scale(1) rotate(0)'}],{duration:195,easing:'ease-out'});
@@ -1641,7 +1641,7 @@ function shopRender(){
  $('shop-action').disabled=shortfall>0||selected.id===equipped||!!selected.place&&!owned||!!selected.drawOnly&&!owned;
  $('shop-action').textContent=selected.id===equipped?'장착 중':owned?'이 코스튬 장착하기':selected.drawOnly?'캡슐 뽑기 전용':selected.place?'주간 '+selected.place+'위 보상':'🪙 '+selected.price.toLocaleString('ko-KR')+' G 구매하기';
  $('shop-message').dataset.shortfall=String(shortfall>0);
- $('shop-message').textContent=selected.drawOnly&&!owned?'현재 획득 확률은 캡슐 뽑기 화면에서 확인할 수 있어요.':selected.place?(owned?`${rankWeekLabel.format(rankWeek().end)} 22:00까지 사용 가능`:'지난 주 유저별 최고 기록 순위에 따라 지급돼요.'):shortfall?`골드 ${shortfall.toLocaleString('ko-KR')} G 부족`:owned?'보유 중인 코스튬이에요.':'구매 후 원하는 캐릭터에 장착할 수 있어요.';
+ $('shop-message').textContent=selected.drawOnly&&!owned?'현재 획득 확률은 캡슐 뽑기 화면에서 확인할 수 있어요.':selected.place?(owned?`${rankWeekLabel.format(rankWeek().end)} 22:00까지 사용 가능`:'지난주 유저별 최고 기록 순위에 따라 지급돼요.'):shortfall?`골드 ${shortfall.toLocaleString('ko-KR')} G 부족`:owned?'보유 중인 코스튬이에요.':'구매 후 원하는 캐릭터에 장착할 수 있어요.';
 }
 function updateShopArt(img){
  if(!img?.matches('.shop-art img'))return;
@@ -1965,8 +1965,8 @@ function victoryOutfit(){
 }
 function showVictoryPodium(){
  const el=$('rank-podium');
- if(victoryWeek!==rankWeek().start){el.textContent='지난 주 보상 순위 확인 중';return;}
- if(!victoryRows.length){el.textContent='지난 주 코스튬 수상자 없음';return;}
+ if(victoryWeek!==rankWeek().start){el.textContent='지난주 보상 순위 확인 중';return;}
+ if(!victoryRows.length){el.textContent='지난주 코스튬 수상자 없음';return;}
  el.innerHTML=victoryRows.map((row,i)=>`<span><img src="${VICTORY_COSTUMES[i].portrait}" alt=""><b>${i+1}위</b> ${rankEsc(row.nickname)}</span>`).join('');
 }
 async function fetchVictoryPodium(config,week){
@@ -2007,7 +2007,7 @@ function refreshVictoryPodium(){
   if(screen==='costume-shop')shopRender();
   if(screen==='menu')renderMenu();
  }).catch(()=>{
-  if(screen==='leaderboard'&&victoryWeek!==week.start)$('rank-podium').textContent='지난 주 보상 순위를 불러오지 못했어요.';
+  if(screen==='leaderboard'&&victoryWeek!==week.start)$('rank-podium').textContent='지난주 보상 순위를 불러오지 못했어요.';
  }).finally(()=>{
   if(victoryRequest?.promise===promise)victoryRequest=null;
  });
