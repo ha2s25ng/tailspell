@@ -208,3 +208,20 @@
 @layer polish {
 #app #leaderboard .nemo-rank-setup{display:none!important}
 }
+
+@layer polish {
+#app #costume-shop .nemo-shop-board{display:flex!important;flex-direction:column!important;overflow:hidden!important}
+#app #costume-shop .nemo-shop-content{min-height:0!important;flex:1!important;overflow:hidden!important;display:grid!important;grid-template-columns:minmax(215px,34%) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
+#app #costume-shop .nemo-shop-feature{position:sticky!important;top:0!important;align-self:start!important;margin:0!important;max-height:100%!important}
+#app #costume-shop #shop-items{min-height:0!important;overflow:auto!important;align-content:start!important;overscroll-behavior:contain}
+#app #costume-shop .shop-art{max-height:30dvh!important}
+@media(max-width:700px),(max-height:530px){
+ #app #costume-shop .nemo-shop-content{grid-template-columns:1fr!important;grid-template-rows:auto minmax(0,1fr)!important;gap:6px!important}
+ #app #costume-shop .nemo-shop-feature{display:grid!important;grid-template-columns:24% 1fr!important;gap:4px!important;padding:6px!important}
+ #app #costume-shop .shop-art{grid-row:1/5!important;grid-column:1!important;width:100%!important;height:auto!important;aspect-ratio:1!important}
+ #app #costume-shop .nemo-shop-feature>:not(.shop-art){grid-column:2!important;margin:0!important;font-size:14px!important;line-height:1.2!important}
+ #app #costume-shop #shop-feature-desc{font-size:12px!important}
+ #app #costume-shop #shop-action{min-height:44px!important;padding:4px!important}
+ #app #costume-shop #shop-message:empty{display:none!important}
+}
+}
