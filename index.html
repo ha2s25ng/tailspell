@@ -306,7 +306,7 @@ document.addEventListener('load',event=>{
   <header class="atlas-bar"><h2 id="leaderboard-title" tabindex="-1">숲의 랭킹</h2><button class="atlas-x" aria-label="닫기" type="button" id="leaderboard-close">×</button></header><p>무한 생존 · 주간 랭킹 · 매주 일요일 22:00 초기화 (한국시간)</p>
   <div class="nemo-rank-layout"><section class="nemo-rank-left"><label for="rank-nickname">🐾 내 닉네임 (최대 16자)</label><input id="rank-nickname" maxlength="16" placeholder="예: 별빛 니모" autocomplete="nickname"/>
   <div class="nemo-rank-local" id="rank-local"></div>
-  <div class="nemo-rank-setup"><h3>🌐 온라인 랭킹 연결</h3><p>공유 랭킹을 사용하려면 Supabase 프로젝트 URL과 공개용 publishable 키를 등록해 주세요.</p>
+  <div class="nemo-rank-setup" hidden inert><h3>🌐 온라인 랭킹 연결</h3><p>공유 랭킹을 사용하려면 Supabase 프로젝트 URL과 공개용 publishable 키를 등록해 주세요.</p>
     <label for="rank-url">프로젝트 URL</label><input id="rank-url" type="url" placeholder="https://프로젝트ID.supabase.co" autocapitalize="off" spellcheck="false"/>
     <label for="rank-key">Publishable key (공개용)</label><input id="rank-key" type="text" placeholder="sb_publishable_..." autocapitalize="off" spellcheck="false"/>
     <p class="nemo-rank-warning">⚠ 절대로 secret / service_role 키를 입력하지 마세요. 연결 정보는 현재 브라우저에만 저장돼요.</p>

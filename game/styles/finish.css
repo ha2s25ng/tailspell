@@ -204,3 +204,7 @@
 #boss-meter progress::-webkit-progress-bar{background:#311b24}
 #boss-meter progress::-webkit-progress-value{background:linear-gradient(90deg,#ff6464,#ffb753)}
 }
+
+@layer polish {
+#app #leaderboard .nemo-rank-setup{display:none!important}
+}
