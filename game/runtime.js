@@ -5277,7 +5277,16 @@ function drawBattle(){
  drawBookFamiliar();
  drawEffects();
  for(const z of g.particles){if(!visible(z.x,z.y,1))continue;ellipse(z.x,z.y,z.r,z.r,z.color,Math.min(1,z.life/z.max));}
- for(const z of g.numbers){ctx.save();ctx.globalAlpha=clamp(z.ttl/.69,0,1);ctx.font=z.emphasis?'400 .64px Jua, Malgun Gothic, sans-serif':'400 .53px Jua, Malgun Gothic, sans-serif';ctx.textAlign='center';ctx.lineWidth=.16;ctx.lineJoin='round';ctx.strokeStyle='#39263e';ctx.strokeText(z.text,z.x,z.y);ctx.fillStyle=z.color;ctx.fillText(z.text,z.x,z.y);ctx.restore();}
+ const placed=[];
+ for(let i=g.numbers.length-1;i>=0&&placed.length<24&&i>=g.numbers.length-36;i--){
+  const z=g.numbers[i],half=String(z.text).length*.19+.1;
+  let x=z.x,y=z.y,k=0;
+  while(placed.some(p=>Math.abs(p.x-x)<p.half+half&&Math.abs(p.y-y)<.68)&&k<8){
+   k++;x=z.x+(k%3-1)*1.15;y=z.y-Math.floor(k/3)*.72;
+  }
+  if(k===8&&placed.some(p=>Math.abs(p.x-x)<p.half+half&&Math.abs(p.y-y)<.68))continue;
+  placed.push({x,y,half});
+  ctx.save();ctx.globalAlpha=clamp(z.ttl/.69,0,1);ctx.font=z.emphasis?'400 .64px Jua, Malgun Gothic, sans-serif':'400 .53px Jua, Malgun Gothic, sans-serif';ctx.textAlign='center';ctx.lineWidth=.16;ctx.lineJoin='round';ctx.strokeStyle='#39263e';ctx.strokeText(z.text,x,y);ctx.fillStyle=z.color;ctx.fillText(z.text,x,y);ctx.restore();}
  if(g.effects.some(e=>e.life>0&&PLAYER_REVEAL_EFFECTS.has(e.kind)&&distance(e.x,e.y,g.player.x,g.player.y+NEMO_HURT_Y)<(e.r||0)+.45))drawPlayer(g.player,.78,false);
  // Hostile projectiles stay above friendly spell blooms, particles and numbers.
  for(const b of g.enemyShots)drawEnemyBullet(b);
