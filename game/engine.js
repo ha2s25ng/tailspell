@@ -1831,6 +1831,7 @@ function clearTouch(event){
 for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,clearTouch);
 let lastDrawTime=0;
 function frame(time){if(!last)last=time;const frameTime=time-last,delta=clamp(frameTime/1000,0,.05);last=time;
+ if(time<revealUntil&&screen==='playing'){requestAnimationFrame(frame);return;}
  sampleRenderPerformance(time,frameTime);
  let steps=0;
  if(screen==='playing'||screen==='intro'){accumulator+=delta;while(accumulator>=1/60&&steps<5){update(1/60);steps++;accumulator-=1/60;if(screen!=='playing'&&screen!=='intro'){accumulator=0;break;}}}else accumulator=0;

@@ -1477,13 +1477,24 @@ function awakened(id){return weaponStage(g?.weapons[id])>=1;}
 function fullyAwakened(id){return weaponStage(g?.weapons[id])===2;}
 function weaponStageName(w){return NEMO_AWAKENING_STAGES.names[weaponStage(w)];}
 function readyAwakeningAttack(id){const w=g.weapons[id];w.clock=0;if(id==='vortex')w.vortexTick=0;if(id==='book'&&g.bookFamiliar)g.bookFamiliar.wait=0;}
+let revealUntil=0;
+function revealMagic(id,tier){
+ if(!$('app').ownerDocument)return;
+ $('magic-reveal')?.remove();
+ const banner=document.createElement('div');
+ banner.id='magic-reveal';banner.setAttribute('role','status');
+ banner.innerHTML=skillIcon(id,W[id].icon)+'<strong>'+W[id].name+' · '+tier+'</strong>';
+ $('app').append(banner);
+ if(!reducedMotion.matches)revealUntil=performance.now()+260;
+ setTimeout(()=>banner.remove(),1100);
+}
 function syncBloomWeapons(){
  if(!g||g.done)return;
  for(const id of NEMO_AWAKENING_STAGES.syncFirst(g,AWAKENING_RECIPES)){
   (g.metrics.bloomAt??={})[id]=g.t;
   readyAwakeningAttack(id);
   g.effects.push({kind:'stageBloom',spell:id,x:g.player.x,y:g.player.y-.5,r:1.25,life:.85,max:.85});
-  showToast(W[id].name+' · 마법 개화!',2.5);playSound('reward');
+  revealMagic(id,'1차 개화');playSound('reward');
  }
 }
 function burstAwakening(id,x,y,r=.6){g.effects.push({kind:'awakeningPuff',spell:id,x,y,r,life:.40,max:.40});}
@@ -1923,7 +1934,7 @@ function selectCard(i){if(screen!=='cards')return;let c=g.cards[i];if(!c||c.type
   (g.metrics.awakeningAt??={})[recipe.weapon]=g.t;
   readyAwakeningAttack(recipe.weapon);
   saved.awakeningDiscoveries??=[];if(!saved.awakeningDiscoveries.includes(recipe.id)){saved.awakeningDiscoveries.push(recipe.id);persist();}
-  g.effects.push({kind:'stageBloom',spell:recipe.weapon,x:g.player.x,y:g.player.y-.5,r:1.8,life:.95,max:.95});playSound('reward');showToast(recipe.name+'!',2.7);
+  g.effects.push({kind:'stageBloom',spell:recipe.weapon,x:g.player.x,y:g.player.y-.5,r:1.8,life:.95,max:.95});playSound('reward');revealMagic(recipe.weapon,'2차 각성');
  }
  if(c.type==='new'){if(!weaponAvailableForCharacter(c.id))return;g.weapons[c.id]={lv:1,up:[0,0,0],break:false,evo:null,clock:.1};if(c.id==='orbit'){const p=g.player;p.castDuration=NEMO_CAST;p.castTimer=NEMO_CAST;p.castFacing=p.direction;g.weapons.orbit.orbitBirth=g.worldClock;g.weapons.orbit.orbitWand=wandOrigin(p);}}
  if(c.type==='growth'){const w=g.weapons[c.id];if(c.up!==undefined)w.up[c.up]++;w.lv++;}
@@ -5422,6 +5433,7 @@ function clearTouch(event){
 for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,clearTouch);
 let lastDrawTime=0;
 function frame(time){if(!last)last=time;const frameTime=time-last,delta=clamp(frameTime/1000,0,.05);last=time;
+ if(time<revealUntil&&screen==='playing'){requestAnimationFrame(frame);return;}
  sampleRenderPerformance(time,frameTime);
  let steps=0;
  if(screen==='playing'||screen==='intro'){accumulator+=delta;while(accumulator>=1/60&&steps<5){update(1/60);steps++;accumulator-=1/60;if(screen!=='playing'&&screen!=='intro'){accumulator=0;break;}}}else accumulator=0;
