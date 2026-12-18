@@ -78,3 +78,9 @@
 #app .gear-filters button{min-width:0!important;padding-inline:1px!important}
 #app .gear-filters button[aria-pressed=true]{background:#714126!important;color:#fff9ec!important}
 }
+
+@layer polish {
+#app #settings input[type=range]{accent-color:#975225!important;--accent:#975225}
+#app #settings input[type=range]::-webkit-slider-thumb{background:#975225!important}
+#app #settings input[type=range]::-moz-range-thumb{background:#975225!important}
+}
