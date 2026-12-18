@@ -710,6 +710,7 @@ function renderEquipment(){
  root.innerHTML=TAILSPELL_EQUIPMENT_VIEW.render(TAILSPELL_EQUIPMENT,saved,gearState,{art:outfit.portrait,name:activeCharacter().name});root.dataset.mobileDetail=String(!!gearState.mobileDetail);root.dataset.tab=gearState.tab;root.scrollTop=scroll;
  const bag=root.querySelector?.('.gear-bag-layout>div');
  if(bag?.ownerDocument){
+  gearState.selected??=root.querySelector('[data-gear-select][aria-pressed=true]')?.dataset.gearSelect||null;
   bag.prepend(root.querySelector('.gear-filters'));
   if(gearState.mobileDetail)bag.scrollTop=bagTop;
  }
@@ -784,7 +785,7 @@ async function changeEquipment(kind,ref){
   if(kind!=='equip'){
    gearState.selected=result.item?.uid||null;gearState.grade='all';gearState.page=0;
    const filtered=E.instances(saved).filter(e=>gearState.slot==='all'||e.slot===gearState.slot);gearState.page=Math.max(0,Math.floor(filtered.findIndex(e=>e.uid===result.item?.uid)/30));
-   $('gear-status').textContent=kind==='merge'?result.item.grade+'등급 '+result.item.name+' 합성 완료!':result.success?result.item.name+' +'+result.item.enhance+' 강화 성공!':result.outcome==='destroyed'?'강화 실패 · '+result.from.name+' 파괴':result.outcome==='downgrade'?'강화 실패 · +'+result.from.enhance+' → +'+result.item.enhance:'강화 실패 · 단계 유지';
+   $('gear-status').textContent=kind==='merge'?result.item.grade+'등급 '+result.item.name+' 합성 완료 · 새 장비 선택됨':result.success?result.item.name+' +'+result.item.enhance+' 강화 성공!':result.outcome==='destroyed'?'강화 실패 · '+result.from.name+' 파괴':result.outcome==='downgrade'?'강화 실패 · +'+result.from.enhance+' → +'+result.item.enhance:'강화 실패 · 단계 유지';
    gearForge={kind,result};$('gear-forge-content').innerHTML=TAILSPELL_EQUIPMENT_VIEW.forge(E,result,kind);$('gear-forge').classList.remove('hidden');
    if(kind==='enhance'&&!reducedMotion.matches&&$('gear-forge').ownerDocument)animateEnhancement(result);
    $('gear-forge-content').querySelector('[data-gear-forge-close]')?.focus();playSound(kind==='enhance'&&!result.success?'hurt':'reward');
@@ -5935,7 +5936,7 @@ function gearClick(event){
  if(d.gearSlot){gearState.page=0;gearState.selected=null;gearState.slot=d.gearSlot;gearState.tab='inventory';gearState.grade='all';renderEquipment();$('gear-content').scrollTop=0;return;}
  if(d.gearSlotFilter){gearState.page=0;gearState.selected=null;gearState.slot=d.gearSlotFilter;renderEquipment();$('gear-content').scrollTop=0;return;}
  if(d.gearGrade){gearState.page=0;gearState.selected=null;gearState.grade=d.gearGrade;renderEquipment();$('gear-content').scrollTop=0;return;}
- if(d.gearPage!==undefined){gearState.page=Number(d.gearPage);gearState.selected=null;renderEquipment();$('gear-content').scrollTop=0;return;}
+ if(d.gearPage!==undefined){gearState.page=Number(d.gearPage);renderEquipment();$('gear-content').scrollTop=0;return;}
  if(d.gearEnhance){void changeEquipment('enhance',d.gearEnhance);return;}
  if(d.gearSelect){gearState.selected=d.gearSelect;gearState.bagScroll=$('gear-content').querySelector('.gear-bag-layout>div')?.scrollTop||0;gearState.mobileDetail=true;renderEquipment();if(matchMedia('(any-pointer:coarse) and (max-width:650px) and (orientation:portrait)').matches){$('gear-content').scrollTop=0;$('gear-detail')?.querySelector('[data-gear-list]')?.focus({preventScroll:true});}else $('gear-detail')?.scrollIntoView({block:'nearest',behavior:reducedMotion.matches?'auto':'smooth'});return;}
  if(d.gearEquip){void changeEquipment('equip',d.gearEquip);return;}
