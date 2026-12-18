@@ -100,3 +100,22 @@
 #app #menu #achievements-btn{position:relative!important;overflow:visible!important}
 #app #menu #achievements-ready:not([hidden]){display:block!important;position:absolute!important;inset:-3px 1px auto auto!important;width:12px!important;height:12px!important;min-width:12px!important;min-height:12px!important;padding:0!important;font-size:0!important;box-sizing:border-box!important;border-radius:50%!important;background:#ae4229!important;border:2px solid #fff8eb!important;box-shadow:none!important}
 }
+
+@layer comfort{
+#app #menu .quests button{width:76px!important;white-space:nowrap!important}
+#app #menu .satchel button{font-size:clamp(11px,3.2vw,15px)!important}
+@media(orientation:portrait){
+ #app #menu .tailspell-brand,#app #menu #character-select{left:40%!important}
+ #app #menu .quests{right:2%!important;top:20%!important;gap:10px!important}
+ #app #menu #hero{width:min(62vw,37dvh,calc(100dvh - 395px))!important;height:min(62vw,37dvh,calc(100dvh - 395px))!important}
+}
+@media(min-width:760px) and (min-height:540px) and (orientation:landscape){
+ #app #menu .tailspell-brand{left:27%!important;top:13%!important}
+ #app #menu #character-select{left:27%!important;bottom:13%!important}
+ #app #menu #hero{width:min(42vw,52vh)!important;height:min(42vw,52vh)!important}
+ #app #menu .depart,#app #menu .satchel,#app #menu .quests{left:74%!important;right:auto!important;width:44%!important;transform:translateX(-50%)!important;bottom:auto!important}
+ #app #menu .depart{top:23%!important}
+ #app #menu .satchel{top:54%!important}
+ #app #menu .quests{top:75%!important;grid-template-columns:repeat(3,1fr);justify-items:center!important}
+} 
+}
