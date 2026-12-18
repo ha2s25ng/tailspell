@@ -236,3 +236,8 @@
 #app #gear-detail .gear-compare>:nth-child(3n+1){text-align:left}
 #app #gear-detail .gear-compare strong{color:#236043}
 }
+
+@layer polish {
+#app #capsule-stage[data-phase=idle] :is(.gear-draw-fx,#capsule-open),#app #capsule-open[hidden]{display:none!important}
+#app #draw-reward .reward-new{display:inline-block;padding:2px 6px;background:#984029;color:white;font:700 12px/1.2 system-ui;border-radius:8px}
+}

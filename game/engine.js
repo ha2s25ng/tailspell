@@ -1515,25 +1515,25 @@ function showDrawReward(reward){
  if(reward.type==='bundle'){showDrawBundle(reward.rewards);return;}
  if(reward.type==='equipment'){
   const item=reward.item;panel.dataset.tier='equipment';panel.dataset.gearGrade=item.grade;
-  panel.innerHTML=TAILSPELL_EQUIPMENT_VIEW.icon(item,'gear-reward-icon')+'<h3>'+item.grade+'등급 · '+item.name+'</h3><p>새 장비를 획득했어요.</p><div class="gear-reward-stats">'+TAILSPELL_EQUIPMENT.describe(item).map(s=>'<span>'+s.label+'</span><strong>'+s.text+'</strong>').join('')+'</div>'+(item.grade==='S'?'<p class="gear-reward-effect">S 고유 효과 · '+item.description+'</p>':'')+'<button type="button" class="btn" data-draw-equipment>장비실 열기</button>';
+  panel.innerHTML='<b class="reward-new">NEW</b>'+TAILSPELL_EQUIPMENT_VIEW.icon(item,'gear-reward-icon')+'<h3>'+item.grade+'등급 · '+item.name+'</h3><p>새 장비를 획득했어요.</p><div class="gear-reward-stats">'+TAILSPELL_EQUIPMENT.describe(item).map(s=>'<span>'+s.label+'</span><strong>'+s.text+'</strong>').join('')+'</div>'+(item.grade==='S'?'<p class="gear-reward-effect">S 고유 효과 · '+item.description+'</p>':'')+'<button type="button" class="btn" data-draw-equipment>장비실 열기</button>';
   panel.dataset.reveal='true';return;
  }
- if(reward.type==='recipe'){const item=reward.item;panel.dataset.tier='recipe';panel.innerHTML=`<img class="draw-reward-art" src="${item.art}" alt="각성 조합법"><h3>${item.name}</h3><p>${item.description}</p>${awakeningCombination(item.id)}<p>마법 도감에 조합법이 기록됐어요.</p>`;panel.dataset.reveal='true';return;}
+ if(reward.type==='recipe'){const item=reward.item;panel.dataset.tier='recipe';panel.innerHTML=`<img class="draw-reward-art" src="${item.art}" alt="각성 조합법"><h3><b class="reward-new">NEW</b> ${item.name}</h3><p>${item.description}</p>${awakeningCombination(item.id)}<p>마법 도감에 조합법이 기록됐어요.</p>`;panel.dataset.reveal='true';return;}
  const {type,duplicate,refund,preview}=reward;
  const item=type==='costume'?costumeForCharacter(reward.item,drawPreviewCharacter):reward.item;
  panel.dataset.tier=type;panel.dataset.photoRank=item.rank||'R';
  const caption=type==='gold'?`수집 완료 보상 · ${reward.amount} 골드`:preview?'포토카드':duplicate?`중복 보상 · ${refund} 골드 환급`:type==='costume'?'새 코스튬 획득!':'컬렉션에 추가했어요.';
- panel.innerHTML=`<img class="draw-reward-art" src="${type==='costume'?item.portrait:item.art}" alt="${item.name}"><h3>${item.name}</h3>${type==='photo'?`<span class="photo-grade" data-rank="${item.rank||'R'}">${item.rank||'R'}</span>`:''}<p>${caption}</p>${type==='costume'?'<p>코스튬 보관함에서 장착할 수 있어요.</p>':''}`;
+ panel.innerHTML=`<img class="draw-reward-art" src="${type==='costume'?item.portrait:item.art}" alt="${item.name}"><h3>${!duplicate&&!preview&&type!=='gold'?'<b class="reward-new">NEW</b> ':''}${item.name}</h3>${type==='photo'?`<span class="photo-grade" data-rank="${item.rank||'R'}">${item.rank||'R'}</span>`:''}<p>${caption}</p>${type==='costume'?'<p>코스튬 보관함에서 장착할 수 있어요.</p>':''}`;
  if(!preview)panel.dataset.reveal='true';
 }
 function showDrawBundle(rewards){
  const panel=$('draw-reward');panel.hidden=false;panel.dataset.tier='bundle';panel.dataset.reveal='true';
  panel.innerHTML='<h3>'+rewards.length+'개의 선물</h3><div class="draw-bundle-grid">'+rewards.map(reward=>{
-  if(reward.type==='equipment'){const item=reward.item;return '<article class="draw-bundle-item" data-tier="equipment" data-grade="'+item.grade+'">'+TAILSPELL_EQUIPMENT_VIEW.icon(item)+'<strong>'+item.name+'</strong><small>'+item.grade+'등급</small>'+TAILSPELL_EQUIPMENT.describe(item).map(s=>'<small>'+s.label+' '+s.text+'</small>').join('')+(item.grade==='S'?'<small>'+item.description+'</small>':'')+'</article>';}
+  if(reward.type==='equipment'){const item=reward.item;return '<article class="draw-bundle-item" data-tier="equipment" data-grade="'+item.grade+'"><b class="reward-new">NEW</b>'+TAILSPELL_EQUIPMENT_VIEW.icon(item)+'<strong>'+item.name+'</strong><small>'+item.grade+'등급</small>'+TAILSPELL_EQUIPMENT.describe(item).map(s=>'<small>'+s.label+' '+s.text+'</small>').join('')+(item.grade==='S'?'<small>'+item.description+'</small>':'')+'</article>';}
   const item=reward.type==='costume'?costumeForCharacter(reward.item,drawPreviewCharacter):reward.item;
   const image=reward.type==='costume'?(item.thumbnail||item.portrait):(item.thumb||item.art);
   const caption=reward.type==='recipe'?item.description:reward.type==='gold'?reward.amount+' 골드':reward.duplicate?reward.refund+' 골드 환급':reward.type==='costume'?'새 코스튬':item.rank+' · 새 포토카드';
-  return '<article class="draw-bundle-item" data-tier="'+reward.type+'"><img src="'+image+'" alt=""><strong>'+item.name+'</strong><small>'+caption+'</small></article>';
+  return '<article class="draw-bundle-item" data-tier="'+reward.type+'">'+(!reward.duplicate&&reward.type!=='gold'?'<b class="reward-new">NEW</b>':'')+'<img src="'+image+'" alt=""><strong>'+item.name+'</strong><small>'+caption+'</small></article>';
  }).join('')+'</div>';
 }
 function renderDrawRates(){
@@ -1635,6 +1635,8 @@ async function openDrawCapsule(){
  const grade=gearRewards.reduce((best,r)=>TAILSPELL_EQUIPMENT.grades.indexOf(r.item.grade)>TAILSPELL_EQUIPMENT.grades.indexOf(best)?r.item.grade:best,'');
  if(grade)$('capsule-stage').dataset.gearGrade=grade;else delete $('capsule-stage').dataset.gearGrade;
  await Promise.all([NEMO_CAPSULE.reveal(reward.type==='photo'?reward.item.rank:reward.type),preloadEquipmentRewardArt(gearRewards)]);
+ NEMO_CAPSULE.reset();
+ delete $('capsule-stage').dataset.gearGrade;
  $('capsule-hint').textContent='';
  showDrawReward(reward);playSound('reward');
  drawBusy=false;renderDrawRates();renderDrawCollection();updateDrawWallet();
