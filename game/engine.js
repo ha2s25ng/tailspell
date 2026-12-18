@@ -1590,14 +1590,15 @@ function showDrawBundle(rewards){
   return '<article class="draw-bundle-item" data-tier="'+reward.type+'">'+(!reward.duplicate&&reward.type!=='gold'?'<b class="reward-new">NEW</b>':'')+'<img src="'+image+'" alt=""><strong>'+item.name+'</strong><small>'+caption+'</small></article>';
  }).join('')+'</div>';
 }
+const drawPercent=value=>(100*value).toLocaleString('ko-KR',{maximumFractionDigits:3})+'%';
 function rateGroup(label,items,probability){
  if(!items.length)return '';
  const total=items.reduce((sum,item)=>sum+probability(item),0);
- const rows=items.map(item=>'<li>'+item.name+' · '+percent(probability(item))+'</li>').join('');
- return '<li><details><summary>'+label+' · '+items.length+'종 · '+percent(total)+'</summary><ul>'+rows+'</ul></details></li>';
+ const rows=items.map(item=>'<li>'+item.name+' · '+drawPercent(probability(item))+'</li>').join('');
+ return '<li><details><summary>'+label+' · '+items.length+'종 · '+drawPercent(total)+'</summary><ul>'+rows+'</ul></details></li>';
 }
 function renderDrawRates(){
- const eq=TAILSPELL_EQUIPMENT,data=eq.normalize(saved.equipment),percent=value=>(100*value).toLocaleString('ko-KR',{maximumFractionDigits:3})+'%';
+ const eq=TAILSPELL_EQUIPMENT,data=eq.normalize(saved.equipment);
  if(drawMode==='equipment'){
   const gradeRates=eq.drawWeights(saved);
   $('draw-rate-summary').textContent=eq.grades.map((grade,i)=>grade+' '+gradeRates[i]+'%').join(' · ');
@@ -1605,7 +1606,7 @@ function renderDrawRates(){
   $('gear-box-grades').innerHTML=eq.grades.map((grade,i)=>'<div data-grade="'+grade+'">'+TAILSPELL_EQUIPMENT_VIEW.icon(eq.item(['bone','leaf','bell','duck'][i]+':'+grade))+'<strong>'+grade+'등급</strong><span>'+eq.weights[i]+'%</span></div>').join('');return;
  }
  const costumes=NEMO_DRAW.costumePool(saved,drawCostumes()),photos=NEMO_DRAW.photoPool(saved,DRAW_PHOTOS),recipes=NEMO_DRAW.recipePool(saved,drawRecipes()),rates=NEMO_DRAW.rates(saved,DRAW_PHOTOS,drawCostumes(),drawRecipes());renderDrawExclusives();
- $('draw-rate-summary').textContent=[photos.length?'새 포토카드 '+percent(rates.photo):'사진 수집 완료',costumes.length?'코스튬 '+percent(rates.costume):'코스튬 수집 완료',recipes.length?'각성 조합법 '+percent(rates.recipe):'조합법 수집 완료'].join(' · ');
+ $('draw-rate-summary').textContent=[photos.length?'새 포토카드 '+drawPercent(rates.photo):'사진 수집 완료',costumes.length?'코스튬 '+drawPercent(rates.costume):'코스튬 수집 완료',recipes.length?'각성 조합법 '+drawPercent(rates.recipe):'조합법 수집 완료'].join(' · ');
  const photoTotal=photos.reduce((sum,item)=>sum+item.weight,0),costumeTotal=costumes.reduce((sum,item)=>sum+item.drawWeight,0);
  $('draw-rates').innerHTML=rateGroup('각성 조합법',recipes,()=>rates.recipe/recipes.length)
   +['R','SR','SSR'].map(rank=>rateGroup('포토카드 '+rank,photos.filter(p=>(p.rank||'R')===rank),p=>rates.photo*p.weight/photoTotal)).join('')
