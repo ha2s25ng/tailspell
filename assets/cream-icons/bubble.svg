@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48">
-<defs><linearGradient id="b" x2=".2" y2="1"><stop stop-color="#fff3d9"/><stop offset=".48" stop-color="#82cce8"/><stop offset="1" stop-color="#82cce8"/><stop offset="1" stop-color="#ad683e"/></linearGradient><linearGradient id="l" x2=".2" y2="1"><stop stop-color="#fff3d9"/><stop offset=".48" stop-color="#b498df"/><stop offset="1" stop-color="#b498df"/><stop offset="1" stop-color="#ad683e"/></linearGradient></defs>
-<g stroke="#663c30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle fill="url(#b)" cx="21" cy="27" r="17"/><circle fill="url(#l)" cx="36" cy="11" r="7"/><path d="M11 25Q12 19 17 18" stroke="white" stroke-width="4"/></g>
+<defs><linearGradient id="b" x2=".2" y2="1"><stop stop-color="#fff3d9"/><stop offset=".48" stop-color="#82cce8"/><stop offset="1" stop-color="#82cce8"/><stop offset="1" stop-color="#ad683e"/></linearGradient></defs>
+<g stroke="#663c30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle fill="url(#b)" cx="21" cy="27" r="17"/><path d="M35 3Q36 10 42 11Q36 12 35 19Q34 12 28 11Q34 10 35 3Z" fill="#ffe4a0"/><path d="M11 25Q12 19 17 18" stroke="white" stroke-width="4"/></g>
 </svg>
