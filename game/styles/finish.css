@@ -551,3 +551,15 @@
  #app #codex #codex-details .codex-up{padding:1px!important}
 }
 }
+
+@layer polish {
+#app #draw-album .album-dialog{height:min(var(--room),880px)!important;display:flex!important;flex-direction:column!important;gap:6px!important;padding:9px!important}
+#app #draw-album #album-pages{flex:1!important;min-height:0!important;align-content:start!important}
+#app #draw-album #album-completion{padding:5px!important;gap:2px!important;font-size:13px!important}
+#app #draw-album #album-completion-claim:disabled{display:none!important}
+#app #draw-album .album-toolbar{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important;margin:0!important}
+#app #draw-album .album-filters{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;gap:4px!important}
+#app #draw-album #album-sort{max-width:100px!important;padding-inline:3px!important}
+#app #draw-album #album-character button{min-width:44px!important;padding:4px!important}
+#app #draw-album #album-pages .collection-card-top{min-height:0!important;height:auto!important;margin:0!important}
+}
