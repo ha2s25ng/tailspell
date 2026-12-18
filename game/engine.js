@@ -1582,18 +1582,26 @@ function showDrawBundle(rewards){
   return '<article class="draw-bundle-item" data-tier="'+reward.type+'">'+(!reward.duplicate&&reward.type!=='gold'?'<b class="reward-new">NEW</b>':'')+'<img src="'+image+'" alt=""><strong>'+item.name+'</strong><small>'+caption+'</small></article>';
  }).join('')+'</div>';
 }
+function rateGroup(label,items,probability){
+ if(!items.length)return '';
+ const total=items.reduce((sum,item)=>sum+probability(item),0);
+ const rows=items.map(item=>'<li>'+item.name+' · '+percent(probability(item))+'</li>').join('');
+ return '<li><details><summary>'+label+' · '+items.length+'종 · '+percent(total)+'</summary><ul>'+rows+'</ul></details></li>';
+}
 function renderDrawRates(){
  const eq=TAILSPELL_EQUIPMENT,data=eq.normalize(saved.equipment),percent=value=>(100*value).toLocaleString('ko-KR',{maximumFractionDigits:3})+'%';
  if(drawMode==='equipment'){
   const gradeRates=eq.drawWeights(saved);
-  $('draw-rate-summary').textContent=eq.grades.map((grade,i)=>grade+' '+eq.weights[i]+'%').join(' · ');
-  $('draw-rates').innerHTML='<li>장비 '+eq.pity+'개 안에 A등급 이상 보장 · A·S 획득 시 초기화 · 현재 '+data.dryCount+'개 진행</li>'+eq.entries.flatMap(item=>eq.grades.map((grade,i)=>'<li>'+grade+'등급 '+item.name+' · '+percent(gradeRates[i]/100/eq.entries.length)+'</li>')).join('');
+  $('draw-rate-summary').textContent=eq.grades.map((grade,i)=>grade+' '+gradeRates[i]+'%').join(' · ');
+  $('draw-rates').innerHTML='<li>장비 '+eq.pity+'개 안에 A등급 이상 보장 · A·S 획득 시 초기화 · 현재 '+data.dryCount+'개 진행</li>' +eq.grades.map((grade,i)=>rateGroup(grade+'등급',eq.entries,()=>gradeRates[i]/100/eq.entries.length)).join('');
   $('gear-box-grades').innerHTML=eq.grades.map((grade,i)=>'<div data-grade="'+grade+'">'+TAILSPELL_EQUIPMENT_VIEW.icon(eq.item(['bone','leaf','bell','duck'][i]+':'+grade))+'<strong>'+grade+'등급</strong><span>'+eq.weights[i]+'%</span></div>').join('');return;
  }
  const costumes=NEMO_DRAW.costumePool(saved,drawCostumes()),photos=NEMO_DRAW.photoPool(saved,DRAW_PHOTOS),recipes=NEMO_DRAW.recipePool(saved,drawRecipes()),rates=NEMO_DRAW.rates(saved,DRAW_PHOTOS,drawCostumes(),drawRecipes());renderDrawExclusives();
  $('draw-rate-summary').textContent=[photos.length?'새 포토카드 '+percent(rates.photo):'사진 수집 완료',costumes.length?'코스튬 '+percent(rates.costume):'코스튬 수집 완료',recipes.length?'각성 조합법 '+percent(rates.recipe):'조합법 수집 완료'].join(' · ');
  const photoTotal=photos.reduce((sum,item)=>sum+item.weight,0),costumeTotal=costumes.reduce((sum,item)=>sum+item.drawWeight,0);
- $('draw-rates').innerHTML=[...recipes.map(item=>'<li>'+item.name+' · '+percent(rates.recipe/recipes.length)+'</li>'),...photos.map(item=>'<li>'+item.rank+' · '+item.name+' · '+percent(rates.photo*item.weight/photoTotal)+'</li>'),...costumes.map(item=>'<li>'+item.name+' · '+percent(rates.costume*item.drawWeight/costumeTotal)+'</li>')].join('');
+ $('draw-rates').innerHTML=rateGroup('각성 조합법',recipes,()=>rates.recipe/recipes.length)
+  +['R','SR','SSR'].map(rank=>rateGroup('포토카드 '+rank,photos.filter(p=>(p.rank||'R')===rank),p=>rates.photo*p.weight/photoTotal)).join('')
+  +rateGroup('코스튬',costumes,item=>rates.costume*item.drawWeight/costumeTotal);
 }
 function setDrawMode(mode='collection'){
  if(drawBusy)return;drawMode=mode==='equipment'?'equipment':'collection';const gear=drawMode==='equipment';$('lucky-draw').dataset.drawMode=drawMode;

@@ -452,3 +452,11 @@
 @layer polish {
 #app #equipment .gear-detail-actions .gear-final{display:block!important;color:#713d1b!important;font:700 14px/1.4 system-ui!important;margin:0!important}
 }
+
+@layer polish {
+#app #lucky-draw #draw-rates{display:block!important;overflow:auto!important;max-height:38dvh!important}
+#app #draw-rates details summary{cursor:pointer;min-height:44px!important;display:flex;align-items:center;gap:5px;font-size:14px;color:#56351f;font-weight:bold}
+#app #draw-rates details summary::before{content:'＋'}
+#app #draw-rates details[open] summary::before{content:'－'}
+#app #draw-rates details ul{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));font-size:13px;padding:0 6px}
+}
