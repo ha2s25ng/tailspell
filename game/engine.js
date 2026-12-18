@@ -2324,6 +2324,9 @@ function setPauseExit(open){
  $('pause-exit-confirm').hidden=!open;
  $('pause-menu').setAttribute('aria-expanded',String(open));
  if(open){
+  const confirm=$('pause-exit-apply');
+  confirm.disabled=true;
+  setTimeout(()=>{confirm.disabled=false;},450);
   const cancel=$('pause-exit-cancel');
   cancel.scrollIntoView({block:'nearest'});
   cancel.focus({preventScroll:true});
@@ -2331,7 +2334,7 @@ function setPauseExit(open){
 }
 $('pause-menu').onclick=()=>setPauseExit(true);
 $('pause-exit-cancel').onclick=()=>{setPauseExit(false);$('pause-menu').focus({preventScroll:true});};
-$('pause-exit-apply').onclick=menu;
+$('pause-exit-apply').onclick=()=>{if(!$('pause-exit-confirm').hidden)menu();};
 $('reroll').onclick=reroll;
 // A touch on the illustration is a preview. Only an intentional CTA tap commits it.
 {
