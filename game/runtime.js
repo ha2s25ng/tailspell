@@ -773,6 +773,10 @@ async function changeEquipment(kind,ref){
  if(gearBusy||screen!=='equipment'||!['equip','merge','enhance'].includes(kind))return;gearBusy=true;
  const change=()=>{
   if(screen!=='equipment')return;const previous=readSave();saved=previous;const E=TAILSPELL_EQUIPMENT;
+  if(kind==='merge'){
+   const guarded=E.mergeQuote(previous,ref)?.materials.filter(m=>m.enhance||m.equipped||m.affixes.length)||[];
+   if(guarded.length&&!window.confirm(guarded.map(m=>m.name+' +'+m.enhance+(m.equipped?' (장착 중)':'')).join(', ')+' 포함 시 기존 장비가 합성되고 강화와 추가 효과가 초기화됩니다. 계속할까요?'))return;
+  }
   const result=kind==='merge'?E.merge(previous,ref):kind==='enhance'?E.enhance(previous,ref,gearEnhancementRandom):E.equip(previous,ref);
   if(!result){$('gear-status').textContent=kind==='merge'?'같은 장비·같은 등급 3개가 필요해요.':kind==='enhance'?'강화 재료와 골드를 확인해 주세요.':'보유한 장비를 선택해 주세요.';renderEquipment();return;}
   saved=kind==='equip'?result:result.save;
