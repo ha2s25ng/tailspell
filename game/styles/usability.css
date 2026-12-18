@@ -78,3 +78,8 @@
 #app #codex-categories button{border:0!important;box-shadow:none!important;background:transparent!important;color:#57432c!important;border-radius:12px!important;min-width:0!important;padding:4px!important;font-size:13px!important;white-space:normal!important}
 #app #codex-categories button[aria-pressed=true]{background:#ffce78!important;color:#402b1f!important}
 }
+
+@layer comfort{
+#app .gear-filters [data-gear-grade]{border-radius:24px!important;border:1px solid #bda988!important;background:#fff8eb!important;color:#503924!important}
+#app .gear-filters [data-gear-grade][aria-pressed=true]{background:#ffce78!important;border-color:#87552a!important;font-weight:800!important}
+}
