@@ -66,3 +66,9 @@
 #app #settings input[role=switch]:before{content:"";display:block;width:20px;height:20px;border-radius:50%;background:white}
 #app #settings input[role=switch]:checked:before{transform:translateX(20px)}
 }
+
+@layer comfort{
+#app #settings .settings-line:has(output){display:grid!important;grid-template-columns:auto minmax(45px,1fr) 44px;gap:6px!important}
+#settings output{text-align:right;font-variant-numeric:tabular-nums}
+#app #settings input[type=range]{width:100%!important;min-width:0!important;accent-color:#976028}
+}

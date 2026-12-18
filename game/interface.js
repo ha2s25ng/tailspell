@@ -17,3 +17,13 @@ for(const event of ['click','keydown']){
   toggleRank(row);
  });
 }
+
+for(const range of document.querySelectorAll('#settings input[type=range]')){
+ const number=document.createElement('output');
+ number.htmlFor.add(range.id);
+ const update=()=>{number.value=range.value+'%';};
+ range.after(number);
+ range.addEventListener('input',update);
+ document.getElementById('settings-btn').addEventListener('click',update);
+ update();
+}
