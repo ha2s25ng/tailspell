@@ -4031,7 +4031,7 @@ function showDrawReward(reward){
  const item=type==='costume'?costumeForCharacter(reward.item,drawPreviewCharacter):reward.item;
  panel.dataset.tier=type;panel.dataset.photoRank=item.rank||'R';
  const caption=type==='gold'?`수집 완료 보상 · ${reward.amount} 골드`:preview?'포토카드':duplicate?`중복 보상 · ${refund} 골드 환급`:type==='costume'?'새 코스튬 획득!':'컬렉션에 추가했어요.';
- panel.innerHTML=`<img class="draw-reward-art" src="${type==='costume'?item.portrait:item.art}" alt="${item.name}"><h3>${!duplicate&&!preview&&type!=='gold'?'<b class="reward-new">NEW</b> ':''}${item.name}</h3>${type==='photo'?`<span class="photo-grade" data-rank="${item.rank||'R'}">${item.rank||'R'}</span>`:''}<p>${caption}</p>${type==='costume'?'<p>코스튬 보관함에서 장착할 수 있어요.</p>':''}`;
+ panel.innerHTML=`<img class="draw-reward-art" src="${type==='costume'?item.portrait:item.art}" alt="${item.name}"><h3>${!duplicate&&!preview&&type!=='gold'?'<b class="reward-new">NEW</b> ':''}${item.name}</h3>${type==='photo'?`<span class="photo-grade" data-rank="${item.rank||'R'}">${item.rank||'R'}</span>`:''}<p>${caption}</p>${type==='costume'?'<p>코스튬 상점에서 장착할 수 있어요.</p>':''}`;
  if(!preview)panel.dataset.reveal='true';
 }
 function showDrawBundle(rewards){
@@ -4060,7 +4060,7 @@ function renderDrawRates(){
   $('gear-box-grades').innerHTML=eq.grades.map((grade,i)=>'<div data-grade="'+grade+'">'+TAILSPELL_EQUIPMENT_VIEW.icon(eq.item(['bone','leaf','bell','duck'][i]+':'+grade))+'<strong>'+grade+'등급</strong><span>'+eq.weights[i]+'%</span></div>').join('');return;
  }
  const costumes=NEMO_DRAW.costumePool(saved,drawCostumes()),photos=NEMO_DRAW.photoPool(saved,DRAW_PHOTOS),recipes=NEMO_DRAW.recipePool(saved,drawRecipes()),rates=NEMO_DRAW.rates(saved,DRAW_PHOTOS,drawCostumes(),drawRecipes());renderDrawExclusives();
- $('draw-rate-summary').textContent=[photos.length?'새 포토카드 '+drawPercent(rates.photo):'사진 수집 완료',costumes.length?'코스튬 '+drawPercent(rates.costume):'코스튬 수집 완료',recipes.length?'각성 조합법 '+drawPercent(rates.recipe):'조합법 수집 완료'].join(' · ');
+ $('draw-rate-summary').textContent=[photos.length?'새 포토카드 '+drawPercent(rates.photo):'포토카드 수집 완료',costumes.length?'코스튬 '+drawPercent(rates.costume):'코스튬 수집 완료',recipes.length?'각성 조합법 '+drawPercent(rates.recipe):'조합법 수집 완료'].join(' · ');
  const photoTotal=photos.reduce((sum,item)=>sum+item.weight,0),costumeTotal=costumes.reduce((sum,item)=>sum+item.drawWeight,0);
  $('draw-rates').innerHTML=rateGroup('각성 조합법',recipes,()=>rates.recipe/recipes.length)
   +['R','SR','SSR'].map(rank=>rateGroup('포토카드 '+rank,photos.filter(p=>(p.rank||'R')===rank),p=>rates.photo*p.weight/photoTotal)).join('')
@@ -4189,7 +4189,7 @@ function shopRender(){
  const shortfall=owned||selected.place||selected.drawOnly?0:Math.max(0,selected.price-saved.gold);
  $('shop-action').dataset.shortfall=String(shortfall>0&&!selected.place&&!selected.drawOnly);
  $('shop-action').disabled=shortfall>0||selected.id===equipped||!!selected.place&&!owned||!!selected.drawOnly&&!owned;
- $('shop-action').textContent=selected.id===equipped?'장착 중':owned?'이 코스튬 장착하기':selected.drawOnly?'캡슐 뽑기 전용':selected.place?'주간 '+selected.place+'위 보상':'🪙 '+selected.price.toLocaleString('ko-KR')+' G 구매하기';
+ $('shop-action').textContent=selected.id===equipped?'장착 중':owned?'코스튬 장착':selected.drawOnly?'캡슐 뽑기 전용':selected.place?'주간 '+selected.place+'위 보상':'🪙 '+selected.price.toLocaleString('ko-KR')+' G 구매하기';
  $('shop-message').dataset.shortfall=String(shortfall>0);
  $('shop-message').textContent=selected.drawOnly&&!owned?'현재 획득 확률은 캡슐 뽑기 화면에서 확인할 수 있어요.':selected.place?(owned?`${rankWeekLabel.format(rankWeek().end)} 22:00까지 사용 가능`:'지난주 유저별 최고 기록 순위에 따라 지급돼요.'):shortfall?`골드 ${shortfall.toLocaleString('ko-KR')} G 부족`:owned?'보유 중인 코스튬이에요.':'구매 후 원하는 캐릭터에 장착할 수 있어요.';
 }
