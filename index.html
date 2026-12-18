@@ -328,9 +328,9 @@ document.addEventListener('load',event=>{
    <h3 id="settings-effects">화면 효과</h3>
    <button class="btn" id="settings-fullscreen" type="button" hidden>전체 화면</button>
    <p class="fullscreen-help" id="fullscreen-help" role="status"></p>
-   <label class="settings-line"><span>반짝이 이펙트</span><input id="setting-particles" type="checkbox" checked></label>
-   <label class="settings-line"><span>피해 숫자</span><input id="setting-numbers" type="checkbox" checked></label>
-   <label class="settings-line"><span>피격 시 화면 흔들림</span><input id="setting-shake" type="checkbox" checked></label>
+   <label class="settings-line"><span>반짝이 이펙트</span><input id="setting-particles" type="checkbox" role="switch" checked></label>
+   <label class="settings-line"><span>피해 숫자</span><input id="setting-numbers" type="checkbox" role="switch" checked></label>
+   <label class="settings-line"><span>피격 시 화면 흔들림</span><input id="setting-shake" type="checkbox" role="switch" checked></label>
   </section>
   <section class="settings-group" aria-labelledby="settings-audio">
    <h3 id="settings-audio">소리</h3>
@@ -339,7 +339,7 @@ document.addEventListener('load',event=>{
   </section>
   <section class="settings-group" aria-labelledby="settings-controls">
    <h3 id="settings-controls">조작</h3>
-   <label class="settings-line"><span>게임 창을 벗어나면 일시 정지</span><input id="setting-auto-pause" type="checkbox"></label>
+   <label class="settings-line"><span>게임 창을 벗어나면 일시 정지</span><input id="setting-auto-pause" type="checkbox" role="switch"></label>
   </section>
   <section class="settings-group" aria-labelledby="settings-save">
    <h3 id="settings-save">저장 데이터</h3>

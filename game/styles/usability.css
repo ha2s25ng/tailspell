@@ -59,3 +59,10 @@
 #app :is(.gear-hint,.codex-note,.mission-reset){font-size:13px!important;color:#675441!important;text-align:left!important}
 #app button:disabled:not(.capsule-open,.collection-card,.choice-card){opacity:1!important;color:#594a3e!important;background-color:#ebe3d7!important;background-image:none!important}
 }
+
+@layer comfort{
+#app #settings input[role=switch]{appearance:none!important;width:48px!important;min-width:48px!important;inline-size:48px!important;min-inline-size:48px!important;height:28px!important;flex:none;border:1px solid #927d66!important;border-radius:20px!important;background:#d7cbbb!important;display:grid;align-items:center;padding:3px!important}
+#app #settings input[role=switch]:checked{background:#986029!important}
+#app #settings input[role=switch]:before{content:"";display:block;width:20px;height:20px;border-radius:50%;background:white}
+#app #settings input[role=switch]:checked:before{transform:translateX(20px)}
+}
