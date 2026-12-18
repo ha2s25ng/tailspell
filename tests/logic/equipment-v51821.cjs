@@ -36,7 +36,14 @@ module.exports=async()=>{
   const {game,storage}=run(['bone:A','walk:B','star:S','tag:C']);game.saved.photosOwned=[game.DRAW_PHOTOS[0].id];game.saved.achievements.kills=123;game.saved.upgrades.attack=4;storage.set(game.DATA.saveKey,JSON.stringify(game.saved));const r=game.readSave();assert.deepEqual(plain(r.equipment),plain(game.saved.equipment));assert.equal(r.achievements.kills,123);assert.equal(r.upgrades.attack,4);assert.equal(r.stagesCleared,30);assert.equal(r.photosOwned.length,1);
  });
  await check('actual equip/merge commits atomically and storage failure restores inventory and slot',async()=>{
-  const {game,storage,element,setConfirmation}=createHarness();game.saved=game.normalizeSave(gearSave(['bone:C']));storage.set(game.DATA.saveKey,JSON.stringify(game.saved));game.setScreen('menu');game.openEquipment('merge');let warned=false;setConfirmation(message=>{warned=message.includes('장착 중');return false;});await game.changeEquipment('merge','bone:C');assert(warned);assert(!game.readSave().equipment.inventory['bone:B']);setConfirmation(()=>true);await game.changeEquipment('merge','bone:C');game.finishGearForge();assert.equal(game.readSave().equipment.inventory['bone:B'],1);assert.equal(game.saved.equipment.equipped.toy,'bone:B');await game.changeEquipment('merge','bone:C');assert.equal(game.saved.equipment.merges,1);
+  const {game,storage,element}=createHarness();game.saved=game.normalizeSave(gearSave(['bone:C']));storage.set(game.DATA.saveKey,JSON.stringify(game.saved));game.setScreen('menu');game.openEquipment('merge');
+  const dialog=element('gear-protection');
+  let close,decision='cancel';
+  dialog.addEventListener=(event,cb)=>{assert.equal(event,'close');close=cb;};
+  dialog.showModal=()=>{dialog.returnValue=decision;close();};
+  await game.changeEquipment('merge','bone:C');
+  assert(element('protected-items').textContent.includes('장착 중'));
+  assert(!game.readSave().equipment.inventory['bone:B']);decision='merge';await game.changeEquipment('merge','bone:C');game.finishGearForge();assert.equal(game.readSave().equipment.inventory['bone:B'],1);assert.equal(game.saved.equipment.equipped.toy,'bone:B');await game.changeEquipment('merge','bone:C');assert.equal(game.saved.equipment.merges,1);
   const before=JSON.stringify(game.saved);storage.set=()=>{throw Error('quota');};await game.changeEquipment('equip','bone:B');assert.equal(JSON.stringify(game.saved),before);assert(element('gear-status').textContent.includes('維持')||element('gear-status').textContent.includes('유지'));
  });
  await check('four slots snapshot HP, attack speed, crit, XP and range for both heroes and both modes',()=>{
