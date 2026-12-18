@@ -279,3 +279,10 @@
 #app :is(#equipment,#costume-shop,#lucky-draw,#achievements,#result,#settings,#leaderboard) :is(.gear-hint,.shop-hint,.result-stat small,.settings-line small,.achievement-card small,.draw-bundle-item small,.gear-item>span,#draw-status,#gear-status,.gear-pages span){font-size:clamp(13px,1.7dvh,15px)!important;line-height:1.32!important;color:#604431!important;opacity:1!important}
 #app #cards .choice-effect small,#app #cards .choice-meta{color:#5f422e!important;font-size:13px!important}
 }
+
+@layer polish {
+#app #menu :is(.quests,.satchel){align-items:center!important;gap:clamp(6px,1.3dvh,14px)!important}
+#app #menu #achievements-btn{position:relative!important;overflow:visible!important}
+#app #menu #achievements-ready:not([hidden]){position:absolute!important;display:grid!important;place-items:center!important;top:-6px!important;right:-5px!important;min-width:23px!important;width:auto!important;height:23px!important;border:2px solid #fff2cd!important;border-radius:14px!important;background:#a53624!important;color:#fff!important;padding:0 4px!important;font:700 13px system-ui!important;z-index:4}
+#app #menu #achievements-ready[hidden]{display:none!important}
+}
