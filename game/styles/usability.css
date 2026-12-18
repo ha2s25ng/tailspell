@@ -135,3 +135,8 @@
  #app #cards .choice-card:nth-child(3){animation-delay:110ms!important}
 }}
 @keyframes offer-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+@media(prefers-reduced-motion:no-preference){
+#nickname-setup:not(.hidden) form,#pause:not(.hidden) .pause-board,dialog[open]{animation:panel-in .22s ease-out}
+}
+@keyframes panel-in{0%{opacity:0;scale:.97}72%{opacity:1;scale:1.012}100%{scale:1}}
