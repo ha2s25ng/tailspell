@@ -726,12 +726,21 @@ function renderEquipment(){
     if(heading?.tagName==='H4')heading.remove();
     const label=document.createElement('b');label.textContent='재료';material.prepend(label);
     material.classList.add('forge-cost');chance.after(detail.querySelector('.gear-compare'));detail.querySelector('.gear-compare').after(material);
-    const extra=document.createElement('details');
+    const extra=document.createElement('div');
     extra.className='forge-options';
-    const summary=document.createElement('summary');summary.textContent='추가 효과';extra.append(summary);
     while(material.nextSibling)extra.append(material.nextSibling);
-    detail.append(extra);
-    extra.open=innerHeight>=810;
+    const more=document.createElement('button');
+    more.type='button';more.className='btn gear-more';more.textContent='추가 효과';
+    more.setAttribute('aria-expanded','false');
+    more.onclick=()=>{
+     const open=more.getAttribute('aria-expanded')!=='true';
+     more.setAttribute('aria-expanded',String(open));
+     more.textContent=open?'강화 정보':'추가 효과';
+     for(const child of detail.children)child.hidden=open;
+     if(open)detail.append(extra);else extra.remove();
+     detail.dispatchEvent(new Event('toggle'));
+    };
+    root.querySelector('.gear-detail-actions').prepend(more);
     const hint=root.querySelector('.gear-detail-actions .gear-hint');
     if(hint)detail.append(hint);
    }
