@@ -190,3 +190,10 @@
 #app #equipment .gear-pages button{min-height:44px;min-width:64px;font-weight:bold}
 #app #equipment .gear-pages button:disabled{opacity:.6}
 }
+
+@layer polish {
+#app #equipment .gear-materials{max-width:158px!important}
+#app #equipment .gear-materials small{flex-basis:100%;text-align:center;font-size:12px;color:#573d30}
+#app #equipment .gear-missing{display:grid;place-items:center;width:36px;height:36px;border:1px dashed #98785c;border-radius:10px}
+#app #equipment .gear-merge-preview{padding:5px 0!important}
+}
