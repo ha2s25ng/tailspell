@@ -703,7 +703,9 @@ function readSave(){
 function persist(){try{localStorage.setItem(DATA.saveKey,JSON.stringify(saved));return true;}catch(e){showToast('저장 공간을 사용할 수 없어 진행 상황이 유지되지 않을 수 있어.');return false;}}
 let gearEnhancementRandom=()=>Math.random();
 let gearState={tab:'loadout',slot:'all',grade:'all',selected:null,page:0,mobileDetail:false,bagScroll:0},gearReturn='menu',gearBusy=false,gearForge=null,schoolReturn='menu';
+let gearDetailObserver;
 function renderEquipment(){
+ gearDetailObserver?.disconnect();
  const root=$('gear-content'),scroll=root.scrollTop,outfit=activeCostume();
  const bagTop=root.querySelector?.('.gear-inventory')?.scrollTop||0;
  $('gear-wallet').textContent=saved.gold.toLocaleString('ko-KR');$('gear-count').textContent='보유 장비 '+TAILSPELL_EQUIPMENT.instances(saved).length+'개';
@@ -741,12 +743,17 @@ function renderEquipment(){
   const fit=()=>{
    if(!detail.isConnected||!detail.clientHeight)return;
    detail.style.zoom=1;
-   const ratio=detail.clientHeight/detail.scrollHeight;
-   if(ratio<1)detail.style.zoom=String(ratio);
+   if(detail.scrollHeight<=detail.clientHeight)return;
+   let lo=.45,hi=1;
+   for(let i=0;i<6;i++){
+    const mid=(lo+hi)/2;
+    detail.style.zoom=String(mid);
+    if(detail.scrollHeight>detail.clientHeight)hi=mid;else lo=mid;
+   }
+   detail.style.zoom=String(lo);
   };
-  new ResizeObserver((_,observer)=>{
-   if(!detail.isConnected)observer.disconnect();else fit();
-  }).observe(detail.parentElement);
+  gearDetailObserver=new ResizeObserver(fit);
+  gearDetailObserver.observe(detail.parentElement);
   detail.addEventListener('toggle',fit,true);
   fit();
  }
