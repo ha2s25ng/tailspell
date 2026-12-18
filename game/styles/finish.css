@@ -148,3 +148,7 @@
 #app #pause .pause-actions{padding-top:5px!important;border-top:1px solid #dcc9ad!important}
 
 }
+
+@layer polish {
+@media(max-width:520px){#app #weapon-slots .slot:not([data-stage="0"]) .tier-copy-full{display:inline-block!important;letter-spacing:-.4px!important;scale:.9 1}}
+}
