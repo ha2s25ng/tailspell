@@ -3779,10 +3779,26 @@ function hudFill(id,ratio){
  const fill=$(id),width=Math.round(clamp(ratio,0,1)*1000)/10+'%';
  if(fill.style.width!==width)fill.style.width=width;
 }
+let visibleBoss=null;
+function updateBossMeter(boss){
+ const meter=$('boss-meter');
+ if(!meter?.ownerDocument)return;
+ meter.hidden=!boss||boss.dead;
+ if(meter.hidden){visibleBoss=null;return;}
+ const percent=Math.ceil(clamp(boss.hp/boss.maxHp,0,1)*100);
+ meter.querySelector('progress').value=percent;
+ const name=boss.bossDef?.name||MD[boss.kind]?.name||'보스';
+ meter.querySelector('strong').textContent=name+' · '+percent+'%';
+ if(visibleBoss!==boss){
+  visibleBoss=boss;
+  if(!reducedMotion.matches)meter.animate?.([{opacity:0,transform:'translateY(-10px) scale(.85)'},{opacity:1,transform:'scale(1.08)'},{transform:'none'}],{duration:600});
+ }
+}
 function updateHUD(){
  if(!g)return;
  const p=g.player,rush=g.rushUntil>g.t||forestFrenzied(),hpRatio=p.hp/p.maxHp,need=getLevelNeed();
  hudText('time',fmt(g.t));
+ updateBossMeter(g.boss);
  const clock=$('boss-deadline');clock.hidden=!g.boss;
  if(g.boss)clock.textContent=g.boss.enraged?'보스 격앙':'격앙 '+fmt(Math.max(0,75-(g.t-(g.boss.spawnedAt??g.t))));
  const status=$('pickup-status'),active=[];

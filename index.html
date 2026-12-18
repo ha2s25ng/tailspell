@@ -132,7 +132,7 @@ document.addEventListener('load',event=>{
     <div class="buff-line" id="buffs" aria-label="일시 효과와 축복"></div>
    </div>
    <div class="survival-clock">
-    <div class="timer" id="survival-timer"><div class="timer-content"><small id="boss-deadline" hidden></small><div class="clock" id="time">00:00</div></div></div>
+    <div id="boss-meter" hidden><strong></strong><progress max="100" aria-label="보스 체력"></progress></div><div class="timer" id="survival-timer"><div class="timer-content"><small id="boss-deadline" hidden></small><div class="clock" id="time">00:00</div></div></div>
    </div>
    <div class="hud-right"><div class="survival-kills" role="group" aria-label="처치 수"><img src="./assets/cream-icons/kills.svg" alt=""><span id="kills-hud">0</span></div><div class="money"><img alt="골드" class="money-icon" src="./assets/cream-icons/coin.svg"><span id="gold-hud">0</span></div><button aria-label="일시정지" class="pause-btn" id="pause-btn" type="button"><img src="./assets/cream-icons/pause.svg" alt=""></button></div>
   </div>
