@@ -587,7 +587,16 @@ function renderCards(revealRare=false){
  $('reroll').hidden=milestone||special;
  $('reroll').disabled=g.rerolls<=0||milestone||special;
 }
-function selectCard(i){if(screen!=='cards')return;let c=g.cards[i];if(!c||c.type==='rare')return;g.metrics.cardPicks[c.name]=(g.metrics.cardPicks[c.name]||0)+1;
+function selectCard(i){if(screen!=='cards')return;let c=g.cards[i];if(!c||c.type==='rare')return;const chosen=$('card-options').querySelector?.('[data-pick="'+i+'"]');
+ if(chosen?.ownerDocument&&!reducedMotion.matches){
+  const rect=chosen.getBoundingClientRect(),copy=chosen.cloneNode(true);
+  copy.inert=true;
+  copy.classList.add('picked-echo');
+  Object.assign(copy.style,{position:'fixed',top:rect.top+'px',left:rect.left+'px',width:rect.width+'px',height:rect.height+'px',pointerEvents:'none',zIndex:350});
+  document.body.append(copy);
+  copy.animate([{scale:1},{scale:1.055,boxShadow:'0 0 32px #ffcf67',offset:.42},{scale:.99,offset:.7},{scale:1.015,opacity:0}],{duration:255,easing:'ease-out'}).finished.finally(()=>copy.remove());
+ }
+ g.metrics.cardPicks[c.name]=(g.metrics.cardPicks[c.name]||0)+1;
  if(c.type==='awakening'){
   const recipe=NEMO_AWAKENING.apply(g,AWAKENING_RECIPES,c.id);if(!recipe)return;
   (g.metrics.awakeningAt??={})[recipe.weapon]=g.t;

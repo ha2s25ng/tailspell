@@ -4,3 +4,7 @@
 #app #menu .satchel .trail-icon{padding:2px!important;width:36px!important;height:36px!important}
 #app #hud .slot .ico img{width:100%!important;height:100%!important;max-height:100%!important;padding:0!important}
 }
+
+@layer polish {
+.picked-echo{overflow:hidden!important;display:grid!important;background:#fff7e5!important;border:2px solid #e4af4e!important;border-radius:18px!important;animation:none!important}.picked-echo img{max-height:46px!important;max-width:46px!important}
+}
