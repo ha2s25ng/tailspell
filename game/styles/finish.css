@@ -8,3 +8,18 @@
 @layer polish {
 .picked-echo{overflow:hidden!important;display:grid!important;background:#fff7e5!important;border:2px solid #e4af4e!important;border-radius:18px!important;animation:none!important}.picked-echo img{max-height:46px!important;max-width:46px!important}
 }
+
+@layer polish {
+@media(prefers-reduced-motion:no-preference){
+.gear-forge-board{--shine:1}.gear-forge-board[data-grade=B]{--shine:1.2}.gear-forge-board[data-grade=A]{--shine:1.45}.gear-forge-board[data-grade=S]{--shine:1.8}
+#app #equipment [data-forge-kind=merge] .gear-forge-materials{animation:none!important;display:grid!important;place-items:center!important}
+#app #equipment [data-forge-kind=merge] .gear-forge-materials .gear-icon{grid-area:1/1;animation:join-three .52s ease-in both!important;--start:0 -50px}
+.gear-forge-materials .gear-icon:first-child{--start:-80px 30px!important}
+.gear-forge-materials .gear-icon:last-child{--start:80px 30px!important}
+#app #equipment [data-forge-kind=merge] .gear-forge-burst{animation:craft-flash .46s .39s ease-out both!important}
+#app #equipment [data-forge-kind=merge] .gear-forge-result{animation:craft-item .35s .61s ease-out both!important}
+}
+@keyframes join-three{from{translate:var(--start);opacity:1}80%{translate:0 0;opacity:1}to{opacity:0;scale:.4}}
+@keyframes craft-flash{from{opacity:0;scale:.3}35%{opacity:1;scale:var(--shine)}to{opacity:0;scale:2}}
+@keyframes craft-item{from{opacity:0;scale:.7}to{opacity:1;scale:1}}
+}
