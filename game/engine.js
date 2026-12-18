@@ -637,10 +637,13 @@ function renderCodex(){
   content=recipe&&known(currentCodex)?`<div class="codex-summary"><div class="codex-emblem">${skillIcon(recipe.weapon,W[recipe.weapon].icon)}</div><div class="codex-intro"><h3>${recipe.name}</h3><p>${recipe.summary}</p></div></div>${awakeningCombination(recipe.id)}`:'<div class="codex-undiscovered"><strong>?</strong><h3>아직 발견하지 못한 각성</h3><p>직접 각성하거나 캡슐에서 조합법을 찾으면 기록돼요.</p></div>';
  }else if(codexCategory==='passives'){
   const id=currentCodex;
-  content=`<div class="codex-summary"><div class="codex-emblem">${skillIcon(id,DATA.passives[id][1])}</div><div class="codex-intro"><h3>${title(id)}</h3><p>패시브 · 최대 Lv.5</p><p>${PASSIVE_GUIDE[id]||PASSIVE_ROLE[id]||'모험에 도움이 되는 능력이에요.'}</p></div></div><p class="codex-note">레벨을 올리면 효과가 더욱 강해져요.</p>`;
+  content=`<div class="codex-summary"><div class="codex-emblem">${skillIcon(id,DATA.passives[id][1])}</div><div class="codex-intro"><h3>${title(id)}</h3><p>패시브 · 최대 Lv.5</p><p>${PASSIVE_GUIDE[id]||PASSIVE_ROLE[id]||'모험에 도움이 되는 능력이에요.'}</p></div></div><p class="codex-note">${PASSIVE_LEVELS[id].slice(1).map((value,i)=>'Lv.'+(i+1)+' · +'+fmtN(value*(['cloak','jelly'].includes(id)?1:100))+(id==='cloak'?'':id==='jelly'?'초':['lucky','claw'].includes(id)?'%p':'%')).join(' / ')}</p>`;
  }else{
   const id=currentCodex,d=W[id],w=g?.weapons[id];
-  const growth=Object.keys(d.steps||{}).map(lv=>`<div class="codex-up"><b>Lv.${lv}</b><span>${levelChoiceCopy(id,Number(lv))}</span></div>`).join('');
+  const growth=Array.from({length:7},(_,index)=>{
+   const lv=index+1,stats=weaponNumbers(id,{lv,up:[0,0,0],evo:null});
+   return `<div class="codex-up"><b>Lv.${lv}</b><span>피해 ${stats[0].v} · 주기 ${stats[1].v} · ${stats[3].k} ${stats[3].v}</span></div>`;
+  }).join('');
   const discoveries=recipes.filter(recipe=>recipe.weapon===id).map(recipe=>awakenings.has(recipe.id)?`<p>${recipe.name} · ${saved.awakeningDiscoveries.includes(recipe.id)?'각성 성공':recipe.starter?'기본 공개':'발견 완료'}</p>`:'<p>??? · 미발견</p>').join('');
   content=`<div class="codex-summary"><div class="codex-emblem">${skillIcon(id,d.icon)}</div><div class="codex-intro"><h3>${d.name}</h3><p>${weaponGuide(id).role}</p><p class="codex-behavior">${weaponGuide(id).desc}</p><p>${w?'현재 Lv.'+w.lv:'기본 Lv.1'} · 최대 Lv.7${weaponStage(w)?' · '+weaponStageName(w):''}</p></div></div><section class="bloom-codex"><h4>1차 · 마법 개화</h4><p>무기 Lv.7 달성 시 바로 개화합니다.</p><p>${NEMO_AWAKENING_STAGES.first[id]}</p></section><div class="codex-columns"><section><h4>레벨별 강화</h4>${growth}</section><section><h4>2차 · 마법 각성</h4>${discoveries}</section></div>`;
  }
@@ -1610,7 +1613,7 @@ function shopRender(){
  $('shop-feature-bonus').textContent=selected.hp||selected.attack
   ?`장착 효과 · 최대 체력 +${selected.hp} · 공격력 +${selected.attack}`
   :'기본 능력치';
- $('shop-items').innerHTML=COSTUMES.map(raw=>{const item=costumeForCharacter(raw,shopPreviewCharacter);return '<button type="button" class="nemo-shop-item '+(item.id===shopSelected?'selected ':'')+(item.id===equipped?'equipped':'')+'" data-costume="'+item.id+'" aria-pressed="'+(item.id===shopSelected)+'" aria-label="'+item.name+'"><span class="shop-art" data-art-state="loading"><img src="'+(item.thumbnail||item.portrait)+'" alt=""><span class="shop-art-status" aria-hidden="true"></span></span><strong>'+item.name+'</strong><small>'+(item.id===equipped?'장착 중':item.place?(costumeOwned(item.id)?'이번 주 사용 가능':'주간 '+item.place+'위 보상'):costumeOwned(item.id)?'보유 중':item.drawOnly?'뽑기 전용':'🪙 '+item.price.toLocaleString('ko-KR')+' G')+'</small></button>';}).join('');
+ $('shop-items').innerHTML=COSTUMES.map(raw=>{const item=costumeForCharacter(raw,shopPreviewCharacter);return '<button type="button" class="nemo-shop-item '+(item.id===shopSelected?'selected ':'')+(item.id===equipped?'equipped':'')+'" data-costume="'+item.id+'" aria-pressed="'+(item.id===shopSelected)+'" aria-label="'+item.name+'"><span class="shop-art" data-art-state="loading"><img src="'+(item.thumbnail||item.portrait)+'" alt=""><span class="shop-art-status" aria-hidden="true"></span></span><strong>'+item.name+'</strong><small>'+(item.id===equipped?'장착 중':item.place?(costumeOwned(item.id)?'이번 주 사용 가능':'주간 '+item.place+'위 보상'):costumeOwned(item.id)?'보유 중':item.drawOnly?'뽑기 전용':'🪙 '+item.price.toLocaleString('ko-KR')+' G'+(item.price>saved.gold?' <span class="shortfall-badge">골드 부족</span>':''))+'</small></button>';}).join('');
  for(const img of $('shop-items').querySelectorAll('img'))updateShopArt(img);
  const shortfall=owned||selected.place||selected.drawOnly?0:Math.max(0,selected.price-saved.gold);
  $('shop-action').dataset.shortfall=String(shortfall>0&&!selected.place&&!selected.drawOnly);
@@ -1999,7 +2002,7 @@ function rankShowWeek(week){
 function rankRow(r,index){
  const place=index+1,mine=r.player_id===rankId;
  const name=rankEsc(r.nickname),costume=rankLoadoutHTML(r.loadout,'costume'),spells=rankLoadoutHTML(r.loadout,'weapons');
- return `<div class="nemo-rank-row${mine?' is-mine':''}">
+ return `<div role="button" tabindex="0" aria-expanded="false" class="nemo-rank-row${mine?' is-mine':''}">
   <div class="rank-player"><span class="rank-place" aria-label="${place}위"${place<=3?` data-podium="${place}"`:''}>${place}</span>${costume}<div class="rank-identity"><strong class="rank-name">${name}</strong>${mine?'<small class="rank-mine-label">나의 기록</small>':''}</div></div>
   <div class="rank-record"><strong class="rank-time">${rankFormatTime(Number(r.survival_seconds))}</strong><small class="rank-stats">Lv.${Number(r.level)||1} · ${(Number(r.kills)||0).toLocaleString('ko-KR')}마리</small></div>
   <div class="rank-gear">${spells}</div>

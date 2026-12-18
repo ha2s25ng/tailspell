@@ -38,7 +38,7 @@
       const articles = history.map((entry, index) => {
         const article = document.createElement('article');
         const title = document.createElement('h3');
-        title.textContent = `v${entry.version}`;
+        title.textContent = `v${entry.version}`+(entry.date?" · "+entry.date:"");
         const text = document.createElement('p');
         text.textContent = entry.notes;
         const heading = document.createElement('div');

@@ -16,8 +16,27 @@
 @keyframes chest-unseal{0%,100%{transform:none}35%{transform:rotate(-5deg) scale(1.04)}70%{transform:rotate(4deg)}}
 @media(prefers-reduced-motion:reduce){#app #lucky-draw #capsule-stage .machine-art{animation:none!important}}
 #app #nemo-name-form{position:relative}#app #name-close{position:absolute;inset-block-start:.6rem;inset-inline-end:.6rem;min-width:44px;min-height:44px}
-#app #nickname-setup {background:rgba(37,27,21,.55)!important}
 #app #cards .card-comparison{display:flex;flex-wrap:wrap;gap:.1em .75em;font-size:.8em;line-height:1.4;font-variant-numeric:tabular-nums}#app #cards .card-comparison span{white-space:normal}#app #cards .choice-recipe-slot:empty{display:none!important}#app #cards .choice-effect{min-height:0!important;height:auto!important}
 
 #app #toast.move-coach{background:#fff5dd!important;color:#452e20!important;max-width:85%;white-space:normal!important;pointer-events:none;border:2px solid #b98843!important}
 #toast.move-coach:before{content:'이동 연습 · ';font-weight:800}
+
+#app #nickname-setup {background:rgba(37,27,21,.55)!important}
+
+@layer comfort{
+#app .nemo-rank-row:has([data-podium="1"]){background:#ffedc4!important;border:1px solid #bf8d49!important}
+.rank-info{grid-column:1/-1;white-space:normal;overflow-wrap:anywhere}
+#app .nemo-rank-row{cursor:pointer}
+#app .more-below{background:#fff1d5!important;color:#52361e!important;border:1px solid #b99a72;font-size:12px!important}
+#app #album-pages{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:minmax(0,1fr)!important;align-content:stretch!important;gap:8px!important}
+#app #album-pages .collection-card{display:grid!important;grid-template-rows:auto minmax(0,1fr) auto auto!important;min-height:0!important;max-height:100%!important;height:100%!important;gap:2px!important;padding:5px!important}
+#app #album-pages :is(.collection-image,.collection-card-back){height:100%!important;min-height:0!important;aspect-ratio:auto!important;overflow:hidden!important}
+#app #album-pages .collection-image img{width:100%!important;height:100%!important;object-fit:contain!important}
+@media(max-width:640px){
+ #app #album-pages{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #app #album-pages .collection-card{max-height:240px!important}
+ #app #album-pages .collection-card :is(strong,small,.collection-date){font-size:11px!important;line-height:1.15!important}
+ #app #album-completion{font-size:12px!important;padding:4px!important}
+ #app #album-pages .collection-card-back small{display:none!important}
+}
+}

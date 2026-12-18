@@ -9,7 +9,7 @@ function nemoAlbumOrder(photos,owned,dates={},order='owned'){
  }).map(entry=>entry.photo);
 }
 function createNemoCapsule(doc){
- const $=id=>doc.getElementById(id),stage=$('capsule-stage'),capsule=$('capsule-open'),PAGE_SIZE=12;
+ const $=id=>doc.getElementById(id),stage=$('capsule-stage'),capsule=$('capsule-open'),PAGE_SIZE=typeof matchMedia==="function"&&matchMedia("(max-width: 640px)").matches?(innerHeight<760?2:4):4;
  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
  const wait=ms=>new Promise(resolve=>setTimeout(resolve,reduced()?20:ms));
  const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

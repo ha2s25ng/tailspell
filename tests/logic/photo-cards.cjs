@@ -12,15 +12,16 @@ module.exports=function(){
  node('photo-lightbox').hidden=true;node('draw-album').hidden=true;
  const results=[],check=(name,fn)=>{try{fn();results.push({name,pass:true});}catch(error){results.push({name,pass:false,error:error.stack});}};
  check('collection preserves owned-first and date/rank sorting',()=>{
-  ui.openAlbum(photos,owned,dates);assert.equal(node('album-page-count').textContent,'1 / 3');assert.equal(node('album-owned-count').textContent,'수집 3 / 25');
+  ui.openAlbum(photos,owned,dates);assert.equal(node('album-page-count').textContent,'1 / 7');assert.equal(node('album-owned-count').textContent,'수집 3 / 25');
   const order=Array.from(context.order(photos,owned,dates,'date'),p=>p.id);assert.deepEqual(order.slice(0,3),['card13','card1','card0']);
   assert.equal(context.order(photos,owned,dates,'rank')[0].id,'card0');
  });
  check('grid loads only current collected thumbnails; page changes replace content synchronously',()=>{
-  const before=node('album-pages').innerHTML;assert.equal((before.match(/<button /g)||[]).length,12);assert.equal((before.match(/<img /g)||[]).length,3);
-  ui.turn(1);assert.equal(node('album-page-count').textContent,'2 / 3');assert.equal((node('album-pages').innerHTML.match(/<img /g)||[]).length,0);
-  ui.turn(1);assert.equal(node('album-next').disabled,true);assert.equal((node('album-pages').innerHTML.match(/<button /g)||[]).length,1);
-  ui.turn(1);assert.equal(node('album-page-count').textContent,'3 / 3');ui.sort('date');assert.equal(node('album-page-count').textContent,'1 / 3');
+  const before=node('album-pages').innerHTML;assert.equal((before.match(/<button /g)||[]).length,4);assert.equal((before.match(/<img /g)||[]).length,3);
+  ui.turn(1);assert.equal(node('album-page-count').textContent,'2 / 7');assert.equal((node('album-pages').innerHTML.match(/<img /g)||[]).length,0);
+  for(let page=3;page<=7;page++){ui.turn(1);assert.equal(node('album-page-count').textContent,page+' / 7');}
+  assert.equal(node('album-next').disabled,true);assert.equal((node('album-pages').innerHTML.match(/<button /g)||[]).length,1);
+  ui.turn(1);assert.equal(node('album-page-count').textContent,'7 / 7');ui.sort('date');assert.equal(node('album-page-count').textContent,'1 / 7');
  });
  check('unowned card cannot open, front/back and zoom reset correctly',()=>{
   ui.photo('card2');assert(node('photo-lightbox').hidden);ui.photo('card0');assert.equal(node('photo-full').src,'0-full.webp');assert(!node('photo-lightbox').hidden);
