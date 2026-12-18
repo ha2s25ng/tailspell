@@ -291,3 +291,11 @@
 #app #pause #pause-stats{grid-column:1/-1;padding:8px;background:#f7eacb;border-radius:10px;color:#563b2d;font:700 14px/1.45 system-ui}
 #app #pause :is(#pause-menu,#pause-exit-apply){background:#96342c!important;color:white!important;border-color:#722418!important;text-shadow:none!important}
 }
+
+@layer polish {
+#gear-protection{width:min(88vw,360px);box-sizing:border-box;padding:18px;border:2px solid #b99a73;border-radius:18px;background:#fff8eb;color:#51372b;text-align:center;font:15px/1.45 system-ui}
+#gear-protection::backdrop{background:#2d17118c}
+#gear-protection h2{margin:0;font-size:21px}
+#gear-protection button{width:46%;min-height:44px}
+#gear-protection button[value=merge]{background:#943b28!important;color:white!important}
+}

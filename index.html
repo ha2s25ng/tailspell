@@ -138,6 +138,15 @@ document.addEventListener('load',event=>{
   </div>
  </div>
 </div>
+<dialog id="gear-protection" aria-labelledby="protect-title">
+ <form method="dialog">
+  <h2 id="protect-title">보호 장비 합성</h2>
+  <p id="protected-items"></p>
+  <p>합성하면 장착이 해제되고 강화와 추가 효과가 초기화돼요. 사용한 골드는 돌아오지 않아요.</p>
+  <button class="btn" value="cancel" autofocus>취소</button>
+  <button class="btn" value="merge">합성 진행</button>
+ </form>
+</dialog>
 <dialog id="mission-receipt" aria-labelledby="receipt-title">
  <h2 id="receipt-title">보상 획득</h2>
  <div id="receipt-total"></div>
