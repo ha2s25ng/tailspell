@@ -448,3 +448,7 @@
 #app #menu :is(.quests,.satchel) .trail{color:#412917!important;text-shadow:0 1px 1px #fff7e6!important;background-color:#fff4dd!important;font-weight:800!important}
 #app #menu .trail-icon{filter:drop-shadow(0 1px 1px #633b2033)!important}
 }
+
+@layer polish {
+#app #equipment .gear-detail-actions .gear-final{display:block!important;color:#713d1b!important;font:700 14px/1.4 system-ui!important;margin:0!important}
+}

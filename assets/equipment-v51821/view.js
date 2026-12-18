@@ -27,7 +27,7 @@
     const q=E.mergeQuote(save,selected.uid);
     if(q){body+='<div class="gear-merge-preview"><span class="gear-materials">'+Array.from({length:3},(_,i)=>q.materials[i]?icon(q.materials[i]):'<span class="gear-missing" aria-label="재료 부족">+</span>').join('')+'<small>동일 장비 '+all.filter(m=>m.key===selected.key).length+'개 보유 · 3개 필요</small></span><i aria-hidden="true">→</i><span>'+icon(q.item)+'</span></div><h4>'+q.item.grade+'등급 합성 후'+(q.item.enhance?' · +'+q.item.enhance:'')+'</h4>'+stats(E.numbers(q.item),E)+(q.item.grade==='S'?special(q.item,'S 고유 효과 해금'):'')+extras(E,q.item);
      actions='<button type="button" class="btn primary gear-action" data-gear-merge="'+selected.uid+'"'+(q.can?'':' disabled')+'>'+(q.can?q.materials.some(m=>m.enhance||m.equipped||m.affixes.length)?q.item.grade+'등급으로 합성 · 보호 장비 확인':q.item.grade+'등급으로 합성':'같은 장비 '+(3-q.materials.length)+'개 더 필요')+'</button><p class="gear-hint">같은 장비·같은 등급 3개 → 상위 등급 1개<br>등급 상승 시 강화·추가 효과 초기화 · 골드 환급 없음</p>';
-    }else{body+=icon(selected,'gear-large')+stats(E.numbers(selected),E)+special(selected)+extras(E,selected);actions='<p class="gear-final">S는 최종 등급이에요.</p><button type="button" class="btn gear-action" data-gear-tab="enhance">+5 강화 보기</button>';}
+    }else{body+=icon(selected,'gear-large')+stats(E.numbers(selected),E)+special(selected)+extras(E,selected);actions='<p class="gear-final">S등급은 가장 높은 등급이라 더 이상 합성할 수 없어요.</p><button type="button" class="btn gear-action" data-gear-tab="enhance">+5 강화 보기</button>';}
    }else if(mode==='enhance'){
     body+='<div class="gear-enhance-hero">'+icon(selected,'gear-large')+'<strong>+'+selected.enhance+' → '+(selected.enhance===5?'MAX':'+'+(selected.enhance+1))+'</strong></div>';
     const q=E.enhanceQuote(save,selected.uid);
