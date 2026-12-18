@@ -32,7 +32,7 @@ module.exports=()=>{
   game.begin(7);game.begin(6);assert.equal(loaded().length,2,'same chapter must reuse decoded art');
   game.begin(14);assert.equal(loaded().length,3);assert(loaded()[2].endsWith('/frost.webp'));
  });
- check('all new regional landmarks render real finite frames and retain local floor/actor depth order',()=>{
+ check('all new regional landmarks render real finite frames and keep monsters visible above scenery',()=>{
   const {game,drawCalls}=createHarness(5188,true);game.saved=game.normalizeSave({...game.saved,stagesCleared:30});
   for(const id of modes)for(const kind of kinds){
    game.begin(id);const g=game.g,prop=g.deco.trees.find(p=>p.sceneKind===kind),frame=manifest.frames[prop.artKey],atlas=game.ASSET_DATA[frame.sheet];
@@ -45,7 +45,7 @@ module.exports=()=>{
     assert(drawCalls.length<350);assert(drawCalls.every(c=>c.args.every(Number.isFinite)));
     return{actor,upright};
    }
-   drawCalls.length=0;game.drawBattle();let o=order();assert(o.actor<o.upright,'rear actor must sort behind '+kind);
+   drawCalls.length=0;game.drawBattle();let o=order();assert(o.actor>o.upright,'rear actor must remain visible above '+kind);
    enemy.y=prop.y+.4;drawCalls.length=0;game.drawBattle();o=order();assert(o.actor>o.upright,'front actor must sort in front of '+kind);
   }
  });
