@@ -109,3 +109,7 @@
 @font-face{font-family:TrailDigits;src:local("Arial Bold"),local("Roboto Medium"),local("Liberation Sans Bold");unicode-range:U+0030-0039,U+002C,U+002E}
 #app :is(#menu-gold-value,#result-money,#draw-wallet,#gear-wallet,#draw-status,#draw-reward,#draw-reward *,#gear-content *,#gear-forge-content *,#codex-details *,#draw-buy,#draw-buy-ten,.shortfall-badge,.atlas-wallet){font-family:TrailDigits,Jua,"Malgun Gothic",sans-serif!important;font-variant-numeric:tabular-nums}
 }
+
+@layer polish {
+#app #codex .codex-behavior,#app #codex .codex-intro p{background:none!important;box-shadow:none!important;border:0!important;padding-inline:0!important}
+}

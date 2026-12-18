@@ -557,7 +557,7 @@ const PASSIVE_GUIDE={coin:'전투 중 획득하는 골드가 늘어나요.',claw
 const PASSIVE_ROLE={magic:'장착한 모든 무기가 더 강해져요',quick:'마법을 더욱 빠르게 사용해요',lucky:'행운의 한 방이 더 자주 터져요',big:'마법이 더 넓게 퍼져요',cloak:'더욱 튼튼해져요',shoes:'조금 더 빠르게 움직여요',magnet:'경험치 보석을 더 멀리서 모아요'};
 function skillIcon(id,fallback){const src=ASSET_DATA['ui_'+id];return src?`<img class="new-magic-icon" src="${src}" alt="${W[id]?.name||DATA.passives[id]?.[0]||(id==='gold'?'반짝이는 주머니':id==='heal'?'달콤한 간식':'스킬 아이콘')}">`:fallback;}
 function friendlyEffect(text){return text.replaceAll('×0.85','(별 하나의 위력 소폭 감소)').replaceAll('×0.8','(방울 하나의 위력 소폭 감소)').replaceAll('×0.75','(발사체 하나의 위력 소폭 감소)').replaceAll('×1.15','+15%').replaceAll('×1.25','+25%').replace(/×1\.2(?!\d)/g,'+20%').replaceAll('×1.3','+30%').replaceAll('×1.4','+40%').replaceAll('×1.5','+50%').replaceAll('×1.6','+60%').replaceAll('50%p','50%p');}
-function fmtN(n){return (Math.round(n*100)/100).toLocaleString('ko-KR',{maximumFractionDigits:2});}
+function fmtN(n){return Number(n).toLocaleString('ko-KR',{maximumFractionDigits:2,minimumFractionDigits:0});}
 function weaponNumbers(id,w=g?.weapons[id]||{lv:1,up:[0,0,0],break:false,evo:null}){
  const d=W[id];
  const extra=w.evo===0?2:0;
@@ -624,7 +624,7 @@ function renderCodex(){
  let content='';
  if(codexCategory==='evolutions'){
   const recipe=recipeFor(currentCodex);
-  content=recipe&&known(currentCodex)?`<div class="codex-summary"><div class="codex-emblem">${skillIcon(recipe.weapon,W[recipe.weapon].icon)}</div><div class="codex-intro"><h3>${recipe.name}</h3><p>${recipe.summary}</p></div></div>${awakeningCombination(recipe.id)}`:'<div class="codex-undiscovered"><strong>?</strong><h3>아직 발견하지 못한 각성</h3><p>직접 각성하거나 캡슐에서 조합법을 찾으면 기록돼요.</p></div>';
+  content=recipe&&known(currentCodex)?`<div class="codex-summary"><div class="codex-emblem">${skillIcon(recipe.weapon,W[recipe.weapon].icon)}</div><div class="codex-intro"><h3>${recipe.name}</h3><p><strong>각성 효과</strong> · ${recipe.summary}</p><b>필요한 마법과 패시브</b></div></div>${awakeningCombination(recipe.id)}`:'<div class="codex-undiscovered"><strong>?</strong><h3>아직 발견하지 못한 각성</h3><p>직접 각성하거나 캡슐에서 조합법을 찾으면 기록돼요.</p></div>';
  }else if(codexCategory==='passives'){
   const id=currentCodex;
   content=`<div class="codex-summary"><div class="codex-emblem">${skillIcon(id,DATA.passives[id][1])}</div><div class="codex-intro"><h3>${title(id)}</h3><p>패시브 · 최대 Lv.5</p><p>${PASSIVE_GUIDE[id]||PASSIVE_ROLE[id]||'모험에 도움이 되는 능력이에요.'}</p></div></div><p class="codex-note">${PASSIVE_LEVELS[id].slice(1).map((value,i)=>'Lv.'+(i+1)+' · +'+fmtN(value*(['cloak','jelly'].includes(id)?1:100))+(id==='cloak'?'':id==='jelly'?'초':['lucky','claw'].includes(id)?'%p':'%')).join(' / ')}</p>`;
