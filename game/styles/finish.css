@@ -225,3 +225,8 @@
  #app #costume-shop #shop-message:empty{display:none!important}
 }
 }
+
+@layer polish {
+#app #equipment .gear-icon>img,#app #lucky-draw .gear-icon>img{width:78%!important;height:78%!important;object-fit:contain!important;transform:translate(-5%,-6%)!important}
+#app :is(#equipment,#lucky-draw) .gear-icon>b{top:auto!important;bottom:0!important;right:0!important;left:auto!important;line-height:1!important;border-radius:6px 0 6px 0!important;padding:2px!important}
+}
