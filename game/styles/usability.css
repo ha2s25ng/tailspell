@@ -45,3 +45,8 @@
 #app #menu #start{background:#ffce78!important;color:#402b1f!important;font-size:clamp(18px,2.6vh,26px)!important}
 #app #menu #survival-start{background:#fff6e6!important;color:#593c28!important;font-size:15px!important;min-height:44px!important;height:44px!important}
 }
+
+@layer comfort{
+#app #lucky-draw :is(.draw-board,.draw-reward,.draw-bundle-item,.draw-mode-tabs button,.draw-controls,.draw-main,.draw-side,.capsule-stage,.draw-exclusive){background:#fff8eb!important;color:#493422!important;border-color:#dcc8ac!important}
+#app #lucky-draw :is(.draw-buy:enabled,.draw-mode-tabs button[aria-pressed=true]){background:#ffce78!important;color:#493422!important}
+}
