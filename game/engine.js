@@ -306,11 +306,11 @@ for(const outfit of COSTUMES){
 for(const outfit of COSTUMES){outfit.portrait='./assets/wardrobe-portraits-v5122/nemo-'+outfit.id+'.webp';outfit.thumbnail='./assets/wardrobe-portraits-v5122/nemo-'+outfit.id+'-thumb.webp';outfit.atlas='./assets/wardrobe-rig-v5121/nemo-'+outfit.id+'-walk.webp';}
 // Premium dye editions retain the original character rig and separate ownership.
 for(const [id,name,price,hp,attack,desc] of [
- ['jade-forest','비취 숲속 탐험가',5800,15,10,'숲속 탐험가의 특별 염색 에디션.'],
- ['amethyst-mage','자수정 별빛 마법사',8500,18,13,'별빛 마법사의 특별 염색 에디션.'],
- ['glacier-legend','빙하의 전설',12000,24,15,'전설의 멍법사의 특별 염색 에디션.']
+ ['jade-forest','비취 숲속 탐험가',5800,15,10,'비취 깃털 모자와 황금 나침반을 챙긴 숲의 길잡이.'],
+ ['amethyst-mage','자수정 별빛 마법사',8500,18,13,'별자리를 수놓은 망토와 자수정 장식이 반짝여요.'],
+ ['glacier-legend','빙하의 전설',12000,24,15,'얼음 왕관과 눈꽃 망토를 두른 빙하의 수호자.']
 ]){
- const art=character=>{const prefix='./assets/wardrobe-v51837/'+character+'-'+id;return {portrait:prefix+'-portrait.svg',thumbnail:prefix+'-portrait.svg',atlas:prefix+'-walk.svg'};};
+ const art=character=>{const prefix='./assets/wardrobe-v51837/'+character+'-'+id;return {portrait:prefix+'-portrait.svg?v=5.18.46',thumbnail:prefix+'-portrait.svg?v=5.18.46',atlas:prefix+'-walk.svg?v=5.18.46'};};
  COSTUMES.push({id,name:name+' 코스튬',price,hp,attack,desc:desc+' 골드 상점 전용.',shopOnly:true,...art('nemo')});
  DORI_WARDROBE[id]=art('dori');
 }
