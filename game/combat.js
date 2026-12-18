@@ -729,7 +729,7 @@ function combatHitLabel(reason){
 }
 function saveCombatReport(outcome){
  if(!g||g.reportSaved)return;
- const report=TAILSPELL_COMBAT_REPORTS.snapshot(g,'5.18.44',outcome);
+ const report=TAILSPELL_COMBAT_REPORTS.snapshot(g,'5.18.45',outcome);
  if(TAILSPELL_COMBAT_REPORTS.save(localStorage,DATA.saveKey+'_combat_reports_v1',report))g.reportSaved=true;
 }
 function combatRecovering(){return !!g&&!g.boss&&!g.survivalHorde&&g.t<(g.recoveryUntil||0);}
