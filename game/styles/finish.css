@@ -442,3 +442,9 @@
 #app #hud :is(.timer small,.slot small,.survival-kills small,.buff-line,.bar-label),#app #weapon-slots .slot small{font-size:clamp(12px,1.5dvh,14px)!important;line-height:1.1!important}
 #app #equipment .gear-equipped-slot small,#app #album-pages .collection-date{font-size:13px!important;color:#593b28!important}
 }
+
+@layer polish {
+#app #menu .depart #survival-start{min-height:clamp(52px,7.6dvh,72px)!important;width:100%!important;font-size:clamp(17px,2.4dvh,22px)!important;padding:6px 10px!important;background:#ffeed2!important;color:#4a2c1b!important;border:2px solid #ae7841!important}
+#app #menu :is(.quests,.satchel) .trail{color:#412917!important;text-shadow:0 1px 1px #fff7e6!important;background-color:#fff4dd!important;font-weight:800!important}
+#app #menu .trail-icon{filter:drop-shadow(0 1px 1px #633b2033)!important}
+}
