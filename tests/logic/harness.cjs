@@ -198,7 +198,7 @@ function createHarness(seed = 0x4e454d4f, captureDraws = false, reduceMotion = f
     vm.runInContext(script.code, context, { filename: script.filename, timeout: 10000 });
   }
   if (!context.__logicGame) throw new Error('VM game hooks were not initialized.');
-  return { game: context.__logicGame, storage, drawCalls, vectorCalls, imageLoads, element };
+  return { setConfirmation:fn=>{context.confirm=fn;},game: context.__logicGame, storage, drawCalls, vectorCalls, imageLoads, element };
 }
 
 function runFrame(game) {
