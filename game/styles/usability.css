@@ -40,3 +40,8 @@
  #app #album-pages .collection-card-back small{display:none!important}
 }
 }
+
+@layer comfort{
+#app #menu #start{background:#ffce78!important;color:#402b1f!important;font-size:clamp(18px,2.6vh,26px)!important}
+#app #menu #survival-start{background:#fff6e6!important;color:#593c28!important;font-size:15px!important;min-height:44px!important;height:44px!important}
+}
