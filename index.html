@@ -108,7 +108,12 @@
 <link rel="stylesheet" href="./assets/ui-v51840/rewards.css?v=5.18.43">
 <link rel="stylesheet" href="./assets/interface-v51839/system.css?v=5.18.43">
 <link rel="stylesheet" href="./game/styles/usability.css">
-</head><body><main aria-label="테일스펠 · 마법 생존 게임" id="app" data-ui="glass">
+<script>
+document.addEventListener('load',event=>{
+ const img=event.target;
+ if(img instanceof HTMLImageElement)img.classList.add('art-loaded');
+},true);
+</script></head><body><main aria-label="테일스펠 · 마법 생존 게임" id="app" data-ui="glass">
 <canvas aria-label="니모가 별 마법으로 몬스터와 싸우는 숲 필드" height="900" id="canvas" width="1600"></canvas><div id="glaze"></div><div id="vignette"></div>
 <div class="hidden" id="hud">
  <div id="raid-warning" aria-hidden="true"></div>
