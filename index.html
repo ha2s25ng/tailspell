@@ -194,11 +194,16 @@ document.addEventListener('load',event=>{
   <div class="big-board stage-board">
     <header class="atlas-bar"><h2 id="stages-title">스테이지 모험</h2><button class="atlas-x" aria-label="닫기" type="button" id="stages-back">×</button></header>
     <p id="stage-progress"></p>
-    <nav id="stage-chapters" class="stage-chapters" aria-label="모험 지역"></nav>
+    <div class="stage-picker"><select id="stage-chapters" aria-label="모험 지역"></select><button id="stage-info" class="btn" type="button">지역 보상</button></div>
+    <dialog id="stage-prizes" aria-label="지역 보상"><form method="dialog"><button class="btn" autofocus>닫기</button></form>
     <h3 id="stage-chapter-title"></h3>
     <section id="stage-recipe-banner" class="stage-recipe-banner" aria-label="스테이지 조합법 보상"></section>
     <div id="stage-route-summary" class="stage-route-summary"></div>
-    <div class="stage-grid" id="stage-options" aria-labelledby="stage-chapter-title"></div>
+    </dialog>
+    <dialog id="stage-check" aria-labelledby="stage-check-name"><h3 id="stage-check-name"></h3><div id="stage-check-info"></div>
+     <form method="dialog"><button class="btn" value="cancel" autofocus>취소</button><button id="stage-enter" class="btn primary" value="start">모험 시작</button></form>
+    </dialog>
+    <div class="stage-grid" id="stage-options" aria-label="스테이지 선택"></div>
   </div>
 </div>
 <div class="overlay hidden" id="nickname-setup" role="dialog" aria-modal="true" aria-labelledby="nemo-name-title">

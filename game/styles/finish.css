@@ -374,3 +374,33 @@
  #app #result .result-summary{display:grid!important;grid-template-columns:1fr!important}
 }
 }
+
+@layer polish {
+#app #stages .stage-board{display:flex!important;flex-direction:column!important;overflow:hidden!important;gap:7px!important;height:min(800px,var(--room))!important;padding:10px!important}
+#app #stages .stage-board>:not(dialog){margin:0!important}
+#app #stages #stage-progress{font-size:13px!important;line-height:1.25!important}
+#app #stages .stage-picker{display:flex;gap:6px;flex:none}
+#app #stages #stage-chapters,#app #stages #stage-info{display:block!important;min-height:44px!important;background:#fff4d8!important;color:#503328!important;border:1px solid #bc9970!important;border-radius:12px!important;padding:4px!important;font:700 14px system-ui!important}
+#app #stages #stage-chapters{width:0!important;flex:1;font-size:16px!important}
+#app #stages #stage-options{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;flex:1;min-height:0!important;gap:7px!important;overflow:hidden!important;padding:2px!important}
+#app #stages #stage-options .stage-card{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:auto auto minmax(0,1fr)!important;align-content:center!important;min-height:0!important;height:100%!important;padding:6px!important;gap:3px!important;overflow:hidden!important}
+#app #stage-options .stage-card>:not(.stage-card-status,strong,.stage-preview){display:none!important}
+#app #stage-options .stage-card>:is(.stage-card-status,strong,.stage-preview){grid-area:auto!important;margin:0!important;line-height:1.18!important}
+#app #stage-options .stage-card>.stage-preview{height:100%!important;width:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important}
+#app #stages dialog{width:min(92vw,410px);max-height:90dvh;padding:15px;background:#fff8eb;color:#51372b;border:2px solid #caa97f;border-radius:18px}
+#app #stages dialog::backdrop{background:#271d19a6}
+#app #stages dialog form{display:flex;gap:8px;justify-content:center}
+#app #stages dialog form button{min-height:44px!important;flex:1}
+#app #stages #stage-check-info{display:grid;gap:9px;margin-bottom:14px}
+#app #stages #stage-check-info>span,#app #stages #stage-check-info small{display:block!important;line-height:1.35!important;font-size:14px!important}
+@media(max-width:650px) and (orientation:portrait){
+ #app #stages #stage-options{grid-template-columns:1fr!important;grid-template-rows:repeat(5,minmax(0,1fr))!important}
+ #app #stages #stage-options .stage-card{grid-template-columns:28% 1fr!important;grid-template-rows:auto auto!important;column-gap:10px!important;text-align:left!important}
+ #app #stages #stage-options .stage-card>.stage-preview{grid-area:1/1/3/2!important;position:absolute!important;inset:0!important}
+ #app #stages #stage-options .stage-card>:is(strong,.stage-card-status){grid-column:2!important;font-size:14px!important}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #app #stages #stage-options{grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:1fr!important}
+ #app #stages #stage-options .stage-card>:is(strong,.stage-card-status){font-size:13px!important}
+}
+}

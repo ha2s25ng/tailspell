@@ -1309,7 +1309,7 @@ function renderStageChapter(){
  $('stage-chapters').innerHTML=CAMPAIGN_CHAPTERS.map(({name,stages},index)=>{
   const first=stages[0].id,last=stages.at(-1).id;
   const status=last<=saved.stagesCleared?'cleared':first>saved.stagesCleared+1?'locked':'open';
-  return `<button type="button" class="stage-chapter" data-chapter="${index}" data-status="${status}" aria-pressed="${index===campaignChapter}"><span>${name}</span><small>${first}–${last}</small></button>`;
+  return `<option value="${index}" ${index===campaignChapter?'selected':''}>${status==='locked'?'🔒 ':''}${name} · ${first}–${last}</option>`;
  }).join('');
  const chapter=CAMPAIGN_CHAPTERS[campaignChapter],reward=NEMO_CAMPAIGN_RENEWAL.chapterRewards[campaignChapter];
  $('stage-chapter-title').textContent=chapter.name;
@@ -1327,7 +1327,7 @@ function renderStageChapter(){
    <span class="stage-medals">${[[1,'완주'],[2,'신속'],[4,'도전']].map(([bit,label])=>`<span class="stage-seal" data-earned="${!!(medals&bit)}">${medals&bit?'✦':'◇'} ${label}</span>`).join('')}</span>
    <span class="stage-challenge">${stage.challenge.label}<small>${stage.tactic}</small></span>
    <span class="stage-reward">${NEMO_CAMPAIGN_PROGRESS.recipeMilestones.includes(stage.id)?(saved.stageRecipeRewardsClaimed.includes(stage.id)?'조합법 획득 완료 · ':'각성 조합법 1개 · '):''}${cleared?`재도전 ${stage.replayGold} G`:`첫 완주 ${stage.reward} G${stage.firstClearTickets?' · 교환권 '+stage.firstClearTickets+'장':''}`}</span>
-   <small class="stage-best">${record?.bestTime?`최고 기록 ${fmt(record.bestTime)} · 피격 ${record.bestHits}회`:locked?'이전 스테이지를 클리어하면 열려요.':'선택해서 출발 · 훈장은 추가 목표예요.'}</small>
+   <small class="stage-best">${record?.bestTime?`최고 기록 ${fmt(record.bestTime)} · 피격 ${record.bestHits}회`:locked?'이전 스테이지를 클리어하면 열려요.':'훈장은 추가 목표예요.'}</small>
   </button>`;
  }).join('');
 }
@@ -1339,6 +1339,7 @@ function renderStageRecipeRewards(){
   const status=state==='claimed'?'발견 완료':state==='ready'?'받을 수 있어요':'클리어하면 공개';
   return '<li class="recipe-milestone" data-state="'+state+'"><img src="./assets/recipes-v5131/recipe-scroll.webp" alt=""><div><strong>스테이지 '+stage+'</strong><span class="milestone-state">'+(state==='claimed'?'✓ ':'')+status+'</span></div></li>';
  }).join('');
+ $('stage-info').textContent=pending.length?'보상 '+pending.length+'개':'지역 보상';
  $('stage-recipe-banner').innerHTML='<div class="recipe-vault-art"><img src="./assets/stage-v5168/recipe-vault.webp" alt="각성 조합법이 담긴 마법 보물함"></div><div class="recipe-vault-content"><header><div><span class="recipe-eyebrow">스테이지 달성 보상</span><h3>각성 조합법</h3></div>'+(pending.length?'<button class="btn stage-recipe-claim" type="button" data-claim-stage-recipes>보상 '+pending.length+'개 받기</button>':'<span class="recipe-vault-note">미발견 조합법 랜덤 1개씩</span>')+'</header><ol class="recipe-milestones">'+milestones+'</ol></div>';
 
 }
@@ -2346,16 +2347,23 @@ $('result-menu').onclick=menu;
 $('result-stage-map').onclick=stageOpen;
 $('next-stage').onclick=()=>{if(g?.stage&&g.done&&!$('next-stage').classList.contains('hidden'))begin(g.stage.id+1);};
 $('stages-back').onclick=menu;
-$('stage-chapters').addEventListener('click',event=>{
- const button=event.target.closest('[data-chapter]');
- if(!button||Number(button.dataset.chapter)===campaignChapter)return;
- campaignChapter=Number(button.dataset.chapter);
- renderStageChapter();revealHeading($('stage-chapter-title'));
- $('stage-chapters').querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+$('stage-chapters').addEventListener('change',event=>{
+ campaignChapter=Number(event.target.value);renderStageChapter();
 });
+$('stage-info').onclick=()=>$('stage-prizes').showModal();
+for(const id of ['stage-prizes','stage-check'])$(id).addEventListener('keydown',event=>event.stopPropagation());
 $('stage-options').addEventListener('click',event=>{
  const button=event.target.closest('[data-stage]');
- if(button&&!button.disabled)begin(Number(button.dataset.stage));
+ if(!button||button.disabled)return;
+ const id=Number(button.dataset.stage),dialog=$('stage-check');
+ $('stage-check-name').textContent=id+' · '+STAGES[id-1].name;
+ const info=$('stage-check-info');
+ info.replaceChildren(...Array.from(button.querySelectorAll('.stage-boss-name,.stage-medals,.stage-challenge,.stage-reward,.stage-best'),node=>node.cloneNode(true)));
+ dialog.returnValue='cancel';
+ dialog.addEventListener('close',()=>{
+  if(dialog.returnValue==='start'&&screen==='stages'&&id<=saved.stagesCleared+1)begin(id);
+ },{once:true});
+ dialog.showModal();
 });
 const NEMO_CAPSULE=createNemoCapsule(document);
 $('draw-btn').onclick=openLuckyDraw;
