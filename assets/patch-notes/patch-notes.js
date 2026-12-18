@@ -40,7 +40,7 @@
         const title = document.createElement('h3');
         title.textContent = `v${entry.version}`+(entry.date?" · "+entry.date:"");
         const text = document.createElement('p');
-        text.textContent = entry.notes;
+        text.textContent = entry.playerNotes || entry.notes;
         const heading = document.createElement('div');
         heading.className = 'patch-note-version';
         heading.append(title);
