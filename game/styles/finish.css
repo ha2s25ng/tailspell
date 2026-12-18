@@ -460,3 +460,17 @@
 #app #draw-rates details[open] summary::before{content:'－'}
 #app #draw-rates details ul{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));font-size:13px;padding:0 6px}
 }
+
+@layer polish {
+#app #draw-album #album-pages{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;grid-auto-rows:max-content!important;align-content:start!important;overflow:auto!important;padding:4px 4px 12px!important}
+#app #draw-album #album-pages .collection-card{min-width:0!important;width:100%!important;min-height:0!important;aspect-ratio:auto!important;height:auto!important;padding:5px!important;gap:4px!important;display:flex!important;flex-direction:column;justify-content:start}
+#app #album-pages .collection-card :is(.collection-image,.collection-card-back){width:100%!important;aspect-ratio:1!important;min-height:0!important;height:auto!important;max-height:16dvh!important;flex:none!important}
+#app #album-pages .collection-card strong{font-size:13px!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:anywhere}
+#app #draw-album #album-owned-count{font-size:13px!important;white-space:normal!important;line-height:1.2!important}
+@media(max-width:640px){
+ #app #draw-album #album-pages{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}
+ #app #draw-album #album-pages .collection-card{padding:3px!important}
+ #app #album-pages .collection-card :is(.collection-card-back small,.collection-date,.collection-card-top small){display:none!important}
+ #app #album-pages .collection-card .collection-card-back b{font-size:12px!important}
+}
+}

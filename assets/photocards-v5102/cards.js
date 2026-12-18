@@ -9,7 +9,7 @@ function nemoAlbumOrder(photos,owned,dates={},order='owned'){
  }).map(entry=>entry.photo);
 }
 function createNemoCapsule(doc){
- const $=id=>doc.getElementById(id),stage=$('capsule-stage'),capsule=$('capsule-open'),PAGE_SIZE=typeof matchMedia==="function"&&matchMedia("(max-width: 640px)").matches?(innerHeight<760?2:4):4;
+ const $=id=>doc.getElementById(id),stage=$('capsule-stage'),capsule=$('capsule-open'),PAGE_SIZE=typeof matchMedia==='function'&&matchMedia('(max-width:640px)').matches?(innerHeight<760?6:9):12;
  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
  const wait=ms=>new Promise(resolve=>setTimeout(resolve,reduced()?20:ms));
  const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -25,7 +25,7 @@ function createNemoCapsule(doc){
   for(const button of $('album-character').querySelectorAll('[data-album-character]'))button.setAttribute('aria-pressed',String(button.dataset.albumCharacter===characterFilter));
   $('album-title').textContent='포토카드';
   const filtered=allPhotos.filter(photo=>characterFilter==='all'||(photo.character||'nemo')===characterFilter);
-  $('album-owned-count').textContent=`보유 / 전체 · ${filtered.filter(item=>owned.includes(item.id)).length} / ${filtered.length}`;
+  $('album-owned-count').textContent=`선택한 분류의 보유 / 전체 · ${filtered.filter(item=>owned.includes(item.id)).length} / ${filtered.length}`;
   const count=Math.max(1,Math.ceil(photos.length/PAGE_SIZE));page=Math.max(0,Math.min(count-1,page));
   $('album-pages').innerHTML=photos.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE).map(photo=>{
    const has=owned.includes(photo.id),number=photo.number||allPhotos.indexOf(photo)+1,isDori=photo.character==='dori';
@@ -39,7 +39,7 @@ function createNemoCapsule(doc){
  function openAlbum(list,collection,obtained={},onClose=null){
   closePhoto(false);albumExit=onClose;allPhotos=list;owned=collection;dates=obtained||{};
   characterFilter='nemo';photos=nemoAlbumOrder(list.filter(photo=>(photo.character||'nemo')==='nemo'),collection,dates,'owned');page=0;$('album-sort').value='owned';
-  $('album-owned-count').textContent=`보유 / 전체 · ${list.filter(item=>owned.includes(item.id)).length} / ${list.length}`;
+  $('album-owned-count').textContent=`선택한 분류의 보유 / 전체 · ${list.filter(item=>owned.includes(item.id)).length} / ${list.length}`;
   render();$('draw-album').hidden=false;$('album-close').focus({preventScroll:true});
  }
  function closeAlbum(){if($('draw-album').hidden)return false;closePhoto(false);$('draw-album').hidden=true;const exit=albumExit;albumExit=null;if(exit)exit();else $('draw-album-open').focus({preventScroll:true});return true;}
