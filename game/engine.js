@@ -568,8 +568,8 @@ const PASSIVE_ROLE={magic:'장착한 모든 무기가 더 강해져요',quick:'�
 function skillIcon(id,fallback){const src=ASSET_DATA['ui_'+id];return src?`<img class="new-magic-icon" src="${src}" alt="${W[id]?.name||DATA.passives[id]?.[0]||(id==='gold'?'반짝이는 주머니':id==='heal'?'달콤한 간식':'스킬 아이콘')}">`:fallback;}
 function friendlyEffect(text){return text.replaceAll('×0.85','(별 하나의 위력 소폭 감소)').replaceAll('×0.8','(방울 하나의 위력 소폭 감소)').replaceAll('×0.75','(발사체 하나의 위력 소폭 감소)').replaceAll('×1.15','+15%').replaceAll('×1.25','+25%').replace(/×1\.2(?!\d)/g,'+20%').replaceAll('×1.3','+30%').replaceAll('×1.4','+40%').replaceAll('×1.5','+50%').replaceAll('×1.6','+60%').replaceAll('50%p','50%p');}
 function fmtN(n){return (Math.round(n*100)/100).toLocaleString('ko-KR',{maximumFractionDigits:2});}
-function weaponNumbers(id){
- const d=W[id],w=g?.weapons[id]||{lv:1,up:[0,0,0],break:false,evo:null};
+function weaponNumbers(id,w=g?.weapons[id]||{lv:1,up:[0,0,0],break:false,evo:null}){
+ const d=W[id];
  const extra=w.evo===0?2:0;
  const count={
   star:starShotCount(w),cannon:starShotCount(w,'cannon'),orbit:projectileCount('orbit',w),moon:weaponStage(w)===2?2:1,bubble:projectileCount('bubble',w),

@@ -544,6 +544,16 @@ function knownWeaponPair(card){
  if(!recipe||!knownAwakeningRecipes().has(recipe.id))return '';
  return `<span class="choice-known-recipe"><span class="choice-recipe-label">각성 조합</span><span aria-hidden="true">—</span>${skillIcon(recipe.passive,DATA.passives[recipe.passive][1])}<b>${DATA.passives[recipe.passive][0]}</b></span>`;
 }
+function cardComparison(card){
+ if(!['new','growth','awakening'].includes(card.type))return '';
+ const recipe=card.type==='awakening'?AWAKENING_RECIPES.find(r=>r.id===card.id):null;
+ const id=recipe?.weapon||card.id, current=g.weapons[id];
+ const next={...current,lv:current?.lv||1,up:[...(current?.up||[0,0,0])]};
+ if(card.type==='growth'){next.lv++;if(card.up!==undefined)next.up[card.up]++;}
+ if(recipe){recipe.apply({weapons:{[id]:next}});}
+ const before=current?weaponNumbers(id,current):null,after=weaponNumbers(id,next);
+ return '<span class="card-comparison">'+[0,1,3].map(i=>'<span>'+after[i].k+' <b>'+(before&&before[i].v!==after[i].v?before[i].v+' → ':'')+after[i].v+'</b></span>').join('')+'</span>';
+}
 function renderCards(revealRare=false){
  const milestone=g.cardReason==='milestone',bonus=g.cardReason==='bonus',slot=g.cardReason==='slot',special=g.cardReason==='awakening';
  $('cards-title').textContent=special?'2차 각성 · 조합 완성':slot?(g.slotRewards?.jackpot?'777 · 행운의 강화':'행운의 강화'):milestone?`숲의 축복 · ${fmt(g.t)}`:bonus?'엘리트 보상':`레벨 업 · Lv.${g.player.level}`;
@@ -561,7 +571,7 @@ function renderCards(revealRare=false){
   return `<button type="button" class="choice-card" data-kind="${c.type}" data-tier="${c.firstBloom?'bloom':c.type==='awakening'?'awakening':''}" data-category="${category}" data-pick="${i}" aria-keyshortcuts="${i+1}"${c.type==='rare'&&revealRare?' data-reveal="true"':''}>
     ${c.type==='rare'?'<span class="rare-card-sparks" aria-hidden="true"></span>':''}
     <span class="choice-identity"><span class="choice-icon" aria-hidden="true">${skillIcon(c.weapon??c.id,c.ico)}</span><span><span class="choice-type"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${badgeIcon}</svg><span>${kindLabel}</span></span><strong class="choice-name">${title}</strong></span></span>
-    <span class="choice-effect"><small>${effectLabel}</small><strong class="effect-lines">${choiceSummary(c)}</strong></span>
+    <span class="choice-effect"><small>${effectLabel}</small><strong class="effect-lines">${choiceSummary(c)}</strong>${cardComparison(c)}</span>
     <span class="choice-recipe-slot">${c.type==='awakening'?awakeningCombination(c.id):knownWeaponPair(c)}</span>
 
     <span class="choice-meta">${c.firstBloom?'Lv.6 → Lv.7 · 개화':c.type==='awakening'?'조합 완성 · 2차 각성':passive?'Lv.'+Math.min(PASSIVE_MAX_LEVEL,getPassive(c.id)+1):g.weapons[c.id]?'Lv.'+g.weapons[c.id].lv+' → Lv.'+(g.weapons[c.id].lv+1):c.type==='new'?'Lv.1':''}</span>
