@@ -84,3 +84,8 @@
 #app #settings input[type=range]::-webkit-slider-thumb{background:#975225!important}
 #app #settings input[type=range]::-moz-range-thumb{background:#975225!important}
 }
+
+@layer polish {
+#app .choice-card[data-tier]:not([data-tier=""]) .choice-recipe-slot{display:block!important;height:auto!important;overflow:visible!important}
+#app .choice-card .recipe-ingredient small{display:block!important;font-size:11px!important}
+}
