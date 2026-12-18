@@ -1662,7 +1662,7 @@ async function buySchool(k){
  saved={...before,gold:before.gold-cost,upgrades:{...before.upgrades,[k]:level+1}};if(!persist()){saved=before;showToast('저장하지 못했어요. 골드는 유지돼요.');}updateSchool();renderMenu();if(saved!==before)successCheck($('school-upgrades').querySelector('[data-upgrade="'+k+'"]'));};
  try{if(navigator.locks)await navigator.locks.request(DATA.saveKey+'-draw',buy);else buy();}finally{schoolBusy=false;}
 }
-function renderMenu(){syncAchievementHistory();achievementMenuBadge();renderStageRecipeRewards();$('menu-gold-value').textContent=`${saved.gold.toLocaleString('ko-KR')} 골드`;$('total-plays').textContent=`모험 ${saved.stats.plays}회`;
+function renderMenu(){syncAchievementHistory();achievementMenuBadge();renderStageRecipeRewards();$('menu-gold-value').textContent=`${saved.gold.toLocaleString('ko-KR')} 골드`;
  $('menu-profile-name').textContent=rankSanitizeName(rankCfg.nickname)||'닉네임 설정';
  $('nemo-name-change').setAttribute('aria-label','닉네임 변경');
  renderCharacterSelect();syncCostumeVisual();
