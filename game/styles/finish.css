@@ -182,3 +182,11 @@
 #app #gear-detail .gear-detail-scroll>.gear-large{width:54px!important;height:54px!important}
 #app #gear-detail :is(.gear-stats,.gear-affixes) li{padding:2px 0!important}
 }
+
+@layer polish {
+#app #equipment .gear-bag-layout>div:first-child:has(.gear-pages){display:flex;flex-direction:column;overflow:hidden!important}
+#app #equipment .gear-inventory,#app #equipment .gear-empty{min-height:0!important;overflow:auto!important;align-content:start}
+#app #equipment .gear-pages{display:flex!important;flex:none;margin-top:auto!important;padding-top:5px;background:#fff8eb}
+#app #equipment .gear-pages button{min-height:44px;min-width:64px;font-weight:bold}
+#app #equipment .gear-pages button:disabled{opacity:.6}
+}
