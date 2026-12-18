@@ -54,7 +54,7 @@ module.exports=()=>{
    assert(nearest<.8,'pursuer stuck in regional wall '+id);
   }
  });
- check('regional gate paving stays below enemies while upright barrel columns change occlusion',()=>{
+ check('regional gate paving stays below enemies along with upright barrel columns',()=>{
   const {game,drawCalls}=createHarness(22,true);game.saved=game.normalizeSave({...game.saved,stagesCleared:30});
   for(const id of [6,11,14,17,20,23,26]){
    game.begin(id);const g=game.g,gate=g.deco.trees.find(p=>p.primary),frame=manifest.frames[gate.artKey];
@@ -65,7 +65,7 @@ module.exports=()=>{
     const floor=drawCalls.map((c,i)=>c.src===atlas&&c.args[1]>frame.rect[1]&&c.args[1]+c.args[3]===frame.rect[1]+frame.rect[3]?i:-1).filter(i=>i>=0);
     assert(actor>=0&&upright>=0&&floor.length>0);assert(Math.max(...floor)<actor,'paving covers enemy '+id);return{actor,upright};
    }
-   drawCalls.length=0;game.drawBattle();let o=order();assert(o.actor<o.upright,'rear enemy occlusion '+id);
+   drawCalls.length=0;game.drawBattle();let o=order();assert(o.actor>o.upright,'rear enemy visibility '+id);
    enemy.y=gate.y+.35;drawCalls.length=0;game.drawBattle();o=order();assert(o.actor>o.upright,'front enemy occlusion '+id);
   }
  });

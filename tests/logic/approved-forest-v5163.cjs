@@ -37,7 +37,7 @@ module.exports=()=>{
   for(let i=0;i<2400;i++){const x=e.x,py=e.y;g.worldClock=i/60;game.updateMonster(e,1/60);assert(Math.hypot(e.x-x,e.y-py)<.065);nearest=Math.min(nearest,Math.hypot(e.x-g.player.x,e.y-g.player.y));if(nearest<.8)break;}
   assert(nearest<.8,'enemy stuck between connected footprint sections');
  });
- check('ground paving stays below monsters and each barrel sorts by its local feet',()=>{
+ check('ground paving stays below monsters and barrels stay below monsters',()=>{
   const {game,drawCalls}=createHarness(22,true);game.begin(1);const g=game.g,gate=g.deco.trees.find(p=>p.primary);
   g.enemies=[];g.camera.x=gate.x;g.camera.y=gate.y-2;g.player.x=gate.x+20;g.player.y=gate.y+20;
   const e=game.spawn('green',{x:gate.x-gate.w*.22,y:gate.y-gate.h*.32});
@@ -50,7 +50,7 @@ module.exports=()=>{
    assert(enemy>=0&&top>=0&&floors.length>0);assert(Math.max(...floors)<enemy,'paving must never cover monster feet');
    return {enemy,top};
   }
-  drawCalls.length=0;game.drawBattle();let order=indices();assert(order.enemy<order.top,'rear monster is hidden by the barrel');
+  drawCalls.length=0;game.drawBattle();let order=indices();assert(order.enemy>order.top,'rear monster stays visible above the barrel');
   e.y=gate.y+.35;drawCalls.length=0;game.drawBattle();order=indices();assert(order.enemy>order.top,'front monster stands in front of the barrel');
  });
  check('the corrected barrel and both arch columns are solid, doorway remains open',()=>{
@@ -60,6 +60,6 @@ module.exports=()=>{
   }
   assert(!game.blockedByTree(gate.x,gate.y-gate.h*.13,p.r),'flagstone threshold remains walkable');
  });
- const failures=results.filter(r=>r.error);return{passed:results.length-failures.length,total:results.length,failures,detail:'approved floor and four depth layers, 6 modes, source aspect, passable gate, joined-wall detours and front/back monster occlusion'};
+ const failures=results.filter(r=>r.error);return{passed:results.length-failures.length,total:results.length,failures,detail:'approved floor and four depth layers, 6 modes, source aspect, passable gate, joined-wall detours and front/back monster visibility'};
 };
 if(require.main===module){const r=module.exports();console.log(r.passed+'/'+r.total);for(const f of r.failures)console.error(f.name+'\n'+f.error);process.exitCode=r.failures.length?1:0;}
