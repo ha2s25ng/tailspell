@@ -890,7 +890,7 @@ function renderAchievements(){
  list.scrollTop=top;filters.scrollLeft=left;
  $('achievement-claim-all').disabled=!view.ready||achievementClaimBusy;achievementMenuBadge();
 }
-function achievementHint(){return achievementPeriod!=='challenge'?'스테이지·생존모드 모두 진행돼요. 받은 장비 상자는 캡슐 뽑기에서 열 수 있어요.':TAILSPELL_ACHIEVEMENTS.list(saved).some(a=>a.adjustment)?'보상이 상향됐어요. 이미 받은 과제도 차액을 받을 수 있어요.':'누적 도전 보상은 최초 달성 시 한 번만 받을 수 있어요.';}
+function achievementHint(){return achievementPeriod!=='challenge'?'스테이지·무한 생존 모두 진행돼요. 받은 장비 상자는 캡슐 뽑기에서 열 수 있어요.':TAILSPELL_ACHIEVEMENTS.list(saved).some(a=>a.adjustment)?'보상이 상향됐어요. 이미 받은 과제도 차액을 받을 수 있어요.':'누적 도전 보상은 최초 달성 시 한 번만 받을 수 있어요.';}
 function openAchievements(period='daily'){syncAchievementHistory();achievementPeriod=['daily','weekly','challenge'].includes(period)?period:'daily';achievementFilter='all';renderAchievements();$('achievement-list').scrollTop=0;$('achievement-filters').scrollLeft=0;$('achievement-status').textContent=achievementHint();setScreen('achievements');refreshMissionClock();}
 function refreshMissionClock(){clearTimeout(missionViewTimer);missionViewTimer=setTimeout(()=>{if(screen==='achievements'){renderAchievements();refreshMissionClock();}},Math.max(250,Math.min(60000,TAILSPELL_MISSIONS.nextReset()-Date.now()+50)));}
 function closeAchievements(){clearTimeout(missionViewTimer);setScreen('menu');renderMenu();$('achievements-btn').focus({preventScroll:true});}
@@ -1482,7 +1482,7 @@ function updateDrawWallet(){
  $('draw-buy').disabled=drawBusy||complete||!single.canAfford;
  $('draw-buy-ten').disabled=drawBusy||complete||!bulk.canAfford;
  const price=quote=>quote.ticketsUsed?`${drawMode==='equipment'?'장비 상자 '+quote.ticketsUsed+'개':'교환권 '+quote.ticketsUsed+'장'}${quote.goldCost?' + '+quote.goldCost.toLocaleString('ko-KR')+' 골드':''}`:quote.goldCost.toLocaleString('ko-KR')+' 골드';
- $('draw-buy').innerHTML=complete?'수집 완료':'<strong>한 번 뽑기</strong><span>'+price(single)+'</span>';
+ $('draw-buy').innerHTML=complete?'수집 완료':'<strong>1개 뽑기</strong><span>'+price(single)+'</span>';
  $('draw-buy-ten').innerHTML=complete?'수집 완료':'<strong>'+(bulk.count>0&&bulk.count<10?'남은 '+bulk.count+'개 뽑기':'10개 뽑기')+'</strong><span>'+price(bulk)+'</span>';
  for(const [id,quote] of [['draw-buy',single],['draw-buy-ten',bulk]]){
   if($(id).dataset.shortfall==='true')$(id).innerHTML+='<small class="shortfall-badge">'+(quote.goldCost-saved.gold).toLocaleString('ko-KR')+' 골드 부족</small>';
@@ -1528,7 +1528,7 @@ function showDrawReward(reward){
 }
 function showDrawBundle(rewards){
  const panel=$('draw-reward');panel.hidden=false;panel.dataset.tier='bundle';panel.dataset.reveal='true';
- panel.innerHTML='<h3>'+rewards.length+'개의 선물</h3><div class="draw-bundle-grid">'+rewards.map(reward=>{
+ panel.innerHTML='<h3>'+'선물 '+rewards.length+'개</h3><div class="draw-bundle-grid">'+rewards.map(reward=>{
   if(reward.type==='equipment'){const item=reward.item;return '<article class="draw-bundle-item" data-tier="equipment" data-grade="'+item.grade+'"><b class="reward-new">NEW</b>'+TAILSPELL_EQUIPMENT_VIEW.icon(item)+'<strong>'+item.name+'</strong><small>'+item.grade+'등급</small>'+TAILSPELL_EQUIPMENT.describe(item).map(s=>'<small>'+s.label+' '+s.text+'</small>').join('')+(item.grade==='S'?'<small>'+item.description+'</small>':'')+'</article>';}
   const item=reward.type==='costume'?costumeForCharacter(reward.item,drawPreviewCharacter):reward.item;
   const image=reward.type==='costume'?(item.thumbnail||item.portrait):(item.thumb||item.art);
@@ -1618,7 +1618,7 @@ async function buyLuckyDraw(count=1){
  try{
   if(navigator.locks)await navigator.locks.request(DATA.saveKey+'-draw',purchase);
   else purchase();
-  if(drawPending){const actual=drawPending.type==='bundle'?drawPending.rewards.length:1;await NEMO_CAPSULE.dispense(drawMode);$('capsule-open').setAttribute('aria-label',actual+(drawMode==='equipment'?'개 장비 상자 열기':'개 캡슐 열기'));$('capsule-hint').textContent=(drawMode==='equipment'?'상자를':'캡슐을')+' 눌러 '+actual+'개의 선물을 확인하세요';updateDrawWallet();}
+  if(drawPending){const actual=drawPending.type==='bundle'?drawPending.rewards.length:1;await NEMO_CAPSULE.dispense(drawMode);$('capsule-open').setAttribute('aria-label',(drawMode==='equipment'?'장비 상자 ':'캡슐 ')+actual+'개 열기');$('capsule-hint').textContent=(drawMode==='equipment'?'상자를':'캡슐을')+' 눌러 '+actual+'개 선물을 확인하세요';updateDrawWallet();}
  }catch(_){
   if(drawPending)NEMO_CAPSULE.ready();
   else showToast('캡슐을 뽑지 못했어요. 다시 시도해 주세요.');
