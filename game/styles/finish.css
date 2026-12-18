@@ -1,0 +1,6 @@
+
+@layer polish {
+#app img[src*="/cream-icons/"]{object-fit:contain!important;object-position:center!important;box-sizing:border-box!important}
+#app #menu .satchel .trail-icon{padding:2px!important;width:36px!important;height:36px!important}
+#app #hud .slot .ico img{width:100%!important;height:100%!important;max-height:100%!important;padding:0!important}
+}
