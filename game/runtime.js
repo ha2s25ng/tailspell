@@ -3675,7 +3675,18 @@ function finish(victory){
  $('result-stage-map').hidden=!stage;
  $('result').querySelector('.big-board').scrollTop=0;
  $('result-time').textContent=fmt(g.t);
- $('result-money').textContent=`+${g.gold.toLocaleString('ko-KR')} G`;
+ const money=$('result-money'),amount=g.gold;
+ money.textContent=`+${amount.toLocaleString('ko-KR')} G`;
+ if(amount>0&&!reducedMotion.matches&&money.ownerDocument){
+  const run=g,start=performance.now();
+  const count=now=>{
+   if(screen!=='result'||g!==run)return;
+   const t=clamp((now-start)/520,0,1);
+   money.textContent='+'+Math.round(amount*(1-(1-t)**3)).toLocaleString('ko-KR')+' G';
+   if(t<1)requestAnimationFrame(count);
+  };
+  requestAnimationFrame(count);
+ }
  renderWeaponReport(g);
  const a=[[stage?'탐험 지역':'최종 위험도',stage?.chapter??difficulty().label],['레벨','Lv.'+g.player.level],
  ['처치 수',g.totalKills.toLocaleString('ko-KR')+'마리'],['총 피해',Math.round(g.totalDamage).toLocaleString('ko-KR')],
