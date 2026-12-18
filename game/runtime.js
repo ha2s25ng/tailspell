@@ -1922,7 +1922,7 @@ function knownWeaponPair(card){
 function choiceDirection(card){
  if(card.type==='growth'&&!card.firstBloom){
   const current=g.weapons[card.id],level=current.lv+1;
-  if(level===4)return LEVEL_FOUR_COPY[card.id].replace(/\d+(?:\.\d+)?(?:개|회|발|초|%)?/g,'');
+  if(level===4)return ['star','cannon'].includes(card.id)?'발사 수 증가':LEVEL_FOUR_COPY[card.id];
   const directions=['피해 증가','공격 속도 증가'];
   if(['star','cannon'].includes(card.id))directions.push('치명타 확률 증가');
   if(card.id==='bell'&&level===5)directions.push('범위 증가');
@@ -1942,9 +1942,9 @@ function renderCards(revealRare=false){
  const tags={awakening:'공격 마법 · 각성',rare:'희귀 카드',new:'공격 마법 · 신규',growth:'공격 마법 · 강화',break:'공격 마법 · 돌파',evo:'공격 마법 · 진화',mastery:'공격 마법 · 연마',heal:'회복 보상',gold:'추가 골드',blessing:'생존 축복'};
  const options=$('card-options');
  options.innerHTML=g.cards.map((c,i)=>{
-  const {label,effect,copy}=choiceDetail(c);
+  const {label}=choiceDetail(c);
   const title=c.type==='passive'?DATA.passives[c.id][0]:c.type==='new'?W[c.id].name:c.firstBloom?W[c.id].name+' · 개화':['growth','break','evo','mastery'].includes(c.type)?W[c.id].name:c.name;
-  const effectLabel=c.firstBloom?'개화 · 위력과 속도 강화':c.type==='awakening'?'각성 · 위력과 속도 강화':c.type==='growth'?c.name:label;
+  const effectLabel=c.firstBloom?'개화 · 위력과 속도 강화':c.type==='awakening'?'각성 · 위력과 속도 강화':c.type==='growth'?'강화 효과':label;
   const passive=c.type==='passive';
   const category=passive?'passive':['new','growth','awakening','rare','break','evo','mastery'].includes(c.type)?'attack':c.type==='blessing'?'blessing':'reward';
   const kindLabel=c.firstBloom?'1차 · 마법 개화':c.type==='awakening'?'2차 · 마법 각성':passive?(getPassive(c.id)>0?'패시브 · 강화':'패시브 · 신규'):tags[c.type]||'보상';
