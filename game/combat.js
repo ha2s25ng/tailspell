@@ -50,6 +50,8 @@ function pause(){
  setScreen('pause');
 }
 function renderPausePassives(){
+ const p=g.player;
+ $('pause-stats').textContent='Lv.'+p.level+' · 체력 '+Math.ceil(p.hp)+' / '+p.maxHp+' · 기본 공격력 '+p.attack+' · 치명타 '+Math.round((p.crit+passiveValue('lucky'))*100)+'%';
  const rare=RARE_CARDS[g.rareCard];
  $('pause-rare-gear').hidden=!rare;
  $('pause-rare').innerHTML=rare?`<li>${skillIcon(rare.weapon,W[rare.weapon].icon)}<span>${rare.name}</span></li>`:'';
