@@ -83,3 +83,10 @@
 #app .gear-filters [data-gear-grade]{border-radius:24px!important;border:1px solid #bda988!important;background:#fff8eb!important;color:#503924!important}
 #app .gear-filters [data-gear-grade][aria-pressed=true]{background:#ffce78!important;border-color:#87552a!important;font-weight:800!important}
 }
+
+@layer comfort{
+#app .achievement-progress progress{height:12px!important;accent-color:#a56421;border-radius:10px;overflow:hidden}
+#app .achievement-progress progress::-webkit-progress-bar{background:#efdfca}
+#app .achievement-progress progress::-webkit-progress-value,#app #xp-fill{background:#b96d22!important;border-radius:10px}
+#app #xp-progress{background:#fff1d4!important;border:1px solid #83532a!important}
+}
