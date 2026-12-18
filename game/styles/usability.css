@@ -50,3 +50,12 @@
 #app #lucky-draw :is(.draw-board,.draw-reward,.draw-bundle-item,.draw-mode-tabs button,.draw-controls,.draw-main,.draw-side,.capsule-stage,.draw-exclusive){background:#fff8eb!important;color:#493422!important;border-color:#dcc8ac!important}
 #app #lucky-draw :is(.draw-buy:enabled,.draw-mode-tabs button[aria-pressed=true]){background:#ffce78!important;color:#493422!important}
 }
+
+@layer comfort{
+#app .overlay:not(#menu) :is(.big-board,.small-board,.codex-board,.nemo-shop-board,.settings-board,.album-dialog,.nemo-leaderboard-board,.pause-board,.choice-board),#patch-notes-dialog{background:#fff8eb!important;color:#493422!important;border:1px solid #d9c6a9!important;border-radius:20px!important;box-shadow:0 6px 20px #41271421!important}
+#app .overlay:not(#menu) :is(.achievement-card,.school-row,.codex-summary,.settings-group,.stage-card,.gear-detail,.result-stat){background:#fffdf7!important;border:1px solid #e3d4be!important;border-radius:14px!important;box-shadow:none!important;text-align:left!important}
+#app .atlas-bar h2{font-size:clamp(19px,3vw,26px)!important;text-align:left!important;color:#493422!important}
+#app :is(.codex-intro,.achievement-card,.settings-group,.gear-detail) p{font-size:14px!important;text-align:left!important;line-height:1.45!important}
+#app :is(.gear-hint,.codex-note,.mission-reset){font-size:13px!important;color:#675441!important;text-align:left!important}
+#app button:disabled:not(.capsule-open,.collection-card,.choice-card){opacity:1!important;color:#594a3e!important;background-color:#ebe3d7!important;background-image:none!important}
+}
