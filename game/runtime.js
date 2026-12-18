@@ -3908,7 +3908,7 @@ function updateDrawWallet(){
  $('draw-pity-fill').style.width=(equipmentPity.dryCount/pityLimit*100)+'%';
 }
 function renderDrawCollection(){
- $('draw-photo-count').textContent=`포토카드 · ${saved.photosOwned.length}/${DRAW_PHOTOS.length}`;
+ $('draw-photo-count').textContent=`${saved.photosOwned.length}/${DRAW_PHOTOS.length}`;
  // Photos are requested only for the current album spread.
  $('draw-photos').replaceChildren();
 }
@@ -3932,7 +3932,7 @@ function showDrawReward(reward){
  const {type,duplicate,refund,preview}=reward;
  const item=type==='costume'?costumeForCharacter(reward.item,drawPreviewCharacter):reward.item;
  panel.dataset.tier=type;panel.dataset.photoRank=item.rank||'R';
- const caption=type==='gold'?`수집 완료 보상 · ${reward.amount} 골드`:preview?'포토카드':duplicate?`중복 보상 · ${refund} 골드 환급`:type==='costume'?'새 코스튬 획득!':'새 포토카드 획득!';
+ const caption=type==='gold'?`수집 완료 보상 · ${reward.amount} 골드`:preview?'포토카드':duplicate?`중복 보상 · ${refund} 골드 환급`:type==='costume'?'새 코스튬 획득!':'컬렉션에 추가했어요.';
  panel.innerHTML=`<img class="draw-reward-art" src="${type==='costume'?item.portrait:item.art}" alt="${item.name}"><h3>${item.name}</h3>${type==='photo'?`<span class="photo-grade" data-rank="${item.rank||'R'}">${item.rank||'R'}</span>`:''}<p>${caption}</p>${type==='costume'?'<p>코스튬 보관함에서 장착할 수 있어요.</p>':''}`;
  if(!preview)panel.dataset.reveal='true';
 }
