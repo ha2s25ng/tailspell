@@ -723,13 +723,13 @@ function renderEquipment(){
     const heading=material.previousElementSibling;
     if(heading?.tagName==='H4')heading.remove();
     const label=document.createElement('b');label.textContent='재료';material.prepend(label);
-    material.classList.add('forge-cost');chance.after(material);
+    material.classList.add('forge-cost');chance.after(detail.querySelector('.gear-compare'));detail.querySelector('.gear-compare').after(material);
     const extra=document.createElement('details');
     extra.className='forge-options';
-    const summary=document.createElement('summary');summary.textContent='능력치와 추가 효과';extra.append(summary);
+    const summary=document.createElement('summary');summary.textContent='추가 효과';extra.append(summary);
     while(material.nextSibling)extra.append(material.nextSibling);
     detail.append(extra);
-    extra.open=innerHeight>=650;
+    extra.open=innerHeight>=810;
     const hint=root.querySelector('.gear-detail-actions .gear-hint');
     if(hint)detail.append(hint);
    }
