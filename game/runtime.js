@@ -3658,14 +3658,14 @@ function finish(victory){
  saved.gold+=g.gold;checkpointAchievements();persist();setScreen('result');renderStageRecipeRewards();
  saveCombatReport(cleared?'clear':g.player.hp<=0?'defeat':'exit');
  const rate=g.earnedXP?Math.round(100*g.totalXP/g.earnedXP):0;
- $('result-title').textContent=stage?`스테이지 ${stage.id} · ${cleared?'클리어':'도전 종료'}`:'이번 모험의 기록';
+ $('result-title').textContent=(cleared?'승리':g.player.hp<=0?'패배':'모험 종료')+(stage?' · 스테이지 '+stage.id:' · 무한 생존');
  if(cleared)successCheck($('result-title'));
  if(cleared&&g.stageResult?.first)rewardBurst();
  $('result-desc').textContent=stage?(cleared&&stage.id===STAGES.length?'모든 지역의 스테이지를 클리어했어요.':stage.name):'숲에서 모은 골드와 생존 기록을 확인하세요.';
  const next=$('next-stage');
  next.classList.toggle('hidden',!cleared||stage.id>=STAGES.length||!!g.debugUsed);
  $('result-rank-btn').classList.toggle('hidden',!!stage);
- $('result-menu').textContent=stage?'스테이지 지도':'숲 입구로';
+ $('result-stage-map').hidden=!stage;
  $('result').querySelector('.big-board').scrollTop=0;
  $('result-time').textContent=fmt(g.t);
  $('result-money').textContent=`+${g.gold.toLocaleString('ko-KR')} G`;
@@ -3673,8 +3673,7 @@ function finish(victory){
  const a=[[stage?'탐험 지역':'최종 위험도',stage?.chapter??difficulty().label],['레벨','Lv.'+g.player.level],
  ['처치 수',g.totalKills.toLocaleString('ko-KR')+'마리'],['총 피해',Math.round(g.totalDamage).toLocaleString('ko-KR')],
  ['보석 회수율',rate+'%'],['피격',g.hitCount+'회'],['첫 개화',Object.keys(g.metrics.bloomAt||{}).length?fmt(Math.min(...Object.values(g.metrics.bloomAt))):'없음'],
- ['첫 각성',Object.keys(g.metrics.awakeningAt||{}).length?fmt(Math.min(...Object.values(g.metrics.awakeningAt))):'없음'],
- ['전투 골드',(g.combatGold||0)+' G']];
+ ['첫 각성',Object.keys(g.metrics.awakeningAt||{}).length?fmt(Math.min(...Object.values(g.metrics.awakeningAt))):'없음']];
  if(g.metrics.lastHit)a.push([g.player.hp<=0?'마지막 피해':'최근 피격',g.metrics.lastHit.reason]);
  if(g.stageResult&&cleared){
   const r=g.stageResult;
@@ -5807,7 +5806,8 @@ $('codex-categories').addEventListener('click',e=>{const b=e.target.closest('[da
 $('codex-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-codex]');if(!b)return;selectCodexEntry(b.dataset.codex);$('codex-tabs').querySelector('[aria-pressed="true"]').focus({preventScroll:true});});
 $('start').onclick=stageOpen;
 $('survival-start').onclick=()=>{if(!nicknameConfirmed())showNicknameSetup('menu');else begin();};$('retry').onclick=()=>begin(g?.stage?.id??0);
-$('result-menu').onclick=()=>g?.stage?stageOpen():menu();
+$('result-menu').onclick=menu;
+$('result-stage-map').onclick=stageOpen;
 $('next-stage').onclick=()=>{if(g?.stage&&g.done&&!$('next-stage').classList.contains('hidden'))begin(g.stage.id+1);};
 $('stages-back').onclick=menu;
 $('stage-chapters').addEventListener('click',event=>{

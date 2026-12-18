@@ -2239,7 +2239,8 @@ $('codex-categories').addEventListener('click',e=>{const b=e.target.closest('[da
 $('codex-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-codex]');if(!b)return;selectCodexEntry(b.dataset.codex);$('codex-tabs').querySelector('[aria-pressed="true"]').focus({preventScroll:true});});
 $('start').onclick=stageOpen;
 $('survival-start').onclick=()=>{if(!nicknameConfirmed())showNicknameSetup('menu');else begin();};$('retry').onclick=()=>begin(g?.stage?.id??0);
-$('result-menu').onclick=()=>g?.stage?stageOpen():menu();
+$('result-menu').onclick=menu;
+$('result-stage-map').onclick=stageOpen;
 $('next-stage').onclick=()=>{if(g?.stage&&g.done&&!$('next-stage').classList.contains('hidden'))begin(g.stage.id+1);};
 $('stages-back').onclick=menu;
 $('stage-chapters').addEventListener('click',event=>{
