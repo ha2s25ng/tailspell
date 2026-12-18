@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>테일스펠 테스트</title>
+<body style="background:#fff8eb">
+<p id="status">테스트 모험을 준비하고 있어요…</p>
+<script>
+async function source(path) {
+  const response = await fetch(path, {cache:'no-cache'});
+  if (!response.ok) throw Error(path);
+  return (await response.text()).replaceAll('\r\n','\n');
+}
+async function preview() {
+  const [page, panel, fixture] = await Promise.all([
+    source('index.html'), source('tests/tools/panel.html'), source('tests/logic/test-fixture.json')
+  ]);
+  const changes = JSON.parse(fixture);
+  let html = page.replace('<title>', '<title>테스트 · ');
+  for (const file of ['rules','runtime']) {
+    const url = html.match(new RegExp('\\./game/' + file + '\\.js[^"]*'))[0];
+    let code = await source(url);
+    for (const [from,to] of changes) code = code.replace(from,()=>to);
+    if (file === 'rules' && !code.includes("saveKey:'nemo_test_5916_save'")) throw Error('save');
+    if (file === 'runtime' && (!code.includes('NEMO_TEST_CONTROLS') || !code.includes('function rankConfigured(){return false;'))) throw Error('isolation');
+    html = html.replace(url, URL.createObjectURL(new Blob([code], {type:'text/javascript'})));
+  }
+  html = html.replace(/<script src="\.\/game\/updates\.js[^"]*"><\/script>/, '');
+  html = html.replace('</body>',()=>panel+'</body>');
+  document.open();
+  document.write(html);
+  document.close();
+}
+preview().catch(()=>document.getElementById('status').textContent='테스트 페이지를 불러오지 못했어요. 새로고침해 주세요.');
+</script>
+</body>
+</html>
