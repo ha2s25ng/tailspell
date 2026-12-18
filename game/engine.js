@@ -1267,13 +1267,13 @@ const CAMPAIGN_CHAPTERS=[...new Set(STAGES.map(stage=>stage.chapter))].map(name=
  name,stages:STAGES.filter(stage=>stage.chapter===name)
 }));
 let campaignChapter=0;
-function stageSceneryPreview(map){
+function stageSceneryPreview(map,stageId,locked){
  const layer=(kind,position)=>{
   const prop=map.dressing.find(p=>p.sceneKind===kind),frame=NEMO_STORYBOOK_WORLD.frames[prop.artKey];
   const [x,y,w,h]=frame.rect,[sw,sh]=NEMO_SCENERY_EXPANSION_ART.sheetSizes[frame.sheet]??NEMO_STAGE_SCENE_ART.sheetSizes[frame.sheet]??[1254,1254];
   return `<span class="stage-scenery-layer" style="${position};aspect-ratio:${w}/${h};background-image:url('${ASSET_DATA[frame.sheet]}');background-size:${sw/w*100}% ${sh/h*100}%;background-position:${x/(sw-w)*100}% ${y/(sh-h)*100}%"></span>`;
  };
- return `<span class="stage-preview stage-scenery-preview" style="background-image:url('${ASSET_DATA[map.sceneGroundKey]}')!important">${layer('wall','left:-4%;bottom:1%;width:52%')}${layer('trees','right:-3%;bottom:2%;width:48%')}${layer('gate','left:31%;bottom:-2%;width:33%')}${layer('well','right:0%;bottom:-1%;width:22%')}</span>`;
+ return `<span class="stage-preview stage-scenery-preview" style="background-image:url('${ASSET_DATA[map.sceneGroundKey]}')!important">${layer('wall','left:-4%;bottom:1%;width:52%')}${layer('trees','right:-3%;bottom:2%;width:48%')}${layer('gate','left:31%;bottom:-2%;width:33%')}${layer('well','right:0%;bottom:-1%;width:22%')}<b class="stage-marker">${locked?'🔒 ':''}${stageId}</b></span>`;
 }
 function renderStageChapter(){
  renderStageRecipeRewards();
@@ -1296,7 +1296,7 @@ function renderStageChapter(){
   const goal=`신속: 보스 세 마리를 각각 ${stage.bossEnrageSeconds}초 안에 격파 · 도전: ${stage.challenge.label}`;
   return `<button class="stage-card" type="button" data-stage="${stage.id}" data-theme="${stage.theme}" data-status="${cleared?'cleared':locked?'locked':'next'}" ${locked?'disabled':''} aria-label="스테이지 ${stage.id} ${stage.name}. ${status}. ${goal}">
    <small class="stage-card-status">스테이지 ${stage.id} · ${status}</small><strong>${stage.name}</strong>
-   ${stageSceneryPreview(map).replace('</span></span>', '</span><b class="stage-marker">'+(locked?'🔒 ':'')+stage.id+'</b></span>')}
+   ${stageSceneryPreview(map,stage.id,locked)}
    <span class="stage-boss-name">${stage.title}</span>
    <span class="stage-medals">${[[1,'완주'],[2,'신속'],[4,'도전']].map(([bit,label])=>`<span class="stage-seal" data-earned="${!!(medals&bit)}">${medals&bit?'✦':'◇'} ${label}</span>`).join('')}</span>
    <span class="stage-challenge">${stage.challenge.label}<small>${stage.tactic}</small></span>
