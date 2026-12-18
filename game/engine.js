@@ -247,6 +247,9 @@ for(const id of ['windstep','leafguard','emberheart','honeypouch','insight'])ASS
 // Seed art replacement is pending a generation-service recovery; never request a missing asset.
 ASSET_DATA.spell_seed=ASSET_DATA.ui_seed;
 ASSET_DATA.cloudFamiliar=ASSET_DATA.spell_cloud;
+for(const id of [...weaponKeys,...Object.keys(DATA.passives)]){
+ ASSET_DATA['ui_'+id]='./assets/cream-icons/'+id+'.svg';
+}
 for(const [key,url] of Object.entries(ASSET_DATA)){
  if(!key.startsWith('storybook-')&&!key.startsWith('stageLandmark')&&!['arenaGround','arenaPaving','storybookGround','storybookTrail','forestSceneGround','windmill','tree_pink','tree_green','pond','rock','bush','mushroom','flowers','groundFull'].includes(key))loadSprite(key,url);
 }
