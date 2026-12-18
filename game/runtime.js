@@ -310,7 +310,7 @@ for(const [id,name,price,hp,attack,desc] of [
  ['amethyst-mage','자수정 별빛 마법사',8500,18,13,'별자리를 수놓은 망토와 자수정 장식이 반짝여요.'],
  ['glacier-legend','빙하의 전설',12000,24,15,'얼음 왕관과 눈꽃 망토를 두른 빙하의 수호자.']
 ]){
- const art=character=>{const prefix='./assets/wardrobe-v51837/'+character+'-'+id;return {portrait:prefix+'-portrait.svg?v=5.18.46',thumbnail:prefix+'-portrait.svg?v=5.18.46',atlas:prefix+'-walk.svg?v=5.18.46'};};
+ const art=character=>{const prefix='./assets/wardrobe-v51837/'+character+'-'+id;return {portrait:prefix+'-portrait.svg',thumbnail:prefix+'-portrait.svg',atlas:prefix+'-walk.svg'};};
  COSTUMES.push({id,name:name+' 코스튬',price,hp,attack,desc:desc+' 골드 상점 전용.',shopOnly:true,...art('nemo')});
  DORI_WARDROBE[id]=art('dori');
 }
