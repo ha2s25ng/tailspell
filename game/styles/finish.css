@@ -140,3 +140,11 @@
 #app #weapon-slots .slot:not([data-stage="0"]) .tier-copy-short{display:none!important}
 #app #weapon-slots .slot:not([data-stage="0"]) .tier-copy-full{display:inline!important;font-size:10px!important}
 }
+
+@layer polish {
+#app #pause .pause-board{display:flex!important;flex-direction:column!important;gap:10px!important}
+#app #pause .pause-inventory{flex:1 1 auto!important;min-height:60px!important;overflow-y:auto!important;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a78460 #f6ead7}
+#app #pause :is(.pause-actions,.pause-heading,#pause-exit-confirm){flex:none!important}
+#app #pause .pause-actions{padding-top:5px!important;border-top:1px solid #dcc9ad!important}
+
+}
