@@ -736,6 +736,20 @@ function renderEquipment(){
   }
  }
 
+ if(detail?.ownerDocument){
+  // Keep the actions in place while fitting the selected item's information.
+  const fit=()=>{
+   if(!detail.isConnected||!detail.clientHeight)return;
+   detail.style.zoom=1;
+   const ratio=detail.clientHeight/detail.scrollHeight;
+   if(ratio<1)detail.style.zoom=String(ratio);
+  };
+  new ResizeObserver((_,observer)=>{
+   if(!detail.isConnected)observer.disconnect();else fit();
+  }).observe(detail.parentElement);
+  detail.addEventListener('toggle',fit,true);
+  fit();
+ }
  for(const button of $('gear-tabs').querySelectorAll('[data-gear-tab]'))button.setAttribute('aria-pressed',String(button.dataset.gearTab===gearState.tab));
 }
 function openEquipment(tab='loadout'){

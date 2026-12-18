@@ -160,3 +160,25 @@
 #app #weapon-slots .weapon-tier-badge{top:0!important;right:-2px!important}
 }
 }
+
+@layer polish {
+#app .overlay:not(#menu){--room:calc(min(100dvh,var(--nemo-visible-height,100dvh)) - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+#app .overlay:not(#menu)>:is(.big-board,.small-board,.card-wrap,.choice-board,.settings-board,.codex-board,.nemo-shop-board,.nemo-leaderboard-board,.draw-board,.slot-reward-panel),#app .album-dialog,#app .gear-forge-board{max-height:var(--room)!important;box-sizing:border-box!important}
+#app #result .big-board{display:flex!important;flex-direction:column!important;overflow:hidden!important;gap:6px!important;padding:12px!important}
+#app #result .big-board>*{flex:none;margin-block:0!important}
+#app #result .result-records{min-height:0;flex:1 1 auto!important;overflow:auto;overscroll-behavior:contain}
+#app #result .stack-btns{width:100%;display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important}
+#app #result .stack-btns button:not(.hidden):not([hidden]){min-height:44px!important;margin:0!important;padding:6px!important}
+#app #result .stack-btns button:last-child:nth-child(odd):not([hidden]){grid-column:1/-1}
+#app #result .stack-btns :is(.hidden,[hidden]){display:none!important}
+#app #result .stack-btns:has(#next-stage.hidden) #retry{grid-column:1/-1}
+@media(max-height:620px){
+ #app #result .folio,#app #result .subtitle{display:none!important}
+ #app #result .result-summary>div{padding:4px!important}
+ #app #result #result-title{font-size:20px!important}
+}
+#app #gear-detail .gear-detail-scroll{overflow:clip!important}
+#app #gear-detail .gear-detail-scroll>*{margin-block:4px!important}
+#app #gear-detail .gear-detail-scroll>.gear-large{width:54px!important;height:54px!important}
+#app #gear-detail :is(.gear-stats,.gear-affixes) li{padding:2px 0!important}
+}
