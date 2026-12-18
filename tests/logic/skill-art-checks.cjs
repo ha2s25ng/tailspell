@@ -1,14 +1,15 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {createHarness}=require('./harness.cjs');
+const sprite=(game,id)=>game.ASSET_DATA[id==='orbit'?'orbitToy':id==='cannon'?'cannonProjectile':'spell_'+id];
 module.exports=function(){
  const results=[],check=(name,fn)=>{try{fn();results.push({name,pass:true});}catch(error){results.push({name,pass:false,error:error.stack});}};
- check('all 15 weapon icons have a matching battle sprite and an existing asset',()=>{
+ check('all 15 weapons have their cream UI icon and a separate battle sprite',()=>{
   const {game}=createHarness();
   for(const id of Object.keys(game.W)){
    const file=game.ASSET_DATA['ui_'+id];assert(fs.existsSync(path.resolve(__dirname,'../..',file)),file);
    const fx=id==='orbit'?game.ASSET_DATA.orbitToy:id==='cannon'?game.ASSET_DATA.cannonProjectile:game.ASSET_DATA['spell_'+id];
-   assert.equal(file,fx,id);
+   assert.equal(file,'./assets/cream-icons/'+id+'.svg');assert(fs.existsSync(path.resolve(__dirname,'../..',fx)),fx);
   }
  });
  check('every skill draws its intended bitmap or paper plane at base and both evolutions, in both modes',()=>{
@@ -27,7 +28,7 @@ module.exports=function(){
      if(entity[key]!==undefined)assert(Number.isFinite(entity[key]),id+': '+key);
    }
    if(id==='book')assert(vectorCalls.some(call=>call.kind==='quadraticCurveTo'||call.kind==='lineTo'),`${id}: no vector effect`);
-   else assert(drawCalls.some(call=>call.src===game.ASSET_DATA['ui_'+id]),`${id}: no matching battle art; evo ${evo}; stage ${stage}`);
+   else assert(drawCalls.some(call=>call.src===sprite(game,id)),`${id}: no matching battle art; evo ${evo}; stage ${stage}`);
    for(const call of drawCalls)assert(call.args.every(Number.isFinite),`${id}: non-finite drawing coordinates`);
   }
  });
@@ -53,7 +54,7 @@ module.exports=function(){
    drawCalls.length=0;vectorCalls.length=0;
    for(let frame=0;frame<65;frame++){game.update(.025);game.drawBattle();}
    if(id==='book')assert(vectorCalls.length>0,id);
-   else assert(drawCalls.some(call=>call.src===game.ASSET_DATA['ui_'+id]),id);
+   else assert(drawCalls.some(call=>call.src===sprite(game,id)),id);
   }
  });
  const failures=results.filter(r=>!r.pass);return {total:results.length,passed:results.length-failures.length,failures,detail:'15 matched icon/effect assets, 90 battle/evolution combinations, 12 rare combinations, reduced motion'};
