@@ -265,3 +265,12 @@
 #app #stages .stage-card[data-status=locked] .stage-preview{filter:saturate(.38)}
 #app #stages .stage-card[data-status=next] .stage-preview{outline:3px solid #38784b}
 }
+
+@layer polish {
+#app #cards .choice-card{position:relative!important;padding-bottom:46px!important}
+#app #cards .choice-card .choice-cta{position:absolute!important;inset:auto 8px 6px!important;display:flex!important;align-items:center!important;justify-content:center!important;height:34px!important;width:auto!important;margin:0!important}
+@media(max-width:650px),(max-height:530px){
+ #app #cards .choice-card{padding-bottom:28px!important}
+ #app #cards .choice-card .choice-cta{height:23px!important;bottom:2px!important;font-size:13px!important}
+}
+}

@@ -559,15 +559,21 @@ function knownWeaponPair(card){
  if(!recipe||!knownAwakeningRecipes().has(recipe.id))return '';
  return `<span class="choice-known-recipe"><span class="choice-recipe-label">각성 조합</span><span aria-hidden="true">—</span>${skillIcon(recipe.passive,DATA.passives[recipe.passive][1])}<b>${DATA.passives[recipe.passive][0]}</b></span>`;
 }
-function cardComparison(card){
- if(!['new','growth','awakening'].includes(card.type))return '';
- const recipe=card.type==='awakening'?AWAKENING_RECIPES.find(r=>r.id===card.id):null;
- const id=recipe?.weapon||card.id, current=g.weapons[id];
- const next={...current,lv:current?.lv||1,up:[...(current?.up||[0,0,0])]};
- if(card.type==='growth'){next.lv++;if(card.up!==undefined)next.up[card.up]++;}
- if(recipe){recipe.apply({weapons:{[id]:next}});}
- const before=current?weaponNumbers(id,current):null,after=weaponNumbers(id,next);
- return '<span class="card-comparison">'+[0,1,3].map(i=>'<span>'+after[i].k+' <b>'+(before&&before[i].v!==after[i].v?before[i].v+' → ':'')+after[i].v+'</b></span>').join('')+'</span>';
+function choiceDirection(card){
+ if(card.type==='growth'&&!card.firstBloom){
+  const current=g.weapons[card.id],level=current.lv+1;
+  if(level===4)return LEVEL_FOUR_COPY[card.id].replace(/\d+(?:\.\d+)?(?:개|회|발|초|%)?/g,'');
+  const directions=['피해 증가','공격 속도 증가'];
+  if(['star','cannon'].includes(card.id))directions.push('치명타 확률 증가');
+  if(card.id==='bell'&&level===5)directions.push('범위 증가');
+  return directions.join(' · ');
+ }
+ const text=choiceSummary(card);
+ if(!/\d/.test(text))return text;
+ if(card.type==='passive')return PASSIVE_ROLE[card.id]||DATA.passives[card.id][0]+' 효과 강화';
+ if(card.firstBloom)return '개화 · 공격 효과 강화';
+ if(card.type==='awakening')return '각성 · 고유 효과 강화';
+ return card.name+' 효과 강화';
 }
 function renderCards(revealRare=false){
  const milestone=g.cardReason==='milestone',bonus=g.cardReason==='bonus',slot=g.cardReason==='slot',special=g.cardReason==='awakening';
@@ -586,7 +592,7 @@ function renderCards(revealRare=false){
   return `<button type="button" class="choice-card" data-kind="${c.type}" data-tier="${c.firstBloom?'bloom':c.type==='awakening'?'awakening':''}" data-category="${category}" data-pick="${i}" aria-keyshortcuts="${i+1}"${c.type==='rare'&&revealRare?' data-reveal="true"':''}>
     ${c.type==='rare'?'<span class="rare-card-sparks" aria-hidden="true"></span>':''}
     <span class="choice-identity"><span class="choice-icon" aria-hidden="true">${skillIcon(c.weapon??c.id,c.ico)}</span><span><span class="choice-type"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${badgeIcon}</svg><span>${kindLabel}</span></span><strong class="choice-name">${title}</strong></span></span>
-    <span class="choice-effect"><small>${effectLabel}</small><strong class="effect-lines">${choiceSummary(c)}</strong>${cardComparison(c)}</span>
+    <span class="choice-effect"><small>${effectLabel}</small><strong class="effect-lines">${choiceDirection(c)}</strong></span>
     <span class="choice-recipe-slot">${c.type==='awakening'?awakeningCombination(c.id):c.firstBloom?awakeningCombination(AWAKENING_RECIPES.find(r=>r.weapon===c.id)?.id):knownWeaponPair(c)}</span>
 
     <span class="choice-meta">${c.firstBloom?'Lv.6 → Lv.7 · 개화':c.type==='awakening'?'각성 후에도 마법과 패시브 유지':passive?'Lv.'+Math.min(PASSIVE_MAX_LEVEL,getPassive(c.id)+1):g.weapons[c.id]?'Lv.'+g.weapons[c.id].lv+' → Lv.'+(g.weapons[c.id].lv+1):c.type==='new'?'Lv.1':''}</span>
