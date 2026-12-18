@@ -303,3 +303,11 @@
 @layer polish {
 #app #draw-pity-fill{display:block!important;min-width:0!important;transition:none!important}
 }
+
+@layer polish {
+#app #equipment #gear-content .gear-bag-layout{grid-template-rows:minmax(0,1fr)!important;align-items:stretch!important}
+#app #equipment .gear-bag-layout>div:first-child{height:100%!important;box-sizing:border-box}
+#app #equipment .gear-inventory{flex:1 1 0!important;grid-auto-rows:max-content!important}
+#app #equipment .gear-filters{flex:none}
+#app #equipment .gear-pages button{min-height:44px!important}
+}

@@ -705,13 +705,13 @@ let gearEnhancementRandom=()=>Math.random();
 let gearState={tab:'loadout',slot:'all',grade:'all',selected:null,page:0,mobileDetail:false,bagScroll:0},gearReturn='menu',gearBusy=false,gearForge=null,schoolReturn='menu';
 function renderEquipment(){
  const root=$('gear-content'),scroll=root.scrollTop,outfit=activeCostume();
- const bagTop=root.querySelector?.('.gear-bag-layout>div')?.scrollTop||0;
+ const bagTop=root.querySelector?.('.gear-inventory')?.scrollTop||0;
  $('gear-wallet').textContent=saved.gold.toLocaleString('ko-KR');$('gear-count').textContent='보유 장비 '+TAILSPELL_EQUIPMENT.instances(saved).length+'개';
  root.innerHTML=TAILSPELL_EQUIPMENT_VIEW.render(TAILSPELL_EQUIPMENT,saved,gearState,{art:outfit.portrait,name:activeCharacter().name});root.dataset.mobileDetail=String(!!gearState.mobileDetail);root.dataset.tab=gearState.tab;root.scrollTop=scroll;
- const bag=root.querySelector?.('.gear-bag-layout>div');
+ const bag=root.querySelector?.('.gear-inventory');
  if(bag?.ownerDocument){
   gearState.selected??=root.querySelector('[data-gear-select][aria-pressed=true]')?.dataset.gearSelect||null;
-  bag.prepend(root.querySelector('.gear-filters'));
+  bag.parentElement.prepend(root.querySelector('.gear-filters'));
   if(gearState.mobileDetail)bag.scrollTop=bagTop;
  }
  const detail=root.querySelector?.('.gear-detail-scroll');
@@ -5989,14 +5989,14 @@ $('draw-reward').addEventListener('click',event=>{if(event.target.closest('[data
 $('gear-back').onclick=closeEquipment;$('gear-school').onclick=()=>{if(gearBusy)return;schoolReturn='equipment';setScreen('school');updateSchool();};
 function gearClick(event){
  const b=event.target.closest('button');if(!b||b.disabled||gearBusy)return;const d=b.dataset;
- if(b.hasAttribute('data-gear-list')){gearState.mobileDetail=false;renderEquipment();const bag=$('gear-content').querySelector('.gear-bag-layout>div');if(bag)bag.scrollTop=gearState.bagScroll||0;$('gear-content').querySelector('[data-gear-select="'+gearState.selected+'"]')?.focus({preventScroll:true});return;}
+ if(b.hasAttribute('data-gear-list')){gearState.mobileDetail=false;renderEquipment();const bag=$('gear-content').querySelector('.gear-inventory');if(bag)bag.scrollTop=gearState.bagScroll||0;$('gear-content').querySelector('[data-gear-select="'+gearState.selected+'"]')?.focus({preventScroll:true});return;}
  if(d.gearTab){gearState.tab=d.gearTab;gearState.mobileDetail=!!b.closest('.gear-detail')&&d.gearTab!=='loadout';renderEquipment();$('gear-content').scrollTop=0;return;}
  if(d.gearSlot){gearState.page=0;gearState.selected=null;gearState.slot=d.gearSlot;gearState.tab='inventory';gearState.grade='all';renderEquipment();$('gear-content').scrollTop=0;return;}
  if(d.gearSlotFilter){gearState.page=0;gearState.selected=null;gearState.slot=d.gearSlotFilter;renderEquipment();$('gear-content').scrollTop=0;return;}
  if(d.gearGrade){gearState.page=0;gearState.selected=null;gearState.grade=d.gearGrade;renderEquipment();$('gear-content').scrollTop=0;return;}
- if(d.gearPage!==undefined){gearState.page=Number(d.gearPage);renderEquipment();$('gear-content').scrollTop=0;return;}
+ if(d.gearPage!==undefined){gearState.selected=null;gearState.bagScroll=0;gearState.page=Number(d.gearPage);renderEquipment();$('gear-content').scrollTop=0;return;}
  if(d.gearEnhance){void changeEquipment('enhance',d.gearEnhance);return;}
- if(d.gearSelect){gearState.selected=d.gearSelect;gearState.bagScroll=$('gear-content').querySelector('.gear-bag-layout>div')?.scrollTop||0;gearState.mobileDetail=true;renderEquipment();if(matchMedia('(any-pointer:coarse) and (max-width:650px) and (orientation:portrait)').matches){$('gear-content').scrollTop=0;$('gear-detail')?.querySelector('[data-gear-list]')?.focus({preventScroll:true});}else $('gear-detail')?.scrollIntoView({block:'nearest',behavior:reducedMotion.matches?'auto':'smooth'});return;}
+ if(d.gearSelect){gearState.selected=d.gearSelect;gearState.bagScroll=$('gear-content').querySelector('.gear-inventory')?.scrollTop||0;gearState.mobileDetail=true;renderEquipment();if(matchMedia('(any-pointer:coarse) and (max-width:650px) and (orientation:portrait)').matches){$('gear-content').scrollTop=0;$('gear-detail')?.querySelector('[data-gear-list]')?.focus({preventScroll:true});}else $('gear-detail')?.scrollIntoView({block:'nearest',behavior:reducedMotion.matches?'auto':'smooth'});return;}
  if(d.gearEquip){void changeEquipment('equip',d.gearEquip);return;}
  if(d.gearMerge){void changeEquipment('merge',d.gearMerge);return;}
  if(b.hasAttribute('data-gear-draw'))openLuckyDraw('equipment');
