@@ -186,9 +186,6 @@ for(const kind of ENEMY_MOTION_KINDS){
   ASSET_DATA['enemy_'+kind+'_'+frame]='./assets/monster-motion-v555/'+kind+'-'+frame+'.webp';
  }
 }
-for(const id of weaponKeys)ASSET_DATA['ui_'+id]=SPELL_ART+id+'.webp';
-ASSET_DATA.ui_magic='./assets/polish-v554/magic-wand.webp';
-Object.assign(ASSET_DATA,{"ui_magic":"./assets/interface-art-v5620/magic.webp","ui_quick":"./assets/interface-art-v5620/quick.webp","ui_lucky":"./assets/interface-art-v5620/lucky.webp","ui_big":"./assets/interface-art-v5620/big.webp","ui_cloak":"./assets/interface-art-v5620/cloak.webp","ui_shoes":"./assets/interface-art-v5620/shoes.webp","ui_magnet":"./assets/interface-art-v5620/magnet.webp"});
 const FOREST_ART='./assets/storybook-forest-v5633/';
 Object.assign(ASSET_DATA,{
  windmill:FOREST_ART+'windmill.webp',
@@ -208,7 +205,6 @@ ASSET_DATA.pickupBone='./assets/forest-pickups-v5637/health-bone.webp';
 ASSET_DATA.ui_gold='./assets/nemo-wardrobe-v5631/gold-pouch.webp';
 ASSET_DATA.ui_heal='./assets/nemo-wardrobe-v5631/sweet-snack.webp';
 for(const [i,map] of [...CAMPAIGN_MAPS,SURVIVAL_MAP].entries())ASSET_DATA[map.key]=map.art??'./assets/campaign-v573/landmark-'+(i+1)+'.webp?v=5.9.0';
-for(const id of ['windstep','leafguard','emberheart','honeypouch'])ASSET_DATA['ui_'+id]='./assets/passives-v580/'+id+'.webp';
 Object.assign(ASSET_DATA,NEMO_WORLD_RENEWAL.assetPaths,NEMO_STORYBOOK_WORLD.assetPaths);
 for(const [kind,art] of Object.entries(NEMO_WORLD_RENEWAL_ART.enemies)){
  ASSET_DATA['renewalEnemy_'+kind]=art.assetPath;
@@ -229,23 +225,14 @@ loadCampaignMap(SURVIVAL_MAP);
 for(const [key,file] of Object.entries({pickupBone:'bone',pickupRage:'rage',pickupTimeSeal:'time',pickupSweep:'sweep',pickupMagnet:'magnet',pickupGold:'gold',pickupWard:'ward',pickupFortune:'fortune',pickupHorn:'horn',ui_brave:'brave',ui_breeze:'breeze',ui_gather:'gather'}))ASSET_DATA[key]='./assets/adventure-v5100/'+file+'.webp';
 ASSET_DATA.pickupRage='./assets/pickups-v5123/rage-fang.webp';
 ASSET_DATA.pickupGold='./assets/cream-icons/coin.svg';
-ASSET_DATA.ui_cannon='./assets/squeaky-v5124/ball.webp';
 ASSET_DATA.cannonProjectile='./assets/squeaky-v5124/ball.webp';
 ASSET_DATA.orbitToy='./assets/orbit-v5125/star.webp';
-// The same native art supplies cards, codex, HUD and battle effects.
+// Keep world sprites separate from the shared UI icon map.
 for(const id of ["star","moon","bubble","bloom","cloud","ribbon","book","comet","frost","feather","vortex","bell"]){
- ASSET_DATA['ui_'+id]='./assets/skills-v5127/'+id+'.webp';
- ASSET_DATA['spell_'+id]=ASSET_DATA['ui_'+id];
+ ASSET_DATA['spell_'+id]='./assets/skills-v5127/'+id+'.webp';
 }
-ASSET_DATA.ui_moon=ASSET_DATA.spell_moon='./assets/frisbee-v51214/frisbee.webp';
-for(const id of ['coin','claw','courage','jelly'])ASSET_DATA['ui_'+id]='./assets/passives-v51216/'+id+'.webp';
-for(const id of ['magic','quick','lucky','big','cloak','shoes','magnet','seed'])ASSET_DATA['ui_'+id]='./assets/awakening-v51224-art/'+id+'.webp';
-ASSET_DATA.spell_seed=ASSET_DATA.ui_seed;
-ASSET_DATA.cloudFamiliar=ASSET_DATA.ui_cloud;
-ASSET_DATA.ui_orbit=ASSET_DATA.orbitToy;
-for(const id of ['windstep','leafguard','emberheart','honeypouch','insight'])ASSET_DATA['ui_'+id]='./assets/passives-v5129/'+id+'.webp';
-// Seed art replacement is pending a generation-service recovery; never request a missing asset.
-ASSET_DATA.spell_seed=ASSET_DATA.ui_seed;
+ASSET_DATA.spell_seed='./assets/awakening-v51224-art/seed.webp';
+ASSET_DATA.spell_moon='./assets/frisbee-v51214/frisbee.webp';
 ASSET_DATA.cloudFamiliar=ASSET_DATA.spell_cloud;
 for(const id of [...weaponKeys,...Object.keys(DATA.passives)]){
  ASSET_DATA['ui_'+id]='./assets/cream-icons/'+id+'.svg';
