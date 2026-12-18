@@ -50,3 +50,12 @@
 @keyframes magic-name{from{scale:.8}75%{opacity:1}to{opacity:0}}
 @keyframes magic-flare{from{scale:.1;opacity:1}to{scale:1.5;opacity:0}}
 }
+
+@layer polish {
+@media(prefers-reduced-motion:no-preference){
+#app button:active:enabled{scale:.97!important}
+#app :is(nav,.codex-categories,.gear-filters) button[aria-pressed=true]{animation:tab-focus .18s ease-out!important}
+#app .overlay:not(.hidden)>:is(.big-board,.small-board,.codex-board,.nemo-shop-board,.settings-board,.pause-board,.nemo-leaderboard-board),#app .album-dialog,dialog[open]{animation:panel-in .22s ease-out!important}
+}
+@keyframes tab-focus{from{opacity:.65;translate:0 2px}to{opacity:1;translate:0 0}}
+}
