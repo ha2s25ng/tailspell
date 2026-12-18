@@ -515,3 +515,13 @@
 #app #settings .screen-settings:has(#settings-fullscreen[hidden]):has(#fullscreen-help:empty){display:none!important}
 #app #settings #fullscreen-help:empty{display:none!important}
 }
+
+@layer polish {
+#app #cards .choice-card[data-kind]{display:flex!important;flex-direction:column!important;gap:4px!important;padding:12px!important;align-items:stretch!important;justify-content:flex-start!important}
+#app #cards .choice-card .choice-footer{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:5px;min-height:34px;margin-top:auto}
+#app #cards .choice-card .choice-footer :is(.choice-meta,.choice-cta){position:static!important;inset:auto!important;margin:0!important;max-width:none!important;min-height:32px!important;height:auto!important;padding-block:3px!important;border:0!important}
+#app #cards .choice-card .choice-footer .choice-meta{flex:1;justify-content:flex-start!important}
+#app #cards .choice-card .choice-footer .choice-cta{flex:none}
+#app #cards .choice-card .choice-effect{flex:none!important}
+@media(min-width:651px){#app #cards .choice-card[data-kind]{height:auto!important;align-self:stretch!important}}
+}

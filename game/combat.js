@@ -597,8 +597,8 @@ function renderCards(revealRare=false){
     <span class="choice-effect"><small>${effectLabel}</small><strong class="effect-lines">${choiceDirection(c)}</strong></span>
     <span class="choice-recipe-slot">${c.type==='awakening'?awakeningCombination(c.id):c.firstBloom?awakeningCombination(AWAKENING_RECIPES.find(r=>r.weapon===c.id)?.id):knownWeaponPair(c)}</span>
 
-    <span class="choice-meta">${c.firstBloom?'Lv.6 → Lv.7 · 개화':c.type==='awakening'?'각성 후에도 마법과 패시브 유지':passive?'Lv.'+Math.min(PASSIVE_MAX_LEVEL,getPassive(c.id)+1):g.weapons[c.id]?'Lv.'+g.weapons[c.id].lv+' → Lv.'+(g.weapons[c.id].lv+1):c.type==='new'?'Lv.1':''}</span>
-    <span class="choice-cta">선택하기 <kbd aria-hidden="true">${i+1}</kbd></span>
+    <span class="choice-footer"><span class="choice-meta">${c.firstBloom?'Lv.6 → Lv.7 · 개화':c.type==='awakening'?'각성 후에도 마법과 패시브 유지':passive?'Lv.'+Math.min(PASSIVE_MAX_LEVEL,getPassive(c.id)+1):g.weapons[c.id]?'Lv.'+g.weapons[c.id].lv+' → Lv.'+(g.weapons[c.id].lv+1):c.type==='new'?'Lv.1':''}</span>
+    <span class="choice-cta">선택하기 <kbd aria-hidden="true">${i+1}</kbd></span></span>
   </button>`;
  }).join('');
  options.dataset.count=String(g.cards.length);
