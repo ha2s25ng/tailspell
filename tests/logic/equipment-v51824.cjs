@@ -29,8 +29,13 @@ module.exports=async()=>{
  await check('grade merge never refunds gold and resets levels so S needs S materials',()=>{
   let save=state(Array(8).fill('star:A')),uid=E.instances(save)[0].uid;save=E.equip(save,uid);let spent=0;for(let i=0;i<5;i++){const r=E.enhance(save,uid,()=>0);spent+=r.cost;save=r.save;}assert.equal(E.get(save,uid).enhance,5);const r=E.merge(save,uid);assert.equal(r.item.grade,'S');assert.equal(r.item.enhance,0);assert.equal(r.item.affixes.length,0);assert.equal(r.refund,0);assert.equal(r.save.gold,50000-spent);assert.equal(r.save.equipment.equippedInstances.collar,uid);assert.equal(r.save.equipment.items.length,1);assert.equal(E.enhance(r.save,uid),null);
  });
- await check('individual inventory is paginated and never presents copies as a stack',()=>{
-  const save={equipment:{inventory:{'tag:C':70}}},hero={art:'hero.webp',name:'니모'};const one=V.render(E,save,{tab:'inventory',slot:'all',grade:'all',page:0},hero),last=V.render(E,save,{tab:'inventory',slot:'all',grade:'all',page:2},hero);assert.equal((one.match(/data-gear-select=/g)||[]).length,30);assert.equal((last.match(/data-gear-select=/g)||[]).length,10);assert.equal(new Set([...one.matchAll(/data-gear-select="([^"]+)"/g)].map(m=>m[1])).size,30);assert(!one.includes('보유 70개'));assert(one.includes('1 / 3'));
+ await check('individual inventory scrolls in one list and never presents copies as a stack',()=>{
+  const save={equipment:{inventory:{'tag:C':70}}},hero={art:'hero.webp',name:'니모'};
+  const one=V.render(E,save,{tab:'inventory',slot:'all',grade:'all'},hero);
+  const ids=[...one.matchAll(/data-gear-select="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(ids.length,70);assert.equal(new Set(ids).size,70);
+  assert(!one.includes('보유 70개'));assert(!one.includes('data-gear-page'));
+  assert(one.includes('모든 부위')&&one.includes('모든 등급'));
  });
  await check('forge transactions are atomic, block repeated operations and retain results after reload',async()=>{
   const h=ready(state(['tag:S','tag:S','tag:S'])),{game,storage,element}=h;game.openEquipment('enhance');const uid=E.instances(game.saved)[0].uid;await Promise.all([game.changeEquipment('enhance',uid),game.changeEquipment('enhance',uid)]);assert.equal(E.get(game.saved,uid).enhance,1);assert.equal(game.saved.gold,49600);assert.equal(E.instances(game.saved).length,2);assert(element('gear-forge-content').innerHTML.includes('새로운 추가 효과'));assert.equal(E.get(game.readSave(),uid).enhance,1);game.finishGearForge();const before=JSON.stringify(game.saved);storage.set=()=>{throw Error('quota');};await game.changeEquipment('enhance',uid);assert.equal(JSON.stringify(game.saved),before);assert(element('gear-status').textContent.includes('유지'));
