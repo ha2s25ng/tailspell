@@ -3882,6 +3882,7 @@ function drawCostumes(){return COSTUMES.filter(item=>(item.price>0||item.drawOnl
 function drawModel(){return drawMode==='equipment'?TAILSPELL_EQUIPMENT_BOX:NEMO_DRAW;}
 function drawQuote(save,count,remaining){return drawMode==='equipment'?TAILSPELL_EQUIPMENT_BOX.quote(save,count):NEMO_CAMPAIGN_PROGRESS.drawQuote(save,count,remaining);}
 function updateDrawWallet(){
+ if(drawBusy&&drawPending)return;
  const remaining=drawModel().remainingCount(saved,DRAW_PHOTOS,drawCostumes(),drawRecipes()),complete=remaining===0;
  const single=drawQuote(saved,1,remaining),bulk=drawQuote(saved,10,remaining);
  $('draw-wallet').textContent=saved.gold.toLocaleString('ko-KR');$('ticket-count').textContent=(drawMode==='collection'?`캡슐 교환권 ${saved.capsuleTickets}장`:`보유 장비 상자 ${saved.equipmentBoxTickets}개`);
@@ -4021,8 +4022,7 @@ async function buyLuckyDraw(count=1){
   saved=result.save;
   if(!persist()){saved=previous;showToast('저장하지 못했어요. 골드는 차감되지 않았어요.');return;}
   drawPending=result.count===1?result.rewards[0]:{type:'bundle',rewards:result.rewards};
-  renderDrawRates();
-  renderDrawCollection();
+  showDrawReward(null);
  };
  try{
   if(navigator.locks)await navigator.locks.request(DATA.saveKey+'-draw',purchase);
@@ -4046,7 +4046,7 @@ async function openDrawCapsule(){
  await Promise.all([NEMO_CAPSULE.reveal(reward.type==='photo'?reward.item.rank:reward.type),preloadEquipmentRewardArt(gearRewards)]);
  if(reward.type==='equipment'||reward.type==='bundle')$('capsule-hint').textContent=drawMode==='equipment'?'상자 속 장비를 확인하세요':'캡슐 속 선물을 확인하세요';
  showDrawReward(reward);playSound('reward');
- drawBusy=false;updateDrawWallet();
+ drawBusy=false;renderDrawRates();renderDrawCollection();updateDrawWallet();
  $('draw-reward').scrollIntoView({block:'nearest',behavior:'smooth'});
  $('draw-buy').focus({preventScroll:true});
 }
