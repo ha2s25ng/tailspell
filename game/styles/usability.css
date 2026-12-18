@@ -72,3 +72,9 @@
 #settings output{text-align:right;font-variant-numeric:tabular-nums}
 #app #settings input[type=range]{width:100%!important;min-width:0!important;accent-color:#976028}
 }
+
+@layer comfort{
+#app #codex-categories{display:grid!important;grid-template-columns:1fr 1fr 1.35fr;gap:3px!important;padding:4px!important;background:#eee1cb!important;border-radius:15px!important}
+#app #codex-categories button{border:0!important;box-shadow:none!important;background:transparent!important;color:#57432c!important;border-radius:12px!important;min-width:0!important;padding:4px!important;font-size:13px!important;white-space:normal!important}
+#app #codex-categories button[aria-pressed=true]{background:#ffce78!important;color:#402b1f!important}
+}
