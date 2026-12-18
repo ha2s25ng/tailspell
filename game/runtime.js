@@ -5679,6 +5679,9 @@ function rankWire(){
   }
  });
  $('nemo-name-form').addEventListener('submit',confirmNickname);
+ const cancelName=()=>{setScreen(nicknameSetupReturn);if(nicknameSetupReturn==='menu')$('nemo-name-change').focus({preventScroll:true});};
+ $('name-close').onclick=cancelName;$('name-cancel').onclick=cancelName;
+ window.addEventListener('keydown',event=>{if(screen==='nickname-setup'&&event.key==='Escape'&&!event.isComposing){event.preventDefault();event.stopPropagation();cancelName();}});
  $('nemo-name-change').onclick=()=>showNicknameSetup('menu');
  $('leaderboard-btn').onclick=rankOpen;$('result-rank-btn').onclick=rankOpen;$('leaderboard-close').onclick=rankClose;
  $('rank-save').onclick=()=>{if(rankPersist()){rankStatus(rankConfigured()?'설정 저장 완료 · 연결 확인 중...':'닉네임 저장 완료 · 온라인 연결은 아직 안 됐어.');if(rankConfigured())void rankFetch();}};
