@@ -436,3 +436,9 @@
 #app #costume-shop #shop-items>*,#app #achievement-list>.achievement-card{scroll-snap-align:start;flex-shrink:0!important}
 #app #costume-shop #shop-items>:last-child,#app #achievements #achievement-list>:last-child{scroll-snap-align:end;margin-bottom:4px!important}
 }
+
+@layer polish {
+#app :is(#gear-tabs,.gear-filters,.draw-mode-tabs,.achievement-filters,.album-character-tabs,#codex-categories,#mission-periods) button{font-size:clamp(13px,1.7dvh,15px)!important;line-height:1.2!important;letter-spacing:-.3px}
+#app #hud :is(.timer small,.slot small,.survival-kills small,.buff-line,.bar-label),#app #weapon-slots .slot small{font-size:clamp(12px,1.5dvh,14px)!important;line-height:1.1!important}
+#app #equipment .gear-equipped-slot small,#app #album-pages .collection-date{font-size:13px!important;color:#593b28!important}
+}
