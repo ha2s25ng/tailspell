@@ -228,7 +228,7 @@ function loadSprite(key,url){
 loadCampaignMap(SURVIVAL_MAP);
 for(const [key,file] of Object.entries({pickupBone:'bone',pickupRage:'rage',pickupTimeSeal:'time',pickupSweep:'sweep',pickupMagnet:'magnet',pickupGold:'gold',pickupWard:'ward',pickupFortune:'fortune',pickupHorn:'horn',ui_brave:'brave',ui_breeze:'breeze',ui_gather:'gather'}))ASSET_DATA[key]='./assets/adventure-v5100/'+file+'.webp';
 ASSET_DATA.pickupRage='./assets/pickups-v5123/rage-fang.webp';
-ASSET_DATA.pickupGold='./assets/pastel-ui-v5619/coin.webp';
+ASSET_DATA.pickupGold='./assets/cream-icons/coin.svg';
 ASSET_DATA.ui_cannon='./assets/squeaky-v5124/ball.webp';
 ASSET_DATA.cannonProjectile='./assets/squeaky-v5124/ball.webp';
 ASSET_DATA.orbitToy='./assets/orbit-v5125/star.webp';
@@ -1056,7 +1056,7 @@ function rewardBurst(){
  // A deterministic fan keeps cosmetic randomness out of combat.
  for(let i=0;i<count;i++){
   const piece=document.createElement(i%3===1?'img':'span');
-  if(i%3===1)piece.src='./assets/lobby-icons-v5618/paw.webp';
+  if(i%3===1)piece.src='./assets/cream-icons/paw.svg';
   else if(i%3===0)piece.textContent='★';
   else piece.className='petal';
   layer.append(piece);
@@ -1098,7 +1098,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 function swapPauseIcon(paused){
  const icon=$('pause-btn').querySelector('img');
  if(!icon)return;
- icon.src=paused?'./assets/interface-art-v5620/resume-icon.webp':'./assets/pastel-ui-v5619/pause.webp';
+ icon.src=paused?'./assets/cream-icons/resume.svg':'./assets/cream-icons/pause.svg';
  $('pause-btn').setAttribute('aria-label',paused?'일시 정지 중':'일시 정지');
  if(reducedMotion.matches)return;
  const target=paused?$('resume').querySelector('img'):icon;
@@ -1238,7 +1238,7 @@ function renderStageChapter(){
  const chapter=CAMPAIGN_CHAPTERS[campaignChapter],reward=NEMO_CAMPAIGN_RENEWAL.chapterRewards[campaignChapter];
  $('stage-chapter-title').textContent=chapter.name;
  const claimed=saved.chapterRewardsClaimed.includes(reward.id);
- $('stage-route-summary').innerHTML='<div class="chapter-bonus-lead"><img src="./assets/pastel-ui-v5619/coin.webp" alt=""><div><strong>지역 완주 보너스</strong><span>스테이지 '+reward.lastStage+' 클리어</span></div></div><div class="chapter-bonus-prizes"><span><img src="./assets/pastel-ui-v5619/coin.webp" alt="">'+reward.gold+' G</span><span><img src="./assets/capsule-v5916/capsule.webp" alt="">교환권 '+reward.tickets+'장</span></div><span class="chapter-bonus-status" data-claimed="'+claimed+'">'+(claimed?'✓ 획득 완료':'첫 완주 보상')+'</span>';
+ $('stage-route-summary').innerHTML='<div class="chapter-bonus-lead"><img src="./assets/cream-icons/coin.svg" alt=""><div><strong>지역 완주 보너스</strong><span>스테이지 '+reward.lastStage+' 클리어</span></div></div><div class="chapter-bonus-prizes"><span><img src="./assets/cream-icons/coin.svg" alt="">'+reward.gold+' G</span><span><img src="./assets/capsule-v5916/capsule.webp" alt="">교환권 '+reward.tickets+'장</span></div><span class="chapter-bonus-status" data-claimed="'+claimed+'">'+(claimed?'✓ 획득 완료':'첫 완주 보상')+'</span>';
  $('stage-options').innerHTML=chapter.stages.map(stage=>{
   const cleared=stage.id<=saved.stagesCleared,locked=stage.id>saved.stagesCleared+1;
   const status=cleared?'클리어':locked?'잠김':'도전 가능',record=records[stage.id],medals=record?.medals??0;
@@ -1460,7 +1460,7 @@ function showDrawReward(reward){
  panel.hidden=!reward;
  if(!reward){
   panel.dataset.tier='photo';
-  panel.innerHTML='<img class="draw-reward-art" src="./assets/lobby-icons-v5618/bag.webp" alt=""><h3>어떤 선물이 들어 있을까요?</h3><p>포토카드·장비·코스튬·각성 조합법을 모아 보세요.</p>';
+  panel.innerHTML='<img class="draw-reward-art" src="./assets/cream-icons/bag.svg" alt=""><h3>어떤 선물이 들어 있을까요?</h3><p>포토카드·장비·코스튬·각성 조합법을 모아 보세요.</p>';
   return;
  }
  if(reward.type==='bundle'){showDrawBundle(reward.rewards);return;}
@@ -1649,12 +1649,12 @@ function shopAction(){
 }
 
 const SCHOOL_ICONS={
- attack:'./assets/lobby-icons-v5618/wand.webp',
- hp:'./assets/pastel-ui-v5619/heart.webp',
+ attack:'./assets/cream-icons/magic.svg',
+ hp:'./assets/cream-icons/heart.svg',
  speed:ASSET_DATA.ui_shoes,
  pickup:ASSET_DATA.ui_magnet,
- crit:'./assets/readable-ui-v5621/star.webp',
- reroll:'./assets/interface-art-v5620/reroll.webp',
+ crit:'./assets/cream-icons/star.svg',
+ reroll:'./assets/cream-icons/retry.svg',
  tempo:ASSET_DATA.ui_quick,guard:ASSET_DATA.ui_cloak
 };
 function updateSchool(){$('school-gold').textContent=saved.gold.toLocaleString('ko-KR');
