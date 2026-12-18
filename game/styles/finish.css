@@ -23,3 +23,8 @@
 @keyframes craft-flash{from{opacity:0;scale:.3}35%{opacity:1;scale:var(--shine)}to{opacity:0;scale:2}}
 @keyframes craft-item{from{opacity:0;scale:.7}to{opacity:1;scale:1}}
 }
+
+@layer polish {
+.forge-glint{position:absolute;top:45%;left:46%;color:#ffca46;text-shadow:0 0 5px #fff;font-size:22px}
+@media(prefers-reduced-motion:no-preference){#app #equipment [data-outcome=destroyed] .gear-forge-result{display:grid!important;animation:none!important}}
+}

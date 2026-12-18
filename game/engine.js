@@ -744,6 +744,30 @@ function openEquipment(tab='loadout'){
  renderEquipment();$('gear-content').scrollTop=0;$('gear-status').textContent='';setScreen('equipment');
 }
 function closeEquipment(){if(gearBusy)return;if(gearReturn==='lucky-draw'){setScreen('lucky-draw');updateDrawWallet();renderDrawRates();}else{menu();$('school-btn').focus({preventScroll:true});}}
+function animateEnhancement(result){
+ const stage=$('gear-forge-content').querySelector('.gear-forge-result');
+ if(result.success){
+  const badge=stage.querySelector('.gear-enhance-badge');
+  if(badge){
+   badge.textContent='+'+result.from.enhance;
+   setTimeout(()=>{badge.textContent='+'+result.item.enhance;badge.animate([{scale:.7},{scale:1.35},{scale:1}],320);},690);
+  }
+  for(let n=0;n<10;n++){
+   const spark=document.createElement('i'),angle=n*Math.PI/5;
+   spark.className='forge-glint';spark.textContent='✦';stage.append(spark);
+   spark.animate([{opacity:0},{opacity:1,offset:.3},{translate:Math.cos(angle)*94+'px '+Math.sin(angle)*72+'px',opacity:0}],{delay:610,duration:560,fill:'both'});
+  }
+ }else if(result.outcome==='destroyed'){
+  const icon=stage.firstElementChild;
+  for(const side of [-1,1]){
+   const half=icon.cloneNode(true);
+   half.style.clipPath=side===1?'polygon(55% 0,100% 0,100% 100%,45% 100%,58% 50%,42% 40%)':'polygon(0 0,55% 0,42% 40%,58% 50%,45% 100%,0 100%)';
+   half.style.gridArea='1/1';stage.append(half);
+   half.animate([{opacity:1},{translate:side*45+'px 38px',rotate:side*28+'deg',opacity:0}],{duration:530,delay:580,fill:'both'});
+  }
+  icon.remove();
+ }else stage.animate([-7,7,-5,5,0].map(x=>({translate:x+'px 0'})),{delay:580,duration:300});
+}
 function finishGearForge(){if(!gearForge)return;gearForge=null;gearBusy=false;$('gear-forge').classList.add('hidden');renderEquipment();$('gear-tabs').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});}
 async function changeEquipment(kind,ref){
  if(gearBusy||screen!=='equipment'||!['equip','merge','enhance'].includes(kind))return;gearBusy=true;
@@ -757,7 +781,9 @@ async function changeEquipment(kind,ref){
    gearState.selected=result.item?.uid||null;gearState.grade='all';gearState.page=0;
    const filtered=E.instances(saved).filter(e=>gearState.slot==='all'||e.slot===gearState.slot);gearState.page=Math.max(0,Math.floor(filtered.findIndex(e=>e.uid===result.item?.uid)/30));
    $('gear-status').textContent=kind==='merge'?result.item.grade+'등급 '+result.item.name+' 합성 완료!':result.success?result.item.name+' +'+result.item.enhance+' 강화 성공!':result.outcome==='destroyed'?'강화 실패 · '+result.from.name+' 파괴':result.outcome==='downgrade'?'강화 실패 · +'+result.from.enhance+' → +'+result.item.enhance:'강화 실패 · 단계 유지';
-   gearForge={kind,result};$('gear-forge-content').innerHTML=TAILSPELL_EQUIPMENT_VIEW.forge(E,result,kind);$('gear-forge').classList.remove('hidden');$('gear-forge-content').querySelector('[data-gear-forge-close]')?.focus();playSound(kind==='enhance'&&!result.success?'hurt':'reward');
+   gearForge={kind,result};$('gear-forge-content').innerHTML=TAILSPELL_EQUIPMENT_VIEW.forge(E,result,kind);$('gear-forge').classList.remove('hidden');
+   if(kind==='enhance'&&!reducedMotion.matches&&$('gear-forge').ownerDocument)animateEnhancement(result);
+   $('gear-forge-content').querySelector('[data-gear-forge-close]')?.focus();playSound(kind==='enhance'&&!result.success?'hurt':'reward');
   }else{const item=E.get(saved,ref);gearState.selected=item.uid;$('gear-status').textContent=item.equipped?'장착했어요. 다음 모험부터 적용돼요.':'장착을 해제했어요.';}
   renderEquipment();
  };
