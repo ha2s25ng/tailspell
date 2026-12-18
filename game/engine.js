@@ -848,7 +848,7 @@ function renderAchievements(){
  $('mission-periods').innerHTML=[['daily','일일 미션'],['weekly','주간 미션'],['challenge','누적 도전']].map(([id,name])=>'<button type="button" data-mission-period="'+id+'" aria-pressed="'+(id===achievementPeriod)+'">'+name+'</button>').join('');
  $('achievement-filters').hidden=recurring;
  const end=recurring?TAILSPELL_MISSIONS.periods()[achievementPeriod].end:0,remaining=Math.max(0,Math.ceil((end-Date.now())/60000));
- $('mission-reset').textContent=recurring?(achievementPeriod==='daily'?'매일 00:00 초기화':'매주 일요일 22:00 초기화')+' · 한국시간 · '+Math.floor(remaining/60)+'시간 '+remaining%60+'분 남음':'기존 30개 도전과제 · 최초 달성 보상과 진행 기록이 유지돼요.';
+ $('mission-reset').textContent=recurring?(achievementPeriod==='daily'?'매일 00:00 초기화':'매주 일요일 22:00 초기화')+' · 한국시간 · '+Math.floor(remaining/60)+'시간 '+remaining%60+'분 남음':'도전과제 30개 · 최초 달성 시 보상을 받아요.';
  $('achievement-summary').textContent='달성 '+view.complete+' / '+rows.length;
  $('achievement-received').textContent='보상 받음 '+view.claimed+'개 · 받을 보상 '+view.ready+'개';
  $('achievement-filters').innerHTML=view.nav;$('achievement-list').innerHTML=view.cards;
@@ -1502,7 +1502,7 @@ function setDrawMode(mode='collection'){
  $('draw-title').textContent=gear?'장비 상자':'캡슐 뽑기';
  $('draw-mode-collection').setAttribute('aria-pressed',String(!gear));$('draw-mode-equipment').setAttribute('aria-pressed',String(gear));
  $('gear-box-guide').hidden=!gear;$('capsule-machine-art').src=gear?'./assets/equipment-v51821/chest.webp':'./assets/capsule-v5912/machine.webp';$('capsule-machine-art').alt=gear?'발바닥 잠금장치가 달린 모험 장비 상자':'니모와 꽃으로 장식한 파스텔 캡슐 뽑기 기계';
- NEMO_CAPSULE.reset();$('capsule-hint').textContent=gear?'C·B·A를 모아 나만의 장비를 키워 보세요.':'작은 캡슐 속, 우리들의 선물';
+ NEMO_CAPSULE.reset();$('capsule-hint').textContent=gear?'같은 등급의 동일 장비 3개를 합성하면 등급이 올라요.':'캡슐을 열어 포토카드, 코스튬, 각성 조합법을 획득하세요.';
  showDrawReward(null);updateDrawWallet();renderDrawRates();
 }
 function openLuckyDraw(mode='collection'){
@@ -1620,7 +1620,7 @@ function shopRender(){
  $('shop-action').disabled=shortfall>0||selected.id===equipped||!!selected.place&&!owned||!!selected.drawOnly&&!owned;
  $('shop-action').textContent=selected.id===equipped?'장착 중':owned?'이 코스튬 장착하기':selected.drawOnly?'캡슐 뽑기 전용':selected.place?'주간 '+selected.place+'위 보상':'🪙 '+selected.price.toLocaleString('ko-KR')+' G 구매하기';
  $('shop-message').dataset.shortfall=String(shortfall>0);
- $('shop-message').textContent=selected.drawOnly&&!owned?'현재 획득 확률은 캡슐 뽑기 화면에서 확인할 수 있어요.':selected.place?(owned?`${rankWeekLabel.format(rankWeek().end)} 22:00까지 사용 가능`:'지난 주 유저별 최고 기록 순위에 따라 지급돼요.'):shortfall?`골드 ${shortfall.toLocaleString('ko-KR')} G 부족`:owned?'이미 보유하고 있는 코스튬이야.':'구매하면 영구 보유하고, 장착은 따로 선택할 수 있어.';
+ $('shop-message').textContent=selected.drawOnly&&!owned?'현재 획득 확률은 캡슐 뽑기 화면에서 확인할 수 있어요.':selected.place?(owned?`${rankWeekLabel.format(rankWeek().end)} 22:00까지 사용 가능`:'지난 주 유저별 최고 기록 순위에 따라 지급돼요.'):shortfall?`골드 ${shortfall.toLocaleString('ko-KR')} G 부족`:owned?'보유 중인 코스튬이에요.':'구매 후 원하는 캐릭터에 장착할 수 있어요.';
 }
 function updateShopArt(img){
  if(!img?.matches('.shop-art img'))return;
