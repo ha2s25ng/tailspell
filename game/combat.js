@@ -2429,6 +2429,7 @@ function finish(victory){
   if(r.tickets)a.push(['캡슐 교환권','+'+r.tickets+'장']);
  }
  $('result-grid').innerHTML=a.map(([k,v])=>`<div class="result-stat"><small>${k}</small><b>${v}</b></div>`).join('');
+ fitInfoPanel(records);
  updateHUD();
 }
 let shownLoadout='',shownPassives='';

@@ -342,3 +342,35 @@
  #app #gear-detail .gear-detail-scroll>*{margin-block:0!important}
 }
 }
+
+@layer polish {
+#app #result .big-board{width:min(96vw,960px)!important;height:min(820px,var(--room))!important;max-width:none!important;gap:5px!important}
+#app #result .result-records{overflow:hidden!important;display:grid!important;grid-template-rows:minmax(0,1fr);align-items:start}
+#app #result .record-body{display:grid;grid-template-columns:1fr 1.2fr;gap:8px;align-items:start}
+#app #result #weapon-report,#app #result #result-grid{margin:0!important;padding:5px!important;max-height:none!important;overflow:visible!important}
+#app #result #weapon-report:empty{display:none}
+#app #result #weapon-report:empty+#result-grid{grid-column:1/-1}
+#app #result #result-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important}
+#app #result #result-grid .result-stat{min-height:0!important;display:grid!important;gap:2px!important;padding:5px!important;line-height:1.2!important}
+#app #result #weapon-report :is(.damage-row,.damage-head,h3){min-height:0!important;margin:0!important;padding:3px!important;gap:3px!important}
+#app #result #weapon-report .damage-row strong{display:flex!important;align-items:center;font-size:14px!important}
+#app #result .stack-btns{max-width:720px!important;margin:auto auto 0!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#app #result .stack-btns :is(#retry,#result-menu,#result-rank-btn){grid-column:auto!important}
+#app #result .stack-btns:has(#next-stage:not(.hidden)){grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#app #result .folio{display:none!important}
+@media(max-width:640px){
+ #app #result .record-body{grid-template-columns:1fr}
+ #app #result #result-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #app #result #result-grid .result-stat{padding:3px!important;text-align:center!important}
+ #app #result #result-grid .result-stat b{font-size:14px!important}
+ #app #result .stack-btns:has(#next-stage:not(.hidden)){grid-template-columns:1fr 1fr!important}
+ #app #result .stack-btns button{font-size:13px!important;word-break:keep-all}
+ #app #result .result-summary>div{padding:6px!important}
+}
+@media(max-height:480px){
+ #app #result .big-board{display:grid!important;grid-template-columns:30% 1fr!important;grid-template-rows:auto 1fr auto auto!important}
+ #app #result .result-records{grid-area:1/2/4/3}
+ #app #result .stack-btns{grid-area:4/1/5/3}
+ #app #result .result-summary{display:grid!important;grid-template-columns:1fr!important}
+}
+}

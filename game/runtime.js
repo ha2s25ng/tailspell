@@ -704,6 +704,23 @@ function persist(){try{localStorage.setItem(DATA.saveKey,JSON.stringify(saved));
 let gearEnhancementRandom=()=>Math.random();
 let gearState={tab:'loadout',slot:'all',grade:'all',selected:null,page:0,mobileDetail:false,bagScroll:0},gearReturn='menu',gearBusy=false,gearForge=null,schoolReturn='menu';
 let gearDetailObserver;
+// Scale read-only content only. Controls keep their normal touch targets.
+const infoObservers=new WeakMap();
+function fitInfoPanel(panel){
+ if(!panel?.ownerDocument)return;
+ infoObservers.get(panel)?.disconnect();
+ const body=panel.firstElementChild;
+ const fit=()=>{
+  if(!panel.clientHeight||!body)return;
+  body.style.zoom=1;
+  for(let i=0;i<3&&body.getBoundingClientRect().height>panel.clientHeight;i++){
+   body.style.zoom=String(Number(body.style.zoom)*panel.clientHeight/body.getBoundingClientRect().height);
+  }
+ };
+ const observer=new ResizeObserver(fit);
+ infoObservers.set(panel,observer);observer.observe(panel);
+ fit();
+}
 function renderEquipment(){
  gearDetailObserver?.disconnect();
  const root=$('gear-content'),scroll=root.scrollTop,outfit=activeCostume();
@@ -3796,6 +3813,7 @@ function finish(victory){
   if(r.tickets)a.push(['캡슐 교환권','+'+r.tickets+'장']);
  }
  $('result-grid').innerHTML=a.map(([k,v])=>`<div class="result-stat"><small>${k}</small><b>${v}</b></div>`).join('');
+ fitInfoPanel(records);
  updateHUD();
 }
 let shownLoadout='',shownPassives='';
