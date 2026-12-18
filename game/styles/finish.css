@@ -71,3 +71,10 @@
 @layer polish {
 .forge-compare{margin:10px auto;max-width:300px}.forge-compare div{display:flex;justify-content:space-between;gap:8px}#app .draw-bundle-item small{white-space:normal!important;height:auto!important;overflow:visible!important}
 }
+
+@layer polish {
+#app .gear-filters{display:grid!important;gap:4px;flex:none!important;min-height:fit-content!important}
+#app .gear-filters>div{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+#app .gear-filters button{min-width:0!important;padding-inline:1px!important}
+#app .gear-filters button[aria-pressed=true]{background:#714126!important;color:#fff9ec!important}
+}
