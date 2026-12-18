@@ -4048,7 +4048,7 @@ async function openDrawCapsule(){
  $('capsule-hint').textContent='';
  showDrawReward(reward);playSound('reward');
  drawBusy=false;renderDrawRates();renderDrawCollection();updateDrawWallet();
- $('draw-reward').scrollIntoView({block:'nearest',behavior:'smooth'});
+ $('draw-reward').scrollIntoView({block:'start',behavior:reducedMotion.matches?'instant':'smooth'});
  $('draw-buy').focus({preventScroll:true});
 }
 window.addEventListener('storage',event=>{

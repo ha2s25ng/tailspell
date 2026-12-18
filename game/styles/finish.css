@@ -122,3 +122,14 @@
 @layer polish {
 #app:not([data-screen=playing]) #magic-reveal{display:none!important}
 }
+
+@layer polish {
+#app #gear-forge{box-sizing:border-box!important;overflow:auto!important;padding:8px!important;align-items:safe center!important;justify-items:center!important}
+#app #gear-forge-content,#app #gear-forge .gear-forge-board{width:100%!important;max-width:420px!important;min-width:0!important;box-sizing:border-box!important;margin:auto!important}
+#app #gear-forge-content{padding:0!important;background:none!important;border:0!important}
+#app #gear-forge .gear-forge-board{max-height:min(86dvh,720px)!important;padding:14px!important}
+#app #gear-forge .gear-forge-stage{height:clamp(108px,22dvh,164px)!important}
+#app #gear-forge .gear-large{width:clamp(90px,18dvh,134px)!important;height:auto!important;aspect-ratio:1}
+#app .draw-bundle-item small{font-size:12px!important;line-height:1.45!important}
+#app #gear-forge .forge-compare div{flex-wrap:wrap}
+}
