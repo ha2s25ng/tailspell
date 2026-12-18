@@ -1460,7 +1460,7 @@ function updateDrawWallet(){
  $('draw-back').disabled=drawBusy;$('draw-mode-collection').disabled=drawBusy;$('draw-mode-equipment').disabled=drawBusy;
  $('draw-costumes').disabled=drawBusy;
  $('draw-album-open').disabled=drawBusy;$('draw-equipment').disabled=drawBusy;
- $('draw-status').textContent=drawBusy?(drawPending?(drawMode==='equipment'?'상자를 눌러 장비를 확인하세요.':'캡슐을 눌러 선물을 확인하세요.'):(drawMode==='equipment'?'장비 상자를 준비하고 있어요.':'캡슐을 뽑고 있어요.')):complete?'모든 캡슐 선물을 모았어요!':!single.canAfford?`${single.goldCost-saved.gold} 골드가 부족해요.`:drawMode==='equipment'?'':'';
+ $('draw-status').textContent=drawBusy?'':complete?'모든 캡슐 선물을 모았어요!':!single.canAfford?`${single.goldCost-saved.gold} 골드가 부족해요.`:drawMode==='equipment'?'':'';
  const equipmentPity=TAILSPELL_EQUIPMENT.normalize(saved.equipment),pityLimit=TAILSPELL_EQUIPMENT.pity;
  $('draw-pity').hidden=drawMode!=='equipment';
  $('draw-pity-count').textContent=(pityLimit-equipmentPity.dryCount)+'개 남음';
@@ -1583,7 +1583,7 @@ async function buyLuckyDraw(count=1){
   saved=result.save;
   if(!persist()){saved=previous;showToast('저장하지 못했어요. 골드는 차감되지 않았어요.');return;}
   drawPending=result.count===1?result.rewards[0]:{type:'bundle',rewards:result.rewards};
-  showDrawReward(null);
+  showDrawReward(null);$('capsule-hint').textContent='';
  };
  try{
   if(navigator.locks)await navigator.locks.request(DATA.saveKey+'-draw',purchase);
@@ -1605,7 +1605,7 @@ async function openDrawCapsule(){
  const grade=gearRewards.reduce((best,r)=>TAILSPELL_EQUIPMENT.grades.indexOf(r.item.grade)>TAILSPELL_EQUIPMENT.grades.indexOf(best)?r.item.grade:best,'');
  if(grade)$('capsule-stage').dataset.gearGrade=grade;else delete $('capsule-stage').dataset.gearGrade;
  await Promise.all([NEMO_CAPSULE.reveal(reward.type==='photo'?reward.item.rank:reward.type),preloadEquipmentRewardArt(gearRewards)]);
- if(reward.type==='equipment'||reward.type==='bundle')$('capsule-hint').textContent=drawMode==='equipment'?'상자 속 장비를 확인하세요':'캡슐 속 선물을 확인하세요';
+ $('capsule-hint').textContent='';
  showDrawReward(reward);playSound('reward');
  drawBusy=false;renderDrawRates();renderDrawCollection();updateDrawWallet();
  $('draw-reward').scrollIntoView({block:'nearest',behavior:'smooth'});
