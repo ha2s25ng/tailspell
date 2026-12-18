@@ -214,8 +214,8 @@ document.addEventListener('load',event=>{
     <label for="nemo-name-input">내 닉네임 (1~16자)</label>
     <input type="text" id="nemo-name-input" maxlength="16" placeholder="예: 별빛 니모" required />
     <p class="nemo-name-error" id="nemo-name-error" role="status" aria-live="polite"></p>
-    <button type="submit" id="name-save" class="btn primary nemo-name-continue">이름 저장</button>
-    <button type="button" id="name-cancel" class="btn">취소</button><p class="nemo-name-help">메인 화면에서 언제든지 바꿀 수 있어요.</p>
+    <div class="name-actions"><button type="submit" id="name-save" class="btn primary nemo-name-continue">이름 저장</button>
+    <button type="button" id="name-cancel" class="btn">취소</button></div><p class="nemo-name-help">메인 화면에서 언제든지 바꿀 수 있어요.</p>
   </form>
 </div>
 <div class="overlay hidden" id="costume-shop" role="dialog" aria-modal="true" aria-labelledby="shop-title">
